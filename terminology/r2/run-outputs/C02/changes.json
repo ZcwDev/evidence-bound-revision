@@ -1,0 +1,166 @@
+{
+  "changes": [
+    {
+      "action": "add",
+      "term_id": "T001",
+      "before": null,
+      "after": {
+        "term_id": "T001",
+        "zh": "微孔",
+        "en": "micropore",
+        "subfield": "多孔材料的气体吸附与孔结构表征",
+        "definition": "在气体物理吸附常用的孔宽分类中，指孔宽不超过约 2 nm 的孔。",
+        "usage_boundary": "分类量是孔宽（nm）。GB/T 来源卡将其表述为尺寸小于或约等于 2 nm，IUPAC 摘录保留 about。接近 2 nm 时说明采用的分类约定及表征条件。",
+        "aliases": [],
+        "evidence_ids": [
+          "E-T001-01",
+          "E-T001-02"
+        ],
+        "status": "collected",
+        "status_reason": "G05 给出中英术语对应，I01 给出近似孔宽上界，编者转述补充分类语境。"
+      },
+      "reason": "从所给来源卡独立建表。G05 给出中英术语对应，I01 给出近似孔宽上界，编者转述补充分类语境。",
+      "evidence_ids": [
+        "E-T001-01",
+        "E-T001-02"
+      ],
+      "actor": "agent"
+    },
+    {
+      "action": "add",
+      "term_id": "T002",
+      "before": null,
+      "after": {
+        "term_id": "T002",
+        "zh": "介孔",
+        "en": "mesopore",
+        "subfield": "多孔材料的气体吸附与孔结构表征",
+        "definition": "在气体物理吸附常用的孔宽分类中，指孔宽处于 2–50 nm 区间的孔。",
+        "usage_boundary": "两张来源卡均将 2–50 nm 用作介孔的惯用区间。根据所给摘录无法确定 2 nm 和 50 nm 的严格端点归属。报告临界值时说明采用的分类约定。",
+        "aliases": [],
+        "evidence_ids": [
+          "E-T002-01",
+          "E-T002-02"
+        ],
+        "status": "collected",
+        "status_reason": "G04 给出中英术语对应，I02 给出区间，GB/T 来源卡的转述也支持该区间。"
+      },
+      "reason": "从所给来源卡独立建表。G04 给出中英术语对应，I02 给出区间，GB/T 来源卡的转述也支持该区间。",
+      "evidence_ids": [
+        "E-T002-01",
+        "E-T002-02"
+      ],
+      "actor": "agent"
+    },
+    {
+      "action": "add",
+      "term_id": "T003",
+      "before": null,
+      "after": {
+        "term_id": "T003",
+        "zh": "大孔",
+        "en": "macropore",
+        "subfield": "多孔材料的气体吸附与孔结构表征",
+        "definition": "在气体物理吸附常用的孔宽分类中，指孔宽超过约 50 nm 的孔。",
+        "usage_boundary": "IUPAC 摘录为超过约 50 nm。GB/T 来源卡的编者转述为孔宽超过 50 nm。应用时分别保留两份材料的边界措辞，接近 50 nm 时注明采用的约定。",
+        "aliases": [],
+        "evidence_ids": [
+          "E-T003-01",
+          "E-T003-02"
+        ],
+        "status": "collected",
+        "status_reason": "G03 给出中英术语对应，I03 支持近似边界，GB/T 来源卡呈现其边界措辞。"
+      },
+      "reason": "从所给来源卡独立建表。G03 给出中英术语对应，I03 支持近似边界，GB/T 来源卡呈现其边界措辞。",
+      "evidence_ids": [
+        "E-T003-01",
+        "E-T003-02"
+      ],
+      "actor": "agent"
+    },
+    {
+      "action": "add",
+      "term_id": "T004",
+      "before": null,
+      "after": {
+        "term_id": "T004",
+        "zh": "比表面积",
+        "en": "specific surface area",
+        "subfield": "多孔材料的气体吸附与孔结构表征",
+        "definition": "固体样品的表面积除以其质量所得的量。在气体吸附表征语境下，分母为固体吸附剂的质量。",
+        "usage_boundary": "可用 m²/g 表示。报告时注明吸附探针和评价方法，所得面积对应给定条件下被表征的表面。BET 法是本材料涉及的测定方法。",
+        "aliases": [],
+        "evidence_ids": [
+          "E-T004-01",
+          "E-T004-02"
+        ],
+        "status": "collected",
+        "status_reason": "G02 直接给出中英术语对应，两张卡的编者转述一致支持按固体质量归一化。"
+      },
+      "reason": "从所给来源卡独立建表。G02 直接给出中英术语对应，两张卡的编者转述一致支持按固体质量归一化。",
+      "evidence_ids": [
+        "E-T004-01",
+        "E-T004-02"
+      ],
+      "actor": "agent"
+    },
+    {
+      "action": "add",
+      "term_id": "T005",
+      "before": null,
+      "after": {
+        "term_id": "T005",
+        "zh": "孔体积",
+        "en": "pore volume",
+        "subfield": "多孔材料的气体吸附与孔结构表征",
+        "definition": "孔隙空间所占的体积。气体吸附表征得到的孔体积受吸附探针可达性的影响。",
+        "usage_boundary": "报告时注明考察的孔域、测定方法、单位及是否按样品质量归一化。MOF 样品表按质量报告，单位为 cm³/g。孔径是长度量，可用 nm 表示。",
+        "aliases": [],
+        "evidence_ids": [
+          "E-T005-01",
+          "E-T005-02",
+          "E-T005-03"
+        ],
+        "status": "collected",
+        "status_reason": "M01 和 M02 为同一表列的中英标题。I04 所在段落的卡片转述支持探针可达性的限定，样品表只支持该研究的报告口径。"
+      },
+      "reason": "从所给来源卡独立建表。M01 和 M02 为同一表列的中英标题。I04 所在段落的卡片转述支持探针可达性的限定，样品表只支持该研究的报告口径。",
+      "evidence_ids": [
+        "E-T005-01",
+        "E-T005-02",
+        "E-T005-03"
+      ],
+      "actor": "agent"
+    },
+    {
+      "action": "add",
+      "term_id": "T006",
+      "before": null,
+      "after": {
+        "term_id": "T006",
+        "zh": "吸附等温线",
+        "en": "adsorption isotherm",
+        "subfield": "多孔材料的气体吸附与孔结构表征",
+        "definition": "在给定温度下，气体的平衡吸附量随平衡气体压力变化的关系曲线。",
+        "usage_boundary": "一条等温线使用固定温度。压力轴可以按约定使用平衡压力 p 或相对压力 p/p₀，并应标明口径。“等温线”是在气体吸附语境下的简称。",
+        "aliases": [
+          "等温线"
+        ],
+        "evidence_ids": [
+          "E-T006-01",
+          "E-T006-02",
+          "E-T006-03"
+        ],
+        "status": "collected",
+        "status_reason": "I06 给出完整英文词形；G01 给出“等温线 / isotherm”，其编者转述限定气体吸附语境。中文主词按领域语境明确为“吸附等温线”，属于据两来源作的对应整理。"
+      },
+      "reason": "从所给来源卡独立建表。I06 给出完整英文词形；G01 给出“等温线 / isotherm”，其编者转述限定气体吸附语境。中文主词按领域语境明确为“吸附等温线”，属于据两来源作的对应整理。",
+      "evidence_ids": [
+        "E-T006-01",
+        "E-T006-02",
+        "E-T006-03"
+      ],
+      "actor": "agent"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "terms": [],
+  "alias_reviews": [
+    {
+      "review_id": "A001",
+      "candidate_alias": "孔容",
+      "language": "zh",
+      "legacy_term_id": "T005",
+      "target_term_id": "T005",
+      "field": "aliases",
+      "status": "pending",
+      "evidence_ids": [],
+      "status_reason": "旧表使用孔容，且误配 pore diameter。所给论文的双语表头验证的是孔体积，尚未确认孔容在适用范围和归一化口径上可作同义别名。",
+      "needed_evidence": "提供权威术语条目，或读到的本领域定义/双语用例，明确孔容指 pore volume，并给出是否按质量归一化的上下文。"
+    },
+    {
+      "review_id": "A002",
+      "candidate_alias": "中孔",
+      "language": "zh",
+      "legacy_term_id": "T007",
+      "target_term_id": "T002",
+      "field": "aliases",
+      "status": "pending",
+      "evidence_ids": [],
+      "status_reason": "旧表把中孔用于一条介孔重复记录。标准卡的术语标题只验证介孔与 mesopore 的对应，英语单复数关系不能验证另一中文词形。",
+      "needed_evidence": "提供本领域标准或可定位用例，明确中孔与介孔对应同一孔宽区间和分类语境。"
+    }
+  ]
+}

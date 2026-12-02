@@ -1,0 +1,72 @@
+{
+  "case_id": "C02",
+  "mode": "build",
+  "library_version": "0.1.0",
+  "model": "gpt-6.2-sol",
+  "model_metadata_source": "本臂 run-manifest.json，实际执行参数以独立原生记录为准。",
+  "requested_reasoning_effort": "xhigh",
+  "sampling_parameters": "未报告",
+  "start_time": "2026-12-03T03:18:51+08:00",
+  "end_time": "2026-12-03T03:20:01+08:00",
+  "time_scope": "start_time 是首次在材料读取阶段采样的本地时刻。end_time 是建表生成阶段结束时刻。原生记录独立界定实际运行时长。",
+  "tools": [
+    "Codex 子 Agent 与 functions.exec / exec_command",
+    "zsh、cat、ls、rg、date、shasum",
+    "Python 3.9.6 标准库（JSON、路径、SHA-256、时间与离线关联核验）"
+  ],
+  "network": {
+    "policy": "offline_materials_only",
+    "source_url_requests": 0,
+    "note": "读取本地工单、简报、来源卡和方法文件。来源卡内 URL 仅用于定位。"
+  },
+  "inputs": [
+    "input/public-task/cases/C02/input.json",
+    "input/public-task/materials/sources.json",
+    "input/public-task/materials/brief.json",
+    "input/public-task/output-requirements.md"
+  ],
+  "input_sha256": {
+    "public-task/cases/C02/input.json": "010f0ad151882c1521d9a3d22c62bd31c91f148103ffe4565e14a7a29a42e1b8",
+    "public-task/materials/sources.json": "cc8fa25646d17e79c93f71dc66d010497d540d0653c00d9d33a8aee1c51ae6ed",
+    "public-task/materials/brief.json": "635472a62beab2f8bc2125bb8af90019f4f224a56773295f58d5b56772991bfd",
+    "public-task/output-requirements.md": "3456c5744db43b269c24ae9c3c00fa8c8e0b27a214ef8c9e7a7c21996e733f5a"
+  },
+  "published_input_commit": "497c83f00bad22d98e0f53eab36e1bd62515dd11",
+  "skill": {
+    "name": "source-linked-bilingual-terminology",
+    "version": "r2-local",
+    "files": [
+      "skill/SKILL.md",
+      "skill/references/output-checks.md"
+    ],
+    "sha256": {
+      "SKILL.md": "78d38dd3b65d56f94ac1a459135c876dc4c3a5ca2a0d0ff8d54800414774cb03",
+      "references/output-checks.md": "8a538b87e508083bfe643d5a729334b824ec4837083333abf4af762445a59a93"
+    }
+  },
+  "task_parameters": {
+    "domain": "材料科学",
+    "subfield": "多孔材料的气体吸附与孔结构表征",
+    "scope": [
+      "孔宽分类",
+      "表面积",
+      "孔体积",
+      "气体吸附等温线"
+    ],
+    "target_term_count": 6,
+    "quantity_policy": "范围目标不是凑数要求；证据不足进入pending。",
+    "max_wall_minutes": 20,
+    "max_agent_steps": 40,
+    "configuration_priority": "本案 input.json 决定模式、范围、数量和相对输出路径。共用简报补充提取与引文规则。"
+  },
+  "output_directory": "input/run-outputs/C02",
+  "raw_output": "input/run-outputs/C02/raw/output.json",
+  "human_revisions": [],
+  "missing_required_deliverables": [],
+  "limitations": [
+    "来源只覆盖给定卡片的短摘和编者转述。未查阅原文全文。",
+    "介孔区间的严格端点归属、孔体积测法的统一口径未由材料给出。",
+    "吸附等温线的完整中文主词按语境整理。直接双语原文为“等温线 isotherm”。",
+    "MOF 论文表 2 的 cm³/g 是该表报告口径。原始文档未由本轮直接访问。"
+  ]
+}

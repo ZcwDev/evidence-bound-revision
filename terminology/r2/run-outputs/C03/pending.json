@@ -1,0 +1,32 @@
+{
+  "terms": [
+    {
+      "term_id": "T009",
+      "zh": "吸附回滞环",
+      "en": "hysteresis loop",
+      "subfield": "多孔材料的气体吸附与孔结构表征",
+      "definition": null,
+      "usage_boundary": "待核验吸附等温线语境下的概念、适用边界与中英对应。",
+      "aliases": [],
+      "evidence_ids": [],
+      "status": "pending",
+      "status_reason": "中文来自 Q06 工单，英文仅为后续检索候选词形。给定材料没有可定位的相关原文摘录、可靠中文对应或足够定义。补证需取得带定位的气体物理吸附定义或说明，以及同一概念的可靠中英对应。"
+    }
+  ],
+  "unverified_aliases": [
+    {
+      "term_id": "T002",
+      "alias": "中孔",
+      "from_term_id": "T007",
+      "status": "pending",
+      "reason": "旧表记录了该中文词形，已读标准摘录仅直接支持「介孔」。需补有明确对应且属于同一孔宽分类的中文用法。"
+    },
+    {
+      "term_id": "T005",
+      "alias": "孔容",
+      "from_term_id": "T005",
+      "status": "pending",
+      "reason": "旧表词形，MOF 双语列直接支持「孔体积」。需补能区分孔体积、单位质量孔体积与孔径的可靠中文用法或中英对应。"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "E001",
+      "term_id": "T001",
+      "source_id": "S-GB",
+      "excerpt_id": "G05",
+      "quote": "微孔 micropore",
+      "locator": "3.15，印刷页2 / PDF第5页",
+      "support_type": "bilingual_mapping",
+      "concept_note": "标准术语标题给出微孔与单数 micropore 的对应。卡片对同节定义的编者转述保留了小于或约等于 2 nm 的表述。"
+    },
+    {
+      "evidence_id": "E002",
+      "term_id": "T001",
+      "source_id": "S-IUPAC",
+      "excerpt_id": "I01",
+      "quote": "not exceeding about 2 nm",
+      "locator": "Section 2, pore classification item (iii)",
+      "support_type": "definition",
+      "concept_note": "物理吸附孔宽分类第 (iii) 项的界限短语。about 限定 2 nm，不能据此把 2 nm 一律排除。"
+    },
+    {
+      "evidence_id": "E003",
+      "term_id": "T002",
+      "source_id": "S-GB",
+      "excerpt_id": "G04",
+      "quote": "介孔 mesopore",
+      "locator": "3.14，印刷页2 / PDF第5页",
+      "support_type": "bilingual_mapping",
+      "concept_note": "标准术语标题给出介孔与单数 mesopore 的对应。卡片转述孔尺寸在 2 至 50 nm 区间，未提供端点的严格判定。"
+    },
+    {
+      "evidence_id": "E004",
+      "term_id": "T002",
+      "source_id": "S-IUPAC",
+      "excerpt_id": "I02",
+      "quote": "between 2 nm and 50 nm",
+      "locator": "Section 2, pore classification item (ii)",
+      "support_type": "definition",
+      "concept_note": "孔宽分类第 (ii) 项的区间短语。相邻两级的界限有近似表述，不能将 between 读成精确的端点归属规则。"
+    },
+    {
+      "evidence_id": "E005",
+      "term_id": "T003",
+      "source_id": "S-GB",
+      "excerpt_id": "G03",
+      "quote": "大孔 macropore",
+      "locator": "3.13，印刷页2 / PDF第5页",
+      "support_type": "bilingual_mapping",
+      "concept_note": "标准术语标题给出大孔与 macropore 的对应。该卡片对 3.13 的编者转述写作孔宽超过 50 nm。"
+    },
+    {
+      "evidence_id": "E006",
+      "term_id": "T003",
+      "source_id": "S-IUPAC",
+      "excerpt_id": "I03",
+      "quote": "exceeding about 50 nm",
+      "locator": "Section 2, pore classification item (i)",
+      "support_type": "definition",
+      "concept_note": "孔宽分类第 (i) 项的界限摘录明确写 about 50 nm，保留该来源语境中的近似限定。"
+    },
+    {
+      "evidence_id": "E007",
+      "term_id": "T004",
+      "source_id": "S-GB",
+      "excerpt_id": "G02",
+      "quote": "比表面积 specific surface area",
+      "locator": "3.11，印刷页2 / PDF第5页",
+      "support_type": "bilingual_mapping",
+      "concept_note": "标准术语标题给出比表面积与 specific surface area 的对应。同节定义的编者转述说明按固体质量归一化。"
+    },
+    {
+      "evidence_id": "E008",
+      "term_id": "T004",
+      "source_id": "S-IUPAC",
+      "excerpt_id": "I05",
+      "quote": "specific surface area",
+      "locator": "Section 2, Eq.(3)",
+      "support_type": "term_usage",
+      "concept_note": "Eq.(3) 处的原文摘录给出术语。将表面积除以吸附剂质量的表述来自该卡的编者笔记，卡片未提供公式原文。"
+    },
+    {
+      "evidence_id": "E009",
+      "term_id": "T005",
+      "source_id": "S-MOF",
+      "excerpt_id": "M01",
+      "quote": "孔体积",
+      "locator": "Table 2 column headed in cm^3/g",
+      "support_type": "bilingual_mapping",
+      "concept_note": "表 2 同一列的中文表头，与 M02 的英文表头合用，构成孔体积与 pore volume 在该论文中的直接对应。该列按质量归一化。"
+    },
+    {
+      "evidence_id": "E010",
+      "term_id": "T005",
+      "source_id": "S-MOF",
+      "excerpt_id": "M02",
+      "quote": "Pore volume",
+      "locator": "Table 2 same bilingual column",
+      "support_type": "bilingual_mapping",
+      "concept_note": "表 2 同一列的英文表头，与 M01 共同支撑对应。同一列及同一作品只作为一处研究用法，cm³/g 依据定位与卡片转述。"
+    },
+    {
+      "evidence_id": "E011",
+      "term_id": "T005",
+      "source_id": "S-IUPAC",
+      "excerpt_id": "I04",
+      "quote": "pore volume",
+      "locator": "Section 2, probe-accessibility paragraph and pore morphology paragraph",
+      "support_type": "term_usage",
+      "concept_note": "所给原文仅是目标英文词形。孔体积属于体积、区别于孔宽及会受探针可达性影响，是结合该卡编者笔记作的有界转述。"
+    },
+    {
+      "evidence_id": "E012",
+      "term_id": "T006",
+      "source_id": "S-GB",
+      "excerpt_id": "G01",
+      "quote": "等温线 isotherm",
+      "locator": "3.6，印刷页2 / PDF第5页",
+      "support_type": "bilingual_mapping",
+      "concept_note": "标准术语标题给出气体吸附语境下的等温线与 isotherm。恒温、吸附量和平衡气压关系来自该卡中对应 G01 的编者转述。"
+    },
+    {
+      "evidence_id": "E013",
+      "term_id": "T006",
+      "source_id": "S-IUPAC",
+      "excerpt_id": "I06",
+      "quote": "adsorption isotherm",
+      "locator": "Section 2, constant-temperature amount/pressure relation",
+      "support_type": "term_usage",
+      "concept_note": "给出 adsorption isotherm 的英文文献用法。卡片定位与编者笔记明确说的是恒温下吸附量与平衡气压的关系，原文摘录本身仅有术语。"
+    }
+  ]
+}
