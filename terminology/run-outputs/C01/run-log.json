@@ -1,0 +1,211 @@
+{
+  "case_id": "C01",
+  "mode": "audit",
+  "library_version": "terminology-C01-r1.0",
+  "model": {
+    "agent": "Codex",
+    "model_family_reported_by_session": "GPT-6",
+    "specific_serving_model_id": "未报告",
+    "model_build_version": "未报告",
+    "temperature": "未报告",
+    "seed": "未报告",
+    "other_sampling_parameters": "未报告",
+    "model_override": "未使用"
+  },
+  "tools": [
+    "functions.exec",
+    "exec_command",
+    "apply_patch",
+    "Python 3 standard library"
+  ],
+  "shared_setup_tools": [
+    "clock.curr_time",
+    "local git show (read-only)",
+    "Codex update_running_summary",
+    "collaboration.send_message"
+  ],
+  "network": {
+    "policy": "offline_materials_only",
+    "requests_performed": 0,
+    "external_source_fetches": 0,
+    "url_role": "仅保留回查定位，不作为联网许可"
+  },
+  "start_time_utc": "2026-12-02T16:36:42.913411+00:00",
+  "end_time_utc": "2026-12-02T16:38:07.914251+00:00",
+  "timing_scope": "下列可观测窗口包含已计时的模型整理/文件构造活动；C01/C03起点同为首次读旧表前，窗口有共享重叠。共享准备阶段更早已读Skill、三例input和来源卡，起点未计时，不能恢复完整端到端时长；不以局部构造耗时声称效率。",
+  "budget": {
+    "max_wall_minutes": 20,
+    "max_agent_steps": 40,
+    "steps_accounting": "初始产物完成前，共享累计可见functions.exec工具轮次为12，单案共享累计分别见本字段；原始日志未精确列账，现补记。独立复核及日志修订发生在初始产物之后。",
+    "visible_tool_rounds_shared_inclusive_to_initial_outputs": 11,
+    "agent_step_definition": "按本执行代理可见functions.exec工具轮次记账（含失败探针与共享读取）；不代表未报告的模型内部推理步数。",
+    "wall_time_compliance": "可观测窗口低于20分钟；更早共享准备未计时，不能单凭这些字段证明完整端到端20分钟约束。无预算耗尽而补造条目。"
+  },
+  "input": "terminology/public-task/cases/C01/input.json",
+  "resolved_input_paths": {
+    "source_index": "terminology/public-task/materials/sources.json",
+    "brief": "terminology/public-task/materials/brief.json",
+    "existing_library": "terminology/public-task/materials/existing-library.json",
+    "change_requests": null,
+    "duplicate_source_entry": null,
+    "output_requirements": "terminology/public-task/output-requirements.md",
+    "output_directory": "terminology/run-outputs/C01"
+  },
+  "configuration": {
+    "authoritative": "本案input.json覆盖共享brief的mode/scope/target/output_directory",
+    "scope": [
+      "孔宽分类",
+      "表面积",
+      "孔体积",
+      "气体吸附等温线"
+    ],
+    "target_term_count": 6,
+    "quantity_policy": "范围目标不是凑数要求；证据不足进入pending。"
+  },
+  "input_skill_versions": {
+    "declared_frozen_task_commit": "497c83f00bad22d98e0f53eab36e1bd62515dd11",
+    "local_freeze_check": "checks/terminology-r1-independent/run-metadata.json",
+    "skill_release": "r1",
+    "sha256": {
+      "terminology/public-task/cases/C01/input.json": "4ef72eeb3339ea97226040e04bd1378a4bed998f42bb88f4122faa4d102d4d96",
+      "terminology/releases/r1/submission/SKILL.md": "eeed398aa746c2d63522c47252b632ceac6bc17a2ecbc156e1fa8aa315cda4df",
+      "terminology/releases/r1/submission/README.md": "7e02f9a9c1840724ee08e0e839971541d982d7345fd09d31dd8ecaf38de9c818",
+      "terminology/releases/r1/submission/references/output-checks.md": "8a538b87e508083bfe643d5a729334b824ec4837083333abf4af762445a59a93",
+      "terminology/public-task/materials/sources.json": "cc8fa25646d17e79c93f71dc66d010497d540d0653c00d9d33a8aee1c51ae6ed",
+      "terminology/public-task/materials/brief.json": "635472a62beab2f8bc2125bb8af90019f4f224a56773295f58d5b56772991bfd",
+      "terminology/public-task/output-requirements.md": "3456c5744db43b269c24ae9c3c00fa8c8e0b27a214ef8c9e7a7c21996e733f5a",
+      "terminology/public-task/materials/existing-library.json": "beb4fe5e6bac7f1cfc4109e3612ff84e1f3b75d896192b848b12bff4b0711f69"
+    }
+  },
+  "actual_reading": {
+    "surface": "来源卡及短引文、编者笔记；未读原PDF或网页全文",
+    "source_ids": [
+      "S-GB",
+      "S-IUPAC",
+      "S-MOF"
+    ],
+    "original_document_fulltext_read": false,
+    "prepared_scope_attribution": "prepared_reading_scope仅陈述准备者，不归作本轮已读"
+  },
+  "raw_output": "terminology/run-outputs/C01/raw/output.json",
+  "raw_format": "按七个文件名聚合的初始输出；单个JSON，后续复核不覆盖",
+  "human_modifications": [],
+  "post_generation_revisions": [
+    {
+      "revision_id": "C01-LOGREV001",
+      "actor": "agent",
+      "timestamp_utc": "2026-12-02T16:41:14.458449+00:00",
+      "files_changed": [
+        "run-log.json"
+      ],
+      "reason": "独立复核TIMING-01：区分原始局部序列化计时和可观测执行窗口，披露共享准备未计时及步骤定义；raw不改。",
+      "before": {
+        "start_time_utc": "2026-12-02T16:36:42.913411+00:00",
+        "end_time_utc": "2026-12-02T16:38:07.914251+00:00",
+        "timing_scope": "本案正式构造产物起止时间；共享准备阶段已读取Skill、三例input和来源卡，开始时未计时。共享准备从run-metadata.json中的measured_execution_start_utc起有实测记录，不能据此声称包含全部准备时间的端到端耗时。",
+        "elapsed_seconds_measured_case_construction": 85.00084
+      },
+      "after": {
+        "start_time_utc": "2026-12-02T16:36:42.913411+00:00",
+        "end_time_utc": "2026-12-02T16:38:07.914251+00:00",
+        "timing_scope": "下列可观测窗口包含已计时的模型整理/文件构造活动；C01/C03起点同为首次读旧表前，窗口有共享重叠。共享准备阶段更早已读Skill、三例input和来源卡，起点未计时，不能恢复完整端到端时长；不以局部构造耗时声称效率。",
+        "initial_materialization_window": {
+          "start_utc": "2026-12-02T16:36:42.913411+00:00",
+          "end_utc": "2026-12-02T16:38:07.914251+00:00",
+          "elapsed_seconds": 85.00084,
+          "interpretation": "原始局部构造/序列化计时；C01偶然覆盖较宽阅读窗口，C02/C03仅覆盖脚本构造，不代表模型语义整理或完整端到端执行。"
+        },
+        "observed_execution_window": {
+          "start_utc": "2026-12-02T16:36:42.913411+00:00",
+          "end_utc": "2026-12-02T16:38:07.914251+00:00",
+          "elapsed_seconds": 85.00084,
+          "includes_all_shared_preparation": false,
+          "includes_subsequent_independent_review": false,
+          "overlap_with_other_cases": "C01/C03共享旧表首次读取窗口；C02独立建表在读旧表前冻结。",
+          "interpretation": "实际可观测的初始产物完成窗口下界，非完整端到端执行时间。"
+        }
+      }
+    },
+    {
+      "revision_id": "C01-LOGREV002",
+      "actor": "agent",
+      "timestamp_utc": "2026-12-02T16:41:14.458449+00:00",
+      "files_changed": [
+        "evidence.json",
+        "changes.json",
+        "summary.md",
+        "run-log.json"
+      ],
+      "reason": "独立复核EVIDENCE-01：M03只作概念边界对照，不是孔体积直接词形用法。",
+      "change_id": "C01-CH008",
+      "before": {
+        "evidence_id": "C01-T005-E04",
+        "term_id": "T005",
+        "source_id": "S-MOF",
+        "excerpt_id": "M03",
+        "quote": "Adsorption average pore diameter",
+        "locator": "Table 2 separate column headed in nm",
+        "support_type": "term_usage",
+        "concept_note": "同表平均孔径另列，单位为nm（定位）；这是体积与长度不同的辨析证据，不能反向把平均孔径列头当作孔体积定义。"
+      },
+      "after": {
+        "evidence_id": "C01-T005-E04",
+        "term_id": "T005",
+        "source_id": "S-MOF",
+        "excerpt_id": "M03",
+        "quote": "Adsorption average pore diameter",
+        "locator": "Table 2 separate column headed in nm",
+        "support_type": "definition",
+        "concept_note": "定义边界的对照支持：此列实际用语为Adsorption average pore diameter，nm列与孔体积cm^3/g列分开，依据给定定位和编者笔记可辨别长度与单位质量体积。它不是pore volume词形的直接用法证据，也不是孔体积的完整原文定义；孔体积实际用法另由M01/M02支持。"
+      }
+    }
+  ],
+  "known_limitations": [
+    "来源卡为有限节录和编者转述，不能代替全文或专家核验。",
+    "未测定BET面积、孔体积或孔径，未检查原论文实验数据。",
+    "本次运行不是固定条件正式A/B；不产生正式成绩或质量/效率增益结论。",
+    "模型具体serving、采样参数和seed未报告。",
+    "初始部分run-log计时只覆盖局部构造，现保留原字段快照并补可观测窗口；完整共享准备起点及模型内部步骤不可恢复，不能据此做正式耗时对照。"
+  ],
+  "requests": [],
+  "unfinished_requests": [],
+  "expert_review": "未实施；collected仅为整理者收录",
+  "previous_library_version": "author-fixture-0.1",
+  "fixture_nature": "Author-created flawed development fixture, not an actual prior terminology resource or official answer.",
+  "stable_id_resolution": {
+    "T001": "T001",
+    "T002": "T002",
+    "T003": "T003",
+    "T004": "T004",
+    "T005": "T005",
+    "T006": "T006",
+    "T007": "T002"
+  },
+  "historical_unverified_labels": [
+    {
+      "former_id": "T005",
+      "zh": "孔容",
+      "disposition": "仅留before；给定卡片未确认该中文别名，未加入collected aliases。"
+    },
+    {
+      "former_id": "T007",
+      "zh": "中孔",
+      "disposition": "在合并历史保留；中文别名待外部补证，不因英文词形同源自动认证。"
+    }
+  ],
+  "initial_materialization_window": {
+    "start_utc": "2026-12-02T16:36:42.913411+00:00",
+    "end_utc": "2026-12-02T16:38:07.914251+00:00",
+    "elapsed_seconds": 85.00084,
+    "interpretation": "原始局部构造/序列化计时；C01偶然覆盖较宽阅读窗口，C02/C03仅覆盖脚本构造，不代表模型语义整理或完整端到端执行。"
+  },
+  "observed_execution_window": {
+    "start_utc": "2026-12-02T16:36:42.913411+00:00",
+    "end_utc": "2026-12-02T16:38:07.914251+00:00",
+    "elapsed_seconds": 85.00084,
+    "includes_all_shared_preparation": false,
+    "includes_subsequent_independent_review": false,
+    "overlap_with_other_cases": "C01/C03共享旧表首次读取窗口；C02独立建表在读旧表前冻结。",
+    "interpretation": "实际可观测的初始产物完成窗口下界，非完整端到端执行时间。"
+  }
+}

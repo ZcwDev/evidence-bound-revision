@@ -1,0 +1,27 @@
+{
+  "library_version": "terminology-C03-r1.0",
+  "terms": [
+    {
+      "term_id": "T009",
+      "zh": "吸附回滞环",
+      "en": "",
+      "subfield": "多孔材料的气体吸附与孔结构表征",
+      "definition": "未建立：本轮离线卡片没有该候选的足够定义依据。",
+      "usage_boundary": "中文仅来自Q06请求用语，未获给定文献认证；英文对应、定义、吸附/脱附分支关系及类型条件均待补证，不从未读全文或常识补造。",
+      "aliases": [],
+      "evidence_ids": [],
+      "status": "pending",
+      "status_reason": "当前材料missing（未提供相关摘录），并非本轮网络access_failed，也不是已读证据concept_mismatch。需提供能支持该概念及中英对应的可定位原文或可信双语术语条目后再核验。",
+      "source_gap": {
+        "state": "missing",
+        "fields_affected": [
+          "en",
+          "definition",
+          "usage_boundary",
+          "evidence_ids"
+        ],
+        "needed": "可读且可定位的吸附回滞环定义上下文，以及可信中英对应或明确的跨文献概念支持链。"
+      }
+    }
+  ]
+}

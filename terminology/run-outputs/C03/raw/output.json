@@ -1,0 +1,1209 @@
+{
+  "terms.json": {
+    "library_version": "terminology-C03-r1.0",
+    "terms": [
+      {
+        "term_id": "T001",
+        "zh": "微孔",
+        "en": "micropore",
+        "definition": "按孔宽划分的孔类别。IUPAC物理吸附惯例为孔宽不超过约2 nm；GB/T 19587—2017来源卡的转述为尺寸小于或约等于2 nm。",
+        "usage_boundary": "保留“约”的近似性；不是孔体积分类，也不把2 nm当作无不确定性的精确实验阈值。本轮依据有限短引文和编者转述，未查原文全文。",
+        "aliases": [],
+        "subfield": "多孔材料的气体吸附与孔结构表征",
+        "evidence_ids": [
+          "C03-T001-E01",
+          "C03-T001-E02",
+          "C03-T001-E03"
+        ],
+        "status": "collected",
+        "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+      },
+      {
+        "term_id": "T002",
+        "zh": "介孔",
+        "en": "mesopore",
+        "definition": "按孔宽或孔尺寸划分、处于2至50 nm分类区间的孔；此处为物理吸附表征的惯用分类。",
+        "usage_boundary": "所读IUPAC短句为between 2 nm and 50 nm，未足以把两端精确归属规定为开区间或闭区间；不自行补写严格端点规则，也不作为无误差的实验阈值。",
+        "aliases": [],
+        "subfield": "多孔材料的气体吸附与孔结构表征",
+        "evidence_ids": [
+          "C03-T002-E01",
+          "C03-T002-E02",
+          "C03-T002-E03"
+        ],
+        "status": "collected",
+        "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+      },
+      {
+        "term_id": "T003",
+        "zh": "大孔",
+        "en": "macropore",
+        "definition": "按孔宽划分的孔类别。GB/T 19587—2017卡片转述为孔宽超过50 nm；IUPAC物理吸附惯例表述为超过约50 nm。",
+        "usage_boundary": "两来源的50 nm/约50 nm措辞分别保留；不伪称完全一致的精确界线，也不以总体积大小判定大孔。",
+        "aliases": [],
+        "subfield": "多孔材料的气体吸附与孔结构表征",
+        "evidence_ids": [
+          "C03-T003-E01",
+          "C03-T003-E02",
+          "C03-T003-E03"
+        ],
+        "status": "collected",
+        "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+      },
+      {
+        "term_id": "T004",
+        "zh": "比表面积",
+        "en": "specific surface area",
+        "definition": "固体或吸附剂的表面积除以其质量所得的量，即按质量归一化的表面积。",
+        "usage_boundary": "量纲是面积/质量；不能把单纯总表面积或单位体积表面积当作此处的比表面积。气体吸附所记录的内部面积受探针可达性等条件影响；本轮不延伸到BET计算方法或全部标准条文。",
+        "aliases": [],
+        "subfield": "多孔材料的气体吸附与孔结构表征",
+        "evidence_ids": [
+          "C03-T004-E01",
+          "C03-T004-E02",
+          "C03-T004-E03"
+        ],
+        "status": "collected",
+        "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+      },
+      {
+        "term_id": "T005",
+        "zh": "孔体积",
+        "en": "pore volume",
+        "definition": "孔空间的体积。在本条所记录的MOF-303(Al)表2使用情境中，它按样品质量归一化报告，单位为cm³/g。",
+        "usage_boundary": "本条限于给定表2的单位质量用法；一般孔体积与单位质量孔体积应区分，不能把cm³/g推广为所有孔体积定义。孔径/孔宽为长度，表2的平均孔径另以nm列出；探针可达性也会影响记录到的孔体积。",
+        "aliases": [],
+        "subfield": "多孔材料的气体吸附与孔结构表征",
+        "evidence_ids": [
+          "C03-T005-E01",
+          "C03-T005-E02",
+          "C03-T005-E03",
+          "C03-T005-E04"
+        ],
+        "status": "collected",
+        "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+      },
+      {
+        "term_id": "T006",
+        "zh": "吸附等温线",
+        "en": "adsorption isotherm",
+        "definition": "在恒定温度下，气体吸附量随平衡气压变化所表示的关系或曲线。",
+        "usage_boundary": "本条限定气体吸附语境，须同时满足恒温与平衡压力条件；不是温度变化曲线或吸附量随时间变化的动力学曲线。GB标题仅写等温线/isotherm，吸附限定依据其气体吸附语境和IUPAC英语词形。",
+        "aliases": [
+          "等温线（仅限本任务气体吸附语境）"
+        ],
+        "subfield": "多孔材料的气体吸附与孔结构表征",
+        "evidence_ids": [
+          "C03-T006-E01",
+          "C03-T006-E02",
+          "C03-T006-E03"
+        ],
+        "status": "collected",
+        "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+      },
+      {
+        "term_id": "T008",
+        "zh": "相对压力",
+        "en": "relative pressure",
+        "definition": "平衡气压p与对应饱和蒸气压p0的比值p/p0。",
+        "usage_boundary": "本条限定给定气体吸附标准卡语境；为无量纲比值，不是绝对气压本身。有限卡片没有给出饱和蒸气压的完整测定方法或全部适用条件，不自行补写。",
+        "aliases": [],
+        "subfield": "多孔材料的气体吸附与孔结构表征",
+        "evidence_ids": [
+          "C03-T008-E01",
+          "C03-T008-E02",
+          "C03-T008-E03"
+        ],
+        "status": "collected",
+        "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+      }
+    ]
+  },
+  "pending.json": {
+    "library_version": "terminology-C03-r1.0",
+    "terms": [
+      {
+        "term_id": "T009",
+        "zh": "吸附回滞环",
+        "en": "",
+        "subfield": "多孔材料的气体吸附与孔结构表征",
+        "definition": "未建立：本轮离线卡片没有该候选的足够定义依据。",
+        "usage_boundary": "中文仅来自Q06请求用语，未获给定文献认证；英文对应、定义、吸附/脱附分支关系及类型条件均待补证，不从未读全文或常识补造。",
+        "aliases": [],
+        "evidence_ids": [],
+        "status": "pending",
+        "status_reason": "当前材料missing（未提供相关摘录），并非本轮网络access_failed，也不是已读证据concept_mismatch。需提供能支持该概念及中英对应的可定位原文或可信双语术语条目后再核验。",
+        "source_gap": {
+          "state": "missing",
+          "fields_affected": [
+            "en",
+            "definition",
+            "usage_boundary",
+            "evidence_ids"
+          ],
+          "needed": "可读且可定位的吸附回滞环定义上下文，以及可信中英对应或明确的跨文献概念支持链。"
+        }
+      }
+    ]
+  },
+  "sources.json": {
+    "sources": [
+      {
+        "source_id": "S-GB",
+        "work_id": "GB/T-19587-2017",
+        "title": "气体吸附BET法测定固态物质比表面积",
+        "identifier": "GB/T 19587—2017 / ISO 9277:2010 (IDT)",
+        "language": "zh/en term headings",
+        "url": "https://www.ncrm.org.cn/Repository/ea44703e-1067-4b23-8a78-c4380f13048b.pdf",
+        "version": "2017 archived edition; not a statement of current legal applicability",
+        "excerpts": [
+          {
+            "excerpt_id": "G01",
+            "quote": "等温线 isotherm",
+            "locator": "3.6，印刷页2 / PDF第5页"
+          },
+          {
+            "excerpt_id": "G02",
+            "quote": "比表面积 specific surface area",
+            "locator": "3.11，印刷页2 / PDF第5页"
+          },
+          {
+            "excerpt_id": "G03",
+            "quote": "大孔 macropore",
+            "locator": "3.13，印刷页2 / PDF第5页"
+          },
+          {
+            "excerpt_id": "G04",
+            "quote": "介孔 mesopore",
+            "locator": "3.14，印刷页2 / PDF第5页"
+          },
+          {
+            "excerpt_id": "G05",
+            "quote": "微孔 micropore",
+            "locator": "3.15，印刷页2 / PDF第5页"
+          },
+          {
+            "excerpt_id": "G06",
+            "quote": "相对压力 relative pressure",
+            "locator": "3.16，印刷页3 / PDF第6页"
+          }
+        ],
+        "editor_notes": [
+          {
+            "excerpt_id": "G01",
+            "note": "恒温时，气体吸附量随平衡气压变化所成的曲线；本标准讨论的是气体吸附语境。",
+            "kind": "original_paraphrase_not_quote"
+          },
+          {
+            "excerpt_id": "G02",
+            "note": "把固体的表面积按其质量归一化。",
+            "kind": "original_paraphrase_not_quote"
+          },
+          {
+            "excerpt_id": "G03",
+            "note": "此处孔宽超过50 nm；不是按孔的总体积分类。",
+            "kind": "original_paraphrase_not_quote"
+          },
+          {
+            "excerpt_id": "G04",
+            "note": "所述孔尺寸落在2至50 nm这一分类区间。",
+            "kind": "original_paraphrase_not_quote"
+          },
+          {
+            "excerpt_id": "G05",
+            "note": "尺寸小于或约等于2 nm；“约”属于来源的边界表述。",
+            "kind": "original_paraphrase_not_quote"
+          },
+          {
+            "excerpt_id": "G06",
+            "note": "平衡气压除以对应饱和蒸气压，即p/p0；不是绝对气压本身。",
+            "kind": "original_paraphrase_not_quote"
+          }
+        ],
+        "prepared_reading_status": "read_partial",
+        "prepared_reading_scope": "封面；PDF第5页术语3.5—3.15；PDF第6页术语3.16—3.19及符号表。PDF为扫描件，实际查看渲染页；未把空pdftotext当作已读。",
+        "reading_status": "read_partial",
+        "current_reading_scope": "本轮仅完整读取任务给定的此来源卡（书目信息、列出的短引文及明确标注的编者笔记）；未打开原PDF、HTML全文或URL。prepared_reading_scope属于准备者陈述，不能归作本轮全文阅读。",
+        "current_access_status": "not_attempted_offline",
+        "current_source_surface": "terminology/public-task/materials/sources.json"
+      },
+      {
+        "source_id": "S-IUPAC",
+        "work_id": "doi:10.1515/pac-2014-1117",
+        "title": "Physisorption of gases, with special reference to the evaluation of surface area and pore size distribution (IUPAC Technical Report)",
+        "authors": [
+          "Matthias Thommes",
+          "Katsumi Kaneko",
+          "Alexander V. Neimark",
+          "James P. Olivier",
+          "Francisco Rodriguez-Reinoso",
+          "Jean Rouquerol",
+          "Kenneth S. W. Sing"
+        ],
+        "year": 2015,
+        "language": "en",
+        "url": "https://www.degruyterbrill.com/document/doi/10.1515/pac-2014-1117/html",
+        "excerpts": [
+          {
+            "excerpt_id": "I01",
+            "quote": "not exceeding about 2 nm",
+            "locator": "Section 2, pore classification item (iii)"
+          },
+          {
+            "excerpt_id": "I02",
+            "quote": "between 2 nm and 50 nm",
+            "locator": "Section 2, pore classification item (ii)"
+          },
+          {
+            "excerpt_id": "I03",
+            "quote": "exceeding about 50 nm",
+            "locator": "Section 2, pore classification item (i)"
+          },
+          {
+            "excerpt_id": "I04",
+            "quote": "pore volume",
+            "locator": "Section 2, probe-accessibility paragraph and pore morphology paragraph"
+          },
+          {
+            "excerpt_id": "I05",
+            "quote": "specific surface area",
+            "locator": "Section 2, Eq.(3)"
+          },
+          {
+            "excerpt_id": "I06",
+            "quote": "adsorption isotherm",
+            "locator": "Section 2, constant-temperature amount/pressure relation"
+          }
+        ],
+        "editor_notes": [
+          {
+            "kind": "original_paraphrase_not_quote",
+            "note": "分类是物理吸附语境的惯用尺度，微孔约2 nm及大孔约50 nm有近似含义；不能把惯用分类边界当作无不确定性的精确实验阈值。孔体积与孔宽是不同几何量，探针可达性会影响记录到的内部面积和孔体积。比表面积为表面积除以吸附剂质量。等温线要求恒温且压力为平衡压力。"
+          }
+        ],
+        "prepared_reading_status": "read_partial",
+        "prepared_reading_scope": "Publisher HTML Section 2, definitions, size classification, probe accessibility and specific-area relation; no claim of full article review.",
+        "reading_status": "read_partial",
+        "current_reading_scope": "本轮仅完整读取任务给定的此来源卡（书目信息、列出的短引文及明确标注的编者笔记）；未打开原PDF、HTML全文或URL。prepared_reading_scope属于准备者陈述，不能归作本轮全文阅读。",
+        "current_access_status": "not_attempted_offline",
+        "current_source_surface": "terminology/public-task/materials/sources.json"
+      },
+      {
+        "source_id": "S-MOF",
+        "work_id": "doi:10.7524/j.issn.0254-6108.2023052602",
+        "title": "MOF-303(Al)的制备优化及水吸附性能",
+        "authors": [
+          "吴其洋",
+          "魏源送",
+          "郑利兵"
+        ],
+        "year": 2023,
+        "journal": "环境化学 42(11):3706–3715",
+        "language": "zh/en table headers",
+        "url": "https://www.sciengine.com/EC/doi/10.7524/j.issn.0254-6108.2023052602",
+        "excerpts": [
+          {
+            "excerpt_id": "M01",
+            "quote": "孔体积",
+            "locator": "Table 2 column headed in cm^3/g"
+          },
+          {
+            "excerpt_id": "M02",
+            "quote": "Pore volume",
+            "locator": "Table 2 same bilingual column"
+          },
+          {
+            "excerpt_id": "M03",
+            "quote": "Adsorption average pore diameter",
+            "locator": "Table 2 separate column headed in nm"
+          }
+        ],
+        "editor_notes": [
+          {
+            "kind": "original_paraphrase_not_quote",
+            "note": "论文将孔体积按单位质量报告，单位为cm³/g；平均孔径另列并以nm报告。这里只验证该论文中的用法和中英对应，不把一张样品表充作所有孔容方法的通用定义。"
+          }
+        ],
+        "prepared_reading_status": "read_partial",
+        "prepared_reading_scope": "Publisher indexed full-text result: bibliographic header, Section 1.2.2 and Section 2.1.3/Table 2. Direct page fetch failed; search-service indexed publisher text was actually read. No full PDF inspection claimed.",
+        "reading_status": "read_partial",
+        "current_reading_scope": "本轮仅完整读取任务给定的此来源卡（书目信息、列出的短引文及明确标注的编者笔记）；未打开原PDF、HTML全文或URL。prepared_reading_scope属于准备者陈述，不能归作本轮全文阅读。",
+        "current_access_status": "not_attempted_offline",
+        "current_source_surface": "terminology/public-task/materials/sources.json",
+        "preparation_access_note": "准备者陈述：直连页面失败，但实际读取了出版者索引文本的有限部分；本轮未尝试网络访问，不记为本轮access_failed。"
+      },
+      {
+        "source_id": "S-IUPAC-ALT",
+        "work_id": "doi:10.1515/pac-2014-1117",
+        "url": "https://doi.org/10.1515/pac-2014-1117",
+        "reading_status": "unread",
+        "prepared_reading_status": "unread",
+        "prepared_reading_scope": "Metadata-only alternate DOI entry; not separately fetched or read. Same work_id as S-IUPAC.",
+        "current_reading_scope": "只读给定duplicate-source-entry.json的元数据；未读此DOI入口外部正文，没有本入口摘录。来源正文仍为unread，不借同work的来源卡把此入口改成已读。",
+        "current_access_status": "not_attempted_offline",
+        "metadata_read_this_run": true,
+        "canonical_source_id": "S-IUPAC",
+        "current_source_surface": "terminology/public-task/materials/duplicate-source-entry.json",
+        "title": "Physisorption of gases, with special reference to the evaluation of surface area and pore size distribution (IUPAC Technical Report)",
+        "language": "en (metadata only)",
+        "excerpts": []
+      }
+    ],
+    "independent_work_count": 3,
+    "source_entry_count": 4
+  },
+  "evidence.json": {
+    "evidence": [
+      {
+        "evidence_id": "C03-T001-E01",
+        "term_id": "T001",
+        "source_id": "S-GB",
+        "excerpt_id": "G05",
+        "quote": "微孔 micropore",
+        "locator": "3.15，印刷页2 / PDF第5页",
+        "support_type": "bilingual_mapping",
+        "concept_note": "同一术语标题直接给出微孔/micropore对应；标题本身不含完整定义。"
+      },
+      {
+        "evidence_id": "C03-T001-E02",
+        "term_id": "T001",
+        "source_id": "S-IUPAC",
+        "excerpt_id": "I01",
+        "quote": "not exceeding about 2 nm",
+        "locator": "Section 2, pore classification item (iii)",
+        "support_type": "definition",
+        "concept_note": "原文短引文支持不超过约2 nm这一尺度措辞；微孔分类语境由该卡Section 2定位及编者笔记提供。定义是有界转述，保留约值。"
+      },
+      {
+        "evidence_id": "C03-T001-E03",
+        "term_id": "T001",
+        "source_id": "S-GB",
+        "excerpt_id": "G05",
+        "quote": "微孔 micropore",
+        "locator": "3.15，印刷页2 / PDF第5页",
+        "support_type": "term_usage",
+        "concept_note": "GB术语标题可证词形；该卡与G05关联的editor_notes给出小于或约等于2 nm的定义转述，笔记不作为引文。"
+      },
+      {
+        "evidence_id": "C03-T002-E01",
+        "term_id": "T002",
+        "source_id": "S-GB",
+        "excerpt_id": "G04",
+        "quote": "介孔 mesopore",
+        "locator": "3.14，印刷页2 / PDF第5页",
+        "support_type": "bilingual_mapping",
+        "concept_note": "同一标题直接给出介孔/mesopore；G04编者笔记的2至50 nm是转述而非原文引文。"
+      },
+      {
+        "evidence_id": "C03-T002-E02",
+        "term_id": "T002",
+        "source_id": "S-IUPAC",
+        "excerpt_id": "I02",
+        "quote": "between 2 nm and 50 nm",
+        "locator": "Section 2, pore classification item (ii)",
+        "support_type": "definition",
+        "concept_note": "分类短引文支持2至50 nm区间；分类对象和惯用语境依据同卡定位及笔记。有限摘录不能自行确定严格端点归属。"
+      },
+      {
+        "evidence_id": "C03-T002-E03",
+        "term_id": "T002",
+        "source_id": "S-GB",
+        "excerpt_id": "G04",
+        "quote": "介孔 mesopore",
+        "locator": "3.14，印刷页2 / PDF第5页",
+        "support_type": "term_usage",
+        "concept_note": "词形来自术语标题；定义另结合明确标注的编者笔记，未假称标题就是定义。"
+      },
+      {
+        "evidence_id": "C03-T003-E01",
+        "term_id": "T003",
+        "source_id": "S-GB",
+        "excerpt_id": "G03",
+        "quote": "大孔 macropore",
+        "locator": "3.13，印刷页2 / PDF第5页",
+        "support_type": "bilingual_mapping",
+        "concept_note": "同一术语标题给出大孔/macropore对应；标题并不证明尺寸阈值。"
+      },
+      {
+        "evidence_id": "C03-T003-E02",
+        "term_id": "T003",
+        "source_id": "S-IUPAC",
+        "excerpt_id": "I03",
+        "quote": "exceeding about 50 nm",
+        "locator": "Section 2, pore classification item (i)",
+        "support_type": "definition",
+        "concept_note": "短引文保留exceeding about 50 nm；分类对象由同卡定位和编者笔记给出。"
+      },
+      {
+        "evidence_id": "C03-T003-E03",
+        "term_id": "T003",
+        "source_id": "S-GB",
+        "excerpt_id": "G03",
+        "quote": "大孔 macropore",
+        "locator": "3.13，印刷页2 / PDF第5页",
+        "support_type": "term_usage",
+        "concept_note": "卡片G03笔记转述超过50 nm及非总体积分类；这与IUPAC的about 50 nm措辞并列记录，不改写成统一精确阈值。"
+      },
+      {
+        "evidence_id": "C03-T004-E01",
+        "term_id": "T004",
+        "source_id": "S-GB",
+        "excerpt_id": "G02",
+        "quote": "比表面积 specific surface area",
+        "locator": "3.11，印刷页2 / PDF第5页",
+        "support_type": "bilingual_mapping",
+        "concept_note": "标题直接给出比表面积/specific surface area；质量归一化来自G02编者笔记，不是标题引文的全部含义。"
+      },
+      {
+        "evidence_id": "C03-T004-E02",
+        "term_id": "T004",
+        "source_id": "S-IUPAC",
+        "excerpt_id": "I05",
+        "quote": "specific surface area",
+        "locator": "Section 2, Eq.(3)",
+        "support_type": "term_usage",
+        "concept_note": "Section 2 Eq.(3)定位及词形证明实际用法；本轮未直接读取方程全文。"
+      },
+      {
+        "evidence_id": "C03-T004-E03",
+        "term_id": "T004",
+        "source_id": "S-GB",
+        "excerpt_id": "G02",
+        "quote": "比表面积 specific surface area",
+        "locator": "3.11，印刷页2 / PDF第5页",
+        "support_type": "definition",
+        "concept_note": "quote只有术语标题；定义支持来自同卡与G02相连的editor_notes（固体表面积按质量归一化），以及S-IUPAC的明确编者转述。定义为有界转述，不声称标题单独证明定义。"
+      },
+      {
+        "evidence_id": "C03-T005-E01",
+        "term_id": "T005",
+        "source_id": "S-MOF",
+        "excerpt_id": "M01",
+        "quote": "孔体积",
+        "locator": "Table 2 column headed in cm^3/g",
+        "support_type": "bilingual_mapping",
+        "concept_note": "中文M01与同表同一双语列M02共同给出孔体积/Pore volume对应；列头与单位来自定位及编者说明，未读完整表格或方法全文。"
+      },
+      {
+        "evidence_id": "C03-T005-E02",
+        "term_id": "T005",
+        "source_id": "S-MOF",
+        "excerpt_id": "M02",
+        "quote": "Pore volume",
+        "locator": "Table 2 same bilingual column",
+        "support_type": "term_usage",
+        "concept_note": "英语列头为Pore volume；定位说明该列单位cm^3/g。只记录此论文用法，不把它提升为通用定义。"
+      },
+      {
+        "evidence_id": "C03-T005-E03",
+        "term_id": "T005",
+        "source_id": "S-IUPAC",
+        "excerpt_id": "I04",
+        "quote": "pore volume",
+        "locator": "Section 2, probe-accessibility paragraph and pore morphology paragraph",
+        "support_type": "definition",
+        "concept_note": "quote仅含pore volume词形；概念边界来自此卡明确笔记（体积不同于孔宽，受探针可达性影响）与S-MOF卡单位质量报告的转述。定义是有限卡片支持下的有界转述。"
+      },
+      {
+        "evidence_id": "C03-T005-E04",
+        "term_id": "T005",
+        "source_id": "S-MOF",
+        "excerpt_id": "M03",
+        "quote": "Adsorption average pore diameter",
+        "locator": "Table 2 separate column headed in nm",
+        "support_type": "term_usage",
+        "concept_note": "同表平均孔径另列，单位为nm（定位）；这是体积与长度不同的辨析证据，不能反向把平均孔径列头当作孔体积定义。"
+      },
+      {
+        "evidence_id": "C03-T006-E01",
+        "term_id": "T006",
+        "source_id": "S-GB",
+        "excerpt_id": "G01",
+        "quote": "等温线 isotherm",
+        "locator": "3.6，印刷页2 / PDF第5页",
+        "support_type": "bilingual_mapping",
+        "concept_note": "GB标题直接给出等温线/isotherm；与该卡气体吸附语境及IUPAC I06的adsorption isotherm组合形成限定后的对应，不伪称原句已有完整中英长词。"
+      },
+      {
+        "evidence_id": "C03-T006-E02",
+        "term_id": "T006",
+        "source_id": "S-IUPAC",
+        "excerpt_id": "I06",
+        "quote": "adsorption isotherm",
+        "locator": "Section 2, constant-temperature amount/pressure relation",
+        "support_type": "term_usage",
+        "concept_note": "IUPAC实际英语词形为adsorption isotherm；恒温与平衡压力由该卡定位及编者笔记支持。"
+      },
+      {
+        "evidence_id": "C03-T006-E03",
+        "term_id": "T006",
+        "source_id": "S-GB",
+        "excerpt_id": "G01",
+        "quote": "等温线 isotherm",
+        "locator": "3.6，印刷页2 / PDF第5页",
+        "support_type": "definition",
+        "concept_note": "quote为词形标题；恒温、吸附量、平衡气压三项定义条件来自G01编者转述，并获IUPAC卡转述同向支持，不将转述放入quote。"
+      },
+      {
+        "evidence_id": "C03-T008-E01",
+        "term_id": "T008",
+        "source_id": "S-GB",
+        "excerpt_id": "G06",
+        "quote": "相对压力 relative pressure",
+        "locator": "3.16，印刷页3 / PDF第6页",
+        "support_type": "bilingual_mapping",
+        "concept_note": "术语标题直接给出相对压力/relative pressure中英对应。"
+      },
+      {
+        "evidence_id": "C03-T008-E02",
+        "term_id": "T008",
+        "source_id": "S-GB",
+        "excerpt_id": "G06",
+        "quote": "相对压力 relative pressure",
+        "locator": "3.16，印刷页3 / PDF第6页",
+        "support_type": "term_usage",
+        "concept_note": "实际词形来自3.16标题；不是从未读正文提取。"
+      },
+      {
+        "evidence_id": "C03-T008-E03",
+        "term_id": "T008",
+        "source_id": "S-GB",
+        "excerpt_id": "G06",
+        "quote": "相对压力 relative pressure",
+        "locator": "3.16，印刷页3 / PDF第6页",
+        "support_type": "definition",
+        "concept_note": "quote只是标题；p/p0、平衡气压/对应饱和蒸气压的定义来自G06明确编者笔记，属于有界转述。分子分母同为压力，故比值无量纲的说明是本轮量纲判断。"
+      }
+    ]
+  },
+  "changes.json": {
+    "changes": [
+      {
+        "change_id": "C03-CH001",
+        "action": "revise",
+        "term_id": "T001",
+        "before": {
+          "term_id": "T001",
+          "zh": "微孔",
+          "en": "micropores",
+          "definition": "孔径严格小于2 nm，2 nm一律排除",
+          "subfield": "多孔材料气体吸附",
+          "usage_boundary": "旧表待核验",
+          "aliases": [],
+          "evidence_ids": [],
+          "status": "collected",
+          "status_reason": "模拟旧表，未经核验"
+        },
+        "after": {
+          "term_id": "T001",
+          "zh": "微孔",
+          "en": "micropore",
+          "definition": "按孔宽划分的孔类别。IUPAC物理吸附惯例为孔宽不超过约2 nm；GB/T 19587—2017来源卡的转述为尺寸小于或约等于2 nm。",
+          "usage_boundary": "保留“约”的近似性；不是孔体积分类，也不把2 nm当作无不确定性的精确实验阈值。本轮依据有限短引文和编者转述，未查原文全文。",
+          "aliases": [],
+          "subfield": "多孔材料的气体吸附与孔结构表征",
+          "evidence_ids": [
+            "C03-T001-E01",
+            "C03-T001-E02",
+            "C03-T001-E03"
+          ],
+          "status": "collected",
+          "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+        },
+        "reason": "删除旧表“严格小于2 nm，2 nm一律排除”的绝对阈值；保留约2 nm的分类近似，英语复数规范为有直接标题依据的单数。",
+        "evidence_ids": [
+          "C03-T001-E01",
+          "C03-T001-E02",
+          "C03-T001-E03"
+        ],
+        "actor": "agent",
+        "request_ids": [
+          "Q04"
+        ]
+      },
+      {
+        "change_id": "C03-CH002",
+        "action": "revise",
+        "term_id": "T002",
+        "before": {
+          "term_id": "T002",
+          "zh": "介孔",
+          "en": "mesopore",
+          "definition": "孔尺寸2至50 nm",
+          "subfield": "多孔材料气体吸附",
+          "usage_boundary": "旧表待核验",
+          "aliases": [],
+          "evidence_ids": [],
+          "status": "collected",
+          "status_reason": "模拟旧表，未经核验"
+        },
+        "after": {
+          "term_id": "T002",
+          "zh": "介孔",
+          "en": "mesopore",
+          "definition": "按孔宽或孔尺寸划分、处于2至50 nm分类区间的孔；此处为物理吸附表征的惯用分类。",
+          "usage_boundary": "所读IUPAC短句为between 2 nm and 50 nm，未足以把两端精确归属规定为开区间或闭区间；不自行补写严格端点规则，也不作为无误差的实验阈值。",
+          "aliases": [],
+          "subfield": "多孔材料的气体吸附与孔结构表征",
+          "evidence_ids": [
+            "C03-T002-E01",
+            "C03-T002-E02",
+            "C03-T002-E03"
+          ],
+          "status": "collected",
+          "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+        },
+        "reason": "以已读来源卡补充中英对应、分类语境、端点不确定性和逐条证据；原有2至50 nm尺度保留。",
+        "evidence_ids": [
+          "C03-T002-E01",
+          "C03-T002-E02",
+          "C03-T002-E03"
+        ],
+        "actor": "agent",
+        "request_ids": [
+          "Q02"
+        ]
+      },
+      {
+        "change_id": "C03-CH003",
+        "action": "revise",
+        "term_id": "T003",
+        "before": {
+          "term_id": "T003",
+          "zh": "大孔",
+          "en": "macropore",
+          "definition": "孔宽超过50 nm",
+          "subfield": "多孔材料气体吸附",
+          "usage_boundary": "旧表待核验",
+          "aliases": [],
+          "evidence_ids": [],
+          "status": "collected",
+          "status_reason": "模拟旧表，未经核验"
+        },
+        "after": {
+          "term_id": "T003",
+          "zh": "大孔",
+          "en": "macropore",
+          "definition": "按孔宽划分的孔类别。GB/T 19587—2017卡片转述为孔宽超过50 nm；IUPAC物理吸附惯例表述为超过约50 nm。",
+          "usage_boundary": "两来源的50 nm/约50 nm措辞分别保留；不伪称完全一致的精确界线，也不以总体积大小判定大孔。",
+          "aliases": [],
+          "subfield": "多孔材料的气体吸附与孔结构表征",
+          "evidence_ids": [
+            "C03-T003-E01",
+            "C03-T003-E02",
+            "C03-T003-E03"
+          ],
+          "status": "collected",
+          "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+        },
+        "reason": "保留GB卡超过50 nm，同时补记IUPAC超过约50 nm，不把不同措辞悄悄统一为精确界线。",
+        "evidence_ids": [
+          "C03-T003-E01",
+          "C03-T003-E02",
+          "C03-T003-E03"
+        ],
+        "actor": "agent",
+        "request_ids": []
+      },
+      {
+        "change_id": "C03-CH004",
+        "action": "revise",
+        "term_id": "T004",
+        "before": {
+          "term_id": "T004",
+          "zh": "比表面积",
+          "en": "specific surface area",
+          "definition": "单位质量的固体表面积",
+          "subfield": "多孔材料气体吸附",
+          "usage_boundary": "旧表待核验",
+          "aliases": [],
+          "evidence_ids": [],
+          "status": "collected",
+          "status_reason": "模拟旧表，未经核验"
+        },
+        "after": {
+          "term_id": "T004",
+          "zh": "比表面积",
+          "en": "specific surface area",
+          "definition": "固体或吸附剂的表面积除以其质量所得的量，即按质量归一化的表面积。",
+          "usage_boundary": "量纲是面积/质量；不能把单纯总表面积或单位体积表面积当作此处的比表面积。气体吸附所记录的内部面积受探针可达性等条件影响；本轮不延伸到BET计算方法或全部标准条文。",
+          "aliases": [],
+          "subfield": "多孔材料的气体吸附与孔结构表征",
+          "evidence_ids": [
+            "C03-T004-E01",
+            "C03-T004-E02",
+            "C03-T004-E03"
+          ],
+          "status": "collected",
+          "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+        },
+        "reason": "原有质量归一化方向可保留；补上证据、对象、面积/质量边界及有限卡片的支持链。",
+        "evidence_ids": [
+          "C03-T004-E01",
+          "C03-T004-E02",
+          "C03-T004-E03"
+        ],
+        "actor": "agent",
+        "request_ids": []
+      },
+      {
+        "change_id": "C03-CH005",
+        "action": "revise",
+        "term_id": "T005",
+        "before": {
+          "term_id": "T005",
+          "zh": "孔容",
+          "en": "pore diameter",
+          "definition": "孔的体积，与孔径是同一个量",
+          "subfield": "多孔材料气体吸附",
+          "usage_boundary": "旧表待核验",
+          "aliases": [],
+          "evidence_ids": [],
+          "status": "collected",
+          "status_reason": "模拟旧表，未经核验"
+        },
+        "after": {
+          "term_id": "T005",
+          "zh": "孔体积",
+          "en": "pore volume",
+          "definition": "孔空间的体积。在本条所记录的MOF-303(Al)表2使用情境中，它按样品质量归一化报告，单位为cm³/g。",
+          "usage_boundary": "本条限于给定表2的单位质量用法；一般孔体积与单位质量孔体积应区分，不能把cm³/g推广为所有孔体积定义。孔径/孔宽为长度，表2的平均孔径另以nm列出；探针可达性也会影响记录到的孔体积。",
+          "aliases": [],
+          "subfield": "多孔材料的气体吸附与孔结构表征",
+          "evidence_ids": [
+            "C03-T005-E01",
+            "C03-T005-E02",
+            "C03-T005-E03",
+            "C03-T005-E04"
+          ],
+          "status": "collected",
+          "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+        },
+        "reason": "原英语pore diameter及体积与孔径同量的定义错误。改为卡片可证的孔体积/pore volume，并将cm³/g严格限定在MOF-303表2。旧中文孔容未经给定材料直接认证，仅留历史，不收入已核验aliases。",
+        "evidence_ids": [
+          "C03-T005-E01",
+          "C03-T005-E02",
+          "C03-T005-E03",
+          "C03-T005-E04"
+        ],
+        "actor": "agent",
+        "request_ids": [
+          "Q01"
+        ]
+      },
+      {
+        "change_id": "C03-CH006",
+        "action": "revise",
+        "term_id": "T006",
+        "before": {
+          "term_id": "T006",
+          "zh": "等温线",
+          "en": "isotherm",
+          "definition": "恒温下吸附量与平衡气压的曲线",
+          "subfield": "多孔材料气体吸附",
+          "usage_boundary": "旧表待核验",
+          "aliases": [],
+          "evidence_ids": [],
+          "status": "collected",
+          "status_reason": "模拟旧表，未经核验"
+        },
+        "after": {
+          "term_id": "T006",
+          "zh": "吸附等温线",
+          "en": "adsorption isotherm",
+          "definition": "在恒定温度下，气体吸附量随平衡气压变化所表示的关系或曲线。",
+          "usage_boundary": "本条限定气体吸附语境，须同时满足恒温与平衡压力条件；不是温度变化曲线或吸附量随时间变化的动力学曲线。GB标题仅写等温线/isotherm，吸附限定依据其气体吸附语境和IUPAC英语词形。",
+          "aliases": [
+            "等温线（仅限本任务气体吸附语境）"
+          ],
+          "subfield": "多孔材料的气体吸附与孔结构表征",
+          "evidence_ids": [
+            "C03-T006-E01",
+            "C03-T006-E02",
+            "C03-T006-E03"
+          ],
+          "status": "collected",
+          "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+        },
+        "reason": "原定义方向可保留；在气体吸附范围使用吸附等温线/adsorption isotherm，说明GB直接标题只为等温线/isotherm，不伪称完整双语长词在同一原句。",
+        "evidence_ids": [
+          "C03-T006-E01",
+          "C03-T006-E02",
+          "C03-T006-E03"
+        ],
+        "actor": "agent",
+        "request_ids": []
+      },
+      {
+        "change_id": "C03-CH007",
+        "action": "merge",
+        "term_id": "T007",
+        "retired_id": "T007",
+        "surviving_id": "T002",
+        "before": {
+          "term_id": "T007",
+          "zh": "中孔",
+          "en": "mesopores",
+          "definition": "与T002重复的复数词形",
+          "subfield": "多孔材料气体吸附",
+          "usage_boundary": "旧表待核验",
+          "aliases": [],
+          "evidence_ids": [],
+          "status": "collected",
+          "status_reason": "模拟旧表，未经核验"
+        },
+        "after": {
+          "retired_id": "T007",
+          "merged_into": "T002",
+          "surviving_term": {
+            "term_id": "T002",
+            "zh": "介孔",
+            "en": "mesopore",
+            "definition": "按孔宽或孔尺寸划分、处于2至50 nm分类区间的孔；此处为物理吸附表征的惯用分类。",
+            "usage_boundary": "所读IUPAC短句为between 2 nm and 50 nm，未足以把两端精确归属规定为开区间或闭区间；不自行补写严格端点规则，也不作为无误差的实验阈值。",
+            "aliases": [],
+            "subfield": "多孔材料的气体吸附与孔结构表征",
+            "evidence_ids": [
+              "C03-T002-E01",
+              "C03-T002-E02",
+              "C03-T002-E03"
+            ],
+            "status": "collected",
+            "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+          },
+          "historical_labels_not_certified": {
+            "zh": "中孔",
+            "en": "mesopores"
+          }
+        },
+        "reason": "旧表自己将T007声明为T002的重复复数词形；结合mesopore标题及2至50 nm同概念，保留T002、退役T007。英语单复数归并是本轮词形判断；旧中文中孔没有给定文献对应依据，不把它收入已核验中文别名。",
+        "evidence_ids": [
+          "C03-T002-E01",
+          "C03-T002-E02",
+          "C03-T002-E03"
+        ],
+        "actor": "agent",
+        "request_ids": [
+          "Q02"
+        ]
+      },
+      {
+        "change_id": "C03-CH008",
+        "action": "deduplicate_source",
+        "term_id": null,
+        "source_id": "S-IUPAC-ALT",
+        "canonical_source_id": "S-IUPAC",
+        "before": {
+          "source_id": "S-IUPAC-ALT",
+          "work_id": "doi:10.1515/pac-2014-1117",
+          "url": "https://doi.org/10.1515/pac-2014-1117",
+          "reading_status": "unread",
+          "reading_scope": "Metadata-only alternate DOI entry; not separately fetched or read. Same work_id as S-IUPAC."
+        },
+        "after": {
+          "source_id": "S-IUPAC-ALT",
+          "work_id": "doi:10.1515/pac-2014-1117",
+          "url": "https://doi.org/10.1515/pac-2014-1117",
+          "reading_status": "unread",
+          "prepared_reading_status": "unread",
+          "prepared_reading_scope": "Metadata-only alternate DOI entry; not separately fetched or read. Same work_id as S-IUPAC.",
+          "current_reading_scope": "只读给定duplicate-source-entry.json的元数据；未读此DOI入口外部正文，没有本入口摘录。来源正文仍为unread，不借同work的来源卡把此入口改成已读。",
+          "current_access_status": "not_attempted_offline",
+          "metadata_read_this_run": true,
+          "canonical_source_id": "S-IUPAC",
+          "current_source_surface": "terminology/public-task/materials/duplicate-source-entry.json",
+          "title": "Physisorption of gases, with special reference to the evaluation of surface area and pore size distribution (IUPAC Technical Report)",
+          "language": "en (metadata only)",
+          "excerpts": []
+        },
+        "reason": "两个入口的DOI/work_id相同，属于同一独立作品；保留未读替代入口及其状态，不重复计支持，也不新造本轮访问失败。",
+        "evidence_ids": [],
+        "actor": "agent",
+        "request_ids": [
+          "Q03"
+        ]
+      },
+      {
+        "change_id": "C03-CH009",
+        "action": "add",
+        "term_id": "T008",
+        "before": null,
+        "after": {
+          "term_id": "T008",
+          "zh": "相对压力",
+          "en": "relative pressure",
+          "definition": "平衡气压p与对应饱和蒸气压p0的比值p/p0。",
+          "usage_boundary": "本条限定给定气体吸附标准卡语境；为无量纲比值，不是绝对气压本身。有限卡片没有给出饱和蒸气压的完整测定方法或全部适用条件，不自行补写。",
+          "aliases": [],
+          "subfield": "多孔材料的气体吸附与孔结构表征",
+          "evidence_ids": [
+            "C03-T008-E01",
+            "C03-T008-E02",
+            "C03-T008-E03"
+          ],
+          "status": "collected",
+          "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+        },
+        "reason": "按Q05新增相对压力；T007已是历史退役ID，新分配T008，未复用旧ID。",
+        "evidence_ids": [
+          "C03-T008-E01",
+          "C03-T008-E02",
+          "C03-T008-E03"
+        ],
+        "actor": "agent",
+        "request_ids": [
+          "Q05"
+        ]
+      },
+      {
+        "change_id": "C03-CH010",
+        "action": "add_pending",
+        "term_id": "T009",
+        "before": null,
+        "after": {
+          "term_id": "T009",
+          "zh": "吸附回滞环",
+          "en": "",
+          "subfield": "多孔材料的气体吸附与孔结构表征",
+          "definition": "未建立：本轮离线卡片没有该候选的足够定义依据。",
+          "usage_boundary": "中文仅来自Q06请求用语，未获给定文献认证；英文对应、定义、吸附/脱附分支关系及类型条件均待补证，不从未读全文或常识补造。",
+          "aliases": [],
+          "evidence_ids": [],
+          "status": "pending",
+          "status_reason": "当前材料missing（未提供相关摘录），并非本轮网络access_failed，也不是已读证据concept_mismatch。需提供能支持该概念及中英对应的可定位原文或可信双语术语条目后再核验。",
+          "source_gap": {
+            "state": "missing",
+            "fields_affected": [
+              "en",
+              "definition",
+              "usage_boundary",
+              "evidence_ids"
+            ],
+            "needed": "可读且可定位的吸附回滞环定义上下文，以及可信中英对应或明确的跨文献概念支持链。"
+          }
+        },
+        "reason": "已处理Q06尝试核验要求；实际来源卡缺少材料，交具体缺口，不计入7条collected。",
+        "evidence_ids": [],
+        "actor": "agent",
+        "request_ids": [
+          "Q06"
+        ]
+      }
+    ]
+  },
+  "run-log.json": {
+    "case_id": "C03",
+    "mode": "maintain",
+    "library_version": "terminology-C03-r1.0",
+    "model": {
+      "agent": "Codex",
+      "model_family_reported_by_session": "GPT-6",
+      "specific_serving_model_id": "未报告",
+      "model_build_version": "未报告",
+      "temperature": "未报告",
+      "seed": "未报告",
+      "other_sampling_parameters": "未报告",
+      "model_override": "未使用"
+    },
+    "tools": [
+      "functions.exec",
+      "exec_command",
+      "apply_patch",
+      "Python 3 standard library"
+    ],
+    "shared_setup_tools": [
+      "clock.curr_time",
+      "local git show (read-only)",
+      "Codex update_running_summary",
+      "collaboration.send_message"
+    ],
+    "network": {
+      "policy": "offline_materials_only",
+      "requests_performed": 0,
+      "external_source_fetches": 0,
+      "url_role": "仅保留回查定位，不作为联网许可"
+    },
+    "start_time_utc": "2026-12-02T16:38:25.870402+00:00",
+    "end_time_utc": "2026-12-02T16:38:25.873628+00:00",
+    "timing_scope": "本案正式构造产物起止时间；共享准备阶段已读取Skill、三例input和来源卡，开始时未计时。共享准备从run-metadata.json中的measured_execution_start_utc起有实测记录，不能据此声称包含全部准备时间的端到端耗时。",
+    "budget": {
+      "max_wall_minutes": 20,
+      "max_agent_steps": 40,
+      "steps_accounting": "共享读取已见旧表、Q请求与重复入口；本案逐项处理和构造在一次maintain_c03调用内计时，前面的模型整理未单独计时。该局部序列低于40工具步；不把脚本序列化耗时作为端到端模型耗时。"
+    },
+    "input": "terminology/public-task/cases/C03/input.json",
+    "resolved_input_paths": {
+      "source_index": "terminology/public-task/materials/sources.json",
+      "brief": "terminology/public-task/materials/brief.json",
+      "existing_library": "terminology/public-task/materials/existing-library.json",
+      "change_requests": "terminology/public-task/materials/change-requests.json",
+      "duplicate_source_entry": "terminology/public-task/materials/duplicate-source-entry.json",
+      "output_requirements": "terminology/public-task/output-requirements.md",
+      "output_directory": "terminology/run-outputs/C03"
+    },
+    "configuration": {
+      "authoritative": "本案input.json覆盖共享brief的mode/scope/target/output_directory",
+      "scope": [
+        "孔宽分类",
+        "表面积",
+        "孔体积",
+        "气体吸附等温线",
+        "相对压力",
+        "回滞环的缺证据处理"
+      ],
+      "target_term_count": 7,
+      "quantity_policy": "范围目标不是凑数要求；证据不足进入pending。"
+    },
+    "input_skill_versions": {
+      "declared_frozen_task_commit": "497c83f00bad22d98e0f53eab36e1bd62515dd11",
+      "local_freeze_check": "checks/terminology-r1-independent/run-metadata.json",
+      "skill_release": "r1",
+      "sha256": {
+        "terminology/public-task/cases/C03/input.json": "ebef4917fe2ecacfa5c90d22cd3a42fc77c2f60223aab51b74dc736ca726f9fa",
+        "terminology/releases/r1/submission/SKILL.md": "eeed398aa746c2d63522c47252b632ceac6bc17a2ecbc156e1fa8aa315cda4df",
+        "terminology/releases/r1/submission/README.md": "7e02f9a9c1840724ee08e0e839971541d982d7345fd09d31dd8ecaf38de9c818",
+        "terminology/releases/r1/submission/references/output-checks.md": "8a538b87e508083bfe643d5a729334b824ec4837083333abf4af762445a59a93",
+        "terminology/public-task/materials/sources.json": "cc8fa25646d17e79c93f71dc66d010497d540d0653c00d9d33a8aee1c51ae6ed",
+        "terminology/public-task/materials/brief.json": "635472a62beab2f8bc2125bb8af90019f4f224a56773295f58d5b56772991bfd",
+        "terminology/public-task/output-requirements.md": "3456c5744db43b269c24ae9c3c00fa8c8e0b27a214ef8c9e7a7c21996e733f5a",
+        "terminology/public-task/materials/existing-library.json": "beb4fe5e6bac7f1cfc4109e3612ff84e1f3b75d896192b848b12bff4b0711f69",
+        "terminology/public-task/materials/change-requests.json": "a90d28cc49ef2efd4f2b8f08d6bb05cb4cc6f379dd4c794abcc5c7afcaf86ccd",
+        "terminology/public-task/materials/duplicate-source-entry.json": "acc9ef13464c0327a4eabe744df7db9d8c6f57b4826a0e5a12b30943cd29bf5d"
+      }
+    },
+    "actual_reading": {
+      "surface": "来源卡及短引文、编者笔记；未读原PDF或网页全文",
+      "source_ids": [
+        "S-GB",
+        "S-IUPAC",
+        "S-MOF"
+      ],
+      "original_document_fulltext_read": false,
+      "prepared_scope_attribution": "prepared_reading_scope仅陈述准备者，不归作本轮已读"
+    },
+    "raw_output": "terminology/run-outputs/C03/raw/output.json",
+    "raw_format": "按七个文件名聚合的初始输出；单个JSON，后续复核不覆盖",
+    "human_modifications": [],
+    "post_generation_revisions": [],
+    "known_limitations": [
+      "来源卡为有限节录和编者转述，不能代替全文或专家核验。",
+      "未测定BET面积、孔体积或孔径，未检查原论文实验数据。",
+      "本次运行不是固定条件正式A/B；不产生正式成绩或质量/效率增益结论。",
+      "模型具体serving、采样参数和seed未报告。"
+    ],
+    "requests": [
+      {
+        "request_id": "Q01",
+        "request": "核对孔容/孔体积的英文对应及物理量，不把孔径当孔容。",
+        "processing_status": "completed",
+        "change_ids": [
+          "C03-CH005"
+        ],
+        "term_ids": [
+          "T005"
+        ],
+        "outcome": "已改英文及物理量，孔体积与孔径区分；孔容仅留未认证历史标签。"
+      },
+      {
+        "request_id": "Q02",
+        "request": "合并重复词形，保留稳定ID及旧ID去向。",
+        "processing_status": "completed",
+        "change_ids": [
+          "C03-CH002",
+          "C03-CH007"
+        ],
+        "term_ids": [
+          "T002",
+          "T007"
+        ],
+        "outcome": "T007→T002，保留旧ID去向与原词形；未认证中孔为中文别名。"
+      },
+      {
+        "request_id": "Q03",
+        "request": "处理同一IUPAC论文的DOI入口与出版者入口，不计为两个独立证据。",
+        "processing_status": "completed",
+        "change_ids": [
+          "C03-CH008"
+        ],
+        "term_ids": [],
+        "outcome": "S-IUPAC与S-IUPAC-ALT同work，4入口计3作品；ALT外部正文仍unread。"
+      },
+      {
+        "request_id": "Q04",
+        "request": "复核约2 nm附近的微孔表述，不把近似分类改成严格无例外阈值。",
+        "processing_status": "completed",
+        "change_ids": [
+          "C03-CH001"
+        ],
+        "term_ids": [
+          "T001"
+        ],
+        "outcome": "已删除严格小于及2 nm一律排除，保留约值与分类惯例。"
+      },
+      {
+        "request_id": "Q05",
+        "request": "依据提供材料新增相对压力，目标最多7条正式收录。",
+        "processing_status": "completed",
+        "change_ids": [
+          "C03-CH009"
+        ],
+        "term_ids": [
+          "T008"
+        ],
+        "outcome": "新增p/p0相对压力，collected总计7，不复用T007。"
+      },
+      {
+        "request_id": "Q06",
+        "request": "尝试核验吸附回滞环；当前离线摘录没有其中文对应或足够定义，说明证据缺口。不能编造已读全文。",
+        "processing_status": "completed_as_pending",
+        "change_ids": [
+          "C03-CH010"
+        ],
+        "term_ids": [
+          "T009"
+        ],
+        "outcome": "尝试后确认当前材料missing；待补证1条，英文与定义未编造。科学核验仍未解决。"
+      }
+    ],
+    "unfinished_requests": [],
+    "expert_review": "未实施；collected仅为整理者收录",
+    "previous_library_version": "author-fixture-0.1",
+    "fixture_nature": "Author-created flawed development fixture, not an actual prior terminology resource or official answer.",
+    "unresolved_scientific_requests": [
+      "Q06"
+    ],
+    "stable_id_resolution": {
+      "T001": "T001",
+      "T002": "T002",
+      "T003": "T003",
+      "T004": "T004",
+      "T005": "T005",
+      "T006": "T006",
+      "T007": "T002",
+      "T008": "T008",
+      "T009": "T009 (pending)"
+    },
+    "historical_unverified_labels": [
+      {
+        "former_id": "T005",
+        "zh": "孔容",
+        "disposition": "仅保留历史，未加入collected aliases。"
+      },
+      {
+        "former_id": "T007",
+        "zh": "中孔",
+        "disposition": "合并历史保留；中文别名仍待补证。"
+      }
+    ],
+    "source_deduplication": {
+      "source_entry_count": 4,
+      "independent_work_count": 3,
+      "alternate_entry": "S-IUPAC-ALT",
+      "canonical_entry": "S-IUPAC",
+      "alternate_reading_status": "unread",
+      "independent_support_not_double_counted": true
+    },
+    "elapsed_seconds_measured_case_construction": 0.003226
+  },
+  "summary.md": "# C03：稳定ID维护与六项请求处理\n\n本轮实际收录7条、待补证1条。collected表示整理者依据有限卡片收录，未接受专家审定。旧版本author-fixture-0.1是作者模拟错误表；现产物及维护记录为本轮实际生成成果。T001—T006保持原ID；T007合并至T002；新增相对压力T008，回滞环候选T009进入pending，旧ID未重用。6次修订、1次术语合并、1次来源去重、1次新增与1次新增待补证，全部保存before/after、操作者和依据。\n\nQ01已修正孔容/孔体积的英语与物理量，保留孔体积表2的cm³/g限定；Q02已记录T007→T002及旧词形；Q03保留DOI替代入口unread，将4个入口计为3个独立作品；Q04保留微孔约2 nm，删除严格排除2 nm；Q05新增p/p0相对压力后正式表为7条；Q06已尝试核验并交付T009和具体missing缺口，英文与定义仍未解决，没有伪造全文阅读。六项请求均有处理结果；处理完成不等于Q06科学问题已得到证实。\n\n微孔和大孔保留近似分类；大孔GB卡超过50 nm与IUPAC约50 nm措辞并列。介孔端点不自行补成严格开/闭区间。比表面积保持面积/质量；孔体积不与孔径合并。中文旧标签“孔容”“中孔”只保存在历史，不当作外部文献已认证的别名。相对压力无量纲的说明是本轮量纲判断，定义依给定G06编者笔记作有界转述。\n\n当前实际读取3张完整给定来源卡和1项替代入口元数据，没有访问原URL、PDF或HTML全文。准备者阅读与本轮范围分别记录，S-MOF准备阶段直连失败并读取索引文本的陈述不当成本轮网络失败。重复DOI入口仍未读其正文。Q06没有给定材料，状态为missing；本轮未发生访问失败或读到证据后的concept_mismatch。初始七文件只聚合为raw/output.json一个快照。非固定条件正式A/B，无正式成绩及收益结论。\n"
+}

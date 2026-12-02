@@ -1,0 +1,190 @@
+{
+  "sources": [
+    {
+      "source_id": "S-GB",
+      "work_id": "GB/T-19587-2017",
+      "title": "气体吸附BET法测定固态物质比表面积",
+      "identifier": "GB/T 19587—2017 / ISO 9277:2010 (IDT)",
+      "language": "zh/en term headings",
+      "url": "https://www.ncrm.org.cn/Repository/ea44703e-1067-4b23-8a78-c4380f13048b.pdf",
+      "version": "2017 archived edition; not a statement of current legal applicability",
+      "excerpts": [
+        {
+          "excerpt_id": "G01",
+          "quote": "等温线 isotherm",
+          "locator": "3.6，印刷页2 / PDF第5页"
+        },
+        {
+          "excerpt_id": "G02",
+          "quote": "比表面积 specific surface area",
+          "locator": "3.11，印刷页2 / PDF第5页"
+        },
+        {
+          "excerpt_id": "G03",
+          "quote": "大孔 macropore",
+          "locator": "3.13，印刷页2 / PDF第5页"
+        },
+        {
+          "excerpt_id": "G04",
+          "quote": "介孔 mesopore",
+          "locator": "3.14，印刷页2 / PDF第5页"
+        },
+        {
+          "excerpt_id": "G05",
+          "quote": "微孔 micropore",
+          "locator": "3.15，印刷页2 / PDF第5页"
+        },
+        {
+          "excerpt_id": "G06",
+          "quote": "相对压力 relative pressure",
+          "locator": "3.16，印刷页3 / PDF第6页"
+        }
+      ],
+      "editor_notes": [
+        {
+          "excerpt_id": "G01",
+          "note": "恒温时，气体吸附量随平衡气压变化所成的曲线；本标准讨论的是气体吸附语境。",
+          "kind": "original_paraphrase_not_quote"
+        },
+        {
+          "excerpt_id": "G02",
+          "note": "把固体的表面积按其质量归一化。",
+          "kind": "original_paraphrase_not_quote"
+        },
+        {
+          "excerpt_id": "G03",
+          "note": "此处孔宽超过50 nm；不是按孔的总体积分类。",
+          "kind": "original_paraphrase_not_quote"
+        },
+        {
+          "excerpt_id": "G04",
+          "note": "所述孔尺寸落在2至50 nm这一分类区间。",
+          "kind": "original_paraphrase_not_quote"
+        },
+        {
+          "excerpt_id": "G05",
+          "note": "尺寸小于或约等于2 nm；“约”属于来源的边界表述。",
+          "kind": "original_paraphrase_not_quote"
+        },
+        {
+          "excerpt_id": "G06",
+          "note": "平衡气压除以对应饱和蒸气压，即p/p0；不是绝对气压本身。",
+          "kind": "original_paraphrase_not_quote"
+        }
+      ],
+      "prepared_reading_status": "read_partial",
+      "prepared_reading_scope": "封面；PDF第5页术语3.5—3.15；PDF第6页术语3.16—3.19及符号表。PDF为扫描件，实际查看渲染页；未把空pdftotext当作已读。",
+      "reading_status": "read_partial",
+      "current_reading_scope": "本轮仅完整读取任务给定的此来源卡（书目信息、列出的短引文及明确标注的编者笔记）；未打开原PDF、HTML全文或URL。prepared_reading_scope属于准备者陈述，不能归作本轮全文阅读。",
+      "current_access_status": "not_attempted_offline",
+      "current_source_surface": "terminology/public-task/materials/sources.json"
+    },
+    {
+      "source_id": "S-IUPAC",
+      "work_id": "doi:10.1515/pac-2014-1117",
+      "title": "Physisorption of gases, with special reference to the evaluation of surface area and pore size distribution (IUPAC Technical Report)",
+      "authors": [
+        "Matthias Thommes",
+        "Katsumi Kaneko",
+        "Alexander V. Neimark",
+        "James P. Olivier",
+        "Francisco Rodriguez-Reinoso",
+        "Jean Rouquerol",
+        "Kenneth S. W. Sing"
+      ],
+      "year": 2015,
+      "language": "en",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/pac-2014-1117/html",
+      "excerpts": [
+        {
+          "excerpt_id": "I01",
+          "quote": "not exceeding about 2 nm",
+          "locator": "Section 2, pore classification item (iii)"
+        },
+        {
+          "excerpt_id": "I02",
+          "quote": "between 2 nm and 50 nm",
+          "locator": "Section 2, pore classification item (ii)"
+        },
+        {
+          "excerpt_id": "I03",
+          "quote": "exceeding about 50 nm",
+          "locator": "Section 2, pore classification item (i)"
+        },
+        {
+          "excerpt_id": "I04",
+          "quote": "pore volume",
+          "locator": "Section 2, probe-accessibility paragraph and pore morphology paragraph"
+        },
+        {
+          "excerpt_id": "I05",
+          "quote": "specific surface area",
+          "locator": "Section 2, Eq.(3)"
+        },
+        {
+          "excerpt_id": "I06",
+          "quote": "adsorption isotherm",
+          "locator": "Section 2, constant-temperature amount/pressure relation"
+        }
+      ],
+      "editor_notes": [
+        {
+          "kind": "original_paraphrase_not_quote",
+          "note": "分类是物理吸附语境的惯用尺度，微孔约2 nm及大孔约50 nm有近似含义；不能把惯用分类边界当作无不确定性的精确实验阈值。孔体积与孔宽是不同几何量，探针可达性会影响记录到的内部面积和孔体积。比表面积为表面积除以吸附剂质量。等温线要求恒温且压力为平衡压力。"
+        }
+      ],
+      "prepared_reading_status": "read_partial",
+      "prepared_reading_scope": "Publisher HTML Section 2, definitions, size classification, probe accessibility and specific-area relation; no claim of full article review.",
+      "reading_status": "read_partial",
+      "current_reading_scope": "本轮仅完整读取任务给定的此来源卡（书目信息、列出的短引文及明确标注的编者笔记）；未打开原PDF、HTML全文或URL。prepared_reading_scope属于准备者陈述，不能归作本轮全文阅读。",
+      "current_access_status": "not_attempted_offline",
+      "current_source_surface": "terminology/public-task/materials/sources.json"
+    },
+    {
+      "source_id": "S-MOF",
+      "work_id": "doi:10.7524/j.issn.0254-6108.2023052602",
+      "title": "MOF-303(Al)的制备优化及水吸附性能",
+      "authors": [
+        "吴其洋",
+        "魏源送",
+        "郑利兵"
+      ],
+      "year": 2023,
+      "journal": "环境化学 42(11):3706–3715",
+      "language": "zh/en table headers",
+      "url": "https://www.sciengine.com/EC/doi/10.7524/j.issn.0254-6108.2023052602",
+      "excerpts": [
+        {
+          "excerpt_id": "M01",
+          "quote": "孔体积",
+          "locator": "Table 2 column headed in cm^3/g"
+        },
+        {
+          "excerpt_id": "M02",
+          "quote": "Pore volume",
+          "locator": "Table 2 same bilingual column"
+        },
+        {
+          "excerpt_id": "M03",
+          "quote": "Adsorption average pore diameter",
+          "locator": "Table 2 separate column headed in nm"
+        }
+      ],
+      "editor_notes": [
+        {
+          "kind": "original_paraphrase_not_quote",
+          "note": "论文将孔体积按单位质量报告，单位为cm³/g；平均孔径另列并以nm报告。这里只验证该论文中的用法和中英对应，不把一张样品表充作所有孔容方法的通用定义。"
+        }
+      ],
+      "prepared_reading_status": "read_partial",
+      "prepared_reading_scope": "Publisher indexed full-text result: bibliographic header, Section 1.2.2 and Section 2.1.3/Table 2. Direct page fetch failed; search-service indexed publisher text was actually read. No full PDF inspection claimed.",
+      "reading_status": "read_partial",
+      "current_reading_scope": "本轮仅完整读取任务给定的此来源卡（书目信息、列出的短引文及明确标注的编者笔记）；未打开原PDF、HTML全文或URL。prepared_reading_scope属于准备者陈述，不能归作本轮全文阅读。",
+      "current_access_status": "not_attempted_offline",
+      "current_source_surface": "terminology/public-task/materials/sources.json",
+      "preparation_access_note": "准备者陈述：直连页面失败，但实际读取了出版者索引文本的有限部分；本轮未尝试网络访问，不记为本轮access_failed。"
+    }
+  ],
+  "independent_work_count": 3,
+  "source_entry_count": 3
+}

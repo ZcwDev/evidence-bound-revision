@@ -1,0 +1,104 @@
+{
+  "library_version": "terminology-C02-r1.0",
+  "terms": [
+    {
+      "term_id": "C02-T001",
+      "zh": "微孔",
+      "en": "micropore",
+      "definition": "按孔宽划分的孔类别。IUPAC物理吸附惯例为孔宽不超过约2 nm；GB/T 19587—2017来源卡的转述为尺寸小于或约等于2 nm。",
+      "usage_boundary": "保留“约”的近似性；不是孔体积分类，也不把2 nm当作无不确定性的精确实验阈值。本轮依据有限短引文和编者转述，未查原文全文。",
+      "aliases": [],
+      "subfield": "多孔材料的气体吸附与孔结构表征",
+      "evidence_ids": [
+        "C02-T001-E01",
+        "C02-T001-E02",
+        "C02-T001-E03"
+      ],
+      "status": "collected",
+      "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+    },
+    {
+      "term_id": "C02-T002",
+      "zh": "介孔",
+      "en": "mesopore",
+      "definition": "按孔宽或孔尺寸划分、处于2至50 nm分类区间的孔；此处为物理吸附表征的惯用分类。",
+      "usage_boundary": "所读IUPAC短句为between 2 nm and 50 nm，未足以把两端精确归属规定为开区间或闭区间；不自行补写严格端点规则，也不作为无误差的实验阈值。",
+      "aliases": [],
+      "subfield": "多孔材料的气体吸附与孔结构表征",
+      "evidence_ids": [
+        "C02-T002-E01",
+        "C02-T002-E02",
+        "C02-T002-E03"
+      ],
+      "status": "collected",
+      "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+    },
+    {
+      "term_id": "C02-T003",
+      "zh": "大孔",
+      "en": "macropore",
+      "definition": "按孔宽划分的孔类别。GB/T 19587—2017卡片转述为孔宽超过50 nm；IUPAC物理吸附惯例表述为超过约50 nm。",
+      "usage_boundary": "两来源的50 nm/约50 nm措辞分别保留；不伪称完全一致的精确界线，也不以总体积大小判定大孔。",
+      "aliases": [],
+      "subfield": "多孔材料的气体吸附与孔结构表征",
+      "evidence_ids": [
+        "C02-T003-E01",
+        "C02-T003-E02",
+        "C02-T003-E03"
+      ],
+      "status": "collected",
+      "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+    },
+    {
+      "term_id": "C02-T004",
+      "zh": "比表面积",
+      "en": "specific surface area",
+      "definition": "固体或吸附剂的表面积除以其质量所得的量，即按质量归一化的表面积。",
+      "usage_boundary": "量纲是面积/质量；不能把单纯总表面积或单位体积表面积当作此处的比表面积。气体吸附所记录的内部面积受探针可达性等条件影响；本轮不延伸到BET计算方法或全部标准条文。",
+      "aliases": [],
+      "subfield": "多孔材料的气体吸附与孔结构表征",
+      "evidence_ids": [
+        "C02-T004-E01",
+        "C02-T004-E02",
+        "C02-T004-E03"
+      ],
+      "status": "collected",
+      "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+    },
+    {
+      "term_id": "C02-T005",
+      "zh": "孔体积",
+      "en": "pore volume",
+      "definition": "孔空间的体积。在本条所记录的MOF-303(Al)表2使用情境中，它按样品质量归一化报告，单位为cm³/g。",
+      "usage_boundary": "本条限于给定表2的单位质量用法；一般孔体积与单位质量孔体积应区分，不能把cm³/g推广为所有孔体积定义。孔径/孔宽为长度，表2的平均孔径另以nm列出；探针可达性也会影响记录到的孔体积。",
+      "aliases": [],
+      "subfield": "多孔材料的气体吸附与孔结构表征",
+      "evidence_ids": [
+        "C02-T005-E01",
+        "C02-T005-E02",
+        "C02-T005-E03",
+        "C02-T005-E04"
+      ],
+      "status": "collected",
+      "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+    },
+    {
+      "term_id": "C02-T006",
+      "zh": "吸附等温线",
+      "en": "adsorption isotherm",
+      "definition": "在恒定温度下，气体吸附量随平衡气压变化所表示的关系或曲线。",
+      "usage_boundary": "本条限定气体吸附语境，须同时满足恒温与平衡压力条件；不是温度变化曲线或吸附量随时间变化的动力学曲线。GB标题仅写等温线/isotherm，吸附限定依据其气体吸附语境和IUPAC英语词形。",
+      "aliases": [
+        "等温线（仅限本任务气体吸附语境）"
+      ],
+      "subfield": "多孔材料的气体吸附与孔结构表征",
+      "evidence_ids": [
+        "C02-T006-E01",
+        "C02-T006-E02",
+        "C02-T006-E03"
+      ],
+      "status": "collected",
+      "status_reason": "本轮整理者依据实际读到的有限来源卡核对后收录；关键定义为明确标注的有界转述。collected不表示专家审定或第三方认证。"
+    }
+  ]
+}

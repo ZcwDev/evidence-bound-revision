@@ -1,6 +1,6 @@
 # 有据科研写作：十二月产品赛作品
 
-作者：张成威。七个独立 Skill，分别对应玻尔 AI 产品挑战赛的科研写作任务。
+作者：张成威。八个独立 Skill，分别对应玻尔 AI 产品挑战赛的科研写作任务。
 
 | 目录 | 用途 | 公开赛题 |
 |---|---|---|
@@ -11,6 +11,7 @@
 | [latex](latex/SKILL.md) | 保护科研含义，定位真实编译错误，交付可复跑源码、PDF和日志 | [LaTeX写作与编译](https://play.bohrium.com/challenge/product-arena-07-865de7e4/guide) |
 | [judgment](judgment/SKILL.md) | 逐候选语境判断，保护正常学术功能与编辑边界 | [语境判别](https://play.bohrium.com/challenge/ai-53cb5f80/guide) |
 | [rewrite](rewrite/SKILL.md) | 对指定科研段落保真改写，交可替换成稿与逐段核对 | [保真改写](https://play.bohrium.com/challenge/ai-e194e609/guide) |
+| [terminology](terminology/SKILL.md) | 中英术语积累与维护，保留逐条来源、稳定ID与待补证 | [中英术语库](https://play.bohrium.com/challenge/challenge-4ca18f1d/guide) |
 
 每个目录作为一个独立 Skill 加载，入口均为 `SKILL.md`。无需个人凭据、网络或第三方依赖；运行时按实际任务读取材料和输出契约。各目录 README 包含调用说明、明确标注的原创开发示例、限制和自查方法。
 
@@ -18,6 +19,6 @@
 
 后续维护依据具体失败和真实反馈，保留版本并注明改动。
 
-## 术语库公开任务
+## 术语库公开任务与成果
 
-[预先冻结的材料领域任务](terminology/public-task/README.md)保留C01审表、C02建表、C03维护三环节。输入仅含作者原创业务情景、有限一手来源短引文和明确标注的转述，不再分发全文。此阶段仅公开输入，尚未在此版本中发布建表运行产物；后续运行单独记录，不把自编旧表当实际词库成果。
+[公开冻结任务](terminology/public-task/README.md)已在运行前发布497c83f。[实际成果](terminology/run-outputs/)包含C01审表、C02建表、C03维护；初建6条，维护后7条收录、1条待补证。collected只表示整理者收录，不是专家认证。原始输出与后核修订分开保留，有限读卡不冒充全文阅读，未重新分发来源全文，未声称未经证实的效率增益。
