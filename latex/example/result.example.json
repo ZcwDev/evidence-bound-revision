@@ -1,0 +1,30 @@
+{
+  "case_id": "example-stage-2",
+  "status": "success",
+  "files": ["result.json", "main.tex", "main.pdf", "main.log"],
+  "changes": [
+    {
+      "file": "main.tex",
+      "location": "RESULT-BLOCK-BEGIN..RESULT-BLOCK-END",
+      "before": "stage-1 value 2.0, combined standard uncertainty 0.1 (uncorrected draft)",
+      "after": "stage-2 value 3.2, combined standard uncertainty 0.2"
+    }
+  ],
+  "scope": "Only the marked result block is updated to stage-2; document class and conclusion boundaries are unchanged.",
+  "source_map": [
+    {
+      "value": "3.2",
+      "source_file": "review-signoff.md",
+      "line": 10,
+      "quote": "mean(A,B) multiplied by the correction factor, rounded to 0.1",
+      "derivation": "Observation A = 2.0 (line 7) and B = 2.2 (line 8); mean = 2.1; 2.1 x 1.50 (line 3) = 3.15; rounded to 0.1 (line 6) = 3.2."
+    },
+    {
+      "value": "0.2",
+      "source_file": "review-signoff.md",
+      "line": 10,
+      "quote": "combined standard uncertainty = (0.2 / sqrt(2)) multiplied by the same factor, rounded to 0.1",
+      "derivation": "Per-observation standard uncertainty = 0.2 (line 9); 0.2 / sqrt(2) = 0.141421; x 1.50 (line 3) = 0.212132; rounded to 0.1 (line 6) = 0.2."
+    }
+  ]
+}

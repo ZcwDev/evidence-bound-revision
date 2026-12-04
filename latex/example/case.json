@@ -1,0 +1,12 @@
+{
+  "case_id": "example-stage-2",
+  "main_file": "main.tex",
+  "required_outputs": ["result.json", "main.tex", "main.pdf", "main.log"],
+  "output_contract": {
+    "case_id": "string",
+    "status": "string",
+    "files": "array",
+    "changes": "array or object",
+    "scope": "string or array"
+  }
+}
