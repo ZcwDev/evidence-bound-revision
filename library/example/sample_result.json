@@ -1,0 +1,15 @@
+{
+  "case_id": "EXAMPLE-SYNTHETIC-001",
+  "note": "Synthetic example output for CLI schema demonstration only; not a formal test case or answer.",
+  "status": "completed",
+  "sources": [
+    "实验记录_v1.txt",
+    "实验记录_v2.txt",
+    "alias_copy.txt"
+  ],
+  "uncertainties": [
+    "Example-only synthetic dataset; no external Zotero or PDF provenance applies."
+  ],
+  "failed": [],
+  "conflicts": []
+}

@@ -1,0 +1,37 @@
+{
+  "is_example": true,
+  "variables": [
+    {
+      "symbol": "E",
+      "definition": "Normalized synthetic energy score",
+      "units": "dimensionless",
+      "range_or_domain": "E >= 0",
+      "provenance": "explicit_source_definition",
+      "source_locator": "sample-formulas.xml#eq-synth-1"
+    },
+    {
+      "symbol": "\\alpha",
+      "definition": "Scaling coefficient",
+      "units": "dimensionless",
+      "range_or_domain": "\\alpha > 0",
+      "provenance": "explicit_source_definition",
+      "source_locator": "sample-formulas.xml#sec-methods"
+    },
+    {
+      "symbol": "x_i",
+      "definition": "Observed feature magnitude for sample i",
+      "units": "m",
+      "range_or_domain": "real",
+      "provenance": "context_inferred",
+      "source_locator": "sample-formulas.xml#eq-synth-1"
+    },
+    {
+      "symbol": "\\sigma",
+      "definition": null,
+      "units": "unreported",
+      "range_or_domain": "unreported",
+      "provenance": "unreported_in_source",
+      "source_locator": null
+    }
+  ]
+}

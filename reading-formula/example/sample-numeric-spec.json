@@ -1,0 +1,50 @@
+{
+  "is_example": true,
+  "checks": [
+    {
+      "check_id": "synth-exact-match",
+      "expression": "alpha * sqrt(x_i ** 2) / sigma",
+      "inputs": {
+        "alpha": 2.0,
+        "x_i": 3.0,
+        "sigma": 1.5
+      },
+      "reported_value": 4.0,
+      "rel_tol": 0.001,
+      "units": "dimensionless"
+    },
+    {
+      "check_id": "synth-sign-flip",
+      "expression": "(a - b) / c",
+      "inputs": {
+        "a": 2.0,
+        "b": 5.0,
+        "c": 1.5
+      },
+      "reported_value": 2.0,
+      "rel_tol": 0.001
+    },
+    {
+      "check_id": "synth-100x-unit-error",
+      "expression": "alpha * sqrt(x_i ** 2) / sigma",
+      "inputs": {
+        "alpha": 2.0,
+        "x_i": 3.0,
+        "sigma": 1.5
+      },
+      "reported_value": 400.0,
+      "rel_tol": 0.001
+    },
+    {
+      "check_id": "synth-missing-input",
+      "expression": "alpha * sqrt(x_i ** 2) / sigma",
+      "inputs": {
+        "alpha": 2.0,
+        "x_i": 3.0,
+        "sigma": null
+      },
+      "reported_value": 4.0,
+      "rel_tol": 0.001
+    }
+  ]
+}

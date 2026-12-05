@@ -1,0 +1,22 @@
+{
+  "is_example": true,
+  "case_id": "EXAMPLE-SYNTH-001",
+  "status": "completed",
+  "formulas": [
+    {
+      "formula_id": "eq-synth-1",
+      "label": "(1)",
+      "latex": "E = \\frac{\\alpha \\cdot \\sqrt{x_{i}^{2}}}{\\sigma}",
+      "source_locator": "/article[1][@id='synth-article-1']/body[1]/sec[1][@id='sec-methods']/disp-formula[1][@id='eq-synth-1']"
+    }
+  ],
+  "sources": [
+    {
+      "file": "example/sample-formulas.xml",
+      "locator": "eq-synth-1"
+    }
+  ],
+  "uncertainties": [
+    "Symbol \\sigma has no explicit unit or definition in the synthetic snippet (marked unreported_in_source)."
+  ]
+}

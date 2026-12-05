@@ -1,0 +1,47 @@
+{
+  "_example_notice": "SYNTHETIC EXAMPLE ONLY - NOT A FORMAL CASE INPUT OR OUTPUT",
+  "case_id": "example-batch-001",
+  "reference": [
+    {
+      "id": "A",
+      "keys": {"register:example-archive": "P-9"},
+      "evidence": "example_book.json#/0"
+    }
+  ],
+  "batches": [
+    {
+      "id": "batch-1",
+      "queries": [
+        {
+          "id": "scan-1",
+          "status": "complete",
+          "evidence": "example_scan.json#response",
+          "records": [
+            {
+              "candidate_key": "catalog:slot-a",
+              "possible_reference_ids": ["A"],
+              "evidence": "example_scan.json#/0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "batch-2",
+      "queries": [
+        {
+          "id": "register-1",
+          "status": "complete",
+          "evidence": "example_register.json#response",
+          "records": [
+            {
+              "candidate_key": "catalog:slot-a",
+              "keys": {"register:example-archive": "P-9"},
+              "evidence": "example_register.json#/0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

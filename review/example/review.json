@@ -1,0 +1,46 @@
+{
+  "note": "ILLUSTRATIVE EXAMPLE ONLY - NOT A FORMAL BENCHMARK OUTPUT",
+  "manuscript_id": "example-synthetic-001",
+  "recommendation": "major_revision",
+  "strengths": [
+    "Clear reporting of total enrollment count (n = 120) and study period (2023-2024) in Section 1.",
+    "Explicit statement of baseline and 12-month follow-up timing."
+  ],
+  "limitations": [
+    "Single-center observational design limits external generalizability and precludes causal inference.",
+    "Supplementary File S1 (analysis scripts and raw data) was not attached, preventing independent re-execution of secondary models."
+  ],
+  "ethics_reproducibility": {
+    "ethics": "No IRB approval number or informed consent statement appears in the provided excerpt; authors should report ethics approval and conflict-of-interest disclosures.",
+    "reproducibility": "Supplementary File S1 containing analysis scripts and raw de-identified data is referenced on page 2 but unavailable for verification."
+  },
+  "issues": [
+    {
+      "id": "EX-01",
+      "severity": "major",
+      "domain": "statistical_reporting",
+      "signal_type": "factual_error",
+      "status": "issue",
+      "locator": "page:2/line:2",
+      "quote": "Among all enrolled patients, 60/120 (68%) achieved the primary clinical response.",
+      "evidence": "Direct arithmetic recalculation shows 60 / 120 * 100 = 50.0%, which conflicts with the reported 68%.",
+      "recalculation": {
+        "formula": "60 / 120 * 100",
+        "result": "50.0%",
+        "reported": "68%"
+      },
+      "revision_guidance": "Verify the numerator and denominator for primary clinical response and correct either the count or percentage (60/120 equals 50.0%, whereas 68% of 120 would be approximately 82 patients) consistently across text and tables."
+    },
+    {
+      "id": "EX-02",
+      "severity": "major",
+      "domain": "statistical_method",
+      "signal_type": "factual_error",
+      "status": "issue",
+      "locator": "page:1/line:4-5",
+      "quote": "Patients were evaluated at baseline and 12 months using paired serum assays. We compared 12 secondary biomarker outcomes using unadjusted independent two-sample t-tests at alpha = 0.05.",
+      "evidence": "Measurements are paired within patients across baseline and 12 months, yet an independent two-sample t-test was applied without accounting for within-subject correlation or multiplicity across 12 outcomes.",
+      "revision_guidance": "Re-analyze paired baseline-to-12-month comparisons with a paired method (e.g., paired t-test or mixed-effects model) and apply an appropriate multiple-testing adjustment (e.g., Holm or Benjamini-Hochberg) across the 12 secondary outcomes."
+    }
+  ]
+}
