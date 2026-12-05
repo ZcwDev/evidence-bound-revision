@@ -1,0 +1,21 @@
+{
+  "case_id": "EX-MANUSCRIPT-R3-001",
+  "note": "Minimal synthetic interface example only; not a formal evaluation case.",
+  "materials": [
+    "materials/batch_rates.csv",
+    "materials/notes.md",
+    "materials/references.json"
+  ],
+  "output_contract": {
+    "required_files": ["manuscript.example.md", "result.example.json"],
+    "result_json_fields": [
+      "case_id",
+      "deliverable",
+      "preserved_facts",
+      "evidence_map",
+      "change_log",
+      "status",
+      "uncertainties"
+    ]
+  }
+}

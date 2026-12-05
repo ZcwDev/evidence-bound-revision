@@ -1,0 +1,63 @@
+{
+  "case_id": "EX-MANUSCRIPT-R3-001",
+  "deliverable": {
+    "file": "manuscript.example.md",
+    "note": "Minimal synthetic interface example only; not a formal case result."
+  },
+  "preserved_facts": [
+    "n = 2 independent batches per process (2 technical replicates per batch), 24 h observation window",
+    "Process A batch mean = 2.00 mmol/h; Process B batch mean = 2.50 mmol/h",
+    "No hypothesis testing conducted; long-term stability unassessed"
+  ],
+  "evidence_map": [
+    {
+      "claim_id": "E01",
+      "statement_or_value": "工艺 A 批次 A1 均值 2.00 mmol/h（技术重复 1.9、2.1 mmol/h）",
+      "source_file": "materials/batch_rates.csv",
+      "location": "lines 2-3",
+      "verbatim_quote": "A,A1,1,1.9,24\nA,A1,2,2.1,24",
+      "derivation": "(1.9 + 2.1) / 2 = 2.00 mmol/h",
+      "citation_key": null
+    },
+    {
+      "claim_id": "E02",
+      "statement_or_value": "工艺 B 批次 B1 均值 2.50 mmol/h（技术重复 2.4、2.6 mmol/h）",
+      "source_file": "materials/batch_rates.csv",
+      "location": "lines 6-7",
+      "verbatim_quote": "B,B1,1,2.4,24\nB,B1,2,2.6,24",
+      "derivation": "(2.4 + 2.6) / 2 = 2.50 mmol/h",
+      "citation_key": null
+    },
+    {
+      "claim_id": "E03",
+      "statement_or_value": "观测窗口 24 h，未进行假设检验，长期稳定性未评估",
+      "source_file": "materials/notes.md",
+      "location": "lines 2-3",
+      "verbatim_quote": "本示例未进行假设检验，不报告 P 值；长期稳定性尚未评估。",
+      "derivation": "direct",
+      "citation_key": null
+    },
+    {
+      "claim_id": "E04",
+      "statement_or_value": "引用 [Ref-1] 说明批次级报告规范（DOI 缺失待核）",
+      "source_file": "materials/references.json",
+      "location": "entry Ref-1",
+      "verbatim_quote": "Batch-level reporting standards for benchtop reaction rate measurements",
+      "derivation": "direct",
+      "citation_key": "Ref-1"
+    }
+  ],
+  "change_log": [
+    {
+      "item": "initial_example_draft",
+      "before": null,
+      "after": "manuscript.example.md",
+      "reason": "Constructed minimal runnable interface example"
+    }
+  ],
+  "status": "completed_example",
+  "uncertainties": [
+    "Ethics and funding declarations not provided (待作者确认)",
+    "Ref-1 DOI is null in provided record (DOI 待核)"
+  ]
+}

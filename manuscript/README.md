@@ -1,27 +1,40 @@
-# 有据成稿：学术论文写作
+# 有据成稿：学术论文写作（R3）
 
-版本r1。将本目录作为一个独立Skill加载，入口 `SKILL.md`；相对参考为 `references/artifacts.md`。用于依据给定材料生成、修改或整理可编辑学术文稿，同时保留事实与来源映射。
+版本 **r3**。将本目录作为一个独立 Skill 加载，入口为 `SKILL.md`；配套参考位于 `references/`，零依赖三向一致性核对脚本位于 `scripts/check_manuscript_consistency.py`，最小可运行接口示例位于 `example/`。用于依据给定科研材料生成、修订或整理可编辑学术文稿，强制建立机器可核验的逐字溯源映射，并在交付前执行正文↔表格↔来源/引文三向核对。
 
-## 使用
+## 目录结构
 
-输入为实际case.json、任务与输出契约、研究记录、文献和图表、已有稿件/模板及编辑要求。先确认动作和格式，再读材料、完成正文、写入真实产物，并核对事实、引用和版面。输出字段与文件均遵循现场契约，而非固定套用本包示例。
+- `SKILL.md`：Skill 本体（入口、结构化 `evidence_map` 契约、写作与修订边界、交付前核对流程）
+- `references/artifacts.md`：Word / Markdown / LaTeX / PDF 预览产物生成与版面复核参考
+- `references/output-checklist.md`：交付前逐项自查清单
+- `references/scorecard.md`：公开评分维度与本包证据位置对照表（不自评分）
+- `scripts/check_manuscript_consistency.py`：零第三方依赖的一键核对脚本，校验严格 JSON、契约字段、`evidence_map` 原文逐字引文匹配及正文/参考文献引用一致性
+- `example/`：自建最小可运行接口示例（标明为示例，非正式测试案例）
 
-调用示例：“依据提供记录撰写结果与局限两节。严格区分独立样本和技术重复，所有主要数字和论断给来源定位；交可编辑Word、真实预览和原输出契约规定的JSON。”
+## 使用与调用
 
-文本方法无第三方依赖和网络要求；文件生成使用环境提供的工具。Word参考可使用python-docx，预览可使用LibreOffice与Poppler；LaTeX按现场编译器与模板。依赖缺失须记录，不能假装交付了指定格式，也不要求个人凭据或作者机器文件。
+输入为现场 `case.json`、`task.md`、输出契约、研究记录、原始数据表、文献条目、图表及已有稿件/模板。执行流程：
 
-## 自建接口示例（不是正式案例或真实研究）
+1. 先读 `case.json` 与 `task.md`，确认动作类型（撰写/修订/校对）、语言、锁定范围与必填契约字段；
+2. 仅从有效原始材料提取事实并计算统计量（区分独立样本量与技术重复、Mean±SD 与 Median [IQR]），为每条主要数值、边界与引用写入带 `source_file`、`location`、`verbatim_quote`、`derivation`、`citation_key` 的 `evidence_map`；
+3. 生成可编辑文稿与 `result.json`，按需输出 PDF/PNG 预览；
+4. 运行机械核对脚本确认 0 issues 后再交付：
 
-材料S1：工艺A和B各3个独立批次，每批2次技术重复，平均速率分别为2.0和2.5 mmol/h；材料未给显著性检验。材料S2：只测量24小时，长期稳定性尚未评估。
+```bash
+python3 scripts/check_manuscript_consistency.py \
+  --result example/result.example.json \
+  --input-dir example \
+  --manuscript example/manuscript.example.md \
+  --case-id EX-MANUSCRIPT-R3-001
+```
 
-示意正文：“在各3个独立批次的比较中，工艺A和B的平均速率分别为2.0和2.5 mmol/h。每批2次技术重复用于测量，独立样本数按批次计。现有记录覆盖24小时，尚不能评价长期稳定性。”
+## 依赖与环境边界
 
-来源映射可将两个速率与独立批次数定位到S1，将观察窗口和长期边界定位到S2；不将6次测量写成6个独立批次，不补P值、因果机制、耐久试验或不存在的DOI。
-
-若实际输入契约要求deliverable、preserved_facts、evidence_map、change_log，应全部填写；若它要求另一组字段，则遵守实际字段。单有一段示意正文不等于完整正式交付，实际运行还需生成本轮指定的真实文件。
+- 本方法文本与 `scripts/check_manuscript_consistency.py` 仅依赖 Python 3.9+ 标准库，无第三方包或外部网络依赖。
+- 若具体任务要求生成 `.docx` 或 PDF/PNG 预览，优先复用运行环境预装的 `python-docx`、LibreOffice（`soffice`）和 Poppler（`pdftoppm`）；依赖缺失时如实记录受限项，不伪造文件或渲染日志。
+- 不依赖作者个人文件、凭据或隐藏案例；不预制正式案例答案。
 
 ## 自查与限制
 
-检查正文是否完整，摘要和正文是否同源，数字和引用是否能定位，授权外内容是否保持，文件是否真实可编辑，预览是否来自最终稿，每个实际缺口是否准确记录。材料不足时交付可确认部分和具体限制，不编造完整研究。
-
-本Skill不认证研究真伪或替代专业研究判断，不自造统计结论；平台固定案例和A/B评分由平台执行，本包不包含预制答案和未经测量的收益。作者：张成威；方法与接口示例为本次比赛原创，运行接口遵循本题公开契约。
+- 交付前对照 `references/output-checklist.md` 核查：样本量与统计口径一致、锁定段逐字保留、观察性研究不升格因果、缺失 DOI 与伦理/资助信息标明「待作者确认」、无材料外新增事实。
+- 本 Skill 不替代专业同行评议或实验真实性认证；平台固定案例与 A/B 增益由平台在正式评测环境独立记录。作者：张成威。
