@@ -14,7 +14,7 @@ submission/
 │   └── scorecard.md          # Rubric-aligned quality gates & C02 missing-data policy
 └── example/                  # Synthetic minimal invocation example (NOT a formal case)
     ├── README.md
-    ├── sample-formulas.xml
+    ├── sample-formulas.xml.txt
     ├── sample-vars.json
     ├── sample-numeric-spec.json
     └── sample-result.json
@@ -88,7 +88,7 @@ When a snapshot omits formula representations, per-item predictions, or recomput
 ## Quick Self-Check (Synthetic Example)
 
 ```bash
-python3 scripts/formula_audit.py parse-mathml --xml example/sample-formulas.xml --out /tmp/ex_formulas.json
+python3 scripts/formula_audit.py parse-mathml --xml example/sample-formulas.xml.txt --out /tmp/ex_formulas.json
 python3 scripts/formula_audit.py check-vars --formulas /tmp/ex_formulas.json --vars example/sample-vars.json --strict
 python3 scripts/formula_audit.py verify-numeric --spec example/sample-numeric-spec.json
 python3 scripts/formula_audit.py verify-output --result example/sample-result.json --strict
