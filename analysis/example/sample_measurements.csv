@@ -1,0 +1,6 @@
+sample_id,cohort,strength_mpa,age_days,note
+S01,A,32.5,28,ok
+S02,A,36.5,28,ok
+S03,B,29.0,14,ok
+S04,B,NA,14,missing_reading
+S05,C,41.0,56,singleton_group

@@ -1,0 +1,73 @@
+{
+  "_example_notice": "ILLUSTRATIVE EXAMPLE OUTPUT ONLY (not a formal evaluation case or answer).",
+  "status": "parity_passed",
+  "tool": "parity_audit.reconcile",
+  "inputs": {
+    "csv": {
+      "source": "sample_measurements.csv",
+      "sha256": "b8cdfe9686c544986317c34fe3b3e451f5a4b00d438d5816b7a32801d7d167d8",
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "n_rows": 5,
+      "n_columns": 5,
+      "columns": [
+        "sample_id",
+        "cohort",
+        "strength_mpa",
+        "age_days",
+        "note"
+      ]
+    },
+    "sqlite": {
+      "source": "sample_measurements.sqlite",
+      "source_sha256": {
+        "sample_measurements.sqlite": "<sha256-of-generated-example-db>"
+      },
+      "table": "measurements",
+      "n_rows": 5,
+      "n_columns": 5,
+      "columns": [
+        "sample_id",
+        "cohort",
+        "strength_mpa",
+        "age_days",
+        "note"
+      ]
+    }
+  },
+  "tolerances": {
+    "rel_tol": 1e-06,
+    "abs_tol": 1e-09
+  },
+  "checks": {
+    "row_count_match": true,
+    "schema_match": true,
+    "encoding_clean": true,
+    "numeric_parity_match": true
+  },
+  "numeric_comparisons": {
+    "strength_mpa": {
+      "passed": true,
+      "csv_n_valid": 4,
+      "sqlite_n_valid": 4,
+      "csv_mean": 34.75,
+      "sqlite_mean": 34.75,
+      "abs_diff_mean": 0.0,
+      "csv_sum": 139.0,
+      "sqlite_sum": 139.0,
+      "abs_diff_sum": 0.0
+    },
+    "age_days": {
+      "passed": true,
+      "csv_n_valid": 5,
+      "sqlite_n_valid": 5,
+      "csv_mean": 28.0,
+      "sqlite_mean": 28.0,
+      "abs_diff_mean": 0.0,
+      "csv_sum": 140.0,
+      "sqlite_sum": 140.0,
+      "abs_diff_sum": 0.0
+    }
+  },
+  "mismatches": []
+}

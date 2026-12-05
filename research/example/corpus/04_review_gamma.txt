@@ -1,0 +1,4 @@
+[EXAMPLE ONLY - NOT A FORMAL BENCHMARK CASE]
+Title: Narrative Commentary Gamma (Synthetic Example)
+Methods: Secondary opinion commentary with no primary experimental data.
+Exclusion Basis: Fails inclusion criterion I1 (primary empirical study required).

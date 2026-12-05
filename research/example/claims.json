@@ -1,0 +1,31 @@
+[
+  {
+    "claim_id": "C1",
+    "statement": "[EXAMPLE] Study Alpha full report found +14.2% mean throughput vs baseline under controlled bench conditions.",
+    "reported_study_count": 1,
+    "evidence": [
+      {
+        "study_id": "S1",
+        "record_id": "R2",
+        "source_locator": "Table 2, row 1"
+      }
+    ]
+  },
+  {
+    "claim_id": "C2",
+    "statement": "[EXAMPLE] Across the 2 independent included studies (S1, S2), throughput gains were heterogeneous under high load.",
+    "reported_study_count": 2,
+    "evidence": [
+      {
+        "study_id": "S1",
+        "record_id": "R2",
+        "source_locator": "Table 2, row 1"
+      },
+      {
+        "study_id": "S2",
+        "record_id": "R3",
+        "source_locator": "Results, Section 3.2"
+      }
+    ]
+  }
+]

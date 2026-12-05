@@ -1,0 +1,6 @@
+record_id,sample_id,timepoint,metric,value,unit
+R01,S1,0,absorbance,0.12,AU
+R02,S1,10,absorbance,0.45,AU
+R03,S2,15,absorbance,0.88,AU
+R04,S3,0,absorbance,0.11,AU
+R05,S3,10,absorbance,0.47,AU

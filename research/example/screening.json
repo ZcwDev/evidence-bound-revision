@@ -1,0 +1,50 @@
+[
+  {
+    "id": "R1",
+    "title_state": "include",
+    "fulltext_state": "include",
+    "source_id": "01_study_alpha_conf",
+    "version": "example-v1",
+    "source_locator": "Section 2, para 1",
+    "study_id": "S1"
+  },
+  {
+    "id": "R2",
+    "doi": "https://doi.org/10.0000/example.alpha.full",
+    "title_state": "include",
+    "fulltext_state": "include",
+    "source_id": "02_study_alpha_full",
+    "version": "example-v1",
+    "source_locator": "Table 2, row 1",
+    "study_id": "S1"
+  },
+  {
+    "id": "R3",
+    "doi": "doi:10.0000/example.beta",
+    "title_state": "include",
+    "fulltext_state": "include",
+    "source_id": "03_study_beta",
+    "version": "example-v1",
+    "source_locator": "Results, Section 3.2",
+    "study_id": "S2"
+  },
+  {
+    "id": "R4",
+    "title_state": "unclear",
+    "fulltext_state": "exclude",
+    "source_id": "04_review_gamma",
+    "version": "example-v1",
+    "reason": "E1: secondary narrative commentary without primary empirical data"
+  },
+  {
+    "id": "R5",
+    "title_state": "include",
+    "fulltext_state": "unavailable",
+    "reason": "E5: full text file missing from fixed example corpus"
+  },
+  {
+    "id": "R6",
+    "doi": "10.0000/example.alpha.full",
+    "duplicate_of": "R2"
+  }
+]
