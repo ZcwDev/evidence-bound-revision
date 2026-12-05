@@ -1,0 +1,2 @@
+sample_id,collected_date,analyte_conc,unit,quarantine_reason
+S-005,2026-01-09,-15.0,mg/L,qc_physical_lower_bound_violation

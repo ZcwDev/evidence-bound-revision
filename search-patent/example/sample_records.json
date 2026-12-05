@@ -1,0 +1,58 @@
+{
+  "synthetic_notice": "Synthetic example records for CLI demonstration only.",
+  "records": [
+    {
+      "record_id": "SYN-PAT-01A",
+      "publication_number": "US 10,999,001 B2",
+      "family_id": "FAM-SYN-9001",
+      "family_basis": "observed_links_only",
+      "title": "Synthetic Solid-State Electrolyte Interlayer Composition",
+      "priority_date": "2018-06-15",
+      "filing_date": "2019-06-10",
+      "publication_date": "2021-05-04",
+      "grant_date": "2021-05-04",
+      "legal_status": "unknown",
+      "source": "synthetic_local_uspto_facsimile",
+      "query_date": "2026-12-05",
+      "locator": "facsimile_us10999001b2.pdf#p1,col12,claim1"
+    },
+    {
+      "record_id": "SYN-PAT-01B",
+      "publication_number": "US10999001B2",
+      "family_id": "FAM-SYN-9001",
+      "family_basis": "observed_links_only",
+      "title": "Synthetic Solid-State Electrolyte Interlayer Composition",
+      "priority_date": "2018-06-15",
+      "filing_date": "2019-06-10",
+      "publication_date": "2021-05-04",
+      "grant_date": "2021-05-04",
+      "legal_status": "unknown",
+      "source": "synthetic_metadata_index",
+      "query_date": "2026-12-05",
+      "locator": "index_rows.csv#row14"
+    },
+    {
+      "record_id": "SYN-PAT-02",
+      "publication_number": "WO 2020/099001 A1",
+      "family_id": "FAM-SYN-9001",
+      "family_basis": "observed_links_only",
+      "title": "Synthetic Solid-State Electrolyte Interlayer Composition (PCT Publication)",
+      "priority_date": "2018-06-15",
+      "filing_date": "2019-11-12",
+      "publication_date": "2020-05-22",
+      "legal_status": "unknown",
+      "source": "synthetic_wo_merged_ocr",
+      "query_date": "2026-12-05",
+      "locator": "wo_merged_ocr.txt#L120-L165"
+    },
+    {
+      "record_id": "SYN-LIT-01",
+      "doi": "https://doi.org/10.9999/synthetic.2020.0042",
+      "title": "Interface Impedance Stability in Synthetic Halide Electrolytes",
+      "publication_date": "2020-08-19",
+      "source": "synthetic_open_literature_corpus",
+      "query_date": "2026-12-05",
+      "locator": "paper_halide_2020.pdf#p4,sec3.2"
+    }
+  ]
+}

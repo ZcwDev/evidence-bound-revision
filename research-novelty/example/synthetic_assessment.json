@@ -1,0 +1,156 @@
+{
+  "synthetic_example": true,
+  "case_id": "SYNTH-CASE-001",
+  "problem_definition": {
+    "research_object": "Early thermal-runaway warning for prismatic Li-ion battery packs under road vibration noise using co-located acoustic and surface-temperature sensors.",
+    "independent_variables": [
+      "Vibration-conditioned acoustic-temperature fusion model (edge-quantized)",
+      "Sensor sampling window (2s vs 5s)"
+    ],
+    "dependent_variables": [
+      "Warning lead time before thermal runaway (seconds)",
+      "False alarm rate under vibration (%)",
+      "Edge inference latency (ms)"
+    ],
+    "control_variables": [
+      "Cell chemistry (NMC prismatic)",
+      "Overcharge trigger protocol",
+      "Ambient temperature (20C baseline; sub-zero deferred to Stage 2)"
+    ],
+    "baselines": ["SYN-02", "SYN-04", "SYN-05"],
+    "expected_outcome": "Under matched road-vibration benchmarks, vibration-conditioned acoustic-temperature fusion achieves >= 35s mean lead time with <= 5% false alarm rate and <= 10ms MCU latency.",
+    "falsification_criteria": "Hypothesis is falsified if false alarm rate exceeds 8% under vibration noise or mean lead time drops below 25s compared with SYN-04/SYN-05 baselines."
+  },
+  "prior_art_matrix": [
+    {
+      "id": "SYN-01",
+      "task": "Cylindrical cell runaway threshold warning",
+      "method": "threshold_rule",
+      "dataset": "Lab-18650-NailPen-N40",
+      "evaluation_metric": "lead_time_sec, false_alarm_rate",
+      "key_conclusion": "18s lead time, 6% false alarm rate at room temperature.",
+      "non_comparability_reason": "Uses cylindrical 18650 nail-penetration rather than prismatic overcharge with vibration.",
+      "locator": "SYN-01.pdf#Sec3.2-Table2"
+    },
+    {
+      "id": "SYN-02",
+      "task": "Prismatic module acoustic venting detection",
+      "method": "ultrasonic_cnn",
+      "dataset": "Prismatic-Overcharge-N60",
+      "evaluation_metric": "f1_score, lead_time_sec",
+      "key_conclusion": "45s lead time, 0.91 F1 in quiet chamber.",
+      "non_comparability_reason": "Evaluated only in quiet lab chamber without road vibration.",
+      "locator": "SYN-02.pdf#Sec4.1-Fig4"
+    },
+    {
+      "id": "SYN-03",
+      "task": "Pack-level gas + temperature fusion",
+      "method": "kalman_fusion",
+      "dataset": "Pack-Chamber-N25",
+      "evaluation_metric": "auc_roc, lead_time_sec",
+      "key_conclusion": "32s lead time, 2.1% false alarm rate using VOC gas sensors.",
+      "non_comparability_reason": "Requires VOC gas sensor hardware rather than acoustic transducers.",
+      "locator": "SYN-03.pdf#Sec5-Table4"
+    },
+    {
+      "id": "SYN-04",
+      "task": "Acoustic monitor stress test under road vibration",
+      "method": "ultrasonic_cnn",
+      "dataset": "Vehicle-VibBench-N35",
+      "evaluation_metric": "f1_score, false_alarm_rate",
+      "key_conclusion": "F1 drops to 0.58 and false alarms rise to 24% under vibration.",
+      "non_comparability_reason": "Directly comparable vibration regime, but lacks temperature fusion.",
+      "locator": "SYN-04.pdf#Sec4.3-Table3"
+    },
+    {
+      "id": "SYN-05",
+      "task": "Edge MCU voltage-temperature anomaly detection",
+      "method": "quantized_lstm",
+      "dataset": "BMS-Public-Cycle-N120",
+      "evaluation_metric": "precision, recall, latency_ms",
+      "key_conclusion": "4.2ms Cortex-M7 latency, 15s lead time without acoustic input.",
+      "non_comparability_reason": "Does not include venting acoustic modality.",
+      "locator": "SYN-05.pdf#Sec3.4-Table1"
+    }
+  ],
+  "conflicting_evidence": [
+    {
+      "topic": "Acoustic early-warning reliability",
+      "supporting_ids": ["SYN-02"],
+      "conflicting_ids": ["SYN-04"],
+      "summary": "SYN-02 reports 0.91 F1 in a quiet chamber, whereas SYN-04 shows F1 degrades to 0.58 with 24% false alarms under road vibration.",
+      "resolution": "Adopt vibration-bench testing from SYN-04 as the primary stress condition and fuse temperature trends rather than relying on standalone acoustic classification."
+    }
+  ],
+  "novelty_claims": [
+    {
+      "claim_id": "NC-1",
+      "novelty_type": "method",
+      "claim": "Within the provided corpus (N=6), combining vibration-conditioned acoustic gating with surface-temperature trends on an edge MCU addresses the high false-alarm failure observed in standalone acoustic models.",
+      "prior_art_gap": "GAP-01: Acoustic CNNs achieve long lead time in quiet chambers (SYN-02) but fail under road vibration (SYN-04), while edge BMS models lack acoustic lead time (SYN-05).",
+      "compared_prior_art_ids": ["SYN-02", "SYN-04", "SYN-05"],
+      "coverage_judgment": "unaddressed_in_observed_corpus"
+    },
+    {
+      "claim_id": "NC-2",
+      "novelty_type": "evaluation",
+      "claim": "Within the provided corpus, co-reporting lead time, vibration false-alarm rate, and Cortex-M7 latency under one matched protocol resolves cross-paper metric non-comparability.",
+      "prior_art_gap": "GAP-02: Existing records report disjoint metrics (SYN-03 AUC, SYN-04 F1/FAR, SYN-05 latency) without a unified edge+vibration benchmark.",
+      "compared_prior_art_ids": ["SYN-03", "SYN-04", "SYN-05"],
+      "coverage_judgment": "partially_covered"
+    }
+  ],
+  "feasibility": {
+    "verdict": "feasible_with_conditions",
+    "premises": [
+      {
+        "category": "compute_tools",
+        "statement": "INT8 quantized temporal models fit within 4.2ms on Cortex-M7 MCUs.",
+        "premise_type": "source_backed",
+        "source_id": "SYN-05",
+        "locator": "SYN-05.pdf#Sec3.4-Table1"
+      },
+      {
+        "category": "data",
+        "statement": "Synchronized vibration + acoustic + surface-temperature runaway recordings can be collected on >= 30 cells in a safety chamber.",
+        "premise_type": "explicit_assumption",
+        "rationale": "No open dataset in the provided corpus contains all three synchronized modalities under vibration."
+      },
+      {
+        "category": "ambient_regime",
+        "statement": "Sub-zero climate validation is deferred because standardized sub-zero runaway datasets are unavailable in the provided corpus.",
+        "premise_type": "source_backed",
+        "source_id": "SYN-06",
+        "locator": "SYN-06.pdf#Sec2.1"
+      }
+    ],
+    "risks": [
+      {
+        "risk_id": "R1",
+        "description": "Destructive thermal-runaway testing is costly and hazardous, limiting sample size for training.",
+        "severity": "high",
+        "mitigation": "Pre-train acoustic-vibration noise rejection on non-destructive road-vibration data and validate runaway detection via leave-one-cell-out cross-validation."
+      },
+      {
+        "risk_id": "R2",
+        "description": "Sub-zero sensor drift may invalidate room-temperature calibration thresholds.",
+        "severity": "medium",
+        "mitigation": "Restrict Stage-1 claim scope to 20C ambient and treat sub-zero generalization as a separate conditional phase."
+      }
+    ],
+    "milestones": [
+      {
+        "milestone_id": "M1",
+        "stage": "Baseline Reproduction",
+        "deliverable": "Reproduce SYN-04 vibration degradation and SYN-05 INT8 latency benchmark.",
+        "go_no_go_threshold": "Reproduced F1 within +/-0.03 of SYN-04 and MCU latency <= 10ms."
+      },
+      {
+        "milestone_id": "M2",
+        "stage": "Fusion Falsification Test",
+        "deliverable": "Evaluate acoustic-temperature fusion on synchronized vibration runaway tests.",
+        "go_no_go_threshold": "Lead time >= 35s AND false alarm rate <= 5%; otherwise stop or revise sensor suite."
+      }
+    ]
+  }
+}

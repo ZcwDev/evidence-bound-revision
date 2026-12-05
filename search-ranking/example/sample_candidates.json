@@ -1,0 +1,67 @@
+{
+  "synthetic_notice": "Illustrative synthetic fixture only; not a formal test case.",
+  "case_id": "synthetic-sepsis-demo-01",
+  "research_question": "Machine-learning early sepsis detection validated on adult human ICU cohorts (2020-2025) with AUROC or sensitivity/specificity.",
+  "candidates": [
+    {
+      "id": "SYN-01",
+      "title": "Prospective Multi-Center Validation of Gradient-Boosted Early Sepsis Detection in Adult ICUs",
+      "authors": ["Lin, M.", "Patel, R."],
+      "year": 2025,
+      "venue": "Journal of Critical Care Informatics (Synthetic)",
+      "publication_type": "journal_article",
+      "doi": "10.0000/syn.2025.001",
+      "abstract": "We prospectively validated a gradient-boosted model across 4 adult ICUs (n=12,400 patients), achieving AUROC 0.89 and 84% sensitivity 6 hours prior to clinical sepsis onset."
+    },
+    {
+      "id": "SYN-02",
+      "title": "Temporal Attention Networks for Adult ICU Sepsis Onset Prediction",
+      "authors": ["Chen, H.", "Gomez, L."],
+      "year": 2024,
+      "venue": "Biomedical ML Conference (Synthetic)",
+      "publication_type": "conference_paper",
+      "doi": "10.0000/syn.2024.002",
+      "abstract": "Retrospective study on two adult ICU databases (n=8,200) comparing temporal attention against SOFA baselines; AUROC improved from 0.78 to 0.85."
+    },
+    {
+      "id": "SYN-03",
+      "title": "Federated Vital-Sign Transformers for Early Deterioration and Sepsis Screening in Adult Critical Care",
+      "authors": ["Okafor, T.", "Wang, Y."],
+      "year": 2025,
+      "venue": "Clinical AI Letters (Synthetic)",
+      "publication_type": "journal_article",
+      "doi": "10.0000/syn.2025.003",
+      "abstract": "A federated transformer trained on 6 hospitals (n=15,000 adult ICU admissions) predicts general deterioration and secondary sepsis endpoint with AUROC 0.86 and sensitivity 81%."
+    },
+    {
+      "id": "SYN-04",
+      "title": "Prospective Multi-Center Validation of Gradient-Boosted Early Sepsis Detection in Adult ICUs (Preprint)",
+      "authors": ["Lin, M.", "Patel, R."],
+      "year": 2024,
+      "venue": "medRxiv (Synthetic Preprint)",
+      "publication_type": "preprint",
+      "doi": "10.0000/syn.preprint.2024.004",
+      "abstract": "Preprint version of our 4-center adult ICU prospective validation (n=12,400) showing AUROC 0.89 for 6-hour early sepsis detection."
+    },
+    {
+      "id": "SYN-05",
+      "title": "Deep Learning Biomarker Discovery in Murine Polymicrobial Sepsis Models",
+      "authors": ["Keller, S.", "Noda, K."],
+      "year": 2023,
+      "venue": "Experimental Animal Immunology (Synthetic)",
+      "publication_type": "journal_article",
+      "doi": "10.0000/syn.2023.005",
+      "abstract": "We trained a neural classifier on transcriptomic profiles from C57BL/6 mice subjected to cecal ligation and puncture."
+    },
+    {
+      "id": "SYN-06",
+      "title": "Real-Time Sepsis Alerting Deployment Across Regional Hospital Wards",
+      "authors": ["Alvarez, D."],
+      "year": 2024,
+      "venue": "Health Systems Symposium (Synthetic)",
+      "publication_type": "conference_abstract",
+      "doi": null,
+      "abstract": ""
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "case_id": "synthetic-da62e8d4-example-01",
+  "is_synthetic_example": true,
+  "status": "partial",
+  "reproduction_verdict": "partially_reproducible",
+  "sources": [
+    {
+      "id": "src_paper",
+      "path": "sources/synthetic_paper_excerpt.txt",
+      "status": "present",
+      "sha256": "8be67fcd22c42eaa2c495480a6e7e34a485018ee37e55c645e2914cb4e8d55d2"
+    },
+    {
+      "id": "src_method_a",
+      "path": "sources/synthetic_method_a.py",
+      "status": "present",
+      "sha256": "e8d2eab4359b03ccf6446e9f2eb03c9da0b5ce13c1cf42f459a23ddfc4667ab6"
+    },
+    {
+      "id": "src_method_b",
+      "path": "sources/synthetic_method_b.py",
+      "status": "present",
+      "sha256": "3bc7953add6be526b40919d36b691d6051ead61fa9b93ec82221ce49eb6cd6dd"
+    },
+    {
+      "id": "src_orig_dataset",
+      "path": "sources/original_pmlb_full.csv",
+      "status": "missing"
+    }
+  ],
+  "environment_snapshot": {
+    "python_version": "3.9.6",
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "system": "Darwin",
+    "machine": "arm64",
+    "seeds": [42]
+  },
+  "parameters": [
+    {
+      "id": "param_lambda_paper",
+      "name": "regularization_lambda",
+      "scope": "validation_split",
+      "value": 0.05,
+      "raw_value": "0.05",
+      "provenance": "paper_explicit",
+      "source_id": "src_paper",
+      "location": "Section 3.1 Experimental Setup",
+      "lines": "L4",
+      "quote": "The paper specifies learning_rate = 0.01, regularization_lambda = 0.05, and fixed random seed = 42."
+    },
+    {
+      "id": "param_lambda_method_a",
+      "name": "regularization_lambda",
+      "scope": "validation_split",
+      "value": 0.05,
+      "raw_value": "0.05",
+      "provenance": "code_inferred",
+      "source_id": "src_method_a",
+      "location": "synthetic_method_a.py module constant",
+      "lines": "L7",
+      "quote": "REGULARIZATION_LAMBDA = 0.05"
+    },
+    {
+      "id": "param_lambda_method_b",
+      "name": "regularization_lambda",
+      "scope": "validation_split",
+      "value": 0.5,
+      "raw_value": "0.50",
+      "paper_value": 0.05,
+      "code_default_value": 0.5,
+      "provenance": "code_inferred",
+      "source_id": "src_method_b",
+      "location": "synthetic_method_b.py module constant",
+      "lines": "L7",
+      "quote": "REGULARIZATION_LAMBDA = 0.50  # Conflicts with paper regularization_lambda = 0.05"
+    }
+  ],
+  "method_runs": [
+    {
+      "method_id": "synthetic_method_a",
+      "command": "python3 example/sources/synthetic_method_a.py",
+      "exit_code": 0,
+      "status": "succeeded",
+      "seed": 42,
+      "outputs": {
+        "rmse": 0.246,
+        "r2": 0.913
+      }
+    },
+    {
+      "method_id": "synthetic_method_b",
+      "command": "python3 example/sources/synthetic_method_b.py",
+      "exit_code": 0,
+      "status": "succeeded",
+      "seed": 42,
+      "outputs": {
+        "rmse": 0.3,
+        "r2": 0.85
+      }
+    }
+  ],
+  "metric_comparisons": [
+    {
+      "id": "mc_method_a_rmse",
+      "method_id": "synthetic_method_a",
+      "metric": "Validation RMSE",
+      "scope": "validation_split",
+      "source_id": "src_paper",
+      "location": "Table 1",
+      "lines": "L9",
+      "quote": "Validation RMSE = 0.2450 (pre-declared tolerance: abs_tol = 0.010, rel_tol = 0.02)",
+      "paper_value": 0.245,
+      "paper_raw_value": "0.2450",
+      "reproduced_value": 0.246,
+      "abs_tol": 0.01,
+      "rel_tol": 0.02,
+      "within_tolerance": true
+    },
+    {
+      "id": "mc_method_a_r2",
+      "method_id": "synthetic_method_a",
+      "metric": "Validation R2",
+      "scope": "validation_split",
+      "source_id": "src_paper",
+      "location": "Table 1",
+      "lines": "L10",
+      "quote": "Validation R2 = 0.912 (pre-declared tolerance: abs_tol = 0.015, rel_tol = 0.02)",
+      "paper_value": 0.912,
+      "paper_raw_value": "0.912",
+      "reproduced_value": 0.913,
+      "abs_tol": 0.015,
+      "rel_tol": 0.02,
+      "within_tolerance": true
+    },
+    {
+      "id": "mc_method_b_rmse",
+      "method_id": "synthetic_method_b",
+      "metric": "Validation RMSE",
+      "scope": "validation_split",
+      "source_id": "src_paper",
+      "location": "Table 1",
+      "lines": "L9",
+      "quote": "Validation RMSE = 0.2450 (pre-declared tolerance: abs_tol = 0.010, rel_tol = 0.02)",
+      "paper_value": 0.245,
+      "paper_raw_value": "0.2450",
+      "reproduced_value": 0.3,
+      "abs_tol": 0.01,
+      "rel_tol": 0.02,
+      "within_tolerance": false
+    }
+  ],
+  "discrepancy_attributions": [
+    {
+      "id": "attr_method_b_rmse",
+      "affected_ids": ["param_lambda_method_b", "mc_method_b_rmse"],
+      "cause_category": "parameter_conflict",
+      "evidence": "synthetic_method_b.py:L7 sets REGULARIZATION_LAMBDA = 0.50 versus paper Section 3.1:L4 regularization_lambda = 0.05.",
+      "explanation": "10x higher regularization penalty in synthetic_method_b increases Validation RMSE from 0.246 to 0.300 (+0.055 vs paper 0.2450, exceeding abs_tol 0.010)."
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim_split_size",
+      "statement": "Synthetic validation split uses n = 200 samples.",
+      "measure": "validation_split_n",
+      "scope": "validation_split",
+      "value": 200,
+      "raw_value": "200",
+      "qualifier": "held-out validation split",
+      "source_id": "src_paper",
+      "location": "Section 3.1 Experimental Setup",
+      "lines": "L3",
+      "quote": "All regression models are trained on the held-out validation split (n = 200) using ridge-regularized gradient descent."
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "unc_missing_pmlb",
+      "category": "missing_source",
+      "severity": "high",
+      "affected_ids": ["src_orig_dataset"],
+      "description": "Original full benchmark dataset (sources/original_pmlb_full.csv) referenced in Appendix B is not bundled; full PMLB reproduction cannot be claimed."
+    },
+    {
+      "id": "unc_synthetic_scope",
+      "category": "synthetic_proxy_scope",
+      "severity": "medium",
+      "affected_ids": ["src_method_a", "src_method_b"],
+      "description": "Bundled candidate scripts are synthetic proxy implementations rather than original author code or physical experiments."
+    },
+    {
+      "id": "unc_param_conflict_lambda",
+      "category": "parameter_conflict",
+      "severity": "high",
+      "affected_ids": ["param_lambda_paper", "param_lambda_method_b"],
+      "description": "synthetic_method_b.py defaults regularization_lambda to 0.50, conflicting with paper-explicit 0.05."
+    },
+    {
+      "id": "unc_method_b_rmse_gap",
+      "category": "metric_discrepancy",
+      "severity": "high",
+      "affected_ids": ["mc_method_b_rmse"],
+      "description": "synthetic_method_b Validation RMSE (0.300) exceeds paper target (0.2450) by 0.055, outside pre-declared abs_tol=0.010 / rel_tol=0.02."
+    }
+  ],
+  "change_records": [
+    {
+      "step": 1,
+      "summary": "Inventoried synthetic sources, ran both candidate numerical methods, compared against pre-declared tolerances, and verified with reading_task_audit.py."
+    }
+  ]
+}

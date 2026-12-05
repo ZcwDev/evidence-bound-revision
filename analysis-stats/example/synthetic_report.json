@@ -1,0 +1,83 @@
+{
+  "_synthetic_notice": "SYNTHETIC ILLUSTRATIVE EXAMPLE ONLY — NOT A FORMAL BENCHMARK CASE OR ANSWER.",
+  "study_design": "observational",
+  "summary_stats": [
+    {
+      "column": "biomarker_mg_l",
+      "group_col": "arm",
+      "group": "exposed",
+      "n_valid": 5,
+      "n_missing": 1,
+      "mean": 14.92,
+      "median": 14.9,
+      "sample_sd": 0.9524,
+      "iqr": 1.4,
+      "min": 13.8,
+      "max": 16.1
+    },
+    {
+      "column": "biomarker_mg_l",
+      "group_col": "arm",
+      "group": "unexposed",
+      "n_valid": 5,
+      "n_missing": 0,
+      "mean": 10.5,
+      "median": 10.5,
+      "sample_sd": 0.5701,
+      "iqr": 0.8,
+      "min": 9.8,
+      "max": 11.2
+    },
+    {
+      "column": "biomarker_mg_l",
+      "group_col": "arm",
+      "group": "singleton_arm",
+      "n_valid": 1,
+      "n_missing": 0,
+      "mean": 12.0,
+      "median": 12.0,
+      "sample_sd": null,
+      "iqr": 0.0,
+      "min": 12.0,
+      "max": 12.0
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "exposed_vs_unexposed_welch",
+      "type": "welch",
+      "value_col": "biomarker_mg_l",
+      "group_col": "arm",
+      "group_a": "exposed",
+      "group_b": "unexposed",
+      "n_a": 5,
+      "n_b": 5,
+      "mean_diff": 4.42,
+      "t_stat": 8.9043,
+      "df": 6.5404,
+      "p_value": 0.00006832,
+      "cohens_d": 5.6316,
+      "hedges_g": 5.0866,
+      "ci95": [3.2293, 5.6107],
+      "claim": "In this synthetic observational cohort, exposed subjects had higher mean biomarker_mg_l than unexposed subjects (diff = +4.42 mg/L, 95% CI [3.23, 5.61], Hedges' g = 5.09); this observational association does not establish causation."
+    },
+    {
+      "id": "followup_vs_baseline_paired",
+      "type": "paired",
+      "col_a": "followup_mg_l",
+      "col_b": "baseline_mg_l",
+      "n_pairs": 11,
+      "mean_diff": 2.2636,
+      "t_stat": 3.2921,
+      "df": 10.0,
+      "p_value": 0.008121,
+      "cohens_d": 0.9926,
+      "hedges_g": 0.9163,
+      "ci95": [0.7316, 3.7957],
+      "claim": "Across n = 11 complete pairs (1 incomplete pair excluded without zero-filling), followup_mg_l was associated with a mean increase of +2.26 mg/L over baseline_mg_l (95% CI [0.73, 3.80], Hedges' g = 0.92)."
+    }
+  ],
+  "claims": [
+    "Observational association only (correlation != causation); singleton_arm (n=1) is reported descriptively with sample_sd: null and excluded from inferential testing."
+  ]
+}

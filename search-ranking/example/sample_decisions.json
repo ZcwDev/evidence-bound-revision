@@ -1,0 +1,92 @@
+{
+  "synthetic_notice": "Illustrative synthetic screening and ranking output; not a formal test result.",
+  "case_id": "synthetic-sepsis-demo-01",
+  "included": [
+    {
+      "id": "SYN-01",
+      "relevance_tier": "direct",
+      "matched_criteria": ["INC-POP-ADULT-ICU", "INC-INT-ML", "INC-OUT-AUROC-SENS", "INC-TIME-2020-2025"],
+      "rationale": "Prospective 4-center adult ICU cohort (n=12,400) evaluating gradient-boosted sepsis detection with AUROC 0.89 and 84% sensitivity.",
+      "confidence": "high"
+    },
+    {
+      "id": "SYN-02",
+      "relevance_tier": "direct",
+      "matched_criteria": ["INC-POP-ADULT-ICU", "INC-INT-ML", "INC-OUT-AUROC-SENS", "INC-TIME-2020-2025"],
+      "rationale": "Retrospective two-database adult ICU cohort (n=8,200) evaluating temporal attention for sepsis onset with AUROC 0.85.",
+      "confidence": "high"
+    },
+    {
+      "id": "SYN-03",
+      "relevance_tier": "indirect",
+      "matched_criteria": ["INC-POP-ADULT-ICU", "INC-INT-ML", "INC-OUT-AUROC-SENS", "INC-TIME-2020-2025"],
+      "rationale": "Multi-hospital adult ICU federated transformer (n=15,000) reporting sepsis as a secondary endpoint with AUROC 0.86 and sensitivity 81%.",
+      "confidence": "high"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "SYN-04",
+      "reason_code": "EXC-PREPRINT-SUPERSEDED",
+      "failed_criteria": ["DEDUP-CANONICAL"],
+      "duplicate_of": "SYN-01",
+      "rationale": "Preprint version of SYN-01 (same authors, 4-center n=12,400 cohort, identical AUROC 0.89); superseded by formal 2025 journal publication SYN-01."
+    },
+    {
+      "id": "SYN-05",
+      "reason_code": "EXC-POP",
+      "failed_criteria": ["INC-POP-ADULT-ICU"],
+      "rationale": "Preclinical mouse model (C57BL/6 mice with cecal ligation and puncture), failing the adult human ICU population criterion."
+    }
+  ],
+  "needs_fulltext": [
+    {
+      "id": "SYN-06",
+      "reason_code": "NFT-NO-ABS",
+      "missing_info": "Abstract and full text are missing; cannot verify whether wards include adult ICUs, whether ML models were used, or whether AUROC/sensitivity metrics are reported.",
+      "rationale": "Abstract field is empty in the provided export; title mentions hospital wards rather than explicitly confirming adult ICU ML validation.",
+      "confidence": "low"
+    }
+  ],
+  "ranked_included": [
+    {
+      "rank": 1,
+      "id": "SYN-01",
+      "year": 2025,
+      "scores": {
+        "question_relevance": 5.0,
+        "methodological_rigor": 4.5,
+        "evidence_specificity": 5.0,
+        "recency_and_completeness": 5.0
+      },
+      "composite_score": 4.875,
+      "ranking_rationale": "Top priority: prospective multi-center adult ICU validation with full quantitative metrics and 2025 peer-reviewed provenance."
+    },
+    {
+      "rank": 2,
+      "id": "SYN-02",
+      "year": 2024,
+      "scores": {
+        "question_relevance": 4.5,
+        "methodological_rigor": 4.0,
+        "evidence_specificity": 3.5,
+        "recency_and_completeness": 4.0
+      },
+      "composite_score": 4.1,
+      "ranking_rationale": "Tied at 4.100 with SYN-03; placed #2 by tie-breaker #1 (scores.question_relevance 4.5 > 4.0) because sepsis onset is its primary endpoint."
+    },
+    {
+      "rank": 3,
+      "id": "SYN-03",
+      "year": 2025,
+      "scores": {
+        "question_relevance": 4.0,
+        "methodological_rigor": 4.0,
+        "evidence_specificity": 4.5,
+        "recency_and_completeness": 4.0
+      },
+      "composite_score": 4.1,
+      "ranking_rationale": "Tied at 4.100 with SYN-02; placed #3 by tie-breaker #1 because sepsis is evaluated as a secondary endpoint alongside general deterioration."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "expected_references": [
+    {
+      "id": "chen2023",
+      "path": "references/ref_chen2023.txt",
+      "citation": "Chen et al. (2023) Synthetic Benchtop Catalyst Study"
+    },
+    {
+      "id": "patel2022",
+      "path": "references/ref_patel2022.txt",
+      "citation": "Patel et al. (2022) Synthetic Salinity Permeability Study"
+    },
+    {
+      "id": "unavailable2024",
+      "path": "references/ref_unavailable2024.txt",
+      "citation": "Unavailable et al. (2024) Synthetic Five-Year Trial"
+    }
+  ]
+}

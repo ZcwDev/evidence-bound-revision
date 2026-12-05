@@ -1,0 +1,40 @@
+{
+  "synthetic_example": true,
+  "case_id": "SYNTH-CASE-001",
+  "status": "partial",
+  "missing_slices": [
+    "sub_zero_ambient_benchmark_data"
+  ],
+  "research_product": {
+    "summary": "Within the provided synthetic corpus (N=6), vibration-conditioned acoustic-temperature fusion on an edge MCU represents a bounded methodological gap relative to SYN-02, SYN-04, and SYN-05. Feasibility is conditional on collecting synchronized vibration-runaway chamber data; sub-zero validation remains unverified due to missing cold-climate benchmark data.",
+    "novelty_verdict": "bounded_gap_in_observed_corpus",
+    "feasibility_verdict": "feasible_with_conditions"
+  },
+  "evidence_matrix": [
+    {"id": "SYN-01", "locator": "SYN-01.pdf#Sec3.2-Table2", "role": "room_temp_threshold_baseline"},
+    {"id": "SYN-02", "locator": "SYN-02.pdf#Sec4.1-Fig4", "role": "quiet_chamber_acoustic_upper_bound"},
+    {"id": "SYN-03", "locator": "SYN-03.pdf#Sec5-Table4", "role": "gas_temp_fusion_comparator"},
+    {"id": "SYN-04", "locator": "SYN-04.pdf#Sec4.3-Table3", "role": "conflicting_vibration_stress_evidence"},
+    {"id": "SYN-05", "locator": "SYN-05.pdf#Sec3.4-Table1", "role": "edge_mcu_latency_baseline"},
+    {"id": "SYN-06", "locator": "SYN-06.pdf#Sec2.1", "role": "sub_zero_limitation_review"}
+  ],
+  "sources": [
+    {"id": "SYN-01", "locator": "SYN-01.pdf#Sec3.2-Table2"},
+    {"id": "SYN-02", "locator": "SYN-02.pdf#Sec4.1-Fig4"},
+    {"id": "SYN-03", "locator": "SYN-03.pdf#Sec5-Table4"},
+    {"id": "SYN-04", "locator": "SYN-04.pdf#Sec4.3-Table3"},
+    {"id": "SYN-05", "locator": "SYN-05.pdf#Sec3.4-Table1"},
+    {"id": "SYN-06", "locator": "SYN-06.pdf#Sec2.1"}
+  ],
+  "uncertainties": [
+    "Observed corpus is bounded to 6 synthetic records (2021-2025); absence in this corpus does not establish global novelty.",
+    "SYN-06 lacks a structured dataset field because it is a qualitative review.",
+    "Sub-zero ambient benchmark slice is missing, so status is set to 'partial' and claims are restricted to room-temperature operation.",
+    "Conflicting acoustic reliability between SYN-02 (0.91 F1 quiet) and SYN-04 (0.58 F1 vibration) requires empirical resolution in Milestone M2."
+  ],
+  "change_records": [
+    {"step": "1", "action": "Inventoried synthetic_corpus.jsonl (N=6) via novelty_audit.py"},
+    {"step": "2", "action": "Verified synthetic_assessment.json citations, anti-overclaim rules, gap mapping, and feasibility risks"},
+    {"step": "3", "action": "Set status='partial' due to missing sub_zero_ambient_benchmark_data slice"}
+  ]
+}

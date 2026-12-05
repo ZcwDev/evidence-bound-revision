@@ -1,0 +1,70 @@
+{
+  "synthetic_notice": "Synthetic screening results for CLI demonstration only.",
+  "executed_queries": [
+    {
+      "query_id": "Q1_PATENT_CPC_INTERLAYER",
+      "source": "synthetic_local_uspto_facsimile",
+      "classifications": ["H01M 10/0562", "H01M 4/62"],
+      "query_text": "CPC=(H01M10/0562 OR H01M4/62) AND interlayer AND halide",
+      "status": "ok"
+    },
+    {
+      "query_id": "Q2_TECH_LIT_HALIDE_INTERFACE",
+      "source": "synthetic_open_literature_corpus",
+      "classifications": [],
+      "query_text": "\"halide electrolyte\" AND \"interface impedance\"",
+      "status": "ok"
+    }
+  ],
+  "source_runs": [
+    {
+      "source": "synthetic_local_uspto_facsimile",
+      "access_tier": "green",
+      "status": "ok"
+    },
+    {
+      "source": "synthetic_open_literature_corpus",
+      "access_tier": "green",
+      "status": "ok"
+    },
+    {
+      "source": "official_uspto_epo_legal_status_api",
+      "access_tier": "yellow",
+      "status": "offline",
+      "detail": "Live official legal-status registry unavailable in offline evaluation sandbox."
+    }
+  ],
+  "final_prior_art": [
+    {
+      "record_id": "SYN-PAT-01A",
+      "canonical_publication_number": "US10999001B2",
+      "kind_code": "B2",
+      "claim_version": "US10999001B2 granted Claim 1",
+      "priority_date": "2018-06-15",
+      "publication_date": "2021-05-04",
+      "legal_status": "unknown",
+      "relevance": "high",
+      "matched_claim_elements": ["CE1_solid_electrolyte_interlayer"],
+      "relevance_rationale": "Discloses halide buffer interlayer in granted Claim 1 (col. 12).",
+      "source": "synthetic_local_uspto_facsimile",
+      "locator": "facsimile_us10999001b2.pdf#p1,col12,claim1"
+    },
+    {
+      "record_id": "SYN-LIT-01",
+      "doi": "10.9999/synthetic.2020.0042",
+      "publication_date": "2020-08-19",
+      "relevance": "medium",
+      "matched_claim_elements": ["CE2_halide_buffer_thickness"],
+      "relevance_rationale": "Reports impedance stability vs interlayer thickness in Section 3.2.",
+      "source": "synthetic_open_literature_corpus",
+      "locator": "paper_halide_2020.pdf#p4,sec3.2"
+    }
+  ],
+  "excluded_records": [
+    {
+      "record_id": "SYN-PAT-02",
+      "canonical_publication_number": "WO2020099001A1",
+      "exclusion_reason": "duplicate_family_member_retained_separately_as_pregrant_reference"
+    }
+  ]
+}

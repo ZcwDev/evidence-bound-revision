@@ -1,0 +1,5 @@
+{"row_id": "raw_row_1", "column": "collected_date", "action": "normalize_date", "before": "2026/01/05", "after": "2026-01-05", "reason": "ISO-8601 date format rule"}
+{"row_id": "raw_row_2", "column": "unit", "action": "normalize_unit", "before": "ug/mL", "after": "mg/L", "reason": "1 ug/mL == 1 mg/L canonical unit harmonization"}
+{"row_id": "raw_row_3", "column": "*", "action": "deduplicate_drop", "before": " s-002 |2026-01-06|8.4|ug/mL", "after": null, "reason": "Near-duplicate of canonical sample_id S-002 after trim/case fold"}
+{"row_id": "raw_row_5", "column": "analyte_conc", "action": "normalize_sentinel_to_missing", "before": "-999", "after": "", "reason": "Dictionary sentinel -999 mapped to explicit missing_flag=entry_missing (not zero-filled)"}
+{"row_id": "raw_row_6", "column": "*", "action": "quarantine_row", "before": "S-005|2026-01-09|-15.0|mg/L", "after": "quarantined:synthetic_quarantined.csv", "reason": "QC physical lower bound violation (analyte_conc < 0)"}

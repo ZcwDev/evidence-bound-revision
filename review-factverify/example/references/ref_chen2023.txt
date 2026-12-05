@@ -1,0 +1,4 @@
+[SYNTHETIC REFERENCE — CHEN ET AL., 2023]
+Section 3.1 Benchtop Stability Results
+Across 200 thermal cycles in benchtop buffer, catalyst A-42 retained 91.5% activity (SD 1.2%, n = 12).
+Note: All experiments were restricted to in vitro benchtop assays; no animal or human clinical studies were performed.

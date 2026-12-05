@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "synthetic_example": true,
+  "case_id": "synthetic-example-c050aaed-001",
+  "status": "partial",
+  "sources": [
+    {
+      "path": "paper_v1.md",
+      "sha256": "59a6ebea5801e4df13fbb753dff1281304e63de43c2f01d075acaf58e3e7ad46",
+      "role": "source_text",
+      "status": "readable"
+    },
+    {
+      "path": "paper_v2.md",
+      "sha256": "4c7e51879b8c29c14f467fa5691f65d996f876b52a9569646502cca80daa0f14",
+      "role": "source_text",
+      "status": "readable"
+    },
+    {
+      "path": "批注笔记_光学测温.md",
+      "sha256": "b720e08aac4c68695ef19d818793da7ec9441c9bfc7caf63eb9d759d19ee8e82",
+      "role": "annotation",
+      "status": "readable"
+    },
+    {
+      "path": "appendix_scan.pdf",
+      "sha256": null,
+      "role": "source_binary",
+      "status": "missing"
+    }
+  ],
+  "missing_files": [
+    "appendix_scan.pdf"
+  ],
+  "skipped_or_failed": [
+    {
+      "path": "appendix_scan.pdf",
+      "reason": "Referenced in synthetic case checklist but absent from corpus directory.",
+      "recovery": "Obtain appendix_scan.pdf, run OCR/PDF extraction with page locators, then re-run verify-notes."
+    }
+  ],
+  "conflicts": [
+    {
+      "conflict_id": "C-001",
+      "claim_key": "thermal_drift_24h",
+      "note_ids": ["N-001", "N-002"],
+      "resolution": "N-002 (v2, 0.6%) supersedes N-001 (v1, 1.8%)."
+    }
+  ],
+  "knowledge_items": [
+    {
+      "note_id": "N-001",
+      "entry_type": "source_quote",
+      "status": "verified",
+      "source_path": "paper_v1.md",
+      "locator": {"line_start": 7, "line_end": 7}
+    },
+    {
+      "note_id": "N-002",
+      "entry_type": "source_quote",
+      "status": "verified",
+      "source_path": "paper_v2.md",
+      "locator": {"line_start": 7, "line_end": 8}
+    },
+    {
+      "note_id": "N-003",
+      "entry_type": "reader_annotation",
+      "status": "verified",
+      "source_path": "批注笔记_光学测温.md",
+      "locator": {"line_start": 4, "line_end": 4}
+    },
+    {
+      "note_id": "N-004",
+      "entry_type": "inferred_synthesis",
+      "status": "verified",
+      "supporting_note_ids": ["N-001", "N-002"]
+    }
+  ],
+  "uncertainties": [
+    "appendix_scan.pdf is missing from the input directory, so appendix handwritten margin notes could not be audited.",
+    "Reader hypothesis in N-003 (fiber connector looseness) is unverified by either paper_v1.md or paper_v2.md."
+  ],
+  "change_log": [
+    "Inventoried 3 readable files and logged 1 missing file (appendix_scan.pdf).",
+    "Verified verbatim quotes, locators, role separation, and v1->v2 supersession via annotation_audit.py."
+  ]
+}

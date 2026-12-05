@@ -1,0 +1,25 @@
+{
+  "_synthetic_notice": "SYNTHETIC ILLUSTRATIVE EXAMPLE ONLY — NOT A FORMAL BENCHMARK CASE OR ANSWER.",
+  "case_id": "synthetic-cohort-demo-001",
+  "status": "completed",
+  "sources": [
+    {
+      "path": "synthetic_cohort.csv",
+      "sha256": "5224668bf89a3a8031f5205ee98df601363c05e31695c1b8f84860606336b834",
+      "role": "raw_input_csv"
+    }
+  ],
+  "summary": "Synthetic observational cohort example demonstrating singleton-safe descriptive stats, Welch and paired recomputation with Hedges' g and 95% CIs, and non-causal interpretation.",
+  "uncertainties": [
+    {
+      "type": "observational_confounding",
+      "severity": "medium",
+      "detail": "Synthetic observational design; unmeasured confounding cannot be ruled out and results are associative only."
+    },
+    {
+      "type": "small_sample_arm",
+      "severity": "low",
+      "detail": "Group singleton_arm has n_valid=1 (sample_sd=null) and was excluded from parametric group comparisons."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[SYNTHETIC EXAMPLE MANUSCRIPT — NOT AN OFFICIAL CASE]
+1. Introduction
+Prior laboratory testing showed that catalyst A-42 retained 91.5% activity after 200 thermal cycles (Chen et al., 2023).
+In contrast, Patel et al. (2022) reportedly observed a 35% increase in membrane permeability under high salinity.
+2. Discussion
+Based on Chen et al. (2023), catalyst A-42 is immediately ready for large-scale clinical deployment in human patients.
+Furthermore, a recent multi-center trial confirmed zero long-term toxicity over five years (Unavailable et al., 2024).

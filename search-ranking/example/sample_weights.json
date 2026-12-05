@@ -1,0 +1,16 @@
+{
+  "synthetic_notice": "Illustrative synthetic weights configuration.",
+  "scale": [0, 5],
+  "weights": {
+    "question_relevance": 0.40,
+    "methodological_rigor": 0.25,
+    "evidence_specificity": 0.20,
+    "recency_and_completeness": 0.15
+  },
+  "tie_breakers": [
+    {"field": "scores.question_relevance", "order": "desc"},
+    {"field": "scores.methodological_rigor", "order": "desc"},
+    {"field": "year", "order": "desc"},
+    {"field": "id", "order": "asc"}
+  ]
+}

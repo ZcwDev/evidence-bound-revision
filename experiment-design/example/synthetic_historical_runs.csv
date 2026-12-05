@@ -1,0 +1,6 @@
+run_id,temperature_C,catalyst_pct,solvent,yield_pct,byproduct_pct
+SYN-H01,60,1.0,water,72.4,4.1
+SYN-H02,70,1.0,water,78.1,4.8
+SYN-H03,80,1.5,ethanol,84.6,6.2
+SYN-H04,80,1.5,ethanol,,6.5
+SYN-H05,85,2.0,isopropanol,87.2,7.9

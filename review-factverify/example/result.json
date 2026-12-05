@@ -1,0 +1,65 @@
+{
+  "case_id": "example-synthetic-citation-001",
+  "status": "partial",
+  "summary": "Synthetic example demonstrating dual-source quote verification, contradiction detection, over-extrapolation detection, and honest partial reporting when a cited full text is absent.",
+  "sources": [
+    {
+      "id": "manuscript",
+      "path": "manuscript.txt",
+      "role": "manuscript",
+      "available": true
+    },
+    {
+      "id": "chen2023",
+      "path": "references/ref_chen2023.txt",
+      "role": "reference",
+      "available": true
+    },
+    {
+      "id": "patel2022",
+      "path": "references/ref_patel2022.txt",
+      "role": "reference",
+      "available": true
+    },
+    {
+      "id": "unavailable2024",
+      "path": "references/ref_unavailable2024.txt",
+      "role": "reference",
+      "available": false,
+      "status": "missing"
+    }
+  ],
+  "missing_references": [
+    "references/ref_unavailable2024.txt"
+  ],
+  "checks": [
+    {
+      "id": "CHK-01",
+      "verdict": "supported"
+    },
+    {
+      "id": "CHK-02",
+      "verdict": "contradicted",
+      "severity": "critical"
+    },
+    {
+      "id": "CHK-03",
+      "verdict": "partially_supported",
+      "severity": "major"
+    },
+    {
+      "id": "CHK-04",
+      "verdict": "unverifiable_source_unavailable"
+    }
+  ],
+  "uncertainties": [
+    {
+      "type": "source_unavailable",
+      "description": "Full text for Unavailable et al. (2024) (references/ref_unavailable2024.txt) was not provided, so the five-year zero-toxicity claim could not be verified.",
+      "affected_items": [
+        "CHK-04",
+        "references/ref_unavailable2024.txt"
+      ]
+    }
+  ]
+}

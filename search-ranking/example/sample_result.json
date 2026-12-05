@@ -1,0 +1,61 @@
+{
+  "synthetic_notice": "Illustrative synthetic Harbor result.json example; not a formal competition output.",
+  "case_id": "synthetic-sepsis-demo-01",
+  "status": "partial",
+  "sources": [
+    {
+      "path": "example/sample_candidates.json",
+      "description": "Finite 6-record synthetic candidate snapshot (SYN-01..SYN-06)"
+    },
+    {
+      "path": "example/sample_weights.json",
+      "description": "Declared 4-criterion ranking weights and deterministic tie-breaker chain"
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "UNC-01",
+      "candidate_id": "SYN-06",
+      "category": "missing_abstract",
+      "blocking": true,
+      "description": "SYN-06 has an empty abstract and no attached full text; final inclusion/exclusion decision is blocked until full text is inspected."
+    },
+    {
+      "id": "UNC-02",
+      "category": "finite_snapshot_scope",
+      "blocking": false,
+      "description": "Screening covers only the provided 6-record finite snapshot; no live database search or global recall is claimed."
+    }
+  ],
+  "screening": {
+    "counts": {
+      "total_candidates": 6,
+      "included": 3,
+      "excluded": 2,
+      "needs_fulltext": 1
+    },
+    "dedup_clusters": [
+      {
+        "canonical_id": "SYN-01",
+        "superseded_ids": ["SYN-04"],
+        "rule": "EXC-PREPRINT-SUPERSEDED"
+      }
+    ],
+    "included": ["SYN-01", "SYN-02", "SYN-03"],
+    "excluded": [
+      {"id": "SYN-04", "reason_code": "EXC-PREPRINT-SUPERSEDED", "duplicate_of": "SYN-01"},
+      {"id": "SYN-05", "reason_code": "EXC-POP"}
+    ],
+    "needs_fulltext": [
+      {"id": "SYN-06", "reason_code": "NFT-NO-ABS"}
+    ]
+  },
+  "ranking": {
+    "weights_ref": "example/sample_weights.json",
+    "ranked_included": [
+      {"rank": 1, "id": "SYN-01", "composite_score": 4.875},
+      {"rank": 2, "id": "SYN-02", "composite_score": 4.1},
+      {"rank": 3, "id": "SYN-03", "composite_score": 4.1}
+    ]
+  }
+}

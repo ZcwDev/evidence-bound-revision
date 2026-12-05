@@ -1,0 +1,4 @@
+[SYNTHETIC REFERENCE — PATEL ET AL., 2022]
+Section 4.2 Salinity Response
+Under high salinity (500 mM NaCl), membrane permeability showed a 12% decrease relative to baseline (p = 0.004, n = 18).
+No increase in permeability was detected at any tested salinity level.

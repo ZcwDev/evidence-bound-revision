@@ -1,0 +1,17 @@
+{
+  "synthetic_notice": "Synthetic search plan for CLI demonstration only.",
+  "planned_queries": [
+    "Q1_PATENT_CPC_INTERLAYER",
+    "Q2_TECH_LIT_HALIDE_INTERFACE"
+  ],
+  "planned_classifications": [
+    "H01M10/0562",
+    "H01M4/62"
+  ],
+  "claim_elements": [
+    "CE1_solid_electrolyte_interlayer",
+    "CE2_halide_buffer_thickness"
+  ],
+  "exclude_expired": true,
+  "cutoff_date": "2022-01-01"
+}

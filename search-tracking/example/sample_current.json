@@ -1,0 +1,97 @@
+{
+  "_notice": "SYNTHETIC EXAMPLE DATA ONLY — NOT OFFICIAL CASE DATA",
+  "snapshot_id": "synth-current-2026-12-07",
+  "feeds": [
+    {
+      "feed_id": "feed-crossref",
+      "query": "molecular dynamics OR solid electrolytes",
+      "access_status": "ok",
+      "retries": 0
+    },
+    {
+      "feed_id": "feed-arxiv",
+      "query": "cat:physics.chem-ph",
+      "access_status": "rate_limited",
+      "retries": 2
+    }
+  ],
+  "records": [
+    {
+      "id": "cur-01-journal",
+      "title": "Adaptive Sparse Attention for Long-Context Molecular Dynamics",
+      "authors": ["Alice Chen", "Bob Patel"],
+      "doi": "https://doi.org/10.1000/synth.2026.0101",
+      "linked_arxiv_id": "2611.01001",
+      "journal": "Synthetic Computational Chemistry",
+      "version_type": "journal",
+      "year": 2026,
+      "publication_date": "2026-12-03",
+      "preprint_posted_date": "2026-11-18",
+      "indexing_date": "2026-12-04",
+      "source_feed": "feed-crossref"
+    },
+    {
+      "id": "cur-01-preprint-dup",
+      "title": "Adaptive Sparse Attention for Long-Context Molecular Dynamics",
+      "authors": ["Alice Chen", "Bob Patel"],
+      "arxiv_id": "2611.01001v2",
+      "version_type": "preprint",
+      "year": 2026,
+      "preprint_posted_date": "2026-11-28",
+      "indexing_date": "2026-12-01",
+      "source_feed": "feed-arxiv"
+    },
+    {
+      "id": "cur-02-known",
+      "title": "Benchmarking Equivariant Force Fields on Solid Electrolytes",
+      "authors": ["Carlos Diaz", "Mei Lin"],
+      "doi": "10.1000/synth.2026.0002",
+      "journal": "Synthetic Journal of Materials",
+      "version_type": "journal",
+      "year": 2026,
+      "publication_date": "2026-11-25",
+      "indexing_date": "2026-11-26",
+      "source_feed": "feed-crossref"
+    },
+    {
+      "id": "cur-03-retracted",
+      "title": "Accelerated Catalyst Discovery via Unverified Surrogate Models",
+      "authors": ["Dana Kim"],
+      "doi": "10.1000/synth.2026.0003",
+      "journal": "Synthetic Catalysis Letters",
+      "version_type": "journal",
+      "year": 2026,
+      "publication_date": "2026-11-10",
+      "indexing_date": "2026-12-05",
+      "retracted": true,
+      "retraction_date": "2026-12-04",
+      "source_feed": "feed-crossref"
+    },
+    {
+      "id": "cur-04-new",
+      "title": "Deterministic Watermark Tracking for Incremental Scientific Literature Feeds",
+      "authors": ["Elena Novak", "Frank Wu"],
+      "doi": "10.1000/synth.2026.0404",
+      "journal": "Synthetic Informetrics Review",
+      "version_type": "journal",
+      "year": 2026,
+      "publication_date": "2026-12-02",
+      "indexing_date": "2026-12-03",
+      "source_feed": "feed-crossref"
+    },
+    {
+      "id": "cur-05-backfill",
+      "title": "Legacy Thermal Conductivity Measurements in Halide Perovskites",
+      "authors": ["Grace Lee"],
+      "doi": "10.1000/synth.2025.0909",
+      "journal": "Synthetic Archive of Physics",
+      "version_type": "journal",
+      "year": 2025,
+      "publication_date": "2025-09-14",
+      "indexing_date": "2026-12-04",
+      "delayed_indexing": true,
+      "backfill_reason": "Retrospective publisher metadata deposit indexed on 2026-12-04; not a 2026-12 discovery.",
+      "source_feed": "feed-crossref"
+    }
+  ]
+}

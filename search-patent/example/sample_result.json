@@ -1,0 +1,43 @@
+{
+  "synthetic_notice": "Synthetic Harbor result.json example only; not a formal case output.",
+  "case_id": "SYNTHETIC-DEMO-001",
+  "status": "partial",
+  "legal_status_checked": false,
+  "legal_status_availability": "offline",
+  "sources": [
+    {
+      "source": "synthetic_local_uspto_facsimile",
+      "access_tier": "green",
+      "query_date": "2026-12-05",
+      "status": "ok"
+    },
+    {
+      "source": "synthetic_open_literature_corpus",
+      "access_tier": "green",
+      "query_date": "2026-12-05",
+      "status": "ok"
+    },
+    {
+      "source": "official_uspto_epo_legal_status_api",
+      "access_tier": "yellow",
+      "query_date": "2026-12-05",
+      "status": "offline",
+      "detail": "Official legal-status endpoint not accessible in offline environment."
+    }
+  ],
+  "final_prior_art": [
+    {
+      "record_id": "SYN-PAT-01A",
+      "canonical_publication_number": "US10999001B2",
+      "kind_code": "B2",
+      "claim_version": "US10999001B2 granted Claim 1",
+      "legal_status": "unknown",
+      "source": "synthetic_local_uspto_facsimile",
+      "locator": "facsimile_us10999001b2.pdf#p1,col12,claim1"
+    }
+  ],
+  "uncertainties": [
+    "Current official legal status for US10999001B2 and WO2020099001A1 is unknown because live official patent registries are offline.",
+    "Observed family links (FAM-SYN-9001) are based on finite local corpus links only and do not represent an exhaustive patent family or equal claim scope."
+  ]
+}
