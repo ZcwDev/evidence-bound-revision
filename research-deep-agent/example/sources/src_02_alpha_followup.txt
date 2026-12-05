@@ -1,0 +1,7 @@
+SYNTHETIC EXAMPLE DOCUMENT (NOT REAL EXPERIMENTAL DATA)
+study_id: STUDY-SYN-01
+Title: Companion Note on Synthetic Solid-State Electrolyte Trial (Same Cohort as Primary Report)
+Section 1 Summary:
+Re-analysis of the n=18 cells from STUDY-SYN-01 confirmed the 34% reduction in interfacial impedance growth at 60 C over 200 cycles using Coating-A.
+Section 2 Note:
+This companion report summarizes the same primary cohort and does not add independent cells.

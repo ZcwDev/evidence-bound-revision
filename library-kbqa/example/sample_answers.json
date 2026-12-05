@@ -1,0 +1,75 @@
+{
+  "note": "SYNTHETIC EXAMPLE ONLY - illustrative QA output for demonstration, not a formal test case.",
+  "answers": [
+    {
+      "question_id": "SYN-Q1",
+      "question": "What are the active annealing temperature and hold duration?",
+      "status": "answered",
+      "answer": "According to active version protocol_v2.md (which supersedes protocol_v1.md), the annealing temperature is 280 C for 45 minutes. The superseded protocol_v1.md previously listed 250 C for 30 minutes.",
+      "version_notes": "protocol_v2.md (status: final) explicitly supersedes protocol_v1.md (status: superseded).",
+      "citations": [
+        {
+          "path": "protocol_v2.md",
+          "locator": "L11-L15",
+          "quote": "Annealing temperature: 280 C",
+          "version": "v2"
+        },
+        {
+          "path": "protocol_v2.md",
+          "locator": "L15",
+          "quote": "Hold duration: 45 minutes",
+          "version": "v2"
+        },
+        {
+          "path": "protocol_v1.md",
+          "locator": "L14-L15",
+          "quote": "Annealing temperature: 250 C",
+          "version": "v1 (superseded)"
+        }
+      ],
+      "conflicts": [
+        {
+          "type": "version_change",
+          "detail": "protocol_v1.md specifies 250 C / 30 min / dry nitrogen, superseded by protocol_v2.md (280 C / 45 min / ultra-high-purity argon)."
+        }
+      ],
+      "uncertainties": [],
+      "missing_evidence": []
+    },
+    {
+      "question_id": "SYN-Q2",
+      "question": "What was the measured thermocouple calibration offset at 280 C?",
+      "status": "answered",
+      "answer": "Thermocouple TC-04 measured an average of 279.6 C at the 280 C setpoint (offset -0.4 C), meeting the ±1.0 C tolerance.",
+      "citations": [
+        {
+          "path": "实验记录_温度校准.md",
+          "locator": "L4-L6",
+          "quote": "在 280 C 设定点下实测平均值为 279.6 C（偏差 -0.4 C）"
+        }
+      ],
+      "conflicts": [],
+      "uncertainties": [],
+      "missing_evidence": []
+    },
+    {
+      "question_id": "SYN-Q3",
+      "question": "What is the vendor serial number of the vacuum pump?",
+      "status": "insufficient_evidence",
+      "answer": "Insufficient evidence: the synthetic knowledge base does not contain any vacuum pump specification or vendor serial number.",
+      "citations": [],
+      "conflicts": [],
+      "uncertainties": [
+        {
+          "type": "insufficient_evidence",
+          "severity": "blocking",
+          "detail": "No file in example/kb mentions vacuum pump hardware or serial numbers.",
+          "recovery": "Provide equipment asset register or maintenance log containing vacuum pump metadata."
+        }
+      ],
+      "missing_evidence": [
+        "Equipment asset register or vacuum pump specification sheet"
+      ]
+    }
+  ]
+}

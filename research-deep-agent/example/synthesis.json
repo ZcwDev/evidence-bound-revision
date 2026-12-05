@@ -1,0 +1,111 @@
+{
+  "is_synthetic_example": true,
+  "case_id": "SYNTHETIC-EXAMPLE-001",
+  "research_question": "Does Coating-A reduce interfacial impedance growth at 60 C across humidity regimes and 1000-cycle durability horizons? (Synthetic demonstration)",
+  "sub_questions": [
+    {
+      "id": "SQ-1",
+      "question": "What is the effect of Coating-A on interfacial impedance at 60 C under low humidity over 200 cycles?",
+      "depends_on": [],
+      "status": "answered"
+    },
+    {
+      "id": "SQ-2",
+      "question": "Does the effect of Coating-A differ under elevated humidity (65% RH), and what explains any conflict?",
+      "depends_on": ["SQ-1"],
+      "status": "answered"
+    },
+    {
+      "id": "SQ-3",
+      "question": "What is the 1000-cycle durability performance of Coating-A?",
+      "depends_on": ["SQ-1", "SQ-2"],
+      "status": "insufficient_evidence"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "src_01_alpha_trial",
+      "rel_path": "src_01_alpha_trial.txt",
+      "study_id": "STUDY-SYN-01",
+      "status": "included",
+      "screening_decision": "included",
+      "screening_reason": "Primary bench trial reporting 200-cycle 60 C impedance under <10% RH."
+    },
+    {
+      "source_id": "src_02_alpha_followup",
+      "rel_path": "src_02_alpha_followup.txt",
+      "study_id": "STUDY-SYN-01",
+      "status": "included",
+      "screening_decision": "included",
+      "screening_reason": "Companion re-analysis of STUDY-SYN-01; grouped under STUDY-SYN-01 to prevent double counting."
+    },
+    {
+      "source_id": "src_03_beta_cohort",
+      "rel_path": "src_03_beta_cohort.txt",
+      "study_id": "STUDY-SYN-02",
+      "status": "included",
+      "screening_decision": "included",
+      "screening_reason": "Independent cohort evaluating Coating-A at 65% RH."
+    },
+    {
+      "source_id": "src_04_missing_appendix",
+      "rel_path": "src_04_missing_appendix.txt",
+      "study_id": "STUDY-SYN-03",
+      "status": "unavailable",
+      "screening_decision": "unavailable",
+      "screening_reason": "Referenced long-term appendix file is absent from input directory."
+    }
+  ],
+  "summary": {
+    "unique_study_count": 2,
+    "included_record_count": 3,
+    "unavailable_record_count": 1
+  },
+  "claims": [
+    {
+      "claim_id": "C-1",
+      "sub_question_id": "SQ-1",
+      "claim_type": "observed_fact",
+      "statement": "Under low humidity (<10% RH) at 60 C over 200 cycles, one unique study (STUDY-SYN-01, reported across two linked records) observed a 34% reduction in interfacial impedance growth with Coating-A.",
+      "reported_study_count": 1,
+      "deduplicated_study_ids": ["STUDY-SYN-01"],
+      "citations": [
+        {
+          "source_id": "src_01_alpha_trial",
+          "locator": "Section 2.1 Results",
+          "verbatim_snippet": "At 60 C over 200 cycles, Coating-A reduced interfacial impedance growth by 34% compared with uncoated control cells (n=18 cells)."
+        },
+        {
+          "source_id": "src_02_alpha_followup",
+          "locator": "Section 1 Summary",
+          "verbatim_snippet": "Re-analysis of the n=18 cells from STUDY-SYN-01 confirmed the 34% reduction in interfacial impedance growth at 60 C over 200 cycles using Coating-A."
+        }
+      ]
+    },
+    {
+      "claim_id": "C-2",
+      "sub_question_id": "SQ-2",
+      "claim_type": "observed_fact",
+      "statement": "Under elevated humidity (65% RH) at 60 C over 200 cycles, an independent study (STUDY-SYN-02) observed a 12% increase in interfacial impedance with Coating-A due to moisture-induced delamination.",
+      "reported_study_count": 1,
+      "deduplicated_study_ids": ["STUDY-SYN-02"],
+      "citations": [
+        {
+          "source_id": "src_03_beta_cohort",
+          "locator": "Section 3.1 Results",
+          "verbatim_snippet": "Under elevated humidity (65% RH) at 60 C over 200 cycles, Coating-A showed a 12% increase in interfacial impedance compared with control cells (n=14 cells), attributed to moisture-induced delamination."
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "conflict_id": "CONF-1",
+      "sub_question_id": "SQ-2",
+      "topic": "Direction of Coating-A effect on interfacial impedance at 60 C",
+      "supporting_sources": ["src_01_alpha_trial", "src_02_alpha_followup"],
+      "contradicting_sources": ["src_03_beta_cohort"],
+      "divergence_driver": "Operating humidity differs sharply: <10% RH in STUDY-SYN-01 (-34% impedance growth) vs 65% RH in STUDY-SYN-02 (+12% impedance due to moisture-induced delamination)."
+    }
+  ]
+}

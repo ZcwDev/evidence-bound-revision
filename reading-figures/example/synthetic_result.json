@@ -1,0 +1,92 @@
+{
+  "_example_notice": "SYNTHETIC ILLUSTRATIVE EXAMPLE ONLY — NOT an official competition answer.",
+  "case_id": "SYNTH-FIG-001",
+  "status": "answered",
+  "result": {
+    "figures": [
+      {
+        "figure_id": "SYNTH-Fig1",
+        "panel": "A",
+        "chart_type": "UV-Vis absorbance spectrum",
+        "axis_units": {
+          "x": "nm",
+          "y": "a.u."
+        },
+        "axis_scale": {
+          "x": "linear",
+          "y": "linear"
+        },
+        "axis_limits": {
+          "x": [300, 800],
+          "y": [0.0, 2.0]
+        },
+        "data_points": [
+          {
+            "series": "Sample-A (annealed)",
+            "precision_type": "exact_reported",
+            "x": 520,
+            "y": 1.42,
+            "error_bar": {
+              "type": "SD",
+              "value": 0.05
+            }
+          },
+          {
+            "series": "Control (as-deposited)",
+            "precision_type": "visual_estimate",
+            "x": 545,
+            "y": 0.85,
+            "uncertainty_bound": {
+              "x": 5,
+              "y": 0.05
+            }
+          }
+        ]
+      }
+    ],
+    "literal_tables": [
+      {
+        "table_id": "SYNTH-T01",
+        "headers": ["Sample", "Peak Wavelength (nm)", "Absorbance (a.u.)"],
+        "rows": [
+          ["Sample-A (annealed)", "520", "1.42 +/- 0.05"]
+        ]
+      }
+    ]
+  },
+  "claims": [
+    {
+      "kind": "directly_readable",
+      "evidence": "Sample-A peak reported verbatim as 520 nm with absorbance 1.42 +/- 0.05 a.u. (SD).",
+      "source_id": "SYNTH-T01",
+      "location": "SYNTH-T01 row 1 / SYNTH-Fig1 Panel A"
+    },
+    {
+      "kind": "bounded_estimate",
+      "evidence": "Control spectrum peaks near 545 +/- 5 nm with absorbance 0.85 +/- 0.05 a.u., blue-shifted by annealing.",
+      "source_id": "SYNTH-Fig1",
+      "location": "SYNTH-Fig1 Panel A plotted curve"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SYNTH-Fig1",
+      "path": "artifacts/synth_uvvis_fig1.svg",
+      "sha256": "synthetic-placeholder-sha256"
+    },
+    {
+      "source_id": "SYNTH-T01",
+      "path": "material.json#SYNTH-T01"
+    }
+  ],
+  "uncertainties": [
+    {
+      "scope": "unprovided_figure_out_of_scope",
+      "category": "unprovided_figure",
+      "detail": "Figure 2 is mentioned in text caption only and not supplied in required_actual_image_files; no values fabricated."
+    }
+  ],
+  "change_records": [
+    "Synthetic example verified with figure_audit.py verify-extractions and verify-result."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "case_id": "SYNTHETIC-EXAMPLE-001",
+  "note": "SYNTHETIC EXAMPLE OUTPUT ONLY - DO NOT TREAT AS FORMAL EVALUATION RESULT",
+  "status": "partial",
+  "research_question": "How did scientific citation verification and retrieval grounding evolve across the synthetic 2021-2024 corpus?",
+  "temporal_trends": {
+    "included_records": 7,
+    "excluded_records": 1,
+    "dated_included_records": 6,
+    "observed_years": [2021, 2023, 2024],
+    "missing_calendar_years": [2022],
+    "small_n_caveat": "All annual and cluster counts are below n=5; no inflection point is claimed."
+  },
+  "sources": [
+    {"record_id": "SYN-01", "role": "included_evidence"},
+    {"record_id": "SYN-02", "role": "included_evidence"},
+    {"record_id": "SYN-03", "role": "included_evidence"},
+    {"record_id": "SYN-04", "role": "included_evidence"},
+    {"record_id": "SYN-05", "role": "included_evidence"},
+    {"record_id": "SYN-06", "role": "included_evidence"},
+    {"record_id": "SYN-07", "role": "included_evidence_missing_year"},
+    {"record_id": "SYN-08", "role": "excluded_homonym"}
+  ],
+  "uncertainties": [
+    {
+      "category": "missing_time_window",
+      "missing_data": true,
+      "description": "Calendar year 2022 has zero observed records in the synthetic corpus; YoY growth for 2023 is indeterminate."
+    },
+    {
+      "category": "missing_metadata",
+      "missing_data": true,
+      "description": "Record SYN-07 lacks a parseable publication year (year=null) and date_basis is unknown."
+    },
+    {
+      "category": "small_sample_size",
+      "missing_data": false,
+      "description": "All annual buckets have n=2 (< 5) and mixed publication stages (published, preprint, online_first)."
+    }
+  ],
+  "claims_global_completeness": false,
+  "claims_completed_experiments": false
+}

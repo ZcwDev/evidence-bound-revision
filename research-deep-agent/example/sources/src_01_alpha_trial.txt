@@ -1,0 +1,7 @@
+SYNTHETIC EXAMPLE DOCUMENT (NOT REAL EXPERIMENTAL DATA)
+study_id: STUDY-SYN-01
+Title: Synthetic Solid-State Electrolyte Thermal Stability Trial (Primary Report)
+Section 2.1 Results:
+At 60 C over 200 cycles, Coating-A reduced interfacial impedance growth by 34% compared with uncoated control cells (n=18 cells).
+Section 2.2 Limitations:
+Testing was limited to 200 cycles under low humidity (<10% RH); no 1000-cycle durability data were collected.

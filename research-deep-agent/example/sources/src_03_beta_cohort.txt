@@ -1,0 +1,7 @@
+SYNTHETIC EXAMPLE DOCUMENT (NOT REAL EXPERIMENTAL DATA)
+study_id: STUDY-SYN-02
+Title: High-Humidity Bench Evaluation of Coating-A (Independent Cohort)
+Section 3.1 Results:
+Under elevated humidity (65% RH) at 60 C over 200 cycles, Coating-A showed a 12% increase in interfacial impedance compared with control cells (n=14 cells), attributed to moisture-induced delamination.
+Section 3.2 Scope:
+Dry-room performance (<10% RH) was not tested in this cohort.

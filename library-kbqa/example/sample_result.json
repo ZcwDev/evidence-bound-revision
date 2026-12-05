@@ -1,0 +1,63 @@
+{
+  "note": "SYNTHETIC EXAMPLE ONLY - illustrative result.json for demonstration, not a formal test output.",
+  "case_id": "synthetic-demo-case-001",
+  "status": "partial",
+  "sources": [
+    {
+      "path": "protocol_v1.md",
+      "status": "readable",
+      "version": "v1",
+      "role": "superseded_protocol"
+    },
+    {
+      "path": "protocol_v2.md",
+      "status": "readable",
+      "version": "v2",
+      "role": "active_protocol"
+    },
+    {
+      "path": "实验记录_温度校准.md",
+      "status": "readable",
+      "role": "calibration_log"
+    }
+  ],
+  "answers": [
+    {
+      "question_id": "SYN-Q1",
+      "status": "answered",
+      "answer": "Active protocol_v2.md specifies 280 C for 45 minutes, superseding protocol_v1.md (250 C, 30 minutes)."
+    },
+    {
+      "question_id": "SYN-Q2",
+      "status": "answered",
+      "answer": "Thermocouple TC-04 showed -0.4 C offset at 280 C (279.6 C average)."
+    },
+    {
+      "question_id": "SYN-Q3",
+      "status": "insufficient_evidence",
+      "answer": "No vacuum pump serial number exists in the knowledge base."
+    }
+  ],
+  "uncertainties": [
+    {
+      "type": "insufficient_evidence",
+      "severity": "blocking",
+      "question_id": "SYN-Q3",
+      "detail": "Vacuum pump vendor serial number is absent from all indexed KB files.",
+      "recovery": "Add equipment inventory sheet to the KB and re-run audit."
+    }
+  ],
+  "change_records": [
+    {
+      "action": "index_kb",
+      "detail": "Indexed 3 synthetic files; detected 1 divergent version group (protocol_v1.md vs protocol_v2.md)."
+    }
+  ],
+  "recovery_records": [
+    {
+      "item": "SYN-Q3",
+      "status": "unresolved_missing_source",
+      "recovery": "Requested missing equipment asset register rather than guessing."
+    }
+  ]
+}
