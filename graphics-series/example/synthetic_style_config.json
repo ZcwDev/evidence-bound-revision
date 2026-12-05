@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "synthetic_example": true,
+  "series_id": "synthetic-g01-demo",
+  "palette": {
+    "control": "#0072B2",
+    "treated": "#D55E00",
+    "accent": "#009E73",
+    "neutral": "#56B4E9",
+    "text": "#222222"
+  },
+  "typography": {
+    "font_family": "DejaVu Sans",
+    "allowed_fonts": ["DejaVu Sans", "Arial"],
+    "title_pt": 13,
+    "axis_label_pt": 11,
+    "tick_label_pt": 10,
+    "legend_pt": 10
+  },
+  "strokes": {
+    "axis_pt": 1.0,
+    "series_line_pt": 1.8,
+    "error_bar_pt": 1.0
+  },
+  "asset_mapping": {
+    "stage_reactor": {
+      "asset": "assets/icon_reactor_v1.png",
+      "role": "upstream_vessel"
+    },
+    "stage_detector": {
+      "asset": "assets/icon_detector_v1.png",
+      "role": "optical_readout"
+    }
+  }
+}

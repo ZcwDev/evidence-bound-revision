@@ -1,0 +1,30 @@
+{
+  "case_id": "synthetic-g01-demo-0001",
+  "synthetic_example": true,
+  "status": "partial",
+  "summary": "Synthetic demonstration of a portable graphics unification result with grounded series data and reusable style config; binary previews omitted from the text-only Skill package.",
+  "sources": [
+    {
+      "path": "example/synthetic_series_data.csv",
+      "role": "raw_series_data",
+      "sha256": "a21292dc1aaa67a317f8619a56caf84e527e0e70f7de71066f561f6ffd003851"
+    }
+  ],
+  "style_config": {
+    "path": "example/synthetic_style_config.json",
+    "sha256": "79b7cb80b3b6e720c41d61c9cf643d10a058a4f93f8689a4eb257a717a8668b8"
+  },
+  "figures": [],
+  "missing_assets": [
+    "assets/icon_reactor_v1.png",
+    "assets/icon_detector_v1.png"
+  ],
+  "uncertainties": [
+    {
+      "type": "missing_asset",
+      "severity": "blocking",
+      "description": "Synthetic icon assets and rendered PNG/SVG previews are intentionally omitted from the text-only Skill package.",
+      "mitigation": "In live Harbor execution, render editable SVG and high-DPI PNG previews into /app/output and verify with inspect-figure."
+    }
+  ]
+}

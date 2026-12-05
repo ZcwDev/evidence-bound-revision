@@ -1,0 +1,105 @@
+{
+  "case_id": "synthetic-dsh-plugin-demo-001",
+  "synthetic_example": true,
+  "status": "partial",
+  "plugin_summary": {
+    "plugin_name": "dsh-research-plugin-workbench",
+    "target_dsh_version": "0.2.1-rc.3",
+    "core_capability": "Deterministic CSV numeric claim provenance verification with unit isolation and DSH package auditing",
+    "usage_evidence_level": "demo_only"
+  },
+  "sources": [
+    {
+      "path": "SKILL.md",
+      "role": "skill_definition",
+      "sha256": "50289b98ad693e9f74b64547949aefe36bbe95eee2d5949228c1574e237768e4"
+    },
+    {
+      "path": "README.md",
+      "role": "delivery_readme",
+      "sha256": "ecc951b7ce7ba27c58d54c4402d44264150e959f84bf9c81631da1df2f743d56"
+    },
+    {
+      "path": "example/synthetic_source.csv",
+      "role": "synthetic_source_csv",
+      "sha256": "22d0de592fc1cb9b631110e08ee5a64e3bd74e5c0c438b3e1c25f77028d5665a"
+    },
+    {
+      "path": "example/synthetic_claims.json",
+      "role": "synthetic_claims",
+      "sha256": "54f6fd1eb650d46fedcbe70d2ef4c25261127b4713bbc5c0d1ff0d1298b3b849"
+    },
+    {
+      "path": "example/synthetic_claim_report.json",
+      "role": "synthetic_claim_report",
+      "sha256": "4c28eafbf0a2d0052331eef3f818df58053d9216884de49f3dfdc2a8dfc1d011"
+    }
+  ],
+  "tool_runs": [
+    {
+      "id": "synthetic-check-claims-run",
+      "tool": "check_claims",
+      "status": "executed",
+      "command": "python3 scripts/check_claims.py example/synthetic_source.csv example/synthetic_claims.json example/synthetic_claim_report.json",
+      "exit_code": 0,
+      "model_invoked": false,
+      "credential_status": "not_required",
+      "input_paths": [
+        "example/synthetic_source.csv",
+        "example/synthetic_claims.json"
+      ],
+      "output_path": "example/synthetic_claim_report.json",
+      "output_sha256": "4c28eafbf0a2d0052331eef3f818df58053d9216884de49f3dfdc2a8dfc1d011"
+    },
+    {
+      "id": "dsh-headless-model-probe",
+      "tool": "dsh_headless",
+      "status": "blocked_missing_credential",
+      "command": "dsh --profile headless /dsh-research-plugin-workbench",
+      "exit_code": null,
+      "model_invoked": false,
+      "credential_status": "missing_credential",
+      "input_paths": [
+        "example/synthetic_source.csv",
+        "example/synthetic_claims.json"
+      ],
+      "output_path": null,
+      "output_sha256": null
+    }
+  ],
+  "rubric_assessment": {
+    "research_problem_and_value": {
+      "score": 24,
+      "max_score": 30,
+      "rationale": "Synthetic example illustrates CSV row/unit provenance failure modes and deterministic verification design."
+    },
+    "plugin_capability_and_reliability": {
+      "score": 25,
+      "max_score": 30,
+      "rationale": "Deterministic claim-check and plugin-audit scripts pass locally with verified SHA-256 outputs; live DSH model call unverified offline."
+    },
+    "real_usage_and_benefit": {
+      "score": 0,
+      "max_score": 40,
+      "rationale": "Synthetic demo only; per task.md rubric, real_usage_and_benefit scores 0 without real research usage artifacts."
+    }
+  },
+  "uncertainties": [
+    {
+      "type": "missing_credential",
+      "description": "Offline environment lacks model API credentials (MISSING_CREDENTIAL); end-to-end DSH headless model invocation was not executed.",
+      "affected_items": [
+        "dsh-headless-model-probe",
+        "rubric_assessment.plugin_capability_and_reliability"
+      ]
+    },
+    {
+      "type": "real_usage_evidence_missing",
+      "description": "Only synthetic demo artifacts under example/ are present; no non-synthetic real research usage artifacts are attached.",
+      "affected_items": [
+        "plugin_summary.usage_evidence_level",
+        "rubric_assessment.real_usage_and_benefit"
+      ]
+    }
+  ]
+}

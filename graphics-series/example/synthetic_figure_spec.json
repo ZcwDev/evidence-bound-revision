@@ -1,0 +1,66 @@
+{
+  "synthetic_example": true,
+  "series_id": "synthetic-g01-demo",
+  "series": [
+    {
+      "name": "control",
+      "group_column": "group",
+      "group_value": "control",
+      "x_column": "stage",
+      "y_column": "concentration",
+      "unit": "mg/L",
+      "n": 3,
+      "error_bar": {
+        "type": "sd",
+        "column": "sd"
+      },
+      "points": [
+        {"x": "t0", "y": 1.25, "error": 0.12},
+        {"x": "t10", "y": 2.40, "error": 0.18},
+        {"x": "t20", "y": 3.15, "error": 0.22},
+        {"x": "t40", "y": null, "error": null}
+      ]
+    },
+    {
+      "name": "treated",
+      "group_column": "group",
+      "group_value": "treated",
+      "x_column": "stage",
+      "y_column": "concentration",
+      "unit": "mg/L",
+      "n": 4,
+      "error_bar": {
+        "type": "sd",
+        "column": "sd"
+      },
+      "points": [
+        {"x": "t0", "y": 1.20, "error": 0.10},
+        {"x": "t10", "y": 4.85, "error": 0.31},
+        {"x": "t20", "y": 6.40, "error": 0.35},
+        {"x": "t40", "y": 7.10, "error": 0.40}
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "figure_id": "fig1_overview",
+      "orientation": "landscape",
+      "expected_orientation": "landscape",
+      "node_count": 2,
+      "expected_node_count": 2,
+      "assets_used": ["stage_reactor", "stage_detector"],
+      "palette": ["#0072B2", "#D55E00", "#222222"],
+      "fonts": ["DejaVu Sans"]
+    },
+    {
+      "figure_id": "fig2_kinetics",
+      "orientation": "landscape",
+      "expected_orientation": "landscape",
+      "node_count": 2,
+      "expected_node_count": 2,
+      "assets_used": ["stage_reactor", "stage_detector"],
+      "palette": ["#0072B2", "#D55E00", "#009E73"],
+      "fonts": ["DejaVu Sans"]
+    }
+  ]
+}
