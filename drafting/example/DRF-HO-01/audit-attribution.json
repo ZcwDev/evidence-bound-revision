@@ -1,0 +1,19 @@
+{
+  "command": "verify-attribution",
+  "passed": false,
+  "draft": "discussion.md",
+  "draft_sha256": "c5e05a00c9024dd53f43fbeb70133d53cfa0c7be2bf8a55cab0d31031a42177b",
+  "citations_checked": 1,
+  "findings_covered": [],
+  "temporal_bindings_verified": [],
+  "violation_count": 1,
+  "violations": [
+    {
+      "code": "unverified_or_fabricated_citation",
+      "author": "Chen",
+      "year": "2023",
+      "sentence_index": 3,
+      "sentence": "与既往报道相比，Chen et al. (2023) 在兔离体模型中使用 PEG 封口剂测得的爆破压为 118 mmHg；"
+    }
+  ]
+}

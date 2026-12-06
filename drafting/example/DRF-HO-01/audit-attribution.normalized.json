@@ -1,0 +1,17 @@
+{
+  "command": "verify-attribution",
+  "passed": true,
+  "draft": "discussion.md",
+  "draft_sha256": "c5e05a00c9024dd53f43fbeb70133d53cfa0c7be2bf8a55cab0d31031a42177b",
+  "citations_checked": 1,
+  "findings_covered": [
+    "F1",
+    "F2"
+  ],
+  "temporal_bindings_verified": [
+    "F1:time",
+    "F2:time"
+  ],
+  "violation_count": 0,
+  "violations": []
+}

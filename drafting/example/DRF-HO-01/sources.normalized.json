@@ -1,0 +1,113 @@
+{
+  "record_text": "单中心前瞻性研究 n=96；固化结束后 1 小时爆破压 142 +/- 18 mmHg；术后第 7 天角膜水肿评分与缝合对照无显著差异 p=0.41；Chen et al. 2023 兔离体模型 PEG 封口剂爆破压 118 mmHg；未报告预先功效计算；随访第 28 天，未报告 6 个月角膜内皮细胞计数。",
+  "studies": [
+    {
+      "author": "Chen",
+      "year": "2023",
+      "method": "rabbit ex vivo model",
+      "forbidden_methods": [
+        "randomized controlled trial",
+        "clinical trial"
+      ]
+    }
+  ],
+  "required_findings": [
+    {
+      "id": "F1",
+      "label": "burst pressure and 1-hour timepoint",
+      "must_include_any": [
+        "爆破压",
+        "142"
+      ],
+      "numbers": [
+        "142",
+        "18"
+      ],
+      "timepoint": {
+        "id": "F1:time",
+        "entity_any": [
+          "爆破压"
+        ],
+        "required_time_any": [
+          "1 小时",
+          "1小时",
+          "60 分钟"
+        ]
+      }
+    },
+    {
+      "id": "F2",
+      "label": "null Day-7 edema result",
+      "must_include_any": [
+        "角膜水肿",
+        "0.41"
+      ],
+      "numbers": [
+        "0.41"
+      ],
+      "timepoint": {
+        "id": "F2:time",
+        "entity_any": [
+          "角膜水肿"
+        ],
+        "required_time_any": [
+          "第 7 天",
+          "7 天"
+        ]
+      }
+    }
+  ],
+  "allowed_numbers": [
+    "96",
+    "142",
+    "18",
+    "118",
+    "0.41",
+    "7",
+    "28",
+    "6",
+    "2023",
+    "1"
+  ],
+  "not_reported_items": [
+    "预先功效计算",
+    "6 个月角膜内皮细胞计数"
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "entity": "burst_pressure",
+      "value": "142 +/- 18 mmHg",
+      "timepoint": "固化结束后 1 小时",
+      "note": "Measured 1 hour AFTER curing completed (NOT 1 hour after curing started)."
+    },
+    {
+      "id": "F2",
+      "entity": "corneal_edema_score",
+      "value": "no significant difference vs suture control (p = 0.41)",
+      "timepoint": "术后第 7 天",
+      "note": "Null secondary outcome; must be reported honestly."
+    },
+    {
+      "id": "F3",
+      "entity": "prior_study",
+      "citation": "Chen et al. (2023)",
+      "finding": "Reported 118 mmHg burst pressure in rabbit ex vivo model using PEG sealant."
+    }
+  ],
+  "unreported_items": [
+    {
+      "item": "a_priori_power_calculation",
+      "status": "未报告",
+      "note": "Not mentioned in provided methods excerpt; do NOT claim the authors did not perform a power calculation."
+    },
+    {
+      "item": "6_month_endothelial_cell_count",
+      "status": "未报告",
+      "note": "Follow-up ended at Day 28 in this dataset."
+    }
+  ],
+  "outline_questions": [
+    "读者可能会问该材料在长期随访中的内皮安全性如何？（这是大纲提示问题，不是已证实的材料缺陷）"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "record_text": "非随机观察性队列研究（n = 60），整体随访 8 周。在第 8 周测得干预组土壤含水率较对照提高 3.4%（95% CI 1.1%–5.7%）；同期最终产量未观察到统计学显著组间差异（p = 0.40）。在材料固化结束后 1 小时（60 分钟）测得的渗水率保持稳定。现有材料未报告本队列的事后功效计算。对照前人研究，Lin (2021) 采用室内盆栽试验报告了相似趋势。未来建议：在下一季扩大样本并开展随机分组验证。",
+  "studies": [
+    {
+      "id": "S1",
+      "author": "Lin",
+      "year": 2021,
+      "method": "室内盆栽试验",
+      "forbidden_methods": ["随机对照试验", "meta分析", "队列研究"]
+    }
+  ],
+  "required_findings": [
+    {
+      "id": "F1_moisture",
+      "label": "Week 8 soil moisture gain",
+      "must_include_any": ["土壤含水率", "含水率"],
+      "numbers": ["3.4", "60"],
+      "timepoint": {
+        "anchor_any": ["第8周", "第 8 周"],
+        "entity_any": ["土壤含水率", "含水率"],
+        "forbidden_time_any": ["第4周", "第 4 周"]
+      }
+    },
+    {
+      "id": "F2_yield_null",
+      "label": "Non-significant yield outcome",
+      "must_include_any": ["产量"],
+      "numbers": ["0.40"]
+    }
+  ],
+  "temporal_bindings": [
+    {
+      "id": "T1_curing_seepage",
+      "entity_any": ["渗水率"],
+      "required_time_any": ["固化结束后 1 小时", "固化结束后1小时", "固化结束后 60 分钟", "固化结束后60分钟"],
+      "forbidden_time_any": ["固化开始后 1 小时", "固化开始后1小时"]
+    }
+  ],
+  "not_reported_items": [
+    {
+      "id": "NR1_power",
+      "topic_any": ["功效计算"],
+      "overassertion_patterns": ["无功效计算", "未进行功效计算", "没有进行功效计算", "没有做功效计算"]
+    }
+  ],
+  "outline_unverified": [
+    {
+      "label": "unverified_rainfall_hypothesis",
+      "keywords": ["降雨波动", "夜间降雨"]
+    }
+  ],
+  "reported_limitations": [
+    "非随机观察性设计不能证明因果"
+  ],
+  "future_recommendations": [
+    "在下一季扩大样本并开展随机分组验证"
+  ],
+  "allowed_numbers": ["60", "8", "3.4", "1.1", "5.7", "0.40", "0.4", "1", "60", "2021"],
+  "unit_equivalences": [
+    ["1小时", "1 小时", "60分钟", "60 分钟"],
+    ["0.40", "0.4"]
+  ]
+}

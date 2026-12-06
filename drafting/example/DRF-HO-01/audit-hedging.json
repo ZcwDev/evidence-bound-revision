@@ -1,0 +1,22 @@
+{
+  "command": "check-hedging",
+  "passed": true,
+  "draft": "discussion.md",
+  "draft_sha256": "c5e05a00c9024dd53f43fbeb70133d53cfa0c7be2bf8a55cab0d31031a42177b",
+  "sentence_count": 10,
+  "preserved_qualifier_count": 2,
+  "preserved_qualifiers": [
+    {
+      "sentence_index": 2,
+      "kind": "calibrated_epistemic_marker",
+      "match": "提示"
+    },
+    {
+      "sentence_index": 5,
+      "kind": "negative_or_null_result",
+      "match": "未观察到统计学显著差异"
+    }
+  ],
+  "violation_count": 0,
+  "violations": []
+}

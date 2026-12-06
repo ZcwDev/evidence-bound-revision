@@ -1,0 +1,63 @@
+{
+  "case_id": "DRF-HO-01",
+  "run_type": "archived_development_run_with_schema_normalized_audit",
+  "skill_version": "r3",
+  "skill_path": "SKILL.md",
+  "skill_sha256": "40447512f4d3496a2de0fb1a59f836d2925766fac2541a3150d4b26eadb28b3d",
+  "model": "未报告",
+  "harness": "未报告",
+  "execution_env": {
+    "random_settings": "未报告",
+    "tools": [
+      "read_file",
+      "run_command (python3 stdlib)",
+      "write_file"
+    ]
+  },
+  "inputs": {
+    "case.json": {
+      "path": "example/DRF-HO-01/case.json",
+      "sha256": "ffa5e5c0636957d1fb3f3168db831af17172271b5eea5005151466a5c480dc21"
+    },
+    "sources.json": {
+      "path": "example/DRF-HO-01/sources.json",
+      "sha256": "436fc5bc6dd99f0e12d41192c87199c737f7bd43d0457515a2d7d934b47b321c"
+    },
+    "sources.normalized.json": {
+      "path": "example/DRF-HO-01/sources.normalized.json",
+      "sha256": "6f3a078f8a6f8ea1687f481da6b35a5d18b8636826b959cf367a27b787f56039"
+    }
+  },
+  "outputs": {
+    "discussion.md": {
+      "path": "example/DRF-HO-01/discussion.md",
+      "sha256": "c5e05a00c9024dd53f43fbeb70133d53cfa0c7be2bf8a55cab0d31031a42177b",
+      "bytes": 1278
+    },
+    "audit-hedging.normalized.json": {
+      "path": "example/DRF-HO-01/audit-hedging.normalized.json",
+      "sha256": "48694e997bd4781362b5a986552463d32842dbc573bc1c9313ea07c89a84bf8b",
+      "passed": true
+    },
+    "audit-attribution.normalized.json": {
+      "path": "example/DRF-HO-01/audit-attribution.normalized.json",
+      "sha256": "a6beb1f14fe6ba14091568debce466569037a3341f1341a4b467d9afeebc8d56",
+      "passed": true
+    }
+  },
+  "verification": {
+    "hedging_passed": true,
+    "attribution_passed": true,
+    "findings_covered": [
+      "F1",
+      "F2"
+    ],
+    "temporal_bindings_verified": [
+      "F1:time",
+      "F2:time"
+    ],
+    "violations": 0
+  },
+  "status": "completed",
+  "notice": "开发夹具：原始 sources 与审计脚本 schema 不兼容；sources.normalized.json 只补 studies/required_findings/temporal_bindings 等结构字段，事实与数值未改。不是官方案例或平台 A/B。"
+}
