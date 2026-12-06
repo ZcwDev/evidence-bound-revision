@@ -17,6 +17,7 @@ r5 的八项表述是本次独立重写，不是逐字复制 r1；可核验的�
 - `scripts/extract_docx_judgment.py`：纯标准库 DOCX 提取器（`judgment-extract/v4`），读取正文段落、`w:tbl` 表格、`w:highlight` 与黄色 `w:shd`、`word/comments.xml`、脚注/尾注、`candidate_groups` 和重复锚点消歧。
 - `scripts/verify_judgment_output.py`：纯标准库输出核验器，检查缺项/重复/虚构 ID、非二元标签、无依据引文、批注遗漏、空泛复抄、整句改写、语种漂移和不诚实状态。默认非阻塞（退出码 `0`，输出结构化 `errors`/`warnings`）；`--strict` 在存在 `errors` 时退出非零。
 - `example/DEV-J01/`：自建开发样例，含 DOCX、输入、r1 归档输出、r5 实际输出、两份运行记录和两份核验报告。它不是官方 P01，也不是盲测 A/B 证据。
+- `GITHUB_URL.txt`：公开作品链接，第一行指向本包的固定 commit，第二行指向 `SKILL.md`。
 
 ## 调用方式
 
