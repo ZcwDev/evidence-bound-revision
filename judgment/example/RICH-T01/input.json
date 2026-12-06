@@ -1,0 +1,38 @@
+{
+  "case_id": "RICH-T01",
+  "difficulty": "test",
+  "instruction": "逐项判断以下候选应修改或应保留，保护临床与方法边界，不改写原文。",
+  "material": {
+    "path": "manuscript.docx"
+  },
+  "candidates": [
+    {
+      "id": "T01-1",
+      "anchor": "具有里程碑式的深远意义",
+      "paragraph_index": 2
+    },
+    {
+      "id": "T01-3",
+      "anchor": "儿童人群未验证"
+    },
+    {
+      "id": "T01-4",
+      "anchor": "显著改善",
+      "paragraph_anchor": "探索性亚组分析显示",
+      "paragraph_index": 5
+    }
+  ],
+  "candidate_groups": [
+    {
+      "id": "T01-2",
+      "scope": "同段三个步骤序数归并为单一候选",
+      "paragraph_anchor": "样本预处理按以下顺序执行",
+      "members": [
+        "第一，",
+        "第二，",
+        "第三，"
+      ],
+      "label_on": "group"
+    }
+  ]
+}

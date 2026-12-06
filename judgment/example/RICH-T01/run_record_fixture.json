@@ -1,0 +1,57 @@
+{
+  "case_id": "RICH-T01",
+  "run_type": "contract_fixture",
+  "provenance": "Adapted from the r4 test suite's build_rich_docx/build_valid_output; this is a synthetic contract fixture, not a model run.",
+  "skill_version": "r5",
+  "skill_path": "SKILL.md",
+  "skill_sha256": "c182c640b1d12e76fa4d629024ca9ef8b368f56f5eea0bec4b2f06a6c1d6d4d9",
+  "model": "不适用（契约夹具）",
+  "harness": "不适用（契约夹具）",
+  "execution_env": {
+    "random_settings": "不适用",
+    "tools": [
+      "scripts/extract_docx_judgment.py",
+      "scripts/verify_judgment_output.py"
+    ]
+  },
+  "inputs": {
+    "input.json": {
+      "path": "example/RICH-T01/input.json",
+      "sha256": "43f84776cc717a018521f404511ebe0866cbf0d8943d20f9f6e7726b877f9ff6"
+    },
+    "manuscript.docx": {
+      "path": "example/RICH-T01/manuscript.docx",
+      "sha256": "369d74191276a64940c46c5e3e65603cec7932c5aad78f83f3934b00bdd36a41"
+    }
+  },
+  "intermediate": {
+    "extracted.json": {
+      "path": "example/RICH-T01/extracted.json",
+      "sha256": "714dd137a7eb1376946c226e5f890ad4d616b92a2cfa132eea0386c8999aa442",
+      "note": "Absolute path metadata normalized for portability; hashes unchanged."
+    }
+  },
+  "outputs": {
+    "result_fixture.json": {
+      "path": "example/RICH-T01/result_fixture.json",
+      "sha256": "62fad2cd05f11644f38ab5600179b086164073ea180d3ee5d2874eb6945584a0"
+    },
+    "verify_fixture.json": {
+      "path": "example/RICH-T01/verify_fixture.json",
+      "sha256": "3f701cf64fe7acca41a783e70aed80d2ef23839a947bf756a27b66560dcd0da3",
+      "passed": true,
+      "errors": 0,
+      "warnings": 1
+    }
+  },
+  "coverage": [
+    "正文段落",
+    "w:tbl 表格单元格与黄色 w:shd",
+    "word/comments.xml 原生批注",
+    "word/footnotes.xml 脚注",
+    "同段序数分组",
+    "重复锚点消歧"
+  ],
+  "status": "fixture_passed",
+  "notice": "Synthetic contract fixture only; not an official case, official P01 run, or platform A/B evidence. It exercises DOCX branches that DEV-J01 does not cover."
+}

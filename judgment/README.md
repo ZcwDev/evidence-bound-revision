@@ -17,6 +17,7 @@ r5 的八项表述是本次独立重写，不是逐字复制 r1；可核验的�
 - `scripts/extract_docx_judgment.py`：纯标准库 DOCX 提取器（`judgment-extract/v4`），读取正文段落、`w:tbl` 表格、`w:highlight` 与黄色 `w:shd`、`word/comments.xml`、脚注/尾注、`candidate_groups` 和重复锚点消歧。
 - `scripts/verify_judgment_output.py`：纯标准库输出核验器，检查缺项/重复/虚构 ID、非二元标签、无依据引文、批注遗漏、空泛复抄、整句改写、语种漂移和不诚实状态。默认非阻塞（退出码 `0`，输出结构化 `errors`/`warnings`）；`--strict` 在存在 `errors` 时退出非零。
 - `example/DEV-J01/`：自建开发样例，含 DOCX、输入、r1 归档输出、r5 实际输出、两份运行记录和两份核验报告。它不是官方 P01，也不是盲测 A/B 证据。
+- `example/RICH-T01/`：合成契约夹具，覆盖表格 `w:tbl`/`w:shd`、原生批注、脚注、分组和重复锚点；它不是模型运行，只验证读取与核验分支。
 - `GITHUB_URL.txt`：公开作品链接，第一行指向本包的固定 commit，第二行指向 `SKILL.md`。
 
 ## 调用方式
@@ -58,6 +59,7 @@ python3 scripts/verify_judgment_output.py \
 | r1 核验 | `verify_archived_r1.json`：1 个 error，D06 把 `input.json` 元数据当引文 |
 | r5 核验 | `verify_r5.json`：0 error，0 warning |
 | 二元判断一致性 | 8/8 相同：D03、D07 应修改，其余应保留 |
+| DOCX 分支覆盖 | `RICH-T01` 契约夹具覆盖表格 `w:tbl`/黄色 `w:shd`、原生批注、脚注、分组和重复锚点；核验 0 error，1 个重复锚点提示；不是模型运行 |
 
 `DEV-J01` 是作者自建测试，不含官方案例原文、答案或内部评分标签，不能当作平台 A/B 成绩。r5 的官方增量仍由赛事平台在隐藏案例上执行 A/B 后判定；本包只提供可复现的方法、运行记录和工程核验。
 
