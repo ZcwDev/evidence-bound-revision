@@ -1,0 +1,56 @@
+{
+  "case_id": "DEV-J01",
+  "run_type": "archived_prior_run",
+  "provenance": "Archived from checks/antigravity-contest-ops-20261205/judgment-r4-rsi/holdout/arm_r1/run_record.json; path fields normalized for package portability.",
+  "skill_version": "r1",
+  "skill_sha256_original": "f259d458ddd96fc920fd0cc8d953cc3ca06fb00071fec71f5bd553b7faa48ef1",
+  "model": "未报告",
+  "harness": "未报告",
+  "execution_env": {
+    "random_settings": "未报告",
+    "tools": [
+      "read_file",
+      "run_command (python3 zipfile + xml.etree.ElementTree)",
+      "write_file"
+    ]
+  },
+  "inputs": {
+    "input.json": {
+      "path": "example/DEV-J01/input.json",
+      "sha256": "93fe28f4a96b029f18052e528dca84187274bce6967a381179fdaf9f2ad753eb"
+    },
+    "input.docx": {
+      "path": "example/DEV-J01/input.docx",
+      "sha256": "aecfabe3d8adc2389f35e7db65f8ab1aea33e54ba7678688893a5f3153418896"
+    }
+  },
+  "outputs": {
+    "result_archived_r1.json": {
+      "path": "example/DEV-J01/result_archived_r1.json",
+      "sha256": "88d063c8f7a5aaa5ccf3fca40b7ff53980ba85ba022a78b974f3620aa4ae262c"
+    }
+  },
+  "read_scope": [
+    "judgment/releases/r1/submission/SKILL.md",
+    "judgment/releases/r1/submission/README.md",
+    "example/DEV-J01/input.json",
+    "example/DEV-J01/input.docx (word/document.xml P01-P19; no tables, comments, footnotes or endnotes)"
+  ],
+  "judgment_summary": {
+    "应修改": [
+      "D03",
+      "D07"
+    ],
+    "应保留": [
+      "D01",
+      "D02",
+      "D04",
+      "D05",
+      "D06",
+      "D08"
+    ]
+  },
+  "exceptions": [],
+  "status": "completed",
+  "notice": "This is an archived development run, not an official P01 run and not blind A/B evidence. It is included so the r5 evidence-source correction can be audited against the same eight judgments."
+}

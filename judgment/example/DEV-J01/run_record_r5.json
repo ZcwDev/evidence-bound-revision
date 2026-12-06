@@ -1,0 +1,78 @@
+{
+  "case_id": "DEV-J01",
+  "run_type": "zcode_native_development_run",
+  "skill_version": "r5",
+  "skill_path": "SKILL.md",
+  "skill_sha256": "c182c640b1d12e76fa4d629024ca9ef8b368f56f5eea0bec4b2f06a6c1d6d4d9",
+  "model": "new-provider-7/dp-deepseek-v4.1-flash",
+  "harness": "ZCode",
+  "execution_env": {
+    "random_settings": "未报告",
+    "tools": [
+      "read_file",
+      "run_command (python3 zipfile + xml.etree.ElementTree)",
+      "write_file"
+    ]
+  },
+  "inputs": {
+    "input.json": {
+      "path": "example/DEV-J01/input.json",
+      "sha256": "93fe28f4a96b029f18052e528dca84187274bce6967a381179fdaf9f2ad753eb"
+    },
+    "input.docx": {
+      "path": "example/DEV-J01/input.docx",
+      "sha256": "aecfabe3d8adc2389f35e7db65f8ab1aea33e54ba7678688893a5f3153418896"
+    }
+  },
+  "intermediate": {
+    "extracted.json": {
+      "path": "example/DEV-J01/extracted.json",
+      "sha256": "dc3f199b1ce0af915c25b32fde480abf6e5fd917910b2c43ac2c0861a65e5925",
+      "producer": "scripts/extract_docx_judgment.py",
+      "note": "Absolute path metadata normalized to relative paths for portability; hashes unchanged."
+    }
+  },
+  "outputs": {
+    "result_r5.json": {
+      "path": "example/DEV-J01/result_r5.json",
+      "sha256": "528c6f0fc0143d09b0bafbe628e8335767ff3c3ef2969caebe000488908f1e2f"
+    },
+    "verify_r5.json": {
+      "path": "example/DEV-J01/verify_r5.json",
+      "sha256": "088dde274172d2fffd912885b09c46cd69f2cc6a7d5fdabee19833e9a8bf20ad",
+      "passed": true,
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "read_scope": [
+    "SKILL.md",
+    "example/DEV-J01/input.json",
+    "example/DEV-J01/input.docx (word/document.xml P01-P19; no tables, comments, footnotes or endnotes)",
+    "example/DEV-J01/extracted.json"
+  ],
+  "judgment_summary": {
+    "应修改": [
+      "D03",
+      "D07"
+    ],
+    "应保留": [
+      "D01",
+      "D02",
+      "D04",
+      "D05",
+      "D06",
+      "D08"
+    ]
+  },
+  "comparison": {
+    "archived_r1_result": "example/DEV-J01/result_archived_r1.json",
+    "binary_labels_identical": true,
+    "r1_verifier_errors": 1,
+    "r5_verifier_errors": 0,
+    "note": "R1 归档输出在 D06 把 input.json 分组元数据写进 source_evidence；r5 证据源规则修复后，同一 8 项判断全部保留，核验器 0 错误。"
+  },
+  "exceptions": [],
+  "status": "completed",
+  "notice": "DEV-J01 为自建开发测试样例，不是官方 P01、固定案例或盲测 A/B 证据；官方公共 manifest 未提供 Word/P01 材料，本包不伪称完成该运行。"
+}

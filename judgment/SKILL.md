@@ -3,7 +3,7 @@ name: context-grounded-editing-judgment
 description: Use when reviewing an existing list of flagged expressions in a scientific Word manuscript to decide which need editing and which serve a necessary contextual function, without rewriting the manuscript.
 ---
 
-# 语境判别：逐候选决定与保护依据
+# 语境判别：逐候选决定与保护依据（r5）
 
 对已经给出的候选作编辑判断。判定的是表达在当前稿件中的作用，不能据此推断文本作者、模型来源或真实性。交付一份可回查的候选判断表；此任务不产出改写稿。
 
@@ -37,7 +37,7 @@ description: Use when reviewing an existing list of flagged expressions in a sci
 
 ## 输出与自查
 
-严格沿用现场输出契约。默认统一外层为 case_id、result、evidence、status、uncertainties；result 中每项包括 candidate_id、observed_feature、judgment、context_function、source_evidence、handling_direction。来源证据提供实际短引文和 Word 部件/章节/段落或表格位置；跨段推理时分别列出相关位置。不要把任务指令、自己的判断或未读文献写成原文证据。
+严格沿用现场输出契约。默认统一外层为 case_id、result、evidence、status、uncertainties；result 中每项包括 candidate_id、observed_feature、judgment、context_function、source_evidence、handling_direction。来源证据提供实际短引文和 Word 部件/章节/段落或表格位置；跨段推理时分别列出相关位置。不要把任务指令、自己的判断或未读文献写成原文证据。`source_evidence` 只引用实际读到的 Word 正文、表格、原生批注、脚注或尾注原文；`input.json` 中的候选 ID、`candidate_groups`、`scope`、路径和提示属于任务元数据，可用于定位，不能当作原文引文。
 
 处理方向是编辑动作与保护范围的说明，不给整句替换稿、不改写正文，不向表内增加候选外的建议。编号组仍只有一项，但依据可覆盖多个成员。输出语言、文件名与规定目录遵循本轮任务。
 

@@ -1,0 +1,33 @@
+{
+  "case_id": "DEV-J01",
+  "material": "input.docx",
+  "candidate_ids": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08"
+  ],
+  "candidate_groups": [
+    {
+      "id": "D06",
+      "members": [
+        "其一，",
+        "其二，"
+      ],
+      "paragraph_anchor": "本段说明两种独立测量",
+      "scope": "同段序数为一个候选，输出一次"
+    }
+  ],
+  "output_contract": {
+    "case_id": "string",
+    "result": "one judgment per candidate",
+    "evidence": "traceable source anchors",
+    "status": "completion state",
+    "uncertainties": "known limits"
+  },
+  "notice": "Self-built development fixture; not official cases or A/B score evidence."
+}

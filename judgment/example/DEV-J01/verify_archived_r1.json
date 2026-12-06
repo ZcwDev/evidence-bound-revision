@@ -1,0 +1,23 @@
+{
+  "passed": false,
+  "case_id": "DEV-J01",
+  "result_count": 8,
+  "expected_count": 8,
+  "checks": {
+    "outer_schema": true,
+    "optional_sha256": true,
+    "honest_status": true,
+    "candidate_id_reconciliation": true,
+    "language_consistency": true,
+    "item_fields": true,
+    "strict_binary_judgment": true,
+    "rationale_quality": true,
+    "grounded_source_evidence": false,
+    "native_comment_grounding": true,
+    "no_full_sentence_rewrite": true
+  },
+  "errors": [
+    "[D06] Ungrounded/fabricated body quote: 'members: [\"其一，\", \"其二，\"], paragraph_anchor: \"本段说明两种独立测量\", scope: \"同段序数为一个候选，输出一次\"' not found verbatim in extracted DOCX body/tables/footnotes/endnotes."
+  ],
+  "warnings": []
+}

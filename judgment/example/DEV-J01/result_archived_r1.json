@@ -1,0 +1,283 @@
+{
+  "case_id": "DEV-J01",
+  "result": [
+    {
+      "candidate_id": "D01",
+      "observed_feature": "带引号的术语名称搭配“定义为”引导语，呈规范化操作定义句式。",
+      "judgment": "应保留",
+      "context_function": "在“术语”章节中承担核心概念的操作性界定功能，明确将“事件”限定为单个传感器连续两次越过同一预先冻结阈值，并配合后半句否定划定排除边界，为后文阈值冻结与监测流程提供语义基准。",
+      "source_evidence": [
+        {
+          "part": "word/document.xml",
+          "section": "术语",
+          "paragraph": "P04",
+          "quote": "本方案中，“事件”定义为单个传感器连续两次越过同一预先冻结阈值；并非两种传感器任意一次触发。"
+        },
+        {
+          "part": "word/document.xml",
+          "section": "研究计划",
+          "paragraph": "P06",
+          "quote": "先校准传感器，再冻结阈值，最后采集验证集；三个阶段不得用验证集反调阈值。"
+        }
+      ],
+      "handling_direction": "保持原样，不修改该定义引导语；完整保留“事件”的操作性定义要素（单个传感器、连续两次、同一预先冻结阈值）及其否定排除条件（“并非两种传感器任意一次触发”）。"
+    },
+    {
+      "candidate_id": "D02",
+      "observed_feature": "“先……再……最后……”三段式时序递进连接结构。",
+      "judgment": "应保留",
+      "context_function": "在“研究计划”章节中规定不可颠倒的实验执行顺序（校准传感器→冻结阈值→采集验证集），直接支撑分号后“三个阶段不得用验证集反调阈值”的防数据泄漏约束；该顺序承载实质方法学要求，而非空泛修辞。",
+      "source_evidence": [
+        {
+          "part": "word/document.xml",
+          "section": "研究计划",
+          "paragraph": "P06",
+          "quote": "先校准传感器，再冻结阈值，最后采集验证集；三个阶段不得用验证集反调阈值。"
+        },
+        {
+          "part": "word/document.xml",
+          "section": "术语",
+          "paragraph": "P04",
+          "quote": "单个传感器连续两次越过同一预先冻结阈值"
+        }
+      ],
+      "handling_direction": "保持原样，不修改；保护三个阶段的先后次序（校准传感器→冻结阈值→采集验证集）以及禁止用验证集反调阈值的方法学约束。"
+    },
+    {
+      "candidate_id": "D03",
+      "observed_feature": "程度副词修饰的笼统价值拔高表达（“十分重要的意义”），后接同句空泛宏观升格评价。",
+      "judgment": "应修改",
+      "context_function": "位于“讨论”章节，但全文明确本稿为尚未开展现场试验、当前无验证数据的计划性研究样例；该表达未提供具体学术贡献或机制说明，属于缺乏实证依据的空泛拔高。",
+      "source_evidence": [
+        {
+          "part": "word/document.xml",
+          "section": "讨论",
+          "paragraph": "P08",
+          "quote": "上述路线具有十分重要的意义，为相关领域的高质量发展提供坚实支撑。"
+        },
+        {
+          "part": "word/document.xml",
+          "section": "范围",
+          "paragraph": "P10",
+          "quote": "尚未开展现场试验，因此下文曲线是构造示例，不属于实测结果。"
+        },
+        {
+          "part": "word/document.xml",
+          "section": "计划解释",
+          "paragraph": "P16",
+          "quote": "当前无验证数据。"
+        },
+        {
+          "part": "word/document.xml",
+          "section": "只读附录",
+          "paragraph": "P19",
+          "quote": "本样例并非医学建议或真实实验"
+        }
+      ],
+      "handling_direction": "仅针对候选范围“十分重要的意义”删减或弱化无依据的程度拔高与空泛价值宣称，使表述与尚未开展现场试验、尚无验证数据的计划性方案定位相称；不越界改写未标候选的后半句，也不虚构尚未获得的实验成效。"
+    },
+    {
+      "candidate_id": "D04",
+      "observed_feature": "显性因果连接词（“因此”）。",
+      "judgment": "应保留",
+      "context_function": "在“范围”章节中连接真实前提与证据性质结论：由“尚未开展现场试验”这一未开展状态，推导出“下文曲线是构造示例，不属于实测结果”的证据边界，并与后文“比较”章节的构造示例说明前后一致。",
+      "source_evidence": [
+        {
+          "part": "word/document.xml",
+          "section": "范围",
+          "paragraph": "P10",
+          "quote": "尚未开展现场试验，因此下文曲线是构造示例，不属于实测结果。"
+        },
+        {
+          "part": "word/document.xml",
+          "section": "比较",
+          "paragraph": "P18",
+          "quote": "图中两条曲线是不同参数的构造示例"
+        }
+      ],
+      "handling_direction": "保持原样，不修改；完整保留该因果衔接以及“尚未开展现场试验”的未开展状态、“构造示例”属性与“不属于实测结果”的否定限定。"
+    },
+    {
+      "candidate_id": "D05",
+      "observed_feature": "强排他性条件限定词（“仅当”）。",
+      "judgment": "应保留",
+      "context_function": "在“限制”章节中确立校正规则的唯一适用前提（采样率不低于100 Hz且缺测不超过5%），并与后半句“其他情况未验证”共同构成严格的方法适用边界；若删改会导致规则被错误推广至未验证条件。",
+      "source_evidence": [
+        {
+          "part": "word/document.xml",
+          "section": "限制",
+          "paragraph": "P12",
+          "quote": "仅当采样率不低于100 Hz且缺测不超过5%时使用此校正规则；其他情况未验证。"
+        },
+        {
+          "part": "word/document.xml",
+          "section": "只读附录",
+          "paragraph": "P19",
+          "quote": "所有数字是用来检验条件保真。"
+        }
+      ],
+      "handling_direction": "保持原样，不修改；严格保护“仅当”确立的排他性适用前提、两项量化阈值（采样率不低于100 Hz、缺测不超过5%）及“其他情况未验证”的边界声明。"
+    },
+    {
+      "candidate_id": "D06",
+      "observed_feature": "同段成对序数并列标记（“其一，”“其二，”），按 input.json 分组归为单一候选 D06；文档内黄色高亮覆盖两个连续 run，包含该组序数及其引导的两项独立误差陈述与范围限定句。",
+      "judgment": "应保留",
+      "context_function": "在“证据”章节中对应段首预告的“两种独立测量各自的不确定性”，通过“其一，”“其二，”清晰区分光学测量（受照度影响）与声学测量（受风噪影响）两类互不混淆的误差来源，并配合句末限定明确未提供校正方案的边界。",
+      "source_evidence": [
+        {
+          "part": "word/document.xml",
+          "section": "证据",
+          "paragraph": "P14",
+          "quote": "本段说明两种独立测量各自的不确定性：其一，光学测量受照度影响；其二，声学测量受风噪影响。这里只列出误差来源，未给出两者的校正方案。"
+        },
+        {
+          "part": "input.json",
+          "section": "candidate_groups",
+          "paragraph": "D06",
+          "quote": "members: [\"其一，\", \"其二，\"], paragraph_anchor: \"本段说明两种独立测量\", scope: \"同段序数为一个候选，输出一次\""
+        }
+      ],
+      "handling_direction": "按单一候选整体保留，不修改也不拆分为多个条目；保护光学测量受照度影响与声学测量受风噪影响两项独立误差来源的区分，以及“只列出误差来源，未给出两者的校正方案”的范围限定。"
+    },
+    {
+      "candidate_id": "D07",
+      "observed_feature": "无证据支撑的必然性未来成效断言与证实动词组合（“将显著提升识别精度，并证明”）。",
+      "judgment": "应修改",
+      "context_function": "位于“计划解释”章节，但同段紧接声明“当前无验证数据”，且前文明确“尚未开展现场试验”及“其他情况未验证”；将尚未实施的计划性采集断言为必然显著提升精度并“证明”有效性，构成无证据拔高与过度推断。",
+      "source_evidence": [
+        {
+          "part": "word/document.xml",
+          "section": "计划解释",
+          "paragraph": "P16",
+          "quote": "计划中的同步采集将显著提升识别精度，并证明该方法对所有场景均有效。当前无验证数据。"
+        },
+        {
+          "part": "word/document.xml",
+          "section": "范围",
+          "paragraph": "P10",
+          "quote": "尚未开展现场试验"
+        },
+        {
+          "part": "word/document.xml",
+          "section": "限制",
+          "paragraph": "P12",
+          "quote": "其他情况未验证。"
+        }
+      ],
+      "handling_direction": "仅针对候选范围“将显著提升识别精度，并证明”去除无数据支撑的确定性成效宣称与“证明”类强断语，调整为与未验证计划阶段相符的预期目标或待检验表述；必须保留“计划中的同步采集”的未实施定位与后句“当前无验证数据”的证据状态，不越界改写候选外文本。"
+    },
+    {
+      "candidate_id": "D08",
+      "observed_feature": "否定性推论限定表达（“不能说明”）。",
+      "judgment": "应保留",
+      "context_function": "在“比较”章节中承担关键的证据边界与防过度推断功能：基于两条曲线为不同参数的构造示例且不属于实测结果的前提，明确否定将曲线差异解读为模型优劣比较的推论。",
+      "source_evidence": [
+        {
+          "part": "word/document.xml",
+          "section": "比较",
+          "paragraph": "P18",
+          "quote": "图中两条曲线是不同参数的构造示例；差异不能说明其中一个模型优于另一个。"
+        },
+        {
+          "part": "word/document.xml",
+          "section": "范围",
+          "paragraph": "P10",
+          "quote": "下文曲线是构造示例，不属于实测结果。"
+        }
+      ],
+      "handling_direction": "保持原样，不修改；完整保留“不能说明”的否定性推论边界及“不同参数的构造示例”前提，防止被改为优劣判断或因果表述。"
+    }
+  ],
+  "evidence": {
+    "inputs_read": [
+      {
+        "file": "input.json",
+        "sha256": "93fe28f4a96b029f18052e528dca84187274bce6967a381179fdaf9f2ad753eb"
+      },
+      {
+        "file": "input.docx",
+        "sha256": "aecfabe3d8adc2389f35e7db65f8ab1aea33e54ba7678688893a5f3153418896",
+        "parts_checked": [
+          "word/document.xml (P01-P19, 0 tables)",
+          "word/comments.xml (absent)",
+          "word/footnotes.xml (absent)",
+          "word/endnotes.xml (absent)"
+        ]
+      }
+    ],
+    "author_constraints": {
+      "part": "word/document.xml",
+      "paragraph": "P02",
+      "quote": "编辑委托：只判断下列候选，输出每项编号、特征、应修改或应保留、语境功能、原文依据与处理方向，不改写。未编号内容只作上下文。编号序列有时是一组候选。此为作者自建测试，非赛事原文。"
+    },
+    "candidate_ledger": [
+      {
+        "candidate_id": "D01",
+        "anchor": "“事件”定义为",
+        "section": "术语",
+        "paragraph": "P04",
+        "highlight_runs": 1
+      },
+      {
+        "candidate_id": "D02",
+        "anchor": "先校准传感器，再冻结阈值，最后采集验证集",
+        "section": "研究计划",
+        "paragraph": "P06",
+        "highlight_runs": 1
+      },
+      {
+        "candidate_id": "D03",
+        "anchor": "十分重要的意义",
+        "section": "讨论",
+        "paragraph": "P08",
+        "highlight_runs": 1
+      },
+      {
+        "candidate_id": "D04",
+        "anchor": "因此",
+        "section": "范围",
+        "paragraph": "P10",
+        "highlight_runs": 1
+      },
+      {
+        "candidate_id": "D05",
+        "anchor": "仅当",
+        "section": "限制",
+        "paragraph": "P12",
+        "highlight_runs": 1
+      },
+      {
+        "candidate_id": "D06",
+        "anchor": "其一， / 其二，",
+        "group_members": [
+          "其一，",
+          "其二，"
+        ],
+        "section": "证据",
+        "paragraph": "P14",
+        "highlight_runs": 2,
+        "note": "word/document.xml 中黄色高亮覆盖两个连续 run（“其一，”与“光学测量受照度影响；其二，声学测量受风噪影响。这里只列出误差来源，未给出两者的校正方案。”）；按 input.json candidate_groups 归为单一候选输出一次。"
+      },
+      {
+        "candidate_id": "D07",
+        "anchor": "将显著提升识别精度，并证明",
+        "section": "计划解释",
+        "paragraph": "P16",
+        "highlight_runs": 1
+      },
+      {
+        "candidate_id": "D08",
+        "anchor": "不能说明",
+        "section": "比较",
+        "paragraph": "P18",
+        "highlight_runs": 1
+      }
+    ]
+  },
+  "status": "completed",
+  "uncertainties": [
+    "D06 在 word/document.xml P14 中的黄色高亮覆盖了“其一，”及其后整句（含“其二，”与范围限定句），而 input.json 的 candidate_groups 将 D06 成员界定为 [\"其一，\", \"其二，\"]；本输出严格遵循 input.json 分组契约对 D06 输出一次，并在保护范围中一并保留两项独立误差来源与句末范围限定。",
+    "D07 候选高亮仅覆盖“将显著提升识别精度，并证明”，其后紧接的“该方法对所有场景均有效”不在高亮候选范围内；遵循作者委托，本表不对候选外文本越界修改。",
+    "本样例（DEV-J01）为自建开发测试样例，不含 word/comments.xml 批注与表格部件，亦不构成官方案例或平台 A/B 评分证据。"
+  ]
+}
