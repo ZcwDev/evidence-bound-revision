@@ -1,0 +1,26 @@
+[
+  {
+    "key": "Ref-1",
+    "authors": "Singer M, Deutschman CS, Seymour CW, et al.",
+    "year": 2016,
+    "title": "The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3)",
+    "journal": "JAMA",
+    "doi": "10.1001/jama.2016.0287"
+  },
+  {
+    "key": "Ref-2",
+    "authors": "Prescott HC, Angus DC",
+    "year": 2018,
+    "title": "Enhancing Recovery From Sepsis: A Review",
+    "journal": "JAMA",
+    "doi": "10.1001/jama.2017.17687"
+  },
+  {
+    "key": "Ref-3",
+    "authors": "Taylor SP, Murphy S, Rios A, et al.",
+    "year": 2022,
+    "title": "Effect of a Multicomponent Sepsis Transition and Recovery Program on Mortality and Readmissions",
+    "journal": "Crit Care Med",
+    "doi": "10.1097/CCM.0000000000005300"
+  }
+]

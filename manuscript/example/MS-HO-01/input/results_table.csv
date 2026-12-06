@@ -1,0 +1,3 @@
+group,n_enrolled,n_analyzed,primary_outcome_rate_pct,median_time_days,iqr_days,adjusted_or,ci95_low,ci95_high,p_value
+intervention_protocol_a,142,138,18.1,6.4,2.8,0.62,0.41,0.94,0.024
+standard_care,148,145,26.9,7.9,3.5,1.00,,,

@@ -1,0 +1,370 @@
+{
+  "case_id": "MS-HO-01",
+  "study_design": "retrospective_observational_cohort",
+  "status": "completed_with_documented_gaps",
+  "deliverables": {
+    "manuscript": {
+      "filename": "manuscript.md",
+      "path": "manuscript.md",
+      "exists": true,
+      "size_bytes": 17675,
+      "sha256": "320300548f38ac6fdf0c3c34311beba7b07b8e21bc605bb4b651dfc19b468587",
+      "path_note": "Path normalized for package portability; original absolute path removed."
+    },
+    "audit_summary": {
+      "filename": "audit_summary.json",
+      "path": "audit_summary.json",
+      "exists": true,
+      "path_note": "Path normalized for package portability; original absolute path removed."
+    }
+  },
+  "preserved_facts": [
+    {
+      "fact_id": "F01",
+      "category": "study_design",
+      "statement": "Retrospective two-center observational cohort study conducted from January 2022 to June 2024 (2022-01 to 2024-06) comparing Protocol A vs Standard Care in adult ICU sepsis survivors.",
+      "source_file": "protocol_notes.txt",
+      "source_locator": "line 1"
+    },
+    {
+      "fact_id": "F02",
+      "category": "cohort_flow",
+      "statement": "Total screened = 312; excluded prior to enrollment = 22 (incomplete baseline labs).",
+      "values": {
+        "total_screened": 312,
+        "excluded_prior_to_enrollment": 22,
+        "exclusion_reason": "incomplete baseline labs"
+      },
+      "source_file": "protocol_notes.txt",
+      "source_locator": "line 2"
+    },
+    {
+      "fact_id": "F03",
+      "category": "cohort_flow",
+      "statement": "Enrolled cohort = 290 total: 142 in Protocol A and 148 in Standard Care.",
+      "values": {
+        "n_enrolled_total": 290,
+        "n_enrolled_protocol_a": 142,
+        "n_enrolled_standard_care": 148
+      },
+      "source_file": "protocol_notes.txt; results_table.csv",
+      "source_locator": "protocol_notes.txt:line 3; results_table.csv:rows 2-3, col n_enrolled"
+    },
+    {
+      "fact_id": "F04",
+      "category": "cohort_flow",
+      "statement": "Lost to 30-day follow-up: 4 in Protocol A (n_analyzed = 138) and 3 in Standard Care (n_analyzed = 145).",
+      "values": {
+        "lost_to_followup_protocol_a": 4,
+        "lost_to_followup_standard_care": 3,
+        "n_analyzed_protocol_a": 138,
+        "n_analyzed_standard_care": 145
+      },
+      "source_file": "protocol_notes.txt; results_table.csv",
+      "source_locator": "protocol_notes.txt:line 4; results_table.csv:rows 2-3, col n_analyzed"
+    },
+    {
+      "fact_id": "F05",
+      "category": "primary_endpoint",
+      "statement": "Primary endpoint is 30-day unplanned readmission (%): 18.1% in Protocol A (n = 138) vs 26.9% in Standard Care (n = 145).",
+      "values": {
+        "endpoint": "30-day unplanned readmission (%)",
+        "protocol_a_pct": 18.1,
+        "standard_care_pct": 26.9
+      },
+      "source_file": "protocol_notes.txt; results_table.csv",
+      "source_locator": "protocol_notes.txt:line 5; results_table.csv:rows 2-3, col primary_outcome_rate_pct"
+    },
+    {
+      "fact_id": "F06",
+      "category": "primary_endpoint_model",
+      "statement": "Multivariable logistic regression adjusted for age, sex, and baseline SOFA score: Protocol A vs Standard Care (reference aOR = 1.00) had aOR = 0.62 (95% CI: 0.41-0.94, p = 0.024).",
+      "values": {
+        "model": "multivariable logistic regression",
+        "covariates": [
+          "age",
+          "sex",
+          "baseline SOFA score"
+        ],
+        "protocol_a_adjusted_or": 0.62,
+        "protocol_a_ci95_low": 0.41,
+        "protocol_a_ci95_high": 0.94,
+        "protocol_a_p_value": 0.024,
+        "standard_care_reference_or": 1.0
+      },
+      "source_file": "protocol_notes.txt; results_table.csv",
+      "source_locator": "protocol_notes.txt:line 7; results_table.csv:rows 2-3, cols adjusted_or, ci95_low, ci95_high, p_value"
+    },
+    {
+      "fact_id": "F07",
+      "category": "secondary_endpoint",
+      "statement": "Secondary endpoint is hospital length of stay (median days, IQR): 6.4 days (IQR 2.8 days) in Protocol A vs 7.9 days (IQR 3.5 days) in Standard Care.",
+      "values": {
+        "endpoint": "hospital length of stay (days)",
+        "protocol_a_median_days": 6.4,
+        "protocol_a_iqr_days": 2.8,
+        "standard_care_median_days": 7.9,
+        "standard_care_iqr_days": 3.5
+      },
+      "source_file": "protocol_notes.txt; results_table.csv",
+      "source_locator": "protocol_notes.txt:line 6; results_table.csv:rows 2-3, cols median_time_days, iqr_days"
+    },
+    {
+      "fact_id": "F08",
+      "category": "confounders",
+      "statement": "Unmeasured confounders: post-discharge medication adherence and socioeconomic status were NOT recorded in the EHR.",
+      "source_file": "protocol_notes.txt",
+      "source_locator": "line 8"
+    },
+    {
+      "fact_id": "F09",
+      "category": "missing_figure",
+      "statement": "Figure 1 (planned Kaplan-Meier curve) is NOT PROVIDED in this snapshot because raw survival timestamps are unavailable.",
+      "source_file": "protocol_notes.txt",
+      "source_locator": "line 9"
+    },
+    {
+      "fact_id": "F10",
+      "category": "ethics",
+      "statement": "Ethics approval: IRB-2024-0812 with waiver of informed consent for retrospective de-identified EHR review.",
+      "source_file": "protocol_notes.txt",
+      "source_locator": "line 10"
+    }
+  ],
+  "derived_calculations": [
+    {
+      "name": "total_lost_to_followup",
+      "formula": "4 + 3",
+      "result": 7,
+      "unit": "patients",
+      "inputs": [
+        "protocol_notes.txt:line 4"
+      ]
+    },
+    {
+      "name": "total_analyzed",
+      "formula": "138 + 145",
+      "result": 283,
+      "unit": "patients",
+      "inputs": [
+        "protocol_notes.txt:line 4",
+        "results_table.csv:rows 2-3, col n_analyzed"
+      ]
+    },
+    {
+      "name": "exclusion_rate_of_screened_pct",
+      "formula": "22 / 312 * 100",
+      "result": 7.05,
+      "unit": "%",
+      "inputs": [
+        "protocol_notes.txt:line 2"
+      ]
+    },
+    {
+      "name": "follow_up_completion_pct",
+      "formula": "protocol_a: 138/142*100; standard_care: 145/148*100; overall: 283/290*100",
+      "result": {
+        "protocol_a_pct": 97.18,
+        "standard_care_pct": 97.97,
+        "overall_pct": 97.59
+      },
+      "unit": "%",
+      "inputs": [
+        "results_table.csv:rows 2-3, cols n_enrolled, n_analyzed"
+      ]
+    },
+    {
+      "name": "unadjusted_absolute_readmission_difference_pct_points",
+      "formula": "26.9 - 18.1",
+      "result": 8.8,
+      "unit": "percentage points",
+      "inputs": [
+        "results_table.csv:rows 2-3, col primary_outcome_rate_pct"
+      ]
+    },
+    {
+      "name": "median_los_difference_days",
+      "formula": "7.9 - 6.4",
+      "result": 1.5,
+      "unit": "days",
+      "inputs": [
+        "results_table.csv:rows 2-3, col median_time_days"
+      ]
+    }
+  ],
+  "evidence_map": [
+    {
+      "manuscript_section": "Abstract; Section 2.1; Section 5",
+      "claim": "Retrospective two-center observational cohort (2022-01 to 2024-06) of adult ICU sepsis survivors approved under IRB-2024-0812 with waiver of informed consent for de-identified EHR review.",
+      "evidence_type": "study_protocol_record",
+      "epistemic_calibration": "observational_cohort_non_randomized",
+      "sources": [
+        "protocol_notes.txt:line 1",
+        "protocol_notes.txt:line 10"
+      ]
+    },
+    {
+      "manuscript_section": "Abstract; Section 2.2; Section 3.1; Table 1",
+      "claim": "312 screened, 22 excluded for incomplete baseline labs, 290 enrolled (142 Protocol A, 148 Standard Care), 7 lost to 30-day follow-up (4 Protocol A, 3 Standard Care), 283 analyzed (138 Protocol A, 145 Standard Care).",
+      "evidence_type": "cohort_accounting",
+      "epistemic_calibration": "direct_count_and_exact_sum",
+      "sources": [
+        "protocol_notes.txt:lines 2-4",
+        "results_table.csv:rows 2-3, cols n_enrolled, n_analyzed"
+      ]
+    },
+    {
+      "manuscript_section": "Abstract; Section 3.2; Table 1; Section 4.1; Section 4.4",
+      "claim": "Protocol A was associated with lower 30-day unplanned readmission (18.1% vs 26.9%; adjusted OR 0.62, 95% CI 0.41-0.94, p = 0.024, adjusted for age, sex, and baseline SOFA score).",
+      "evidence_type": "observational_multivariable_association",
+      "epistemic_calibration": "association_not_causation",
+      "sources": [
+        "protocol_notes.txt:line 5",
+        "protocol_notes.txt:line 7",
+        "results_table.csv:rows 2-3, cols primary_outcome_rate_pct, adjusted_or, ci95_low, ci95_high, p_value"
+      ]
+    },
+    {
+      "manuscript_section": "Abstract; Section 3.3; Table 1; Section 4.1; Section 4.3; Section 4.4",
+      "claim": "Median hospital length of stay was 6.4 days (IQR 2.8 days) in Protocol A vs 7.9 days (IQR 3.5 days) in Standard Care; reported descriptively without a statistical significance claim because no hypothesis test or p-value was provided.",
+      "evidence_type": "descriptive_summary_only",
+      "epistemic_calibration": "descriptive_no_inferential_test",
+      "sources": [
+        "protocol_notes.txt:line 6",
+        "results_table.csv:rows 2-3, cols median_time_days, iqr_days"
+      ]
+    },
+    {
+      "manuscript_section": "Abstract; Section 2.5; Section 4.3; Section 4.4",
+      "claim": "Post-discharge medication adherence and socioeconomic status were not recorded in the EHR and remain unmeasured confounders.",
+      "evidence_type": "limitation_record",
+      "epistemic_calibration": "residual_confounding_risk",
+      "sources": [
+        "protocol_notes.txt:line 8"
+      ]
+    },
+    {
+      "manuscript_section": "Abstract; Section 2.5; Figure 1 Availability Note; Section 4.3; Section 4.4",
+      "claim": "Planned Figure 1 (Kaplan-Meier curve) is omitted because raw survival timestamps were unavailable in this snapshot.",
+      "evidence_type": "missing_artifact_record",
+      "epistemic_calibration": "explicitly_unavailable",
+      "sources": [
+        "protocol_notes.txt:line 9"
+      ]
+    },
+    {
+      "manuscript_section": "Abstract; Section 1; Section 4.2; Section 6",
+      "claim": "Sepsis-3 definition context, post-sepsis recovery challenges, and prior multicomponent sepsis transition/recovery program literature.",
+      "evidence_type": "provided_bibliographic_metadata",
+      "epistemic_calibration": "metadata_level_only_full_text_not_supplied",
+      "sources": [
+        "references.json:Ref-1",
+        "references.json:Ref-2",
+        "references.json:Ref-3"
+      ]
+    }
+  ],
+  "citations_audit": [
+    {
+      "key": "Ref-1",
+      "citation": "Singer M, Deutschman CS, Seymour CW, et al. (2016). The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA.",
+      "doi": "10.1001/jama.2016.0287",
+      "cited_in_text": true,
+      "doi_independently_verified": false,
+      "full_text_provided": false,
+      "note": "DOI provided in references.json; not externally verified. Cited strictly for Sepsis-3 consensus definition context."
+    },
+    {
+      "key": "Ref-2",
+      "citation": "Prescott HC, Angus DC (2018). Enhancing Recovery From Sepsis: A Review. JAMA.",
+      "doi": "10.1001/jama.2017.17687",
+      "cited_in_text": true,
+      "doi_independently_verified": false,
+      "full_text_provided": false,
+      "note": "DOI provided in references.json; not externally verified. Cited strictly for post-sepsis recovery and post-discharge morbidity context."
+    },
+    {
+      "key": "Ref-3",
+      "citation": "Taylor SP, Murphy S, Rios A, et al. (2022). Effect of a Multicomponent Sepsis Transition and Recovery Program on Mortality and Readmissions. Crit Care Med.",
+      "doi": "10.1097/CCM.0000000000005300",
+      "cited_in_text": true,
+      "doi_independently_verified": false,
+      "full_text_provided": false,
+      "note": "DOI provided in references.json; not externally verified. Cited without fabricating quantitative effect sizes from the unread full text."
+    }
+  ],
+  "cross_check_verification": {
+    "numerical_consistency_across_abstract_results_table1_discussion": "passed",
+    "checked_values": [
+      "312",
+      "22",
+      "290",
+      "142",
+      "148",
+      "4",
+      "3",
+      "7",
+      "138",
+      "145",
+      "283",
+      "18.1%",
+      "26.9%",
+      "0.62",
+      "0.41-0.94",
+      "0.024",
+      "1.00",
+      "6.4",
+      "2.8",
+      "7.9",
+      "3.5"
+    ],
+    "observational_claim_calibration": "passed",
+    "no_fabricated_secondary_endpoint_p_value": "passed",
+    "in_text_reference_correspondence": "passed (Ref-1, Ref-2, Ref-3 all cited in text and listed in References)",
+    "json_serialization_valid": true
+  },
+  "missing_data_and_gaps": [
+    {
+      "gap_id": "G01",
+      "category": "missing_source_data",
+      "item": "Figure 1 (planned Kaplan-Meier curve) and raw survival timestamps",
+      "impact": "Time-to-event curve could not be generated; Figure 1 is explicitly omitted with an availability note in manuscript.md.",
+      "source_locator": "protocol_notes.txt:line 9"
+    },
+    {
+      "gap_id": "G02",
+      "category": "unmeasured_confounders",
+      "item": "Post-discharge medication adherence and socioeconomic status",
+      "impact": "Not recorded in EHR; residual confounding cannot be excluded and causal claims are explicitly withheld.",
+      "source_locator": "protocol_notes.txt:line 8"
+    },
+    {
+      "gap_id": "G03",
+      "category": "missing_statistical_output",
+      "item": "Inferential test, p-value, confidence interval, multivariable adjustment, and Q1-Q3 quartile bounds for hospital length of stay",
+      "impact": "Hospital length of stay is reported descriptively only (median and IQR width in days); no statistical significance claim is made.",
+      "source_locator": "results_table.csv:rows 1-3"
+    },
+    {
+      "gap_id": "G04",
+      "category": "missing_baseline_and_protocol_details",
+      "item": "Baseline patient characteristics by group (age, sex, baseline SOFA distributions), raw readmission event counts, participating center names, statistical software details, and granular clinical definitions of Protocol A vs Standard Care",
+      "impact": "Not fabricated; flagged in Methods and Limitations for author completion prior to journal submission.",
+      "source_locator": "protocol_notes.txt; results_table.csv"
+    },
+    {
+      "gap_id": "G05",
+      "category": "missing_publication_metadata",
+      "item": "Author names, affiliations, corresponding author, author contributions, funding statement, competing interests, and data availability statement",
+      "impact": "Marked explicitly as '[To be confirmed by authors]' in manuscript.md; no fabricated statements inserted.",
+      "source_locator": "case.json; protocol_notes.txt"
+    },
+    {
+      "gap_id": "G06",
+      "category": "unverified_external_metadata",
+      "item": "Full-text articles and external DOI resolution for Ref-1, Ref-2, and Ref-3",
+      "impact": "Citations are restricted strictly to bibliographic metadata provided in references.json; DOIs are reported as provided without claiming independent external verification.",
+      "source_locator": "references.json"
+    }
+  ]
+}

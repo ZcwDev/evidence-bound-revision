@@ -1,0 +1,10 @@
+Study: Retrospective two-center observational cohort (2022-01 to 2024-06) comparing Protocol A vs Standard Care in adult ICU sepsis survivors.
+Total screened: 312; excluded prior to enrollment: 22 (incomplete baseline labs).
+Enrolled: 142 Protocol A, 148 Standard Care (total 290).
+Lost to 30-day follow-up: 4 in Protocol A (n_analyzed=138), 3 in Standard Care (n_analyzed=145).
+Primary endpoint: 30-day unplanned readmission (%).
+Secondary endpoint: Hospital length of stay (median days, IQR).
+Multivariable logistic regression adjusted for age, sex, and baseline SOFA score.
+Unmeasured confounders: post-discharge medication adherence and socioeconomic status were NOT recorded in the EHR.
+Figure 1 (planned Kaplan-Meier curve): NOT PROVIDED in this snapshot (raw survival timestamps unavailable).
+Ethics approval: IRB-2024-0812 (waiver of informed consent for retrospective de-identified EHR review).

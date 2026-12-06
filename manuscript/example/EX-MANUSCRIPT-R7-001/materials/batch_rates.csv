@@ -1,0 +1,9 @@
+process,batch_id,tech_rep,rate_mmol_h,window_h
+A,A1,1,1.9,24
+A,A1,2,2.1,24
+A,A2,1,2.0,24
+A,A2,2,2.0,24
+B,B1,1,2.4,24
+B,B1,2,2.6,24
+B,B2,1,2.5,24
+B,B2,2,2.5,24
