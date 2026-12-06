@@ -15,7 +15,7 @@ R7 不修改 R2 的写作协议。它保留 R2 的材料驱动写作、事实底
 - `references/output-checklist.md`：交付前逐项自查清单，覆盖数值、统计口径、引用、声明、锁定段和异常。
 - `references/scorecard.md`：公开评分维度与本包证据位置对照，不自评分、不声称未经平台测量的增益。
 - `scripts/check_manuscript_consistency.py`：零第三方依赖的三向一致性脚本。适用于现场契约包含 `evidence_map` 的运行，检查来源文件、逐字引文、`case_id`、交付文件和文内引用对齐。
-- `example/MS-HO-01/`：自建开发案例的真实运行归档，含输入、`manuscript.md`、`audit_summary.json` 和运行记录。
+- `example/MS-HO-01/`：自建开发案例的两次运行归档，含输入、第一次 `manuscript.md`/`audit_summary.json`、第二次 `run2/` 与稳定性对比。
 - `example/EX-MANUSCRIPT-R7-001/`：合成最小接口示例，用于演示 `evidence_map` 契约和脚本；含 `script_report.json`，不含正式案例原稿或答案。
 
 ## 调用方式
@@ -39,7 +39,7 @@ python3 scripts/check_manuscript_consistency.py \
 
 ## 开发运行记录
 
-`example/MS-HO-01/` 是一份自建开发案例的归档运行：回顾性观察性队列，合成数据，任务是生成完整 IMRaD 稿件和审计摘要。它不是官方固定案例，也不是平台 A/B 成绩。
+`example/MS-HO-01/` 是自建开发案例的两次运行归档：回顾性观察性队列，合成数据，任务是生成完整 IMRaD 稿件和审计摘要。它不是官方固定案例，也不是平台 A/B 成绩。
 
 | 项目 | 值 |
 | --- | --- |
@@ -47,12 +47,16 @@ python3 scripts/check_manuscript_consistency.py \
 | Skill 版本 | R2 写作协议（R7 的 `SKILL.md` 与其一致） |
 | `SKILL.md` SHA-256 | `0d8d082594ecc899971348d66f21309ed088b55d2294bd80d3fb072937935f61` |
 | `case.json` SHA-256 | `0de35372ee8e3616858ef54f2e95de9c9932fafa779c67f5d6d67f8e8f6c6cb1` |
-| `manuscript.md` SHA-256 | `320300548f38ac6fdf0c3c34311beba7b07b8e21bc605bb4b651dfc19b468587` |
-| `audit_summary.json` SHA-256 | `84fb7d36e0f31e579dd56a0eb4548342ec76c2c4a8607a69f6a3796486669a52` |
-| 模型 / 随机设置 | 未报告；运行记录如实标注 |
-| 状态 | `completed_with_documented_gaps` |
+| 第一次 `manuscript.md` SHA-256 | `320300548f38ac6fdf0c3c34311beba7b07b8e21bc605bb4b651dfc19b468587` |
+| 第一次 `audit_summary.json` SHA-256 | `84fb7d36e0f31e579dd56a0eb4548342ec76c2c4a8607a69f6a3796486669a52` |
+| 第二次 `run2/manuscript.md` SHA-256 | `0cc51f64cc83978ba687ba7dcd482298c9feeb93ee3882e86d6bfc308e7fdd75` |
+| 第二次 `run2/audit_summary.json` SHA-256 | `481fddd84cd7e4fbf87d7f38e0660c9c467a945f895ee3695bd9c664ba5b04b6` |
+| 模型 / 随机设置 | 第一次未报告；第二次 ZCode，`new-provider-7/dp-deepseek-v4.1-flash`，随机设置未报告 |
+| 状态 | 第一次 `completed_with_documented_gaps`；第二次 `completed` |
 
-运行记录还列出 `protocol_notes.txt`、`references.json`、`results_table.csv` 的哈希。`audit_summary.json` 的两处交付路径已归一化为包内相对路径，事实内容和状态未改。
+运行记录还列出 `protocol_notes.txt`、`references.json`、`results_table.csv` 的哈希。`audit_summary.json` 的交付路径已归一化为包内相对路径，事实内容和状态未改。
+
+两次运行使用同一组输入，关键队列与效应数值一致（312/22/290、142/148、7/283、18.1%/26.9%、aOR 0.62、95% CI 0.41–0.94、p=0.024、LOS 6.4/7.9 天）；第二次的 preserved facts 13 条、evidence map 19 条、gaps 15 条，比第一次更细。正文措辞不同，属于正常生成差异。
 
 R2 的审计摘要使用 `preserved_facts` / `sources` 结构，R3 脚本面向 `evidence_map` 结构；本包不声称脚本在 MS-HO-01 上运行过。脚本的行为证据来自 `example/EX-MANUSCRIPT-R7-001/` 的合成示例。
 

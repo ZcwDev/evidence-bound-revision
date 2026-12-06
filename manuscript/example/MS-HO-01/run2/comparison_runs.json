@@ -1,0 +1,19 @@
+{
+  "case_id": "MS-HO-01",
+  "runs": [
+    "run1 (archived r2)",
+    "run2 (ZCode fresh)"
+  ],
+  "same_inputs": true,
+  "same_key_numbers": true,
+  "run1_manuscript_bytes": 17675,
+  "run2_manuscript_bytes": 18362,
+  "run1_preserved_facts": 10,
+  "run2_preserved_facts": 13,
+  "run1_evidence_map": 7,
+  "run2_evidence_map": 19,
+  "run1_gaps": 6,
+  "run2_gaps": 15,
+  "prose_differs": true,
+  "note": "Both runs are grounded in the same synthetic inputs and agree on the key cohort/effect numbers. Run2 is more explicit about baseline gaps, protocol content and figure absence. Prose is expected to differ across runs; this is a stability check, not a fixed-case A/B."
+}

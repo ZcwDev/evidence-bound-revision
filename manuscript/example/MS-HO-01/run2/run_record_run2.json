@@ -1,0 +1,60 @@
+{
+  "case_id": "MS-HO-01",
+  "run_type": "zcode_native_development_run_2",
+  "skill_version": "r2",
+  "skill_path": "SKILL.md",
+  "skill_sha256": "0d8d082594ecc899971348d66f21309ed088b55d2294bd80d3fb072937935f61",
+  "model": "new-provider-7/dp-deepseek-v4.1-flash",
+  "harness": "ZCode",
+  "execution_env": {
+    "random_settings": "未报告",
+    "tools": [
+      "read_file",
+      "run_command (python3 -I arithmetic)",
+      "write_file"
+    ]
+  },
+  "inputs": {
+    "case.json": {
+      "path": "example/MS-HO-01/input/case.json",
+      "sha256": "0de35372ee8e3616858ef54f2e95de9c9932fafa779c67f5d6d67f8e8f6c6cb1"
+    },
+    "protocol_notes.txt": {
+      "path": "example/MS-HO-01/input/protocol_notes.txt",
+      "sha256": "f0d6669e2d7f004a716a22630fe1f685e2036486681a9542a7356ca0538e830d"
+    },
+    "references.json": {
+      "path": "example/MS-HO-01/input/references.json",
+      "sha256": "a7d026875ea1dc90c80c9b40f81c36fdb1df03591c4af9f6fd7220f78d884456"
+    },
+    "results_table.csv": {
+      "path": "example/MS-HO-01/input/results_table.csv",
+      "sha256": "ac138b34f944fd50e567ea779ca994a17ea44d8d36d7fa8558ddfb6bb1595525"
+    }
+  },
+  "outputs": {
+    "manuscript.md": {
+      "path": "example/MS-HO-01/run2/manuscript.md",
+      "sha256": "0cc51f64cc83978ba687ba7dcd482298c9feeb93ee3882e86d6bfc308e7fdd75",
+      "bytes": 18362
+    },
+    "audit_summary.json": {
+      "path": "example/MS-HO-01/run2/audit_summary.json",
+      "sha256": "481fddd84cd7e4fbf87d7f38e0660c9c467a945f895ee3695bd9c664ba5b04b6",
+      "bytes": 44632
+    }
+  },
+  "verification": {
+    "key_numbers_present": true,
+    "affirmative_causal_or_randomized_claims": 0,
+    "preserved_facts": 13,
+    "evidence_map_entries": 19,
+    "documented_gaps": 15,
+    "citations_supplied": 3,
+    "citations_cited": 3,
+    "cross_check_numerical_consistency": "pass",
+    "note": "Verified with checks/manuscript-r7-packaging/verify_run2.py; negation contexts such as non-randomized and not a causal effect are allowed."
+  },
+  "status": "completed",
+  "notice": "Second development run on the self-built synthetic MS-HO-01 case; not an official fixed case or platform A/B result."
+}
