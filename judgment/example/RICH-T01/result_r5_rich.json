@@ -1,0 +1,107 @@
+{
+  "case_id": "RICH-T01",
+  "result": [
+    {
+      "candidate_id": "T01-1",
+      "observed_feature": "“具有里程碑式的深远意义”是程度拔高的评价短语，由黄色高亮标出，并关联原生批注。",
+      "judgment": "应修改",
+      "context_function": "该句前半明确本研究只是“样本量有限的探索性分析”中的初步框架，后半却用“里程碑式”“深远意义”给出超出证据力度的评价。批注也要求保留探索性范围限定、只评估空泛拔高。",
+      "source_evidence": [
+        {
+          "part": "word/document.xml",
+          "section": "一、引言",
+          "paragraph": "P2",
+          "quote": "本研究在样本量有限的探索性分析中提出了初步框架，具有里程碑式的深远意义。"
+        },
+        {
+          "part": "word/comments.xml",
+          "section": "comment_id=1",
+          "paragraph": "P2",
+          "quote": "请保留“样本量有限的探索性分析”这一范围限定，仅评估空泛拔高表述。",
+          "is_comment": true,
+          "comment_id": "1",
+          "author": "EditorA"
+        }
+      ],
+      "handling_direction": "只收紧“里程碑式”“深远意义”这类无依据拔高，完整保留“样本量有限的探索性分析”和“初步框架”两项范围限定；批注只作只读约束，不写入正文。"
+    },
+    {
+      "candidate_id": "T01-2",
+      "observed_feature": "同段连续使用“第一、第二、第三”三个序数，分别引出脱敏、剔除和标准化三个步骤，按分组规则归为一个候选。",
+      "judgment": "应保留",
+      "context_function": "三个序数对应样本预处理中不可颠倒的执行顺序，脚注进一步说明标准化参数在训练集上冻结；这些序数承担方法步骤与顺序约束，不是装饰性模板枚举。",
+      "source_evidence": [
+        {
+          "part": "word/document.xml",
+          "section": "一、引言",
+          "paragraph": "P4",
+          "quote": "样本预处理按以下顺序执行：第一，对原始编号脱敏；第二，剔除缺失率超阈值的样本；第三，执行组内标准化。"
+        },
+        {
+          "part": "word/footnotes.xml",
+          "section": "footnote_id=5",
+          "paragraph": "P4",
+          "quote": "标准化参数基于训练集均值与标准差冻结。",
+          "is_footnote": true,
+          "note_id": "5"
+        }
+      ],
+      "handling_direction": "按单一分组候选整体保留，不拆分；保护三个步骤的先后顺序，以及脚注中“基于训练集均值与标准差冻结”的参数来源说明。"
+    },
+    {
+      "candidate_id": "T01-3",
+      "observed_feature": "表格单元格中以黄色底纹标出的“儿童人群未验证”，是适用范围与否定边界的组合表述。",
+      "judgment": "应保留",
+      "context_function": "该单元格先限定“仅适用于成年患者”，再明确“儿童人群未验证”，承担临床适用人群和证据边界功能；删去或弱化会把成人结论错误外推到儿童。",
+      "source_evidence": [
+        {
+          "part": "word/document.xml",
+          "section": "Table 1",
+          "paragraph": "R2C2",
+          "quote": "仅适用于成年患者，儿童人群未验证。"
+        }
+      ],
+      "handling_direction": "保持原样，不修改；完整保留“仅适用于成年患者”的适用条件和“儿童人群未验证”的否定边界。"
+    },
+    {
+      "candidate_id": "T01-4",
+      "observed_feature": "“显著改善”在正文多处出现；目标候选位于“探索性亚组分析”句中，并以黄色底纹标出。",
+      "judgment": "应修改",
+      "context_function": "该句明确是探索性亚组分析，且未进行多重比较校正；在这种设计下用“显著改善”容易把探索性趋势读成确证性统计显著，证据力度与措辞不匹配。",
+      "source_evidence": [
+        {
+          "part": "word/document.xml",
+          "section": "一、引言",
+          "paragraph": "P5",
+          "quote": "探索性亚组分析显示，高暴露组指标呈显著改善趋势，但未进行多重比较校正。"
+        }
+      ],
+      "handling_direction": "只收紧缺乏多重比较校正支撑的“显著改善”强度，保留“探索性亚组分析”和“未进行多重比较校正”两项方法边界；不把探索性趋势写成确证性结论。"
+    }
+  ],
+  "evidence": {
+    "inputs_read": [
+      {
+        "file": "input.json",
+        "sha256": "43f84776cc717a018521f404511ebe0866cbf0d8943d20f9f6e7726b877f9ff6"
+      },
+      {
+        "file": "manuscript.docx",
+        "sha256": "369d74191276a64940c46c5e3e65603cec7932c5aad78f83f3934b00bdd36a41",
+        "parts_checked": [
+          "word/document.xml (P1-P6, Table 1)",
+          "word/comments.xml (comment_id=1, EditorA)",
+          "word/footnotes.xml (footnote_id=5)"
+        ]
+      }
+    ],
+    "candidate_source": "input.json candidates T01-1/T01-3/T01-4 and candidate_groups T01-2.",
+    "evidence_rule": "All source_evidence quotes are verbatim from document.xml, comments.xml or footnotes.xml; input.json metadata is used only for candidate identification."
+  },
+  "status": "completed",
+  "uncertainties": [
+    "T01-4 的“显著改善”在正文多处出现；本输出用 paragraph_anchor 与 P5 上下文定位，未取全文第一次命中。",
+    "脚注 5 的 XML id 与出现顺序不一致；提取器已按精确 XML id 归属，本输出只引用该脚注文本，不推断其他脚注。",
+    "RICH-T01 是合成契约夹具，数据与批注均为自建，不构成官方案例或平台 A/B 证据。"
+  ]
+}

@@ -59,7 +59,7 @@ python3 scripts/verify_judgment_output.py \
 | r1 核验 | `verify_archived_r1.json`：1 个 error，D06 把 `input.json` 元数据当引文 |
 | r5 核验 | `verify_r5.json`：0 error，0 warning |
 | 二元判断一致性 | 8/8 相同：D03、D07 应修改，其余应保留 |
-| DOCX 分支覆盖 | `RICH-T01` 契约夹具覆盖表格 `w:tbl`/黄色 `w:shd`、原生批注、脚注、分组和重复锚点；核验 0 error，1 个重复锚点提示；不是模型运行 |
+| DOCX 分支覆盖 | `RICH-T01` 覆盖表格 `w:tbl`/黄色 `w:shd`、原生批注、脚注、分组和重复锚点；契约夹具核验 0 error，ZCode 第二次实际运行同样 0 error、1 个重复锚点提示 |
 
 `DEV-J01` 是作者自建测试，不含官方案例原文、答案或内部评分标签，不能当作平台 A/B 成绩。r5 的官方增量仍由赛事平台在隐藏案例上执行 A/B 后判定；本包只提供可复现的方法、运行记录和工程核验。
 

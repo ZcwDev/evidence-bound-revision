@@ -18,8 +18,11 @@
 | `input.json` | 4 个候选，其中 T01-2 为同段序数分组 |
 | `extracted.json` | 提取器输出 |
 | `result_fixture.json` | 适配后的契约输出 |
-| `verify_fixture.json` | 核验报告：`passed=true`，0 error，1 个重复锚点提示 |
-| `run_record_fixture.json` | 输入/输出哈希、覆盖范围、夹具来源 |
+| `verify_fixture.json` | 契约夹具核验报告：`passed=true`，0 error，1 个重复锚点提示 |
+| `run_record_fixture.json` | 契约夹具的输入/输出哈希、覆盖范围、来源 |
+| `result_r5_rich.json` | ZCode 实际模型在 RICH-T01 上的第二次运行输出 |
+| `verify_r5_rich.json` | 模型输出核验：`passed=true`，0 error，1 个重复锚点提示 |
+| `run_record_r5_rich.json` | 模型、工具、哈希与状态记录 |
 
 ## 复现
 
@@ -34,5 +37,7 @@ python3 ../../scripts/verify_judgment_output.py \
 ## 结果
 
 核验通过，0 error。T01-4 的 `显著改善` 在正文多处出现，核验器给出“竞争出现位置”提示；输出用 `paragraph_anchor` 和 P5 上下文消歧，没有盲取第一次命中。
+
+ZCode 实际运行（`result_r5_rich.json`）给出 T01-1/T01-4 应修改、T01-2/T01-3 应保留；核验 `passed=true`，0 error，1 个重复锚点提示。这证明 r5 在表格、批注、脚注分支上也能产出可核验输出，但仍是合成夹具，不是官方案例。
 
 夹具改编自 R4 测试套件的 `build_rich_docx` / `build_valid_output`，只用于覆盖读取分支；不把测试夹具冒充真实模型输出。
