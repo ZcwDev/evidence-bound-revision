@@ -1,0 +1,113 @@
+{
+  "synthetic_notice": "Synthetic Harbor result.json example only; not a formal case output.",
+  "case_id": "SYNTHETIC-DEMO-001",
+  "status": "partial",
+  "legal_status_checked": false,
+  "legal_status_availability": "offline",
+  "query_coverage": {
+    "required_queries": [
+      "Q1_PATENT_CPC_INTERLAYER",
+      "Q2_TECH_LIT_HALIDE_INTERFACE",
+      "Q3_OFFICIAL_LEGAL_STATUS"
+    ],
+    "completed_queries": [
+      "Q1_PATENT_CPC_INTERLAYER",
+      "Q2_TECH_LIT_HALIDE_INTERFACE"
+    ],
+    "completed_count": 2,
+    "required_count": 3,
+    "coverage_ratio": 0.6667,
+    "complete": false
+  },
+  "sources": [
+    {
+      "source": "synthetic_local_uspto_facsimile",
+      "path": "example/sample_records.json",
+      "sha256": "c19409acefadb58d8e513b7dfc961ded0642e79543de71efa5c2ef7ea0313d15",
+      "query_date": "2026-12-05",
+      "status": "ok"
+    },
+    {
+      "source": "synthetic_search_plan",
+      "path": "example/sample_plan.json",
+      "sha256": "2eb2169839d119c67d0b3645e662c47d81cc532d6fb169739777c2213c009251",
+      "query_date": "2026-12-05",
+      "status": "ok"
+    },
+    {
+      "source": "official_uspto_epo_legal_status_api",
+      "query_date": "2026-12-05",
+      "status": "offline",
+      "detail": "Official legal-status endpoint not accessible in offline environment."
+    }
+  ],
+  "families": [
+    {
+      "family_id": "FAM-SYN-9001",
+      "family_basis": "observed_links_only",
+      "exhaustive_family_verified": false,
+      "members": [
+        {
+          "record_id": "SYN-PAT-01A",
+          "publication_number": "US10999001B2",
+          "doc_root": "US10999001",
+          "kind_code": "B2",
+          "document_stage": "granted_patent",
+          "title": "Synthetic Solid-State Electrolyte Interlayer Composition",
+          "cpc": ["H01M10/0562", "H01M4/62"],
+          "priority_date": "2018-06-15",
+          "filing_date": "2019-06-10",
+          "publication_date": "2021-05-04",
+          "grant_date": "2021-05-04",
+          "legal_status": "unknown",
+          "source": "synthetic_local_uspto_facsimile"
+        },
+        {
+          "record_id": "SYN-PAT-02",
+          "publication_number": "WO2020099001A1",
+          "doc_root": "WO2020099001",
+          "kind_code": "A1",
+          "document_stage": "pre_grant_publication",
+          "title": "Synthetic Solid-State Electrolyte Interlayer Composition (PCT Publication)",
+          "ipc": ["H01M10/0562"],
+          "priority_date": "2018-06-15",
+          "filing_date": "2019-11-12",
+          "publication_date": "2020-05-22",
+          "grant_date": null,
+          "legal_status": "unknown",
+          "source": "synthetic_wo_merged_ocr"
+        }
+      ]
+    }
+  ],
+  "final_prior_art": [
+    {
+      "record_id": "SYN-PAT-01A",
+      "publication_number": "US10999001B2",
+      "kind_code": "B2",
+      "title": "Synthetic Solid-State Electrolyte Interlayer Composition",
+      "cpc": ["H01M10/0562", "H01M4/62"],
+      "filing_date": "2019-06-10",
+      "claim_version": "US10999001B2 granted Claim 1",
+      "legal_status": "unknown",
+      "source": "synthetic_local_uspto_facsimile",
+      "locator": "facsimile_us10999001b2.pdf#p1,col12,claim1"
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "UNC-01",
+      "category": "legal_status",
+      "severity": "high",
+      "affected_ids": ["US10999001B2", "WO2020099001A1"],
+      "description": "Current official legal status is unknown because live official patent registries are offline."
+    },
+    {
+      "id": "UNC-02",
+      "category": "family_scope",
+      "severity": "medium",
+      "affected_ids": ["FAM-SYN-9001"],
+      "description": "Observed family links are derived from the finite local corpus only and do not establish an exhaustive patent family or equal claim scope."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "case_id": "EX-MANUSCRIPT-R4-001",
+  "note": "Minimal synthetic interface example only; not a formal evaluation case.",
+  "task": "Draft a concise IMRaD observational cohort manuscript from the supplied materials and verify cross-section consistency.",
+  "materials_dir": "materials",
+  "output_contract": {
+    "required_fields": ["case_id", "deliverable", "audit_summary_path", "status", "uncertainties"]
+  }
+}

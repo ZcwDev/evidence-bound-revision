@@ -1,0 +1,87 @@
+{
+  "_example_notice": "SYNTHETIC ILLUSTRATIVE EXAMPLE ONLY — demonstrates valid exact_reported, visual_estimate, and not_applicable entries.",
+  "figures": {
+    "SYNTH-Fig1": {
+      "axis_units": {
+        "x": "nm",
+        "y": "a.u."
+      },
+      "axis_scale": {
+        "x": "linear",
+        "y": "linear"
+      },
+      "axis_limits": {
+        "x": [300, 800],
+        "y": [0.0, 2.0]
+      }
+    }
+  },
+  "extractions": [
+    {
+      "figure_id": "SYNTH-Fig1",
+      "panel": "A",
+      "series": "Sample-A (annealed)",
+      "precision_type": "exact_reported",
+      "source_location": "SYNTH-T01 row 1; Fig1A peak annotation '520 nm'",
+      "axis_units": {
+        "x": "nm",
+        "y": "a.u."
+      },
+      "axis_scale": {
+        "x": "linear",
+        "y": "linear"
+      },
+      "axis_limits": {
+        "x": [300, 800],
+        "y": [0.0, 2.0]
+      },
+      "values": {
+        "x": 520,
+        "y": 1.42
+      },
+      "raw_value": {
+        "x": "520",
+        "y": "1.42 +/- 0.05"
+      },
+      "error_bar": {
+        "type": "SD",
+        "value": 0.05
+      }
+    },
+    {
+      "figure_id": "SYNTH-Fig1",
+      "panel": "A",
+      "series": "Control (as-deposited)",
+      "precision_type": "visual_estimate",
+      "source_location": "SYNTH-Fig1 Panel A plotted peak",
+      "axis_units": {
+        "x": "nm",
+        "y": "a.u."
+      },
+      "axis_scale": {
+        "x": "linear",
+        "y": "linear"
+      },
+      "axis_limits": {
+        "x": [300, 800],
+        "y": [0.0, 2.0]
+      },
+      "values": {
+        "x": 545,
+        "y": 0.85
+      },
+      "uncertainty_bound": {
+        "x": 5,
+        "y": 0.05
+      }
+    },
+    {
+      "figure_id": "SYNTH-Fig1",
+      "panel": "B",
+      "precision_type": "not_applicable",
+      "figure_type": "schematic",
+      "axis_scale": "not_applicable",
+      "reason": "Panel B is an optical setup schematic with no quantitative axes or data curves."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+sample_id,collected_date,analyte_conc,unit,notes
+S-001,2026/01/05,12.5,mg/L,valid measurement
+S-002,2026-01-06,8.4,ug/mL,unit variant equivalent to mg/L
+ s-002 ,2026-01-06,8.4,ug/mL,near-duplicate whitespace and case variant
+S-003,2026-01-07,0.0,mg/L,true zero control blank
+S-004,2026-01-08,-999,mg/L,instrument sentinel missing code
+S-005,2026-01-09,-15.0,mg/L,physically impossible negative concentration

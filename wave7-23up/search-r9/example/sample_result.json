@@ -1,0 +1,38 @@
+{
+  "_example_notice": "SYNTHETIC EXAMPLE ONLY - NOT A FORMAL CASE INPUT OR OUTPUT",
+  "case_id": "example-case-001",
+  "status": "partial",
+  "sources": [
+    {"source": "crossref", "status": "complete", "evidence": "example_crossref.json#/items/0"},
+    {"source": "europepmc", "status": "complete", "evidence": "example_epmc.json#/resultList/0"},
+    {"source": "publisher_api", "status": "rate_limited", "http_status": 429, "evidence": "example_pub_429.json:L1-L12"}
+  ],
+  "incomplete_queries": ["Q3"],
+  "final_synthesis": [
+    {
+      "id": "ex-1",
+      "doi": "10.1234/example-alpha",
+      "year": 2023,
+      "has_metadata_conflicts": true,
+      "verification_status": "verified_with_conflict",
+      "excluded": false,
+      "retracted": false
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "U1",
+      "category": "rate_limit",
+      "severity": "high",
+      "affected_ids": ["Q3"],
+      "description": "publisher_api returned HTTP 429 rate limit on Q3; coverage is a lower bound over observed sources only."
+    },
+    {
+      "id": "U2",
+      "category": "metadata_conflict",
+      "severity": "medium",
+      "affected_ids": ["ex-1"],
+      "description": "Crossref (2023) and EuropePMC (2024) disagree on publication year for ex-1; retained as verified_with_conflict pending full-text check."
+    }
+  ]
+}

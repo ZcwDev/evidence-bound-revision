@@ -1,0 +1,10 @@
+{
+  "_notice": "SYNTHETIC EXAMPLE DATA ONLY — NOT OFFICIAL CASE DATA",
+  "window_start": "2026-12-01",
+  "window_end": "2026-12-07",
+  "previous_window_end": "2026-11-30",
+  "timezone": "UTC",
+  "date_basis": "publication_date",
+  "allow_preprint_posted_date": true,
+  "max_continuity_gap_days": 1
+}

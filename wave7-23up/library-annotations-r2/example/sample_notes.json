@@ -1,0 +1,92 @@
+{
+  "schema_version": "2.0",
+  "synthetic_example": true,
+  "description": "Synthetic illustration of three-way separation (source_quote, reader_annotation with status=reader_opinion_only and related_note_ids, inferred_synthesis) and explicit cross-version conflict surfacing.",
+  "notes": [
+    {
+      "note_id": "N-001",
+      "entry_type": "source_quote",
+      "status": "verified",
+      "attributed_to": "author",
+      "is_source_fact": true,
+      "source_path": "paper_v1.md",
+      "source_sha256": "59a6ebea5801e4df13fbb753dff1281304e63de43c2f01d075acaf58e3e7ad46",
+      "locator": {
+        "line_start": 7,
+        "line_end": 7,
+        "heading": "## 2. Results"
+      },
+      "annotation_type": "highlight",
+      "color": "yellow",
+      "source_quote": "The uncompensated sensor exhibited a thermal drift of 1.8% across the 24-hour window.",
+      "claim_key": "thermal_drift_24h",
+      "stance": "supports",
+      "asserted_value": "1.8%",
+      "version": "v1",
+      "superseded_by": "N-002",
+      "tags": ["thermal_drift", "uncompensated", "v1"]
+    },
+    {
+      "note_id": "N-002",
+      "entry_type": "source_quote",
+      "status": "verified",
+      "attributed_to": "author",
+      "is_source_fact": true,
+      "source_path": "paper_v2.md",
+      "source_sha256": "4c7e51879b8c29c14f467fa5691f65d996f876b52a9569646502cca80daa0f14",
+      "locator": {
+        "line_start": 7,
+        "line_end": 8,
+        "heading": "## 2. Results"
+      },
+      "annotation_type": "underline",
+      "color": "blue",
+      "source_quote": "After recalibration, the compensated sensor reduced thermal drift to 0.6% across the 24-hour window.",
+      "claim_key": "thermal_drift_24h",
+      "stance": "supports",
+      "asserted_value": "0.6%",
+      "version": "v2",
+      "tags": ["thermal_drift", "compensated", "v2"]
+    },
+    {
+      "note_id": "N-003",
+      "entry_type": "reader_annotation",
+      "status": "reader_opinion_only",
+      "attributed_to": "reader",
+      "is_source_fact": false,
+      "source_path": "批注笔记_光学测温.md",
+      "source_sha256": "b720e08aac4c68695ef19d818793da7ec9441c9bfc7caf63eb9d759d19ee8e82",
+      "locator": {
+        "line_start": 4,
+        "line_end": 4
+      },
+      "annotation_type": "margin_note",
+      "color": "red",
+      "reader_annotation": "个人怀疑未补偿漂移偏大可能源于光纤接头松动，而非探测器本身问题（原文未验证）。",
+      "related_note_ids": ["N-001"],
+      "claim_key": "drift_root_cause",
+      "stance": "uncertain",
+      "tags": ["reader_hypothesis", "unverified"]
+    },
+    {
+      "note_id": "N-004",
+      "entry_type": "inferred_synthesis",
+      "status": "verified",
+      "attributed_to": "synthesizer",
+      "is_source_fact": false,
+      "supporting_note_ids": ["N-001", "N-002"],
+      "inferred_synthesis": "Dual-wavelength reference compensation in paper_v2.md reduced 24-hour thermal drift from 1.8% (paper_v1.md) to 0.6%, superseding the preliminary v1 figure.",
+      "claim_key": "thermal_drift_improvement",
+      "stance": "supports",
+      "tags": ["synthesis", "version_comparison"]
+    }
+  ],
+  "conflicts": [
+    {
+      "conflict_id": "C-001",
+      "claim_key": "thermal_drift_24h",
+      "note_ids": ["N-001", "N-002"],
+      "resolution": "paper_v2.md (N-002, 0.6% with dual-wavelength compensation) explicitly supersedes paper_v1.md (N-001, 1.8% uncompensated)."
+    }
+  ]
+}

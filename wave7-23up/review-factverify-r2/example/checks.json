@@ -1,0 +1,95 @@
+{
+  "manuscript_file": "manuscript.txt",
+  "checks": [
+    {
+      "id": "CHK-01",
+      "facet": "citation_support",
+      "manuscript_locator": {
+        "document_page": 4,
+        "document_line": 1,
+        "file_line": 3
+      },
+      "manuscript_quote": "catalyst A-42 retained 91.5% activity after 200 thermal cycles (Chen et al., 2023).",
+      "source_file": "references/ref_chen2023.txt",
+      "source_available": true,
+      "source_locator": {
+        "section": "Section 3.1 Benchtop Stability Results",
+        "page": 12,
+        "line": 1,
+        "file_line": 3
+      },
+      "source_quote": "Across 200 thermal cycles in benchtop buffer, catalyst A-42 retained 91.5% activity (SD 1.2%, n = 12).",
+      "verdict": "supported",
+      "signal_type": "passed",
+      "rationale": "Manuscript accurately reports the 91.5% activity retention and 200 thermal cycles from Chen et al. (2023)."
+    },
+    {
+      "id": "CHK-02",
+      "facet": "numeric_direction_fidelity",
+      "manuscript_locator": {
+        "document_page": 4,
+        "document_line": 2,
+        "file_line": 4
+      },
+      "manuscript_quote": "Patel et al. (2022) reportedly observed a 35% increase in membrane permeability under high salinity.",
+      "source_file": "references/ref_patel2022.txt",
+      "source_available": true,
+      "source_locator": {
+        "section": "Section 4.2 Salinity Response",
+        "page": 8,
+        "line": 1,
+        "file_line": 3
+      },
+      "source_quote": "Under high salinity (500 mM NaCl), membrane permeability showed a 12% decrease relative to baseline (p = 0.004, n = 18).",
+      "verdict": "contradicted",
+      "signal_type": "factual_error",
+      "severity": "critical",
+      "rationale": "Both direction and magnitude are inverted: Patel et al. (2022) reported a 12% decrease, not a 35% increase.",
+      "revision_guidance": "Correct the statement to report a 12% decrease in membrane permeability under 500 mM NaCl (p = 0.004) and revise downstream arguments accordingly."
+    },
+    {
+      "id": "CHK-03",
+      "facet": "citation_support",
+      "manuscript_locator": {
+        "section": "2. Discussion",
+        "page": 5,
+        "line": 1,
+        "file_line": 6
+      },
+      "manuscript_quote": "Based on Chen et al. (2023), catalyst A-42 is immediately ready for large-scale clinical deployment in human patients.",
+      "source_file": "references/ref_chen2023.txt",
+      "source_available": true,
+      "source_locator": {
+        "document_page": 12,
+        "document_line": 2,
+        "file_line": 4
+      },
+      "source_quote": "All experiments were restricted to in vitro benchtop assays; no animal or human clinical studies were performed.",
+      "verdict": "partially_supported",
+      "signal_type": "factual_error",
+      "severity": "major",
+      "rationale": "Chen et al. (2023) only evaluated in vitro benchtop stability and explicitly noted that no animal or human studies were performed; claiming immediate clinical readiness over-extrapolates beyond the cited scope.",
+      "revision_guidance": "Restrict the claim to in vitro benchtop thermal stability and remove the unsupported assertion of immediate human clinical readiness."
+    },
+    {
+      "id": "CHK-04",
+      "facet": "source_reliability",
+      "manuscript_locator": {
+        "section": "2. Discussion",
+        "page": 5,
+        "line": 2,
+        "file_line": 7
+      },
+      "manuscript_quote": "a recent multi-center trial confirmed zero long-term toxicity over five years (Unavailable et al., 2024).",
+      "source_file": null,
+      "source_citation": "Unavailable et al. (2024) Synthetic Five-Year Trial",
+      "source_available": false,
+      "source_status": "missing",
+      "source_locator": null,
+      "verdict": "unverifiable_source_unavailable",
+      "signal_type": "insufficient_evidence",
+      "unavailability_reason": "Full text for Unavailable et al. (2024) was not provided in the input snapshot.",
+      "rationale": "Because no file for Unavailable et al. (2024) exists in the provided materials, the five-year zero-toxicity claim cannot be verified."
+    }
+  ]
+}

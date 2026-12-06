@@ -1,0 +1,37 @@
+{
+  "case_id": "EX-MANUSCRIPT-R4-001",
+  "audit_status": "passed",
+  "sources": [
+    {
+      "path": "cohort_summary.csv",
+      "sha256": "c1b885db469b0924ebe7a6a436ccb305b8dc2f0d7fdee4b20f2ebab06564432d",
+      "size_bytes": 161
+    },
+    {
+      "path": "references.json",
+      "sha256": "54d6fe29d31434380ee6e7fdc5ef607b92cb3b2a68dc6bfbd82c087ae151456d",
+      "size_bytes": 496
+    },
+    {
+      "path": "study_notes.md",
+      "sha256": "8231e7f2625fadca25001d27268d2d1ac28a782a94de9e441db6d83fa9ef554c",
+      "size_bytes": 907
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "U01",
+      "category": "missing_declaration",
+      "description": "Ethics approval ID and funding grant number are absent from source records.",
+      "impact": "Declarations section requires author input before journal submission.",
+      "action_required": "Author to supply institutional ethics ID and grant number."
+    },
+    {
+      "id": "U02",
+      "category": "missing_doi",
+      "description": "Ref-2 (Morales R, Chen Y, 2024) has null DOI in references.json.",
+      "impact": "Reference entry marked as DOI 待核; not independently verified.",
+      "action_required": "Author to verify DOI against publisher record."
+    }
+  ]
+}

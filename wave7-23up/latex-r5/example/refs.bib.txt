@@ -1,0 +1,17 @@
+@article{smith2024thermal,
+  author  = {Smith, Jane and Doe, John},
+  title   = {Thermal Stability Benchmarks for Micro-Reactor Arrays},
+  journal = {Journal of Process Instrumentation},
+  year    = {2024},
+  volume  = {18},
+  number  = {4},
+  pages   = {112--126}
+}
+
+@inproceedings{chen2025micro,
+  author    = {Chen, Wei and Patel, Maya},
+  title     = {Multi-Pass Calibration Under Ambient Drift},
+  booktitle = {Proceedings of the International Symposium on Thermal Control},
+  year      = {2025},
+  pages     = {45--54}
+}

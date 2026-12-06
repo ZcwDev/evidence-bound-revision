@@ -1,0 +1,178 @@
+{
+  "synthetic_notice": "Illustrative synthetic Harbor result.json example; not a formal competition output.",
+  "case_id": "synthetic-sepsis-demo-01",
+  "status": "partial",
+  "screening_decisions": [
+    {
+      "id": "SYN-01",
+      "decision": "included",
+      "relevance_tier": "direct",
+      "matched_criteria": ["INC-POP-ADULT-ICU", "INC-INT-ML", "INC-OUT-AUROC-SENS", "INC-TIME-2020-2025"],
+      "evidence_quote": "prospectively validated a gradient-boosted model across 4 adult ICUs (n=12,400 patients), achieving AUROC 0.89 and 84% sensitivity",
+      "rationale": "Prospective 4-center adult ICU cohort (n=12,400) evaluating gradient-boosted sepsis detection with AUROC 0.89 and 84% sensitivity.",
+      "confidence": "high"
+    },
+    {
+      "id": "SYN-02",
+      "decision": "included",
+      "relevance_tier": "direct",
+      "matched_criteria": ["INC-POP-ADULT-ICU", "INC-INT-ML", "INC-OUT-AUROC-SENS", "INC-TIME-2020-2025"],
+      "evidence_quote": "Retrospective study on two adult ICU databases (n=8,200) comparing temporal attention against SOFA baselines; AUROC improved from 0.78 to 0.85.",
+      "rationale": "Retrospective two-database adult ICU cohort (n=8,200) evaluating temporal attention for sepsis onset with AUROC 0.85.",
+      "confidence": "high"
+    },
+    {
+      "id": "SYN-03",
+      "decision": "included",
+      "relevance_tier": "indirect",
+      "matched_criteria": ["INC-POP-ADULT-ICU", "INC-INT-ML", "INC-OUT-AUROC-SENS", "INC-TIME-2020-2025"],
+      "evidence_quote": "federated transformer trained on 6 hospitals (n=15,000 adult ICU admissions) predicts general deterioration and secondary sepsis endpoint with AUROC 0.86",
+      "rationale": "Multi-hospital adult ICU federated transformer (n=15,000) reporting sepsis as a secondary endpoint with AUROC 0.86 and sensitivity 81%.",
+      "confidence": "high"
+    },
+    {
+      "id": "SYN-04",
+      "decision": "excluded",
+      "reason_code": "EXC-PREPRINT-SUPERSEDED",
+      "failed_criteria": ["DEDUP-CANONICAL"],
+      "duplicate_of": "SYN-01",
+      "evidence_quote": "Preprint version of our 4-center adult ICU prospective validation (n=12,400) showing AUROC 0.89",
+      "rationale": "Preprint version of SYN-01 superseded by the formal 2025 journal publication SYN-01.",
+      "confidence": "high"
+    },
+    {
+      "id": "SYN-05",
+      "decision": "excluded",
+      "reason_code": "EXC-POP",
+      "failed_criteria": ["INC-POP-ADULT-ICU"],
+      "evidence_quote": "transcriptomic profiles from C57BL/6 mice subjected to cecal ligation and puncture.",
+      "rationale": "Preclinical mouse model failing the adult human ICU population criterion.",
+      "confidence": "high"
+    },
+    {
+      "id": "SYN-06",
+      "decision": "needs_fulltext",
+      "reason_code": "NFT-NO-ABS",
+      "missing_info": "Abstract and full text are missing; cannot verify adult ICU population, ML model, or AUROC/sensitivity metrics.",
+      "rationale": "Abstract field is empty in the provided export; title alone cannot confirm eligibility.",
+      "confidence": "low"
+    }
+  ],
+  "dedup_clusters": [
+    {
+      "canonical_id": "SYN-01",
+      "superseded_ids": ["SYN-04"],
+      "rule": "EXC-PREPRINT-SUPERSEDED"
+    }
+  ],
+  "ranking_meta": {
+    "weights": {
+      "question_relevance": 0.4,
+      "methodological_rigor": 0.25,
+      "evidence_specificity": 0.2,
+      "recency_and_completeness": 0.15
+    },
+    "scale": [0, 5],
+    "tie_breakers": [
+      {"field": "scores.question_relevance", "order": "desc"},
+      {"field": "scores.methodological_rigor", "order": "desc"},
+      {"field": "year", "order": "desc"},
+      {"field": "id", "order": "asc"}
+    ],
+    "sensitivity": {
+      "method": "loco_and_perturbation_pm_0.10",
+      "scenario_count": 12,
+      "top1_stable": true,
+      "rank_order_stable": false,
+      "kendall_tau_min": 0.3333,
+      "max_rank_shift": 1
+    }
+  },
+  "ranked_included": [
+    {
+      "rank": 1,
+      "id": "SYN-01",
+      "year": 2025,
+      "scores": {
+        "question_relevance": 5.0,
+        "methodological_rigor": 4.5,
+        "evidence_specificity": 5.0,
+        "recency_and_completeness": 5.0
+      },
+      "composite_score": 4.875,
+      "ranking_rationale": "Top priority: prospective multi-center adult ICU validation with full quantitative metrics and 2025 peer-reviewed provenance."
+    },
+    {
+      "rank": 2,
+      "id": "SYN-02",
+      "year": 2024,
+      "scores": {
+        "question_relevance": 4.5,
+        "methodological_rigor": 4.0,
+        "evidence_specificity": 3.5,
+        "recency_and_completeness": 4.0
+      },
+      "composite_score": 4.1,
+      "ranking_rationale": "Tied at 4.100 with SYN-03; placed #2 by tie-breaker #1 (scores.question_relevance 4.5 > 4.0)."
+    },
+    {
+      "rank": 3,
+      "id": "SYN-03",
+      "year": 2025,
+      "scores": {
+        "question_relevance": 4.0,
+        "methodological_rigor": 4.0,
+        "evidence_specificity": 4.5,
+        "recency_and_completeness": 4.0
+      },
+      "composite_score": 4.1,
+      "ranking_rationale": "Tied at 4.100 with SYN-02; placed #3 by tie-breaker #1 because sepsis is a secondary endpoint."
+    }
+  ],
+  "sources": [
+    {
+      "path": "example/sample_candidates.json",
+      "sha256": "3147a3f5ccf0b80e28d392c315a2df94fa0684ec1628228043788d4cd33fb9dd",
+      "description": "Finite 6-record synthetic candidate snapshot (SYN-01..SYN-06)"
+    },
+    {
+      "path": "example/sample_weights.json",
+      "sha256": "99f70ad326d7f6047b5563c207d0d3827c4ad897ae0c3c294bbeeaa2ea33fa0a",
+      "description": "Declared 4-criterion ranking weights and deterministic tie-breaker chain"
+    },
+    {
+      "path": "example/sample_decisions.json",
+      "sha256": "69f0318513a7a4446b66fdfa05f76785946f1f3f5ddd38e5888c102aa5ad9dd6",
+      "description": "Verified single-canonical screening decisions and ranked included list"
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "UNC-01",
+      "category": "missing_abstract",
+      "severity": "blocking",
+      "affected_ids": ["SYN-06"],
+      "description": "SYN-06 has an empty abstract and no attached full text; final inclusion/exclusion decision is blocked until full text is inspected."
+    },
+    {
+      "id": "UNC-02",
+      "category": "ranking_sensitivity",
+      "severity": "low",
+      "affected_ids": ["SYN-02", "SYN-03"],
+      "description": "SYN-02 and SYN-03 tie at 4.100 and swap ranks #2/#3 under LOCO drop of question_relevance or +/-0.10 weight perturbation; rank #1 (SYN-01) is invariant across all 12 sensitivity scenarios."
+    },
+    {
+      "id": "UNC-03",
+      "category": "finite_snapshot_scope",
+      "severity": "low",
+      "affected_ids": [],
+      "description": "Screening covers only the provided 6-record finite snapshot; no live database search or global recall is claimed."
+    }
+  ],
+  "audit": {
+    "verify_screening_ok": true,
+    "verify_ranking_ok": true,
+    "verify_result_ok": true,
+    "sensitivity_checked": true
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "case_id": "synthetic-cleaning-demo-001",
+  "status": "completed",
+  "note": "SYNTHETIC EXAMPLE ONLY — NOT A FORMAL EVALUATION CASE",
+  "row_accounting": {
+    "raw_rows": 6,
+    "kept_rows": 4,
+    "dropped_rows": 1,
+    "quarantined_rows": 1
+  },
+  "sources": [
+    {
+      "path": "synthetic_raw.csv",
+      "role": "raw_input",
+      "sha256": "ae18254ee686dfd55e8b2789dcec83c11135d703ed44149c839a6d114d57fa46"
+    },
+    {
+      "path": "synthetic_cleaned.csv",
+      "role": "cleaned_output",
+      "sha256": "569a1a75903f9f95fbd7f53bcd5d2b72bd548dce7a79a9acac36f343dc9da53e"
+    },
+    {
+      "path": "synthetic_quarantined.csv",
+      "role": "quarantined_output",
+      "sha256": "39923473b094429d2b6678f951425c70de07faa2c57fa199df09d251d053b066"
+    },
+    {
+      "path": "synthetic_change_log.jsonl",
+      "role": "reversible_change_log",
+      "sha256": "fd37f4ec7f04449c42794f014996558e56b9604bef910aee9c2dbc10853756d9"
+    },
+    {
+      "path": "synthetic_quality_report.json",
+      "role": "quality_report",
+      "sha256": "69a153c9744d46b8da154fb4e86b714a33770a71378cc2dd94df9197ec7e99bb"
+    }
+  ],
+  "uncertainties": []
+}

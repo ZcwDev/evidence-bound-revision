@@ -1,0 +1,26 @@
+{
+  "schema_version": "rewrite-audit-v1",
+  "case_id": "EXAMPLE-EN-01",
+  "status": "completed",
+  "sources": [
+    {
+      "path": "source_passage.txt",
+      "role": "source",
+      "sha256": "9631eb91567e730b170c8fdab42053fadf7b70ffe24424cfbb3aa67762a163ff"
+    },
+    {
+      "path": "rewritten_passage.txt",
+      "role": "rewrite",
+      "sha256": "2ae649d3d988472cd4d803321e8fcfebc435b0fa3c21682a7eff5bb8a4d8050e"
+    }
+  ],
+  "audit_summary": {
+    "invariant_drift_count": 0,
+    "cliche_delta": -7,
+    "transition_delta": -3,
+    "burstiness_cv_source": 0.3,
+    "burstiness_cv_rewrite": 0.7328,
+    "length_ratio": 0.6804
+  },
+  "uncertainties": []
+}

@@ -1,0 +1,78 @@
+{
+  "case_id": "example-synthetic-citation-001",
+  "status": "partial",
+  "summary": "Synthetic R2 example demonstrating structured dual-locators, verbatim quote verification, path=null for missing references, verified SHA-256 source manifests, and actionable structured uncertainties.",
+  "sources": [
+    {
+      "id": "manuscript",
+      "path": "manuscript.txt",
+      "role": "manuscript",
+      "available": true,
+      "sha256": "ac779a01157bc8bc3ca9046070d11ea58050cc21911c0c3ee89fe948a5feb3f8"
+    },
+    {
+      "id": "chen2023",
+      "path": "references/ref_chen2023.txt",
+      "role": "reference",
+      "available": true,
+      "sha256": "89d9629dc3bcf9261b31dc7af252e903bcb1369e043f2b5879aff25815c6f600"
+    },
+    {
+      "id": "patel2022",
+      "path": "references/ref_patel2022.txt",
+      "role": "reference",
+      "available": true,
+      "sha256": "f6cfeca1b7aed235f1b0f3de1472866afbf614b8aa67e07f4a1ee53830ee6987"
+    },
+    {
+      "id": "unavailable2024",
+      "citation": "Unavailable et al. (2024) Synthetic Five-Year Trial",
+      "path": null,
+      "role": "reference",
+      "available": false,
+      "status": "missing",
+      "sha256": null
+    }
+  ],
+  "missing_references": [
+    {
+      "id": "unavailable2024",
+      "citation": "Unavailable et al. (2024) Synthetic Five-Year Trial",
+      "path": null,
+      "status": "missing"
+    }
+  ],
+  "checks": [
+    {
+      "id": "CHK-01",
+      "verdict": "supported"
+    },
+    {
+      "id": "CHK-02",
+      "verdict": "contradicted",
+      "severity": "critical"
+    },
+    {
+      "id": "CHK-03",
+      "verdict": "partially_supported",
+      "severity": "major"
+    },
+    {
+      "id": "CHK-04",
+      "verdict": "unverifiable_source_unavailable"
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "UNC-01",
+      "type": "source_unavailable",
+      "severity": "blocking",
+      "affected_items": [
+        "CHK-04",
+        "unavailable2024"
+      ],
+      "description": "Full text for Unavailable et al. (2024) was not provided in the input snapshot, so the five-year zero-toxicity claim could not be verified.",
+      "resolution_needed": "Provide the full-text PDF or UTF-8 text of Unavailable et al. (2024) and re-run dual-source quote verification for CHK-04."
+    }
+  ]
+}

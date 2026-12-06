@@ -1,0 +1,13 @@
+{
+  "case_id": "EX-MANUSCRIPT-R4-001",
+  "deliverable": {
+    "file": "manuscript.example.md",
+    "note": "Minimal synthetic interface example only; not a formal evaluation output."
+  },
+  "audit_summary_path": "audit_summary.example.json",
+  "status": "completed_example",
+  "uncertainties": [
+    "Ethics approval ID and funding grant number not provided (待作者确认)",
+    "Ref-2 DOI is null in provided references.json (DOI 待核)"
+  ]
+}

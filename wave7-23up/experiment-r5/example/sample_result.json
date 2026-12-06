@@ -1,0 +1,75 @@
+{
+  "case_id": "synthetic-example-exp-001",
+  "status": "partial_with_conflicts",
+  "sources": [
+    {
+      "path": "example/sample_endpoints.csv",
+      "sha256": "c7868d6e7fd40fd0cbc4f445447599938d11c411881a64b9a5be99661e2d9955",
+      "role": "raw_readings",
+      "available": true
+    },
+    {
+      "path": "example/sample_manifest.csv",
+      "sha256": "14b7ece5353a753ce869d270ee8abede244b3f00cf277dda59f71164efb47ee4",
+      "role": "sample_manifest",
+      "available": true
+    }
+  ],
+  "missing_value_handling": "Missing replicate cells are preserved as null and never zero-filled.",
+  "negative_controls": [
+    {
+      "id": "NC-01",
+      "role": "negative_control",
+      "passed": true,
+      "status": "ok"
+    }
+  ],
+  "reconciliation": {
+    "status": "partial_with_conflicts",
+    "verified_count": 4,
+    "conflict_count": 1
+  },
+  "conflicts": [
+    {
+      "source_line": 4,
+      "record_id": "R03",
+      "reasons": [
+        "id_conflict",
+        "time_conflict"
+      ]
+    }
+  ],
+  "cv_evaluation": {
+    "metric": "accuracy",
+    "paired": true,
+    "leakage_free": true,
+    "paired_metrics": {
+      "n_paired_folds": 5,
+      "paired_delta_b_minus_a_mean": 0.1,
+      "paired_delta_b_minus_a_sd": 0.2236068,
+      "wins_b": 3,
+      "wins_a": 1,
+      "ties": 1
+    },
+    "unpaired_metrics": {
+      "estimator_a_n_folds": 5,
+      "estimator_a_mean": 0.85,
+      "estimator_a_sd": 0.13693064,
+      "estimator_b_n_folds": 5,
+      "estimator_b_mean": 0.95,
+      "estimator_b_sd": 0.1118034
+    }
+  },
+  "uncertainties": [
+    {
+      "id": "U-01",
+      "category": "endpoint_conflict",
+      "severity": "major",
+      "affected_ids": [
+        "R03",
+        "S2"
+      ],
+      "description": "Record R03 conflicts with sample_manifest.csv on sample_id (S2 vs S2_CTRL) and timepoint (15 vs 10); isolated from verified endpoints."
+    }
+  ]
+}

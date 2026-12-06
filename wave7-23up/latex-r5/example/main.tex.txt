@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{siunitx}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\title{Deterministic Thermal Calibration of Micro-Reactor Arrays}
+\author{A. Researcher \and B. Collaborator}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a deterministic calibration protocol for micro-reactor arrays achieving $98.4\%$ thermal stability across $n = 48$ channels without requiring external hardware modifications \citep{smith2024thermal,chen2025micro}.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Accurate temperature control in research \& development pipelines relies on reproducible baseline estimation \citep{smith2024thermal}. Our code and dataset metadata are archived at \url{https://example.org/micro_reactor/v2_release}.
+
+\section{Method}\label{sec:method}
+We model the steady-state channel temperature $T_i$ relative to setpoint $T_0$ via
+\begin{equation}\label{eq:thermal}
+  T_i = T_0 + \alpha_i P_i - \beta_i (T_i - T_{\mathrm{amb}}),
+\end{equation}
+where $\alpha_i > 0$ denotes heating gain and $\beta_i \ge 0$ denotes passive dissipation. As summarized in \cref{tab:summary}, combining \eqref{eq:thermal} with multi-pass calibration reduces drift across all five operating regimes \citep{chen2025micro}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Calibration performance across five operating regimes ($n = 48$ channels).}
+  \label{tab:summary}
+  \begin{tabularx}{\linewidth}{l S[table-format=3.1] S[table-format=1.2] S[table-format=2.1] X}
+    \toprule
+    {Regime} & {Setpoint (\si{\kelvin})} & {RMSE (\si{\kelvin})} & {Stability (\%)} & {Notes} \\
+    \midrule
+    Baseline  & 310.0 & 1.42 & 91.2 & Uncalibrated open-loop \\
+    Stage A   & 330.0 & 0.68 & 95.8 & Linear gain correction \\
+    Stage B   & 350.0 & 0.34 & 97.9 & Added ambient feedback \\
+    Full      & 370.0 & 0.19 & 98.4 & Converged multi-pass fit \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Conclusion}\label{sec:conclusion}
+In \cref{sec:method,tab:summary}, the proposed model in \eqref{eq:thermal} demonstrates sub-\SI{0.20}{\kelvin} error with zero manual parameter tuning.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

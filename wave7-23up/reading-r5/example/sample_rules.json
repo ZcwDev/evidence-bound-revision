@@ -1,0 +1,54 @@
+{
+  "aliases": {
+    "sensitivity": "sensitivity",
+    "recall": "recall",
+    "precision": "precision",
+    "f1": "f1",
+    "f1 score": "f1"
+  },
+  "metrics": {
+    "sensitivity": {
+      "unit": "fraction",
+      "min": "0",
+      "max": "1",
+      "convert": {
+        "fraction": "1",
+        "%": "0.01",
+        "percent": "0.01"
+      }
+    },
+    "recall": {
+      "unit": "fraction",
+      "min": "0",
+      "max": "1",
+      "convert": {
+        "fraction": "1",
+        "%": "0.01",
+        "percent": "0.01"
+      }
+    },
+    "precision": {
+      "unit": "fraction",
+      "min": "0",
+      "max": "1",
+      "convert": {
+        "fraction": "1",
+        "%": "0.01",
+        "percent": "0.01"
+      }
+    },
+    "f1": {
+      "unit": "fraction",
+      "min": "0",
+      "max": "1",
+      "convert": {
+        "fraction": "1",
+        "%": "0.01",
+        "percent": "0.01"
+      }
+    }
+  },
+  "missing_markers": {
+    "NR": "Not reported in subgroup B due to small sample size (Table 2, p. 4)"
+  }
+}

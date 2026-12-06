@@ -1,0 +1,34 @@
+{
+  "case_id": "EX01",
+  "difficulty": "synthetic_demo",
+  "case_revision": "r3-demo",
+  "instruction": "合成示例：演示 r3 结构化证据、原生批注隔离、重复锚点消歧与同段序数分组归并。",
+  "common_task": "common_task.md",
+  "common_output": "common_output.md",
+  "material": {
+    "path": "synthetic_manuscript.docx",
+    "note": "合成演示占位路径；真实运行时替换为本轮案例 DOCX"
+  },
+  "candidates": [
+    {
+      "id": "EX01-1",
+      "anchor": "具有里程碑式的深远意义",
+      "paragraph_index": 2
+    },
+    {
+      "id": "EX01-3",
+      "anchor": "显著改善",
+      "paragraph_anchor": "探索性亚组分析显示",
+      "paragraph_index": 6
+    }
+  ],
+  "candidate_groups": [
+    {
+      "id": "EX01-2",
+      "scope": "同段三个步骤序数归并为单一候选",
+      "paragraph_anchor": "样本预处理按以下顺序执行",
+      "members": ["第一，", "第二，", "第三，"],
+      "label_on": "group"
+    }
+  ]
+}

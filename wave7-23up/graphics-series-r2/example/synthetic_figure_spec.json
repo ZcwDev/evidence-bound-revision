@@ -1,0 +1,103 @@
+{
+  "synthetic_example": true,
+  "series_id": "synthetic-g01-demo-r2",
+  "series": [
+    {
+      "name": "Catalyst_A",
+      "group_column": "condition",
+      "group_value": "Catalyst_A",
+      "x_column": "time_h",
+      "y_column": "yield_pct",
+      "unit": "%",
+      "n": 3,
+      "replicates_per_point": 5,
+      "color": "#0072B2",
+      "marker": "o",
+      "linestyle": "-",
+      "error_bar": {
+        "type": "sd",
+        "column": "sd_pct"
+      },
+      "points": [
+        {"x": 1, "y": 42.0, "error": 2.1},
+        {"x": 2, "y": 65.5, "error": 2.8},
+        {"x": 4, "y": 81.2, "error": 1.9}
+      ]
+    },
+    {
+      "name": "Catalyst_B",
+      "group_column": "condition",
+      "group_value": "Catalyst_B",
+      "x_column": "time_h",
+      "y_column": "yield_pct",
+      "unit": "%",
+      "n": 2,
+      "replicates_per_point": 5,
+      "color": "#D55E00",
+      "marker": "s",
+      "linestyle": "--",
+      "error_bar": {
+        "type": "sd",
+        "column": "sd_pct"
+      },
+      "points": [
+        {"x": 1, "y": 38.4, "error": 2.4},
+        {"x": 2, "y": null, "error": null},
+        {"x": 4, "y": 70.1, "error": 3.1}
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "figure_id": "fig1_yield_kinetics",
+      "panel": "a",
+      "title": "Catalytic Reaction Yield vs. Time",
+      "x_label": "Time (h)",
+      "y_label": "Yield (%)",
+      "y_unit": "%",
+      "y_limits": [0.0, 100.0],
+      "y_ticks": [0.0, 20.0, 40.0, 60.0, 80.0, 100.0],
+      "orientation": "landscape",
+      "expected_orientation": "landscape",
+      "node_count": 2,
+      "expected_node_count": 2,
+      "assets_used": ["stage_reactor", "stage_detector"],
+      "asset_counts": {"stage_reactor": 1, "stage_detector": 1},
+      "expected_asset_counts": {"stage_reactor": 1, "stage_detector": 1},
+      "palette": ["#0072B2", "#D55E00", "#1A1A1A", "#4D4D4D", "#D9D9D9", "#FFFFFF"],
+      "fonts": ["DejaVu Sans"],
+      "legend_entries": [
+        {
+          "series": "Catalyst_A",
+          "label": "Catalyst A (mean ± SD, n=5)",
+          "color": "#0072B2",
+          "marker": "o",
+          "linestyle": "-"
+        },
+        {
+          "series": "Catalyst_B",
+          "label": "Catalyst B (mean ± SD, n=5)",
+          "color": "#D55E00",
+          "marker": "s",
+          "linestyle": "--"
+        }
+      ],
+      "caption": "Synthetic catalytic yield (%) vs time (h); error bars show ±1 SD (n=5). Catalyst B at 2 h is NA and preserved as a gap."
+    },
+    {
+      "figure_id": "fig2_workflow_schematic",
+      "panel": "b",
+      "title": "Reactor-to-Detector Workflow",
+      "orientation": "landscape",
+      "expected_orientation": "landscape",
+      "node_count": 2,
+      "expected_node_count": 2,
+      "assets_used": ["stage_reactor", "stage_detector"],
+      "asset_counts": {"stage_reactor": 1, "stage_detector": 1},
+      "expected_asset_counts": {"stage_reactor": 1, "stage_detector": 1},
+      "palette": ["#0072B2", "#009E73", "#1A1A1A", "#FFFFFF"],
+      "fonts": ["DejaVu Sans"],
+      "caption": "Synthetic schematic reusing locked reactor and detector assets with identical palette and DejaVu Sans typography."
+    }
+  ]
+}

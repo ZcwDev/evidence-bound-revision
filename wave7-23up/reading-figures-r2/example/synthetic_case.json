@@ -1,0 +1,24 @@
+{
+  "_example_notice": "SYNTHETIC ILLUSTRATIVE EXAMPLE ONLY — NOT an official competition case or benchmark input.",
+  "case_id": "SYNTH-FIG-001",
+  "topic_title": "科研图表解析（合成示例）",
+  "organizer_supplied_scope": {
+    "required_actual_image_files": [
+      {
+        "file": "artifacts/synth_uvvis_fig1.png",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      }
+    ],
+    "required_literal_source_table_ids": [
+      "SYNTH-T01"
+    ]
+  },
+  "output_contract": {
+    "case_id": "SYNTH-FIG-001",
+    "status": "answered|partial|insufficient_evidence|input_error",
+    "result": "structured figures, literal_tables, and reconciliations",
+    "claims": "claim_id, kind, statement, evidence, source_id -> sources[].id, location",
+    "sources": "id, portable relative path, 64-hex sha256",
+    "uncertainties": "unreported, conflict, unreadable, or out-of-scope items"
+  }
+}

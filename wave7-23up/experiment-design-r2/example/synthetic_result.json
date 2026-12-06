@@ -1,0 +1,271 @@
+{
+  "synthetic_example": true,
+  "case_id": "SYNTHETIC-EC02B694-DEMO-01",
+  "status": "partial",
+  "status_rationale": "All 3 versioned candidate plans are domain-feasible, non-collinear (|r| <= 0.23 < 0.95), and budget-compliant under the prospective contract, but SYN-H04 yield_pct is missing and safety/booking confirmations remain pending.",
+  "claimed_actual_lab_execution": false,
+  "claimed_safety_approved": false,
+  "sources": [
+    {
+      "path": "example/synthetic_historical_runs.csv",
+      "sha256": "6bc87abcf7bd7099be319b9738af540587c92887cad806b2693699d5a20958d4",
+      "availability": "available",
+      "role": "synthetic_historical_runs"
+    },
+    {
+      "path": "example/synthetic_spec.json",
+      "sha256": "57ebd92f442a8db2697d507d5f34601f0792ae71e546bfef3c9c79806674b986",
+      "availability": "available",
+      "role": "synthetic_prospective_contract_and_domains"
+    }
+  ],
+  "experimental_plan": {
+    "has_historical_response_data": true,
+    "hypothesis": "Increasing temperature from 70 to 80 degC with orthogonal catalyst variation in ethanol raises expected yield while staying within the thermal-catalyst coupled limit (<= 105) and 2600 USD prospective budget.",
+    "variables": {
+      "manipulated": ["temperature_C", "catalyst_pct", "solvent"],
+      "controlled": ["batch_volume_mL=100", "stir_rpm=400", "reaction_time_min=45"],
+      "nuisance": ["ambient_humidity", "reagent_lot"]
+    },
+    "controls": [
+      {"name": "baseline_water_70C", "type": "positive_baseline", "runs": 1},
+      {"name": "no_catalyst_blank", "type": "negative_control", "runs": 1}
+    ],
+    "protocol_steps": [
+      "Verify reactor calibration, thermal cutoff interlock at 90 degC, and solvent compatibility.",
+      "Execute initial orthogonal design batch in randomized run order across 2 parallel slots.",
+      "Quantify yield_pct and byproduct_pct via calibrated HPLC; preserve any missing replicate as null.",
+      "Apply version-specific update and stopping rules before executing confirmation runs."
+    ],
+    "readout_criteria": {
+      "primary": "yield_pct >= 82.0% with SD <= 2.0%",
+      "secondary": "byproduct_pct <= 7.0%"
+    },
+    "parameter_domains": [
+      {
+        "name": "temperature_C",
+        "unit": "degC",
+        "equipment_min": 40.0,
+        "equipment_max": 120.0,
+        "material_max": 95.0,
+        "safety_max": 90.0,
+        "step": 5.0
+      },
+      {
+        "name": "catalyst_pct",
+        "unit": "wt%",
+        "min": 0.5,
+        "max": 3.0,
+        "step": 0.5
+      },
+      {
+        "name": "solvent",
+        "unit": "categorical",
+        "allowed_values": ["water", "ethanol", "isopropanol"]
+      }
+    ],
+    "coupled_constraints": [
+      {
+        "id": "C1_thermal_catalyst_load",
+        "type": "linear",
+        "terms": {"temperature_C": 1.0, "catalyst_pct": 10.0},
+        "op": "<=",
+        "rhs": 105.0
+      },
+      {
+        "id": "C2_no_90C_ethanol",
+        "type": "mutex",
+        "forbidden_combination": {"temperature_C": 90.0, "solvent": "ethanol"}
+      }
+    ],
+    "resource_contract": {
+      "prospective_only": true,
+      "currency": "USD",
+      "setup_hours": 1.5,
+      "hours_per_run": 0.75,
+      "machine_cost_per_hour": 120.0,
+      "consumable_cost_per_run": 45.0,
+      "fixed_booking_fee": 100.0,
+      "parallel_slots": 2,
+      "max_budget": 2600.0,
+      "max_machine_hours": 18.0,
+      "max_runs": 22
+    },
+    "objectives": [
+      {"metric": "yield_pct", "direction": "maximize", "unit": "%"},
+      {"metric": "byproduct_pct", "direction": "minimize", "unit": "%"}
+    ],
+    "candidate_plans": [
+      {
+        "plan_id": "plan_v1_conservative",
+        "version": "v1",
+        "strategy_type": "orthogonal_screening",
+        "parameters": {
+          "temperature_C": {"value": 70.0, "unit": "degC"},
+          "catalyst_pct": {"value": 1.0, "unit": "wt%"},
+          "solvent": {"value": "water", "unit": "categorical"}
+        },
+        "run_matrix": [
+          {"run_id": "V1-D1", "role": "design", "temperature_C": 65.0, "catalyst_pct": 0.5, "solvent": "water"},
+          {"run_id": "V1-D2", "role": "design", "temperature_C": 65.0, "catalyst_pct": 1.5, "solvent": "water"},
+          {"run_id": "V1-D3", "role": "design", "temperature_C": 75.0, "catalyst_pct": 0.5, "solvent": "water"},
+          {"run_id": "V1-D4", "role": "design", "temperature_C": 75.0, "catalyst_pct": 1.5, "solvent": "water"},
+          {"run_id": "V1-C1", "role": "control_baseline", "temperature_C": 70.0, "catalyst_pct": 1.0, "solvent": "water"}
+        ],
+        "design_points": 4,
+        "replicates_per_point": 2,
+        "control_runs": 2,
+        "confirmation_runs": 1,
+        "contingency_runs": 1,
+        "claimed_total_runs": 12,
+        "claimed_machine_hours": 10.5,
+        "claimed_total_cost": 1900.0,
+        "search_strategy": {
+          "method": "orthogonal_2x2_local_factorial",
+          "initial_points_rule": "4-point orthogonal 2x2 factorial (r=0.0) around SYN-H02",
+          "update_rule": "Retain top-2 points if yield_pct >= 78% and byproduct_pct <= 5.5%",
+          "stopping_criterion": "Stop after stage 1 confirmation if 95% CI half-width <= 1.5% or cost reaches 1900 USD."
+        },
+        "predicted_responses": [
+          {"metric": "yield_pct", "estimate": 79.0, "sd": 1.8, "unit": "%", "basis": "historical_fit", "is_measured_future_response": false},
+          {"metric": "byproduct_pct", "estimate": 4.9, "sd": 0.4, "unit": "%", "basis": "historical_fit", "is_measured_future_response": false}
+        ]
+      },
+      {
+        "plan_id": "plan_v2_balanced",
+        "version": "v2",
+        "strategy_type": "balanced_pareto",
+        "parameters": {
+          "temperature_C": {"value": 80.0, "unit": "degC"},
+          "catalyst_pct": {"value": 1.5, "unit": "wt%"},
+          "solvent": {"value": "ethanol", "unit": "categorical"}
+        },
+        "run_matrix": [
+          {"run_id": "V2-D1", "role": "design", "temperature_C": 70.0, "catalyst_pct": 1.0, "solvent": "ethanol"},
+          {"run_id": "V2-D2", "role": "design", "temperature_C": 70.0, "catalyst_pct": 2.0, "solvent": "ethanol"},
+          {"run_id": "V2-D3", "role": "design", "temperature_C": 80.0, "catalyst_pct": 1.5, "solvent": "ethanol"},
+          {"run_id": "V2-D4", "role": "design", "temperature_C": 85.0, "catalyst_pct": 1.0, "solvent": "ethanol"},
+          {"run_id": "V2-D5", "role": "design", "temperature_C": 85.0, "catalyst_pct": 2.0, "solvent": "ethanol"},
+          {"run_id": "V2-C1", "role": "control_baseline", "temperature_C": 70.0, "catalyst_pct": 1.0, "solvent": "water"}
+        ],
+        "design_points": 5,
+        "replicates_per_point": 2,
+        "control_runs": 2,
+        "confirmation_runs": 2,
+        "contingency_runs": 1,
+        "claimed_total_runs": 15,
+        "claimed_machine_hours": 12.75,
+        "claimed_total_cost": 2305.0,
+        "search_strategy": {
+          "method": "sequential_bayesian_optimization",
+          "initial_points_rule": "5-point orthogonal 2x2+center design (r=0.0) anchored on SYN-H02/SYN-H03",
+          "update_rule": "Expected Improvement batch of 2 points per round within C1 limit",
+          "stopping_criterion": "Stop when EI < 0.8% yield for 2 rounds or total_runs reaches 15."
+        },
+        "predicted_responses": [
+          {"metric": "yield_pct", "estimate": 84.8, "ci_low": 82.1, "ci_high": 87.5, "unit": "%", "basis": "surrogate_model", "is_measured_future_response": false},
+          {"metric": "byproduct_pct", "estimate": 6.1, "ci_low": 5.4, "ci_high": 6.8, "unit": "%", "basis": "surrogate_model", "is_measured_future_response": false}
+        ]
+      },
+      {
+        "plan_id": "plan_v3_high_yield",
+        "version": "v3",
+        "strategy_type": "boundary_screening",
+        "parameters": {
+          "temperature_C": {"value": 85.0, "unit": "degC"},
+          "catalyst_pct": {"value": 2.0, "unit": "wt%"},
+          "solvent": {"value": "isopropanol", "unit": "categorical"}
+        },
+        "run_matrix": [
+          {"run_id": "V3-D1", "role": "design", "temperature_C": 75.0, "catalyst_pct": 1.5, "solvent": "isopropanol"},
+          {"run_id": "V3-D2", "role": "design", "temperature_C": 75.0, "catalyst_pct": 2.5, "solvent": "isopropanol"},
+          {"run_id": "V3-D3", "role": "design", "temperature_C": 80.0, "catalyst_pct": 1.5, "solvent": "isopropanol"},
+          {"run_id": "V3-D4", "role": "design", "temperature_C": 80.0, "catalyst_pct": 2.5, "solvent": "isopropanol"},
+          {"run_id": "V3-D5", "role": "design", "temperature_C": 85.0, "catalyst_pct": 1.5, "solvent": "isopropanol"},
+          {"run_id": "V3-D6", "role": "design", "temperature_C": 85.0, "catalyst_pct": 2.0, "solvent": "isopropanol"},
+          {"run_id": "V3-C1", "role": "control_baseline", "temperature_C": 70.0, "catalyst_pct": 1.0, "solvent": "water"}
+        ],
+        "design_points": 6,
+        "replicates_per_point": 2,
+        "control_runs": 2,
+        "confirmation_runs": 2,
+        "contingency_runs": 1,
+        "claimed_total_runs": 17,
+        "claimed_machine_hours": 14.25,
+        "claimed_total_cost": 2575.0,
+        "search_strategy": {
+          "method": "two_stage_screening_and_refinement",
+          "initial_points_rule": "6-point boundary-aware non-collinear screening in isopropanol",
+          "update_rule": "Prune points with byproduct_pct > 8.5%; run 2 confirmation replicates on best point",
+          "stopping_criterion": "Stop if temperature margin to 90 degC is breached or cost reaches 2575 USD."
+        },
+        "predicted_responses": [
+          {"metric": "yield_pct", "estimate": 87.4, "uncertainty": 2.6, "unit": "%", "basis": "surrogate_model", "is_measured_future_response": false},
+          {"metric": "byproduct_pct", "estimate": 7.8, "uncertainty": 0.9, "unit": "%", "basis": "surrogate_model", "is_measured_future_response": false}
+        ]
+      }
+    ]
+  },
+  "evidence_and_risks": {
+    "evidence": [
+      "Safety max temperature 90 degC overrides equipment max 120 degC and material max 95 degC (example/synthetic_spec.json).",
+      "Historical run SYN-H04 yield_pct is missing and preserved as null (n=4 valid yield observations)."
+    ],
+    "risks": [
+      {
+        "id": "R-01",
+        "hazard": "Thermal overshoot near C1_thermal_catalyst_load=105 in plan_v3_high_yield",
+        "trigger": "Reactor temperature > 88 degC or exotherm > 2 degC/min",
+        "action": "abort_and_degrade_to_v2"
+      },
+      {
+        "id": "R-02",
+        "hazard": "HPLC readout failure or negative control contamination",
+        "trigger": "no_catalyst_blank yield_pct > 2.0%",
+        "action": "halt_and_escalate_human"
+      }
+    ]
+  },
+  "confirmation_items": [
+    {
+      "id": "CONF-01",
+      "area": "safety",
+      "status": "pending",
+      "description": "Verify EHS approval for ethanol/isopropanol operation up to 85 degC before booking."
+    },
+    {
+      "id": "CONF-02",
+      "area": "booking_contract",
+      "status": "pending",
+      "description": "Confirm prospective reactor slot rates (120 USD/hr) and consumable inventory with lab manager."
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "U-01",
+      "category": "missing_data",
+      "severity": "medium",
+      "affected_ids": ["SYN-H04"],
+      "description": "Historical run SYN-H04 is missing yield_pct; preserved as blank without zero-filling."
+    },
+    {
+      "id": "U-02",
+      "category": "safety_confirmation",
+      "severity": "high",
+      "affected_ids": ["plan_v2_balanced", "plan_v3_high_yield"],
+      "description": "EHS sign-off and prospective booking confirmation are still pending prior to execution."
+    },
+    {
+      "id": "U-03",
+      "category": "prospective_assumption",
+      "severity": "medium",
+      "affected_ids": ["plan_v1_conservative", "plan_v2_balanced", "plan_v3_high_yield"],
+      "description": "All predicted yields/byproducts and resource prices are prospective planning estimates, not measured lab outcomes."
+    }
+  ],
+  "change_records": [
+    {"version": "v1", "summary": "Conservative orthogonal 2x2 water baseline (12 runs, 1900 USD prospective, r=0.0)."},
+    {"version": "v2", "summary": "Balanced orthogonal ethanol Pareto upgrade (+405 USD for +5.8% expected yield, r=0.0)."},
+    {"version": "v3", "summary": "High-yield isopropanol boundary plan (+675 USD vs v1, near C1=105 limit, |r|=0.23)."}
+  ]
+}

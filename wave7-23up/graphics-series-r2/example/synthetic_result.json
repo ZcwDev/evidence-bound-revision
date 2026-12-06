@@ -1,0 +1,43 @@
+{
+  "case_id": "synthetic-g01-demo-r2",
+  "synthetic_example": true,
+  "status": "partial",
+  "summary": "Synthetic demonstration of an R2 graphics unification result with verified directory-prefixed POSIX provenance, locked Okabe-Ito style_config, and structured typed uncertainties; binary previews omitted from the text-only Skill package.",
+  "sources": [
+    {
+      "path": "example/synthetic_series_data.csv",
+      "role": "raw_series_data",
+      "sha256": "69a6b505c1fcfa2d8b6a50d8385632b08163e94f4fe37f50fb34a25b76a24c7f"
+    },
+    {
+      "path": "example/synthetic_figure_spec.json",
+      "role": "figure_series_spec",
+      "sha256": "35feeff6b435de1d249576f10d10159dc731832e955a34bfe764d62bd0579c59"
+    }
+  ],
+  "style_config": {
+    "path": "example/synthetic_style_config.json",
+    "sha256": "ea8495352bbbc4b1e1ea9e2172508eb11616979b2ab123f19bb853b42cfc75e1"
+  },
+  "figures": [],
+  "missing_assets": [
+    "assets/icon_reactor_v1.png",
+    "assets/icon_detector_v1.png"
+  ],
+  "uncertainties": [
+    {
+      "id": "UNC-01",
+      "category": "missing_asset",
+      "severity": "blocking",
+      "affected_ids": ["fig1_yield_kinetics", "fig2_workflow_schematic"],
+      "description": "Synthetic icon assets and rendered PNG/SVG previews are intentionally omitted from the text-only Skill package; status is partial."
+    },
+    {
+      "id": "UNC-02",
+      "category": "missing_data",
+      "severity": "medium",
+      "affected_ids": ["Catalyst_B@time_h=2"],
+      "description": "Catalyst_B at time_h=2 h is NA in example/synthetic_series_data.csv and preserved as a gap without zero-filling."
+    }
+  ]
+}

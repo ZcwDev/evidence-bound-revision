@@ -1,0 +1,139 @@
+{
+  "synthetic_example": true,
+  "case_id": "SYNTH-CASE-001",
+  "status": "partial",
+  "missing_slices": [
+    "sub_zero_ambient_benchmark_data"
+  ],
+  "research_product": {
+    "summary": "Within the provided synthetic corpus (N=6), vibration-conditioned acoustic-temperature fusion on an edge MCU represents a bounded methodological gap relative to SYN-02, SYN-04, and SYN-05. Feasibility is conditional on collecting synchronized vibration-runaway chamber data; sub-zero validation remains unverified due to missing cold-climate benchmark data.",
+    "novelty_verdict": "bounded_gap_in_observed_corpus",
+    "feasibility_verdict": "feasible_with_conditions"
+  },
+  "overlap_matrix": [
+    {"id": "SYN-01", "locator": "SYN-01.pdf#Sec3.2-Table2", "role": "room_temp_threshold_baseline"},
+    {"id": "SYN-02", "locator": "SYN-02.pdf#Sec4.1-Fig4", "role": "quiet_chamber_acoustic_upper_bound"},
+    {"id": "SYN-03", "locator": "SYN-03.pdf#Sec5-Table4", "role": "gas_temp_fusion_comparator"},
+    {"id": "SYN-04", "locator": "SYN-04.pdf#Sec4.3-Table3", "role": "conflicting_vibration_stress_evidence"},
+    {"id": "SYN-05", "locator": "SYN-05.pdf#Sec3.4-Table1", "role": "edge_mcu_latency_baseline"},
+    {"id": "SYN-06", "locator": "SYN-06.pdf#Sec2.1", "role": "sub_zero_limitation_review"}
+  ],
+  "novelty_assessment": {
+    "verdict": "bounded_gap_in_observed_corpus",
+    "claims": [
+      {
+        "claim_id": "NC-1",
+        "novelty_type": "method",
+        "claim": "Within the provided corpus (N=6), combining vibration-conditioned acoustic gating with surface-temperature trends on an edge MCU addresses the high false-alarm failure observed in standalone acoustic models.",
+        "prior_art_gap": "GAP-01: Acoustic CNNs fail under road vibration (SYN-04), while edge BMS models lack acoustic lead time (SYN-05).",
+        "compared_prior_art_ids": ["SYN-02", "SYN-04", "SYN-05"],
+        "coverage_judgment": "unaddressed_in_observed_corpus"
+      }
+    ]
+  },
+  "feasibility": {
+    "verdict": "feasible_with_conditions",
+    "risks": [
+      {
+        "risk_id": "R1",
+        "description": "Destructive thermal-runaway testing is costly and hazardous, limiting sample size.",
+        "severity": "high",
+        "mitigation": "Pre-train noise rejection on non-destructive vibration data and use leave-one-cell-out validation."
+      }
+    ],
+    "milestones": [
+      {
+        "milestone_id": "M1",
+        "stage": "Baseline Reproduction",
+        "deliverable": "Reproduce SYN-04 vibration degradation and SYN-05 INT8 latency benchmark.",
+        "go_no_go_threshold": "Reproduced F1 within +/-0.03 of SYN-04 and MCU latency <= 10ms."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "SYN-01",
+      "role": "prior_art_record",
+      "path": "example/synthetic_corpus.jsonl",
+      "sha256": "fe855e485afee1b4980d5b638f74a1195669debb45b026bbf1973e7c205df30b",
+      "locator": "line:1 (SYN-01.pdf#Sec3.2-Table2)"
+    },
+    {
+      "id": "SYN-02",
+      "role": "prior_art_record",
+      "path": "example/synthetic_corpus.jsonl",
+      "sha256": "fe855e485afee1b4980d5b638f74a1195669debb45b026bbf1973e7c205df30b",
+      "locator": "line:2 (SYN-02.pdf#Sec4.1-Fig4)"
+    },
+    {
+      "id": "SYN-03",
+      "role": "prior_art_record",
+      "path": "example/synthetic_corpus.jsonl",
+      "sha256": "fe855e485afee1b4980d5b638f74a1195669debb45b026bbf1973e7c205df30b",
+      "locator": "line:3 (SYN-03.pdf#Sec5-Table4)"
+    },
+    {
+      "id": "SYN-04",
+      "role": "conflicting_evidence",
+      "path": "example/synthetic_corpus.jsonl",
+      "sha256": "fe855e485afee1b4980d5b638f74a1195669debb45b026bbf1973e7c205df30b",
+      "locator": "line:4 (SYN-04.pdf#Sec4.3-Table3)"
+    },
+    {
+      "id": "SYN-05",
+      "role": "prior_art_record",
+      "path": "example/synthetic_corpus.jsonl",
+      "sha256": "fe855e485afee1b4980d5b638f74a1195669debb45b026bbf1973e7c205df30b",
+      "locator": "line:5 (SYN-05.pdf#Sec3.4-Table1)"
+    },
+    {
+      "id": "SYN-06",
+      "role": "prior_art_review",
+      "path": "example/synthetic_corpus.jsonl",
+      "sha256": "fe855e485afee1b4980d5b638f74a1195669debb45b026bbf1973e7c205df30b",
+      "locator": "line:6 (SYN-06.pdf#Sec2.1)"
+    },
+    {
+      "id": "ASSESSMENT-SYNTH-001",
+      "role": "structured_assessment",
+      "path": "example/synthetic_assessment.json",
+      "sha256": "fbe9bd4b54d9a44a8273f5df5ba988c89df7047b2e5852280dcd08a54d23ea1d",
+      "locator": "root"
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "U-01",
+      "category": "corpus_boundary",
+      "severity": "medium",
+      "affected_ids": ["CORPUS", "NC-1"],
+      "description": "Observed corpus is bounded to 6 synthetic records (2021-2025); absence in this corpus does not establish global novelty."
+    },
+    {
+      "id": "U-02",
+      "category": "missing_data",
+      "severity": "low",
+      "affected_ids": ["SYN-06"],
+      "description": "SYN-06 lacks a structured dataset field because it is a qualitative review."
+    },
+    {
+      "id": "U-03",
+      "category": "missing_slice",
+      "severity": "high",
+      "affected_ids": ["sub_zero_ambient_benchmark_data", "M1"],
+      "description": "Sub-zero ambient benchmark slice is missing, so status is set to 'partial' and claims are restricted to room-temperature operation."
+    },
+    {
+      "id": "U-04",
+      "category": "conflicting_evidence",
+      "severity": "high",
+      "affected_ids": ["SYN-02", "SYN-04"],
+      "description": "Conflicting acoustic reliability between SYN-02 (0.91 F1 quiet) and SYN-04 (0.58 F1 vibration) requires empirical resolution in Milestone M2."
+    }
+  ],
+  "change_records": [
+    {"step": "1", "action": "Inventoried synthetic_corpus.jsonl (N=6) via novelty_audit.py"},
+    {"step": "2", "action": "Verified synthetic_assessment.json citations, canonical schema, anti-overclaim rules, gap mapping, and feasibility risks"},
+    {"step": "3", "action": "Set status='partial' due to missing sub_zero_ambient_benchmark_data slice and verified source SHA-256 digests"}
+  ]
+}

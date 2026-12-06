@@ -1,0 +1,212 @@
+{
+  "_notice": "SYNTHETIC EXAMPLE DATA ONLY — NOT OFFICIAL CASE DATA",
+  "case_id": "synthetic-tracking-demo-001",
+  "status": "partial",
+  "baseline_status": "present",
+  "global_completeness_claimed": false,
+  "window_summary": {
+    "window_start": "2026-12-01",
+    "window_end": "2026-12-07",
+    "previous_window_end": "2026-11-30",
+    "timezone": "UTC",
+    "date_basis": "publication_date",
+    "allow_preprint_posted_date": true,
+    "window_mode": "bounded"
+  },
+  "sources": [
+    {
+      "path": "example/sample_baseline.json",
+      "status": "readable",
+      "sha256": "2743a30174f190aa9b906eb10e66103bb30a64f1af62e52bfb7f58e7c46c58ee"
+    },
+    {
+      "path": "example/sample_current.json",
+      "status": "readable",
+      "sha256": "bca8802869cfc609a2ca539ae5ea1fbb7b9ae480f9eb4c1f7ca1df6004614aef"
+    },
+    {
+      "path": "example/sample_window.json",
+      "status": "readable",
+      "sha256": "bdb14846582f38a673ebb91bb28959850474965d41441228cda0c7d323d80786"
+    }
+  ],
+  "feed_status": [
+    {
+      "feed_id": "feed-crossref",
+      "query": "molecular dynamics OR solid electrolytes",
+      "access_status": "ok",
+      "http_status": 200,
+      "retry_count": 0,
+      "idempotency_key": "synth-001:2026-12-01..2026-12-07:feed-crossref"
+    },
+    {
+      "feed_id": "feed-arxiv",
+      "query": "cat:physics.chem-ph",
+      "access_status": "rate_limited",
+      "http_status": 429,
+      "retry_count": 2,
+      "idempotency_key": "synth-001:2026-12-01..2026-12-07:feed-arxiv"
+    }
+  ],
+  "delta_records": [
+    {
+      "canonical_id": "cur-01-journal",
+      "dedup_key": "doi:10.1000/synth.2026.0101",
+      "title": "Adaptive Sparse Attention for Long-Context Molecular Dynamics",
+      "authors": ["Alice Chen", "Bob Patel"],
+      "venue": "Synthetic Computational Chemistry",
+      "doi": "10.1000/synth.2026.0101",
+      "arxiv_root": "2611.01001",
+      "version_type": "formal_publication",
+      "version_num": 3,
+      "year": 2026,
+      "publication_date": "2026-12-03",
+      "preprint_posted_date": "2026-11-18",
+      "indexing_date": "2026-12-04",
+      "window_status": "in_window",
+      "delta_status": "updated",
+      "suppress_alert": false,
+      "baseline_record_id": "base-01",
+      "baseline_match_key": "arxiv:2611.01001",
+      "update_reasons": [
+        "preprint_to_journal_upgrade",
+        "doi_assigned",
+        "publication_date_updated"
+      ],
+      "version_chain": [
+        {
+          "record_id": "base-01",
+          "snapshot": "baseline",
+          "version_type": "preprint",
+          "version_num": 1,
+          "arxiv_root": "2611.01001",
+          "preprint_posted_date": "2026-11-18"
+        },
+        {
+          "record_id": "cur-01-preprint-dup",
+          "snapshot": "current",
+          "version_type": "preprint",
+          "version_num": 2,
+          "arxiv_root": "2611.01001",
+          "preprint_posted_date": "2026-11-28"
+        },
+        {
+          "record_id": "cur-01-journal",
+          "snapshot": "current",
+          "version_type": "formal_publication",
+          "version_num": 3,
+          "doi": "10.1000/synth.2026.0101",
+          "publication_date": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "canonical_id": "cur-02-known",
+      "dedup_key": "doi:10.1000/synth.2026.0002",
+      "title": "Benchmarking Equivariant Force Fields on Solid Electrolytes",
+      "authors": ["Carlos Diaz", "Mei Lin"],
+      "venue": "Synthetic Journal of Materials",
+      "doi": "10.1000/synth.2026.0002",
+      "version_type": "formal_publication",
+      "version_num": 1,
+      "year": 2026,
+      "publication_date": "2026-11-25",
+      "indexing_date": "2026-11-26",
+      "window_status": "out_of_window",
+      "delta_status": "already_known",
+      "suppress_alert": true,
+      "baseline_record_id": "base-02",
+      "baseline_match_key": "doi:10.1000/synth.2026.0002",
+      "update_reasons": []
+    },
+    {
+      "canonical_id": "cur-03-retracted",
+      "dedup_key": "doi:10.1000/synth.2026.0003",
+      "title": "Accelerated Catalyst Discovery via Unverified Surrogate Models",
+      "authors": ["Dana Kim"],
+      "venue": "Synthetic Catalysis Letters",
+      "doi": "10.1000/synth.2026.0003",
+      "version_type": "formal_publication",
+      "version_num": 1,
+      "year": 2026,
+      "publication_date": "2026-11-10",
+      "indexing_date": "2026-12-05",
+      "retracted": true,
+      "window_status": "out_of_window",
+      "delta_status": "retracted_or_withdrawn",
+      "suppress_alert": false,
+      "baseline_record_id": "base-03",
+      "baseline_match_key": "doi:10.1000/synth.2026.0003",
+      "update_reasons": ["retraction_or_withdrawal_notice"]
+    },
+    {
+      "canonical_id": "cur-04-new",
+      "dedup_key": "doi:10.1000/synth.2026.0404",
+      "title": "Deterministic Watermark Tracking for Incremental Scientific Literature Feeds",
+      "authors": ["Elena Novak", "Frank Wu"],
+      "venue": "Synthetic Informetrics Review",
+      "doi": "10.1000/synth.2026.0404",
+      "version_type": "formal_publication",
+      "version_num": 1,
+      "year": 2026,
+      "publication_date": "2026-12-02",
+      "indexing_date": "2026-12-03",
+      "window_status": "in_window",
+      "delta_status": "new",
+      "suppress_alert": false,
+      "baseline_record_id": null,
+      "baseline_match_key": null,
+      "update_reasons": []
+    },
+    {
+      "canonical_id": "cur-05-backfill",
+      "dedup_key": "doi:10.1000/synth.2025.0909",
+      "title": "Legacy Thermal Conductivity Measurements in Halide Perovskites",
+      "authors": ["Grace Lee"],
+      "venue": "Synthetic Archive of Physics",
+      "doi": "10.1000/synth.2025.0909",
+      "version_type": "formal_publication",
+      "version_num": 1,
+      "year": 2025,
+      "publication_date": "2025-09-14",
+      "indexing_date": "2026-12-04",
+      "delayed_indexing": true,
+      "backfill_reason": "Retrospective publisher metadata deposit indexed on 2026-12-04; not a 2026-12 discovery.",
+      "window_status": "delayed_indexing_backfill",
+      "delta_status": "new",
+      "suppress_alert": false,
+      "baseline_record_id": null,
+      "baseline_match_key": null,
+      "update_reasons": []
+    }
+  ],
+  "suppressed_duplicates": [
+    {
+      "record_id": "cur-01-preprint-dup",
+      "canonical_id": "cur-01-journal",
+      "dedup_key": "doi:10.1000/synth.2026.0101",
+      "reason": "preprint_linked_to_formal"
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "unc-feed-arxiv-rate-limit",
+      "category": "rate_limited",
+      "severity": "high",
+      "affected_ids": ["feed-arxiv"],
+      "http_status": 429,
+      "recommended_action": "Retry feed-arxiv with exponential backoff after Retry-After using idempotency_key synth-001:2026-12-01..2026-12-07:feed-arxiv.",
+      "description": "feed-arxiv returned HTTP 429 rate_limited after 2 retries; preprint coverage for 2026-12-01..2026-12-07 is incomplete."
+    },
+    {
+      "id": "unc-delayed-indexing-05",
+      "category": "delayed_indexing",
+      "severity": "low",
+      "affected_ids": ["cur-05-backfill"],
+      "http_status": null,
+      "recommended_action": "Keep cur-05-backfill segregated from normal new-discovery alerts as retrospective backfill.",
+      "description": "cur-05-backfill was published on 2025-09-14 and indexed on 2026-12-04; retained only as explicitly labeled backfill."
+    }
+  ],
+  "conflicts": []
+}

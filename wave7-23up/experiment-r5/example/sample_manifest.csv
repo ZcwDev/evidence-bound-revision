@@ -1,0 +1,6 @@
+record_id,sample_id,expected_timepoint,expected_unit
+R01,S1,0,AU
+R02,S1,10,AU
+R03,S2_CTRL,10,AU
+R04,S3,0,AU
+R05,S3,10,AU

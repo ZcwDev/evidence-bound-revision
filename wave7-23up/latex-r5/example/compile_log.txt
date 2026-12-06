@@ -1,0 +1,12 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2024.1.15)
+entering extended mode
+(./main.tex
+LaTeX2e <2023-11-01> patch level 1
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
+)
+(./main.aux) (./main.bbl)
+Overfull \hbox (0.42pt too wide) in paragraph at lines 22--24
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] (./main.aux) )
+Output written on build/main.pdf (1 page, 48210 bytes).
+Transcript written on build/main.log.

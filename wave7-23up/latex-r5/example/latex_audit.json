@@ -1,0 +1,30 @@
+{
+  "schema_version": "r5-latex-audit-v1",
+  "engine": "pdflatex",
+  "pdf_compiled": false,
+  "sources": [
+    {
+      "path": "main.tex.txt",
+      "sha256": "26d259be7c15b28724bd5b7e9861d083b190e6467a4326d55873064d43f263b3"
+    },
+    {
+      "path": "refs.bib.txt",
+      "sha256": "a7b5816b4d5fb6cc14a33bb7a7f98a8c6dcff6e56b68e39d5838b26bc775bbdf"
+    },
+    {
+      "path": "compile_log.txt",
+      "sha256": "e7b6f3a076b0c5a58a8bb7c22f110a645e260b920c81ab9e501b085168d6af26"
+    },
+    {
+      "path": "bibtex_log.txt",
+      "sha256": "fe46e2812886701e56d906cbd9a667d4d59440dd1acc0706e8cbaa549bcfec6d"
+    }
+  ],
+  "uncertainties": [
+    {
+      "item": "example/build/main.pdf",
+      "reason": "Binary PDF artifacts are intentionally omitted from the text-only skill package.",
+      "impact": "Run pdflatex + bibtex locally to materialize build/main.pdf from example/main.tex.txt."
+    }
+  ]
+}
