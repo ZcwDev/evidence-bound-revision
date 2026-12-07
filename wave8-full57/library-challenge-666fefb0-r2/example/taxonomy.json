@@ -1,0 +1,20 @@
+{
+  "taxonomy_version": "synthetic-2.0",
+  "primary_labels": [
+    "spectroscopy",
+    "machine-learning",
+    "materials-synthesis"
+  ],
+  "secondary_labels": [
+    "preprint",
+    "published",
+    "review",
+    "electrocatalysis",
+    "2d-materials"
+  ],
+  "allow_boundary_labels": [
+    "needs_review",
+    "unclassified"
+  ],
+  "allow_multi_label": true
+}

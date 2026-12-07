@@ -1,0 +1,47 @@
+{
+  "case_id": "example-synthetic-001",
+  "note": "[EXAMPLE ONLY] Illustrative bilingual translation output.",
+  "status": "completed",
+  "sources": [
+    "/input/paper_example.pdf"
+  ],
+  "uncertainties": [],
+  "glossary": [
+    {
+      "source": "heterogeneous catalysis",
+      "target": "多相催化",
+      "locked": true,
+      "evidence_para": "P001",
+      "rationale": "Standard IUPAC/Chinese Chemical Society translation."
+    },
+    {
+      "source": "saturation threshold",
+      "target": "饱和阈值",
+      "locked": true,
+      "evidence_para": "P002",
+      "rationale": "Consistent kinetics terminology."
+    }
+  ],
+  "paragraphs": [
+    {
+      "para_id": "P001",
+      "page": 1,
+      "section": "Abstract",
+      "kind": "paragraph",
+      "source_ref": "paper_example.pdf#p1-P001",
+      "source": "Heterogeneous catalysis using LiFePO4 nanoparticles achieved a 92.4% conversion rate at 37 °C (p < 0.001) [1, 2].",
+      "target": "采用 LiFePO4 纳米颗粒的多相催化在 37 °C 条件下实现了 92.4% 的转化率（p < 0.001）[1, 2]。",
+      "rationale": "Locked 'heterogeneous catalysis' -> '多相催化'; kept chemical formula LiFePO4, unit 37 °C, p-value, and citations verbatim."
+    },
+    {
+      "para_id": "P002",
+      "page": 1,
+      "section": "Results",
+      "kind": "paragraph",
+      "source_ref": "paper_example.pdf#p1-P002",
+      "source": "However, no significant difference was observed at 10 mg/kg (Fig. 2a), which may suggest a saturation threshold described by $\\Delta G = -RT \\ln K$ (Smith et al., 2023).",
+      "target": "然而，在 10 mg/kg 剂量下未观察到显著差异（图2a），这可能提示存在由 $\\Delta G = -RT \\ln K$ 描述的饱和阈值（Smith et al., 2023）。",
+      "rationale": "Preserved negation ('未观察到显著差异'), epistemic hedging ('可能提示'), locked term '饱和阈值', unit 10 mg/kg, Fig. 2a -> 图2a, LaTeX equation, and author-year citation."
+    }
+  ]
+}

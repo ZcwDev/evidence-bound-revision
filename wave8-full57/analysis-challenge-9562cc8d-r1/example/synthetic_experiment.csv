@@ -1,0 +1,12 @@
+sample_id,arm,response_mpa
+S01,Control,10.0
+S02,Control,12.0
+S03,Control,11.0
+S04,Control,13.0
+S05,Control,9.0
+S06,Treated,15.0
+S07,Treated,17.0
+S08,Treated,16.0
+S09,Treated,18.0
+S10,Treated,14.0
+S11,Treated,NA

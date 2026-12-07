@@ -1,0 +1,130 @@
+{
+  "case_id": "SYNTHETIC-EXAMPLE-001",
+  "note": "SYNTHETIC EXAMPLE OUTPUT ONLY - NOT A REAL CASE",
+  "status": "partial",
+  "target_priority_date": "2020-06-15",
+  "target_claims": [
+    {
+      "claim_number": 1,
+      "claim_type": "independent",
+      "elements": ["1a", "1b", "1c"]
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "Q-PAT-01",
+      "scope": "patent",
+      "jurisdictions": ["US", "EP", "CN", "WO", "JP"],
+      "cpc_ipc": ["H01M10/0562", "H01M4/62"],
+      "boolean_query": "(H01M10/0562 OR H01M4/62) AND (sulfide NEAR3 electrolyte) AND (polymer OR halide) AND (buffer OR interlayer)",
+      "cutoff_date": "2020-06-15"
+    },
+    {
+      "query_id": "Q-NPL-01",
+      "scope": "scientific",
+      "boolean_query": "(\"sulfide solid electrolyte\" OR \"argyrodite\") AND (\"buffer layer\" OR \"interfacial engineering\") AND \"lithium metal\"",
+      "cutoff_date": "2020-06-15"
+    }
+  ],
+  "sources": [
+    {
+      "source": "local_uspto_facsimile_corpus",
+      "access_tier": "green",
+      "status": "ok",
+      "query_date": "2026-12-06",
+      "path": "example/sample_records.json"
+    },
+    {
+      "source": "uspto_patent_center_legal_status_api",
+      "access_tier": "yellow",
+      "status": "offline",
+      "query_date": "2026-12-06"
+    },
+    {
+      "source": "commercial_inpadoc_enterprise_db",
+      "access_tier": "red",
+      "status": "paywalled",
+      "query_date": "2026-12-06"
+    }
+  ],
+  "families": [
+    {
+      "family_id": "FAM-SYNTH-01",
+      "family_basis": "observed_links_only",
+      "exhaustive": false,
+      "equal_claim_scope": false,
+      "members": [
+        {
+          "publication_number": "WO2019142810A1",
+          "kind_code": "A1",
+          "filing_date": "2019-01-18"
+        },
+        {
+          "publication_number": "US10847291B2",
+          "kind_code": "B2",
+          "filing_date": "2019-03-11"
+        }
+      ]
+    }
+  ],
+  "final_prior_art": [
+    {
+      "record_id": "rec-wo-pub-1",
+      "type": "patent",
+      "publication_number": "WO2019142810A1",
+      "kind_code": "A1",
+      "title": "Sulfide Solid Electrolyte Layer with Polymer Buffer Interface",
+      "ipc": ["H01M10/0562"],
+      "priority_date": "2018-03-14",
+      "filing_date": "2019-01-18",
+      "publication_date": "2019-07-25",
+      "legal_status": "unknown",
+      "prior_art_basis": "inventive_step",
+      "claim_version": "WO2019142810A1 published Claim 1, p. 28 ll. 4-19",
+      "claim_mapping": [
+        {"element_id": "1a", "status": "disclosed", "locator": "p. 28 ll. 4-10"},
+        {"element_id": "1b", "status": "disclosed", "locator": "p. 28 ll. 11-19"},
+        {"element_id": "1c", "status": "not_disclosed", "locator": "n/a"}
+      ],
+      "source": "local_wo_merged_ocr_pdf"
+    },
+    {
+      "record_id": "rec-ep-pub-1",
+      "type": "patent",
+      "publication_number": "EP3691042A1",
+      "kind_code": "A1",
+      "title": "Halide-Doped Interlayer for Lithium Metal Anode Stabilization",
+      "cpc": ["H01M4/62", "H01M10/0562"],
+      "priority_date": "2018-09-20",
+      "filing_date": "2019-09-12",
+      "publication_date": "2020-08-05",
+      "legal_status": "unknown",
+      "prior_art_basis": "inventive_step",
+      "claim_version": "EP3691042A1 published Claim 1, para. [0012]",
+      "claim_mapping": [
+        {"element_id": "1c", "status": "disclosed", "locator": "para. [0012]-[0015]"}
+      ],
+      "source": "local_patent_metadata_table"
+    },
+    {
+      "record_id": "rec-npl-1",
+      "type": "scientific",
+      "doi": "10.1038/s41560-019-0421-x",
+      "title": "Interfacial Engineering of Sulfide Solid-State Batteries",
+      "publication_date": "2019-06-10",
+      "source": "local_scientific_papers"
+    }
+  ],
+  "excluded_records": [
+    {
+      "record_id": "rec-cn-post-1",
+      "publication_number": "CN112849201A",
+      "filing_date": "2020-11-03",
+      "exclusion_reason": "post_cutoff"
+    }
+  ],
+  "uncertainties": [
+    "Live official legal-status registries (USPTO Patent Center / EP Register) were offline; legal_status is recorded as 'unknown' and FTO clearance is not asserted.",
+    "Observed family links (FAM-SYNTH-01) come from a finite local corpus and are not an exhaustive INPADOC family or proof of equal claim scope."
+  ]
+}

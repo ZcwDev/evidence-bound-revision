@@ -1,0 +1,21 @@
+# Synthetic Example Manuscript: Sleep Duration and Cognitive Recovery in Shift Nurses
+
+## Abstract
+We analyzed cross-sectional survey data from 180 night-shift nurses at a single urban hospital. Longer daytime sleep duration improved reaction-time scores by 28% and proves that extending daytime sleep directly restores cognitive vigilance in all healthcare workers.
+
+## 1. Introduction
+Prior work by Lin et al. (2022) argued that caffeine intake alone explains most variance in post-shift alertness. In this study, we examine whether daytime sleep duration is associated with reaction-time performance and whether age moderates this relationship.
+
+## 2. Methods
+This observational cross-sectional study surveyed 180 night-shift nurses (aged 24-45) at Hospital A. A daytime-shift control cohort (n = 40) was intentionally included as an unexposed baseline to verify assay stability. Participants completed a 5-minute psychomotor vigilance task (PVT) and self-reported average daytime sleep. No randomization or sleep intervention was performed.
+
+## 3. Results
+Across the night-shift cohort, longer self-reported daytime sleep was associated with 18% faster PVT reaction times (r = -0.34, p = 0.004; Table 1). As expected, the intentional daytime-shift control cohort showed no sleep-deficit gradient (p = 0.41). Subgroup analysis by age was not reported here; detailed regression outputs are referenced as Supplementary Table S2 (not attached). Comparing nurses with >=7 h vs 5-6 h sleep yielded p = 0.14, demonstrating that there is no difference between 5-6 h and >=7 h of sleep.
+
+Table 1: PVT Reaction Time by Daytime Sleep Group
+- <5 h (n = 52): 340 ms
+- 5-6 h (n = 76): 295 ms
+- >=7 h (n = 52): 279 ms (17.9% faster than <5 h)
+
+## 4. Discussion
+Because this is an observational survey, our findings remain exploratory and do not establish causality for circadian hormonal pathways. Nevertheless, our results prove that increasing daytime sleep causes universal cognitive recovery across all clinical professions, including surgeons and paramedics.

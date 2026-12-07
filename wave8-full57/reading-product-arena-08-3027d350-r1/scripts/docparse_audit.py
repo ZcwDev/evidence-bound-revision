@@ -1,0 +1,1003 @@
+#!/usr/bin/env python3
+"""Scientific literature PDF/document parsing inspector, cleaner, and fidelity auditor.
+
+Pure Python 3.9+ stdlib CLI designed for Harbor DeepSeek Harness execution:
+- Non-blocking by default (exit 0 with structured errors/warnings JSON); pass --strict for exit 1 on errors.
+- Accepts /input/..., /app/..., and relative POSIX paths from any working directory.
+- Honors native output_contract fields verbatim; accepts plain-string or object sources/uncertainties;
+  verifies sha256 only when explicitly declared.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+VERSION = "1.0.0"
+
+# Allowed text-only extensions for submission hygiene checks (Law 6).
+ALLOWED_SUBMISSION_EXTS = {
+    ".md", ".py", ".json", ".jsonl", ".txt", ".csv", ".sql", ".yaml", ".yml", ".sh",
+}
+
+# Patterns for running headers, footers, page numbers, and watermarks.
+PAGE_NUM_RE = re.compile(
+    r"^\s*(?:[-–—]\s*)?(?:page\s+\d+(?:\s*(?:of|/)\s*\d+)?|\d+\s*(?:of|/)\s*\d+|\d+|[ivxlcdm]+)\s*(?:[-–—]\s*)?$",
+    re.IGNORECASE,
+)
+INLINE_HEADER_FOOTER_RE = re.compile(
+    r"(?:[a-z,;]\s+(?:Page\s+\d+\s+(?:of|/)\s+\d+|Downloaded\s+from\s+\S+|©\s*\d{4}|Copyright\s+\d{4}|Preprint\.?\s+Under\s+review|CONFIDENTIAL|DRAFT\s+WATERMARK)\b"
+    r"|\b(?:Page\s+\d+\s+(?:of|/)\s+\d+|Downloaded\s+from\s+https?://\S+|All\s+rights\s+reserved\.?)\s+[a-z])",
+    re.IGNORECASE,
+)
+WATERMARK_RE = re.compile(
+    r"^\s*(?:CONFIDENTIAL|DRAFT|PREPRINT|DO\s+NOT\s+DISTRIBUTE|UNCORRECTED\s+PROOF|MANUSCRIPT\s+UNDER\s+REVIEW)\s*$",
+    re.IGNORECASE,
+)
+# Garbled / PUA / replacement glyph detection (ToUnicode CMap failure).
+GARBLED_GLYPH_RE = re.compile(r"[\ufffd\ue000-\uf8ff]")
+# Markdown table separator cell pattern.
+MD_SEP_CELL_RE = re.compile(r"^:?-{2,}:?$")
+# Interleaved two-column heuristic: mid-sentence injection of numbered section heading or figure/table caption.
+MID_SENTENCE_INTERLEAVE_RE = re.compile(
+    r"[a-z,;]\s+(?:\d+(?:\.\d+)*\s+[A-Z][A-Za-z]{2,}\s+[A-Z]|(?:Figure|Fig\.|Table)\s+\d+[:.]\s+[A-Z]|Abstract\s+[A-Z]|Introduction\s+[A-Z]|References\s+\[1\])"
+)
+# Numeric token extractor for fidelity comparison.
+NUMERIC_TOKEN_RE = re.compile(r"(?<![A-Za-z0-9_])[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?%?")
+# LaTeX environment matcher.
+LATEX_ENV_RE = re.compile(r"\\(begin|end)\{([A-Za-z*]+)\}")
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def probe_runtime_tools() -> Dict[str, Optional[str]]:
+    tools = [
+        "pdftotext",
+        "pdfinfo",
+        "pdffonts",
+        "pdftoppm",
+        "pdfimages",
+        "tesseract",
+        "ocrmypdf",
+        "mutool",
+        "gs",
+    ]
+    return {t: shutil.which(t) for t in tools}
+
+
+def _run_tool(cmd: Sequence[str], timeout: int = 15) -> Tuple[int, str, str]:
+    try:
+        proc = subprocess.run(
+            list(cmd),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            timeout=timeout,
+            check=False,
+        )
+        return proc.returncode, proc.stdout, proc.stderr
+    except (OSError, subprocess.SubprocessError) as exc:
+        return -1, "", str(exc)
+
+
+def inspect_pdf_file(path: Path, tools: Dict[str, Optional[str]]) -> Dict[str, Any]:
+    """Inspect a single PDF for encryption, page count, text layer, and scan/garble signals."""
+    info: Dict[str, Any] = {
+        "path": str(path),
+        "name": path.name,
+        "size_bytes": path.stat().st_size if path.exists() else 0,
+        "sha256": sha256_file(path) if path.is_file() else None,
+        "is_pdf_header": False,
+        "encrypted": False,
+        "pages": None,
+        "has_text_layer": None,
+        "garbled_glyph_count": 0,
+        "recommended_pipeline": "unknown",
+        "diagnostics": [],
+    }
+    if not path.is_file():
+        info["diagnostics"].append("file_not_found")
+        info["recommended_pipeline"] = "unreadable"
+        return info
+
+    try:
+        raw = path.read_bytes()
+    except OSError as exc:
+        info["diagnostics"].append(f"read_error:{exc}")
+        info["recommended_pipeline"] = "unreadable"
+        return info
+
+    if raw[:5] == b"%PDF-":
+        info["is_pdf_header"] = True
+    else:
+        info["diagnostics"].append("invalid_pdf_magic_header")
+
+    if b"/Encrypt" in raw:
+        info["encrypted"] = True
+        info["diagnostics"].append("pdf_encrypt_dictionary_detected")
+
+    # Estimate page count via raw PDF if pdfinfo is absent or fails.
+    raw_pages = len(re.findall(rb"/Type\s*/Page\b", raw))
+    if raw_pages > 0:
+        info["pages"] = raw_pages
+
+    if tools.get("pdfinfo"):
+        rc, out, err = _run_tool([tools["pdfinfo"], str(path)])
+        if rc == 0:
+            for line in out.splitlines():
+                if line.lower().startswith("pages:"):
+                    try:
+                        info["pages"] = int(line.split(":", 1)[1].strip())
+                    except ValueError:
+                        pass
+                elif line.lower().startswith("encrypted:"):
+                    val = line.split(":", 1)[1].strip().lower()
+                    if val.startswith("yes"):
+                        info["encrypted"] = True
+        else:
+            if "encrypted" in err.lower() or "password" in err.lower():
+                info["encrypted"] = True
+                info["diagnostics"].append("pdfinfo_encrypted")
+            else:
+                info["diagnostics"].append("pdfinfo_failed")
+
+    if info["encrypted"]:
+        info["has_text_layer"] = False
+        info["recommended_pipeline"] = "unreadable_encrypted"
+        return info
+
+    if tools.get("pdftotext"):
+        rc, out, err = _run_tool([tools["pdftotext"], "-layout", str(path), "-"])
+        if rc == 0:
+            stripped = out.strip()
+            garbled = len(GARBLED_GLYPH_RE.findall(stripped))
+            info["garbled_glyph_count"] = garbled
+            pages = info["pages"] or 1
+            chars_per_page = len(stripped) / max(pages, 1)
+            if len(stripped) == 0 or chars_per_page < 40:
+                info["has_text_layer"] = False
+                info["diagnostics"].append("low_or_empty_text_layer_likely_scanned")
+                info["recommended_pipeline"] = "ocr_required" if tools.get("tesseract") else "unreadable_no_ocr_tool"
+            elif garbled > 10 and (garbled / max(len(stripped), 1)) > 0.02:
+                info["has_text_layer"] = True
+                info["diagnostics"].append("garbled_tounicode_cmap_detected")
+                info["recommended_pipeline"] = "hybrid_ocr_fallback"
+            else:
+                info["has_text_layer"] = True
+                info["recommended_pipeline"] = "layout_text_extraction"
+        else:
+            info["diagnostics"].append(f"pdftotext_failed:{err.strip()[:120]}")
+            info["recommended_pipeline"] = "ocr_fallback"
+    else:
+        # Pure-Python heuristic when pdftotext is unavailable.
+        has_stream_text = b"BT" in raw and b"ET" in raw and (b"Tj" in raw or b"TJ" in raw)
+        info["has_text_layer"] = has_stream_text
+        if not info["is_pdf_header"]:
+            info["recommended_pipeline"] = "unreadable_corrupted"
+        elif has_stream_text:
+            info["recommended_pipeline"] = "text_layer_detected_use_python_or_pdftotext"
+        else:
+            info["recommended_pipeline"] = "ocr_required"
+
+    return info
+
+
+def cmd_inspect(args: argparse.Namespace) -> int:
+    root = Path(args.root)
+    tools = probe_runtime_tools()
+    files: List[Dict[str, Any]] = []
+    pdf_reports: List[Dict[str, Any]] = []
+
+    if root.is_file():
+        candidates = [root]
+    elif root.is_dir():
+        candidates = sorted(p for p in root.rglob("*") if p.is_file())
+    else:
+        payload = {
+            "tool": "docparse_audit.inspect",
+            "version": VERSION,
+            "root": str(root),
+            "exists": False,
+            "tools": tools,
+            "files": [],
+            "pdfs": [],
+            "errors": [{"code": "root_not_found", "message": f"Input path does not exist: {root}"}],
+        }
+        _write_or_print(payload, args.out)
+        return 1 if args.strict else 0
+
+    for fp in candidates:
+        rel = str(fp.relative_to(root)) if root.is_dir() else fp.name
+        ext = fp.suffix.lower()
+        entry = {
+            "path": str(fp),
+            "relpath": rel,
+            "ext": ext,
+            "size_bytes": fp.stat().st_size,
+            "sha256": sha256_file(fp),
+        }
+        files.append(entry)
+        if ext == ".pdf":
+            pdf_reports.append(inspect_pdf_file(fp, tools))
+
+    payload = {
+        "tool": "docparse_audit.inspect",
+        "version": VERSION,
+        "root": str(root),
+        "exists": True,
+        "tools": tools,
+        "file_count": len(files),
+        "pdf_count": len(pdf_reports),
+        "files": files,
+        "pdfs": pdf_reports,
+        "errors": [],
+    }
+    _write_or_print(payload, args.out)
+    return 0
+
+
+def _normalize_line_for_repeat(line: str) -> str:
+    s = re.sub(r"\d+", "<N>", line.strip())
+    s = re.sub(r"\s+", " ", s)
+    return s.lower()
+
+
+def clean_pages(pages: List[str]) -> Dict[str, Any]:
+    """Remove repeating running headers/footers/page numbers/watermarks and de-hyphenate line breaks."""
+    page_lines: List[List[str]] = [p.splitlines() for p in pages]
+    n_pages = len(page_lines)
+
+    top_counter: Counter[str] = Counter()
+    bottom_counter: Counter[str] = Counter()
+    if n_pages >= 2:
+        for lines in page_lines:
+            non_empty = [ln.strip() for ln in lines if ln.strip()]
+            if not non_empty:
+                continue
+            for ln in non_empty[:2]:
+                top_counter[_normalize_line_for_repeat(ln)] += 1
+            for ln in non_empty[-2:]:
+                bottom_counter[_normalize_line_for_repeat(ln)] += 1
+
+    repeat_threshold = max(2, int(n_pages * 0.5)) if n_pages >= 3 else 2
+    repeating_headers = {k for k, v in top_counter.items() if v >= repeat_threshold and len(k) <= 140}
+    repeating_footers = {k for k, v in bottom_counter.items() if v >= repeat_threshold and len(k) <= 140}
+
+    cleaned_pages: List[Dict[str, Any]] = []
+    removed_artifacts: List[Dict[str, Any]] = []
+
+    for idx, lines in enumerate(page_lines, start=1):
+        kept: List[str] = []
+        non_empty_indices = [i for i, ln in enumerate(lines) if ln.strip()]
+        top_set = set(non_empty_indices[:2])
+        bot_set = set(non_empty_indices[-2:])
+
+        for i, raw_ln in enumerate(lines):
+            stripped = raw_ln.strip()
+            if not stripped:
+                kept.append("")
+                continue
+            norm = _normalize_line_for_repeat(stripped)
+            if PAGE_NUM_RE.match(stripped) and (i in top_set or i in bot_set):
+                removed_artifacts.append({"page": idx, "kind": "page_number", "text": stripped})
+                continue
+            if WATERMARK_RE.match(stripped):
+                removed_artifacts.append({"page": idx, "kind": "watermark", "text": stripped})
+                continue
+            if i in top_set and norm in repeating_headers:
+                removed_artifacts.append({"page": idx, "kind": "running_header", "text": stripped})
+                continue
+            if i in bot_set and norm in repeating_footers:
+                removed_artifacts.append({"page": idx, "kind": "running_footer", "text": stripped})
+                continue
+            kept.append(raw_ln)
+
+        # De-hyphenate soft line breaks: word-\nnextword -> wordnextword (preserve compound words with uppercase/digits)
+        joined = "\n".join(kept)
+        dehyphenated = re.sub(r"([a-z]{2,})-\n([a-z]{2,})", r"\1\2", joined)
+        # Normalize common PDF ligatures
+        for lig, repl in (("\ufb00", "ff"), ("\ufb01", "fi"), ("\ufb02", "fl"), ("\ufb03", "ffi"), ("\ufb04", "ffl")):
+            dehyphenated = dehyphenated.replace(lig, repl)
+
+        garbled_count = len(GARBLED_GLYPH_RE.findall(dehyphenated))
+        cleaned_pages.append(
+            {
+                "page": idx,
+                "text": dehyphenated.strip(),
+                "char_count": len(dehyphenated.strip()),
+                "garbled_glyph_count": garbled_count,
+                "status": "unreadable_garbled" if garbled_count > 10 else ("empty" if not dehyphenated.strip() else "ok"),
+            }
+        )
+
+    return {
+        "tool": "docparse_audit.clean",
+        "version": VERSION,
+        "page_count": n_pages,
+        "removed_artifact_count": len(removed_artifacts),
+        "removed_artifacts": removed_artifacts,
+        "pages": cleaned_pages,
+    }
+
+
+def cmd_clean(args: argparse.Namespace) -> int:
+    in_path = Path(args.input)
+    if not in_path.is_file():
+        payload = {
+            "tool": "docparse_audit.clean",
+            "version": VERSION,
+            "errors": [{"code": "input_not_found", "message": f"Input file not found: {in_path}"}],
+        }
+        _write_or_print(payload, args.out)
+        return 1 if args.strict else 0
+
+    raw = in_path.read_text(encoding="utf-8", errors="replace")
+    if in_path.suffix.lower() == ".json":
+        obj = json.loads(raw)
+        if isinstance(obj, list):
+            pages = [str(p.get("text", "") if isinstance(p, dict) else p) for p in obj]
+        elif isinstance(obj, dict) and isinstance(obj.get("pages"), list):
+            pages = [str(p.get("text", "") if isinstance(p, dict) else p) for p in obj["pages"]]
+        else:
+            pages = [raw]
+    else:
+        # Split on form-feed \f (standard pdftotext page separator)
+        pages = raw.split("\f")
+        if len(pages) > 1 and not pages[-1].strip():
+            pages = pages[:-1]
+
+    result = clean_pages(pages)
+    _write_or_print(result, args.out)
+    return 0
+
+
+def _collect_text_fragments(obj: Any, path: str = "$") -> List[Tuple[str, str]]:
+    """Collect (json_path, text) pairs from common structured document fields."""
+    out: List[Tuple[str, str]] = []
+    if isinstance(obj, str):
+        if len(obj.strip()) > 0:
+            out.append((path, obj))
+    elif isinstance(obj, list):
+        for i, item in enumerate(obj):
+            out.extend(_collect_text_fragments(item, f"{path}[{i}]"))
+    elif isinstance(obj, dict):
+        skip_keys = {
+            "sha256", "path", "source_path", "case_id", "status", "tool", "version",
+            "removed_artifacts", "sources", "uncertainties", "page_diagnostics",
+        }
+        for k, v in obj.items():
+            if k in skip_keys:
+                continue
+            out.extend(_collect_text_fragments(v, f"{path}.{k}"))
+    return out
+
+
+def _check_markdown_tables(text: str, location: str, errors: List[Dict[str, Any]], warnings: List[Dict[str, Any]]) -> int:
+    """Validate every Markdown pipe-table block in text. Returns count of tables inspected."""
+    lines = text.splitlines()
+    tables_found = 0
+    i = 0
+    while i < len(lines):
+        ln = lines[i].strip()
+        if ln.startswith("|") and ln.endswith("|") and ln.count("|") >= 2:
+            block: List[str] = []
+            start_line = i + 1
+            while i < len(lines) and lines[i].strip().startswith("|") and lines[i].strip().endswith("|"):
+                block.append(lines[i].strip())
+                i += 1
+            if len(block) >= 2:
+                tables_found += 1
+                col_counts = [len([c for c in row.strip("|").split("|")]) for row in block]
+                header_cols = col_counts[0]
+                sep_cells = [c.strip() for c in block[1].strip("|").split("|")]
+                if not all(MD_SEP_CELL_RE.match(c) for c in sep_cells):
+                    errors.append({
+                        "code": "broken_markdown_table_separator",
+                        "location": f"{location}:line {start_line}",
+                        "message": f"Markdown table at line {start_line} has malformed separator row: {block[1][:80]}",
+                    })
+                ragged = [
+                    (start_line + idx, cnt)
+                    for idx, cnt in enumerate(col_counts)
+                    if cnt != header_cols
+                ]
+                if ragged:
+                    errors.append({
+                        "code": "ragged_markdown_table",
+                        "location": f"{location}:line {start_line}",
+                        "message": (
+                            f"Markdown table at line {start_line} has inconsistent column counts "
+                            f"(header={header_cols}, mismatches={ragged[:5]})."
+                        ),
+                    })
+        else:
+            i += 1
+    return tables_found
+
+
+def _check_structured_tables(tables: Any, errors: List[Dict[str, Any]], warnings: List[Dict[str, Any]]) -> int:
+    """Validate structured table objects (headers/rows/colspan/provenance)."""
+    if not isinstance(tables, list):
+        return 0
+    count = 0
+    for idx, tbl in enumerate(tables):
+        if not isinstance(tbl, dict):
+            continue
+        count += 1
+        tid = tbl.get("table_id") or tbl.get("id") or f"tables[{idx}]"
+        headers = tbl["headers"] if "headers" in tbl else tbl.get("columns")
+        rows = tbl["rows"] if "rows" in tbl else tbl.get("data")
+        md = tbl.get("markdown")
+        if isinstance(md, str) and md.strip():
+            _check_markdown_tables(md, f"tables[{idx}].markdown", errors, warnings)
+
+        expected_cols: Optional[int] = None
+        if isinstance(headers, list) and headers:
+            if isinstance(headers[0], list):
+                expected_cols = len(headers[-1])
+            else:
+                expected_cols = len(headers)
+
+        if isinstance(rows, list):
+            if len(rows) == 0 and tbl.get("status") not in {"unreadable", "image_only", "not_reported"}:
+                errors.append({
+                    "code": "empty_structured_table",
+                    "location": str(tid),
+                    "message": f"Table '{tid}' has 0 rows without marking status as unreadable/image_only.",
+                })
+            for r_idx, row in enumerate(rows):
+                if isinstance(row, list):
+                    if expected_cols is None:
+                        expected_cols = len(row)
+                    elif len(row) != expected_cols:
+                        errors.append({
+                            "code": "ragged_structured_table",
+                            "location": f"{tid}.rows[{r_idx}]",
+                            "message": f"Table '{tid}' row {r_idx} has {len(row)} cells, expected {expected_cols}.",
+                        })
+        # Provenance check on table
+        has_page = any(tbl.get(k) is not None for k in ("page", "pages", "page_range", "page_number"))
+        if not has_page:
+            errors.append({
+                "code": "missing_table_provenance",
+                "location": str(tid),
+                "message": f"Table '{tid}' is missing page provenance locator (page/pages/page_range).",
+            })
+        elif tbl.get("bbox") is None and tbl.get("block_id") is None:
+            warnings.append({
+                "code": "table_missing_bbox",
+                "location": str(tid),
+                "message": f"Table '{tid}' has page locator but no bbox/block_id.",
+            })
+    return count
+
+
+def _check_latex_balance(text: str, location: str, errors: List[Dict[str, Any]]) -> None:
+    """Check for broken/unbalanced display math, inline math, or LaTeX environments."""
+    # Ignore escaped dollar signs \$
+    cleaned = text.replace(r"\$", "")
+    display_count = cleaned.count("$$")
+    if display_count % 2 != 0:
+        errors.append({
+            "code": "unbalanced_display_latex",
+            "location": location,
+            "message": f"Odd number of '$$' display math delimiters ({display_count}) at {location}.",
+        })
+    # Remove $$ pairs, then check single $ (ignoring currency like $50 or $1.2M)
+    no_display = cleaned.replace("$$", "")
+    # Count single $ not immediately followed by a digit+currency pattern when unmatched
+    single_dollars = [m.start() for m in re.finditer(r"\$", no_display)]
+    if len(single_dollars) % 2 != 0:
+        # Filter out obvious currency like $100, $2.5B
+        math_dollars = [
+            pos for pos in single_dollars
+            if not re.match(r"\$\d[\d,]*(?:\.\d+)?(?:\s*(?:M|B|K|million|billion|USD)\b)?(?!\s*[=+\-*/^_\\])", no_display[pos:])
+        ]
+        if len(math_dollars) % 2 != 0:
+            errors.append({
+                "code": "unbalanced_inline_latex",
+                "location": location,
+                "message": f"Unbalanced inline '$' LaTeX delimiter at {location}.",
+            })
+
+    # Check \begin{env} ... \end{env} balance
+    stack: List[str] = []
+    for m in LATEX_ENV_RE.finditer(text):
+        kind, env = m.group(1), m.group(2)
+        if kind == "begin":
+            stack.append(env)
+        else:
+            if not stack or stack[-1] != env:
+                errors.append({
+                    "code": "unbalanced_latex_environment",
+                    "location": location,
+                    "message": f"Mismatched \\end{{{env}}} in LaTeX at {location}.",
+                })
+                return
+            stack.pop()
+    if stack:
+        errors.append({
+            "code": "unclosed_latex_environment",
+            "location": location,
+            "message": f"Unclosed LaTeX environment(s) {stack} at {location}.",
+        })
+
+
+def _check_reading_order_blocks(blocks: Any, errors: List[Dict[str, Any]]) -> None:
+    """Detect two-column reading order inversion in ordered blocks with [x0, y0, x1, y1] bboxes."""
+    if not isinstance(blocks, list) or len(blocks) < 3:
+        return
+    by_page: Dict[int, List[Dict[str, Any]]] = {}
+    for b in blocks:
+        if not isinstance(b, dict):
+            continue
+        p = b.get("page")
+        bbox = b.get("bbox")
+        if isinstance(p, int) and isinstance(bbox, list) and len(bbox) == 4:
+            by_page.setdefault(p, []).append(b)
+
+    for page, pblocks in by_page.items():
+        if len(pblocks) < 4:
+            continue
+        max_x = max(float(b["bbox"][2]) for b in pblocks)
+        if max_x <= 0:
+            continue
+        mid_x = max_x * 0.5
+        # Classify narrow blocks into Left (L) and Right (R) columns
+        cols: List[Tuple[str, float, float]] = []
+        for b in pblocks:
+            x0, y0, x1, y1 = [float(v) for v in b["bbox"]]
+            width_frac = (x1 - x0) / max_x
+            if width_frac > 0.58:
+                continue  # spanning header/title/table
+            col = "L" if ((x0 + x1) / 2.0) < mid_x else "R"
+            cols.append((col, y0, y1))
+
+        if len(cols) < 4:
+            continue
+        # Count L <-> R alternations at similar y bands (classic horizontal-sweep interleaving)
+        alternations = 0
+        for (c1, y1a, _), (c2, y2a, _) in zip(cols, cols[1:]):
+            if c1 != c2 and abs(y1a - y2a) < 45.0:
+                alternations += 1
+        if alternations >= 2:
+            errors.append({
+                "code": "interleaved_column_reading_order",
+                "location": f"page {page}",
+                "message": (
+                    f"Page {page} shows {alternations} left/right column alternations at the same vertical band "
+                    f"(two-column interleaving / 串栏)."
+                ),
+            })
+
+
+def _resolve_source_path(raw_path: str, source_dir: Optional[Path]) -> Optional[Path]:
+    p = Path(raw_path)
+    if p.is_file():
+        return p
+    if source_dir is not None:
+        cand = source_dir / raw_path.lstrip("/")
+        if cand.is_file():
+            return cand
+        cand2 = source_dir / p.name
+        if cand2.is_file():
+            return cand2
+    return None
+
+
+def _check_sources_and_sha(
+    sources: Any,
+    source_dir: Optional[Path],
+    errors: List[Dict[str, Any]],
+    warnings: List[Dict[str, Any]],
+) -> None:
+    """Law 2: accept plain-string OR object sources; verify optional sha256 only when declared."""
+    if sources is None:
+        warnings.append({
+            "code": "missing_sources_field",
+            "location": "$.sources",
+            "message": "Result has no 'sources' list; include source file/page locators for auditability.",
+        })
+        return
+    if not isinstance(sources, list):
+        warnings.append({
+            "code": "non_list_sources",
+            "location": "$.sources",
+            "message": "'sources' should be a list of strings or source objects.",
+        })
+        return
+    if len(sources) == 0:
+        warnings.append({
+            "code": "empty_sources",
+            "location": "$.sources",
+            "message": "'sources' list is empty.",
+        })
+        return
+
+    for idx, src in enumerate(sources):
+        if isinstance(src, str):
+            continue  # Plain-string sources are 100% valid (Law 2)
+        if isinstance(src, dict):
+            declared_sha = src.get("sha256")
+            raw_path = src.get("path") or src.get("file") or src.get("source_path")
+            if declared_sha and isinstance(raw_path, str):
+                resolved = _resolve_source_path(raw_path, source_dir)
+                if resolved is not None:
+                    actual = sha256_file(resolved)
+                    if actual.lower() != str(declared_sha).strip().lower():
+                        errors.append({
+                            "code": "sha256_mismatch",
+                            "location": f"$.sources[{idx}]",
+                            "message": f"Declared sha256 mismatch for '{raw_path}': expected {declared_sha}, got {actual}.",
+                        })
+
+
+def _check_uncertainties(
+    uncertainties: Any,
+    status_norm: str,
+    unreadable_pages: List[Any],
+    errors: List[Dict[str, Any]],
+    warnings: List[Dict[str, Any]],
+) -> None:
+    """Law 2: accept plain-string OR object uncertainties; enforce honest reporting when partial/unreadable."""
+    has_items = isinstance(uncertainties, list) and len(uncertainties) > 0
+    if status_norm in {"partial", "failed", "unreadable", "insufficient_evidence", "refused"} and not has_items:
+        errors.append({
+            "code": "missing_uncertainties_on_non_complete_status",
+            "location": "$.uncertainties",
+            "message": f"Status is '{status_norm}' but 'uncertainties' is empty; document exact limits and manual-handoff points.",
+        })
+    if unreadable_pages and not has_items:
+        errors.append({
+            "code": "unreported_unreadable_pages_in_uncertainties",
+            "location": "$.uncertainties",
+            "message": f"Unreadable/corrupted/encrypted pages {unreadable_pages} were detected but 'uncertainties' is empty.",
+        })
+
+
+def _extract_unreadable_pages(result: Dict[str, Any]) -> Tuple[List[Any], List[Dict[str, Any]]]:
+    """Identify pages marked unreadable/encrypted/corrupted/scanned_no_ocr and check for fabricated text."""
+    unreadable: List[Any] = []
+    fabricated: List[Dict[str, Any]] = []
+    bad_states = {"unreadable", "encrypted", "corrupted", "scanned_no_ocr", "unreadable_encrypted", "unreadable_garbled"}
+
+    for key in ("page_diagnostics", "pages"):
+        items = result.get(key)
+        if not isinstance(items, list):
+            continue
+        for idx, p in enumerate(items):
+            if not isinstance(p, dict):
+                continue
+            st = str(p.get("status", "")).strip().lower()
+            is_bad = st in bad_states or p.get("encrypted") is True or p.get("readable") is False
+            if is_bad:
+                page_id = p.get("page", idx + 1)
+                if page_id not in unreadable:
+                    unreadable.append(page_id)
+                # Check if substantial confident text was fabricated on an unreadable/encrypted page
+                txt = str(p.get("text") or p.get("content") or "").strip()
+                method = str(p.get("extraction_method") or p.get("method") or "").lower()
+                if len(txt) >= 60 and "ocr" not in method and not txt.lower().startswith("[unreadable"):
+                    fabricated.append({"page": page_id, "chars": len(txt), "status": st})
+    return unreadable, fabricated
+
+
+def audit_result(
+    result_path: Path,
+    markdown_path: Optional[Path] = None,
+    source_dir: Optional[Path] = None,
+    source_text_path: Optional[Path] = None,
+) -> Dict[str, Any]:
+    errors: List[Dict[str, Any]] = []
+    warnings: List[Dict[str, Any]] = []
+    metrics: Dict[str, Any] = {
+        "markdown_tables_checked": 0,
+        "structured_tables_checked": 0,
+        "sections_count": 0,
+        "equations_count": 0,
+        "figures_count": 0,
+        "references_count": 0,
+        "unreadable_pages": [],
+    }
+
+    if not result_path.is_file():
+        errors.append({"code": "result_file_not_found", "location": str(result_path), "message": f"Result file not found: {result_path}"})
+        return {
+            "tool": "docparse_audit.audit",
+            "version": VERSION,
+            "result_path": str(result_path),
+            "passed": False,
+            "error_count": len(errors),
+            "warning_count": len(warnings),
+            "errors": errors,
+            "warnings": warnings,
+            "metrics": metrics,
+        }
+
+    try:
+        data = json.loads(result_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append({"code": "invalid_json", "location": str(result_path), "message": f"Failed to parse JSON: {exc}"})
+        return {
+            "tool": "docparse_audit.audit",
+            "version": VERSION,
+            "result_path": str(result_path),
+            "passed": False,
+            "error_count": len(errors),
+            "warning_count": len(warnings),
+            "errors": errors,
+            "warnings": warnings,
+            "metrics": metrics,
+        }
+
+    if not isinstance(data, dict):
+        errors.append({"code": "root_not_object", "location": "$", "message": "Top-level result.json must be a JSON object."})
+        return {
+            "tool": "docparse_audit.audit",
+            "version": VERSION,
+            "result_path": str(result_path),
+            "passed": False,
+            "error_count": len(errors),
+            "warning_count": len(warnings),
+            "errors": errors,
+            "warnings": warnings,
+            "metrics": metrics,
+        }
+
+    # 1. Native contract basics (non-intrusive; honors native output_contract verbatim)
+    status_raw = str(data.get("status", "")).strip()
+    status_norm = status_raw.lower()
+    if not status_raw:
+        warnings.append({"code": "missing_status", "location": "$.status", "message": "Missing top-level 'status' field."})
+
+    if not data.get("case_id"):
+        warnings.append({"code": "missing_case_id", "location": "$.case_id", "message": "Missing top-level 'case_id' field."})
+
+    # 2. Sources & optional sha256 (Law 2)
+    _check_sources_and_sha(data.get("sources"), source_dir, errors, warnings)
+
+    # 3. Unreadable / encrypted / fabricated page checks (Law 5)
+    unreadable_pages, fabricated_pages = _extract_unreadable_pages(data)
+    metrics["unreadable_pages"] = unreadable_pages
+    for fab in fabricated_pages:
+        errors.append({
+            "code": "fabricated_text_on_unreadable_page",
+            "location": f"page {fab['page']}",
+            "message": (
+                f"Page {fab['page']} is marked '{fab['status']}' yet contains {fab['chars']} chars of "
+                f"non-OCR text; mark as unreadable instead of fabricating content."
+            ),
+        })
+    if unreadable_pages and status_norm in {"complete", "completed", "success", "ok"}:
+        errors.append({
+            "code": "dishonest_complete_status_with_unreadable_pages",
+            "location": "$.status",
+            "message": f"Status is '{status_raw}' despite unreadable/encrypted pages {unreadable_pages}; must be 'partial' or 'unreadable'.",
+        })
+
+    _check_uncertainties(data.get("uncertainties"), status_norm, unreadable_pages, errors, warnings)
+
+    # 4. Structural & provenance checks on sections / tables / equations / figures / references
+    # Support both top-level fields and nested `parsed_document` / `document` / `result` wrappers.
+    doc_obj: Dict[str, Any] = data
+    for wrapper in ("parsed_document", "document", "extracted_document"):
+        if isinstance(data.get(wrapper), dict):
+            doc_obj = data[wrapper]
+            break
+
+    sections = doc_obj.get("sections")
+    tables = doc_obj.get("tables")
+    equations = doc_obj.get("equations") or doc_obj.get("formulas")
+    figures = doc_obj.get("figures")
+    references = doc_obj.get("references") or doc_obj.get("bibliography")
+    blocks = doc_obj.get("blocks") or data.get("blocks")
+
+    if isinstance(sections, list):
+        metrics["sections_count"] = len(sections)
+        missing_sec_prov = 0
+        for s_idx, sec in enumerate(sections):
+            if not isinstance(sec, dict):
+                continue
+            has_prov = any(sec.get(k) is not None for k in ("page", "pages", "page_range", "page_start", "bbox", "block_id", "span"))
+            if not has_prov:
+                missing_sec_prov += 1
+        if len(sections) > 0 and missing_sec_prov == len(sections) and status_norm in {"complete", "completed", "success", "ok"}:
+            errors.append({
+                "code": "missing_section_provenance",
+                "location": "$.sections",
+                "message": f"All {len(sections)} parsed sections lack page/bbox/block provenance locators.",
+            })
+
+    if isinstance(tables, list):
+        metrics["structured_tables_checked"] = _check_structured_tables(tables, errors, warnings)
+
+    if isinstance(equations, list):
+        metrics["equations_count"] = len(equations)
+        for e_idx, eq in enumerate(equations):
+            if isinstance(eq, dict):
+                latex_str = str(eq.get("latex") or eq.get("formula") or eq.get("text") or "")
+                if latex_str:
+                    _check_latex_balance(latex_str, f"equations[{e_idx}]", errors)
+                if not any(eq.get(k) is not None for k in ("page", "pages", "bbox", "block_id")):
+                    warnings.append({
+                        "code": "equation_missing_provenance",
+                        "location": f"equations[{e_idx}]",
+                        "message": f"Equation {e_idx} lacks page/bbox provenance.",
+                    })
+            elif isinstance(eq, str):
+                _check_latex_balance(eq, f"equations[{e_idx}]", errors)
+
+    if isinstance(figures, list):
+        metrics["figures_count"] = len(figures)
+    if isinstance(references, list):
+        metrics["references_count"] = len(references)
+
+    # Check empty payload when status claims complete
+    all_fragments = _collect_text_fragments(data)
+    total_text_chars = sum(len(t.strip()) for _, t in all_fragments)
+    if status_norm in {"complete", "completed", "success", "ok"} and total_text_chars < 40:
+        errors.append({
+            "code": "empty_or_trivial_parse_output",
+            "location": "$",
+            "message": f"Status is '{status_raw}' but extracted content has only {total_text_chars} characters.",
+        })
+
+    # 5. Reading order block check (bbox-based two-column interleaving)
+    if blocks is not None:
+        _check_reading_order_blocks(blocks, errors)
+
+    # 6. Textual fidelity checks across all text fields + optional external markdown file
+    text_sources: List[Tuple[str, str]] = list(all_fragments)
+    if markdown_path is not None and markdown_path.is_file():
+        text_sources.append((str(markdown_path), markdown_path.read_text(encoding="utf-8", errors="replace")))
+
+    for loc, txt in text_sources:
+        # Markdown table structural checks
+        metrics["markdown_tables_checked"] += _check_markdown_tables(txt, loc, errors, warnings)
+
+        # LaTeX delimiter balance (only on strings containing $ or \begin/\end)
+        if "$" in txt or "\\begin{" in txt or "\\end{" in txt:
+            _check_latex_balance(txt, loc, errors)
+
+        # Running header/footer/watermark injected mid-sentence
+        if INLINE_HEADER_FOOTER_RE.search(txt):
+            m = INLINE_HEADER_FOOTER_RE.search(txt)
+            snippet = m.group(0)[:80] if m else ""
+            errors.append({
+                "code": "running_header_footer_pollution",
+                "location": loc,
+                "message": f"Running header/footer/watermark artifact injected into body text at {loc}: '{snippet}'",
+            })
+
+        # Mid-sentence two-column interleaving
+        if MID_SENTENCE_INTERLEAVE_RE.search(txt):
+            m = MID_SENTENCE_INTERLEAVE_RE.search(txt)
+            snippet = m.group(0)[:80] if m else ""
+            errors.append({
+                "code": "interleaved_column_text_corruption",
+                "location": loc,
+                "message": f"Suspected two-column reading-order interleaving mid-sentence at {loc}: '{snippet}'",
+            })
+
+        # Unflagged garbled PUA / replacement characters
+        garbled_hits = GARBLED_GLYPH_RE.findall(txt)
+        if len(garbled_hits) >= 3 and status_norm in {"complete", "completed", "success", "ok"}:
+            errors.append({
+                "code": "unflagged_garbled_font_glyphs",
+                "location": loc,
+                "message": (
+                    f"Detected {len(garbled_hits)} garbled/PUA/replacement glyphs (U+FFFD / U+E000-U+F8FF) "
+                    f"at {loc} while status is '{status_raw}'."
+                ),
+            })
+
+    # 7. Optional source-text numeric fidelity check (catches dropped key numbers when raw extract provided)
+    if source_text_path is not None and source_text_path.is_file():
+        src_txt = source_text_path.read_text(encoding="utf-8", errors="replace")
+        # Focus on multi-digit / decimal / scientific numbers (skip trivial single digits 0-9)
+        src_nums = {n for n in NUMERIC_TOKEN_RE.findall(src_txt) if len(n.strip("+-")) >= 3 or "." in n or "%" in n}
+        combined_out = "\n".join(t for _, t in text_sources)
+        out_nums = set(NUMERIC_TOKEN_RE.findall(combined_out))
+        if src_nums:
+            missing_nums = sorted(src_nums - out_nums)
+            drop_ratio = len(missing_nums) / len(src_nums)
+            metrics["source_numeric_recall"] = round(1.0 - drop_ratio, 4)
+            if drop_ratio > 0.30 and status_norm in {"complete", "completed", "success", "ok"}:
+                errors.append({
+                    "code": "dropped_source_numerics",
+                    "location": str(source_text_path),
+                    "message": (
+                        f"Over 30% of source numerical tokens ({len(missing_nums)}/{len(src_nums)}) are missing "
+                        f"from parsed output (sample: {missing_nums[:8]})."
+                    ),
+                })
+
+    return {
+        "tool": "docparse_audit.audit",
+        "version": VERSION,
+        "result_path": str(result_path),
+        "passed": len(errors) == 0,
+        "error_count": len(errors),
+        "warning_count": len(warnings),
+        "errors": errors,
+        "warnings": warnings,
+        "metrics": metrics,
+    }
+
+
+def cmd_audit(args: argparse.Namespace) -> int:
+    report = audit_result(
+        result_path=Path(args.result),
+        markdown_path=Path(args.markdown) if args.markdown else None,
+        source_dir=Path(args.source_dir) if args.source_dir else None,
+        source_text_path=Path(args.source_text) if args.source_text else None,
+    )
+    _write_or_print(report, args.out)
+    if args.strict and report["error_count"] > 0:
+        return 1
+    return 0
+
+
+def _write_or_print(payload: Dict[str, Any], out_path: Optional[str]) -> None:
+    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    if out_path:
+        p = Path(out_path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+    sys.stdout.write(text)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="docparse_audit.py",
+        description="Scientific literature PDF/document parsing inspector, cleaner, and fidelity auditor.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_ins = sub.add_parser("inspect", help="Inventory input files, probe PDF text layer/encryption/tools.")
+    p_ins.add_argument("--root", required=True, help="Input file or directory (e.g., /input).")
+    p_ins.add_argument("--out", help="Optional output JSON path (e.g., /app/work/doc_inventory.json).")
+    p_ins.add_argument("--strict", action="store_true", help="Exit 1 on errors.")
+    p_ins.set_defaults(func=cmd_inspect)
+
+    p_cln = sub.add_parser("clean", help="Strip repeating headers/footers/page numbers/watermarks and de-hyphenate.")
+    p_cln.add_argument("--input", required=True, help="Raw extracted text (.txt with \\f page breaks) or JSON pages.")
+    p_cln.add_argument("--out", help="Optional output JSON path (e.g., /app/work/cleaned_pages.json).")
+    p_cln.add_argument("--strict", action="store_true", help="Exit 1 on errors.")
+    p_cln.set_defaults(func=cmd_clean)
+
+    p_aud = sub.add_parser("audit", help="Audit parsed output JSON/Markdown for layout, table, formula, and provenance fidelity.")
+    p_aud.add_argument("--result", required=True, help="Path to /app/output/result.json.")
+    p_aud.add_argument("--markdown", help="Optional companion parsed Markdown file.")
+    p_aud.add_argument("--source-dir", help="Optional input directory for optional sha256 verification.")
+    p_aud.add_argument("--source-text", help="Optional raw reference text extract for numeric recall check.")
+    p_aud.add_argument("--out", help="Optional audit report JSON path.")
+    p_aud.add_argument("--strict", action="store_true", help="Exit 1 if any hard errors are found (default: exit 0).")
+    p_aud.set_defaults(func=cmd_audit)
+
+    return parser
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
