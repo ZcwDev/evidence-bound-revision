@@ -1,0 +1,50 @@
+---
+name: local-edit-version-protection
+description: Perform surgical local edits on scientific figures (SVG, plotting scripts, or raster PNG) while strictly protecting untouched regions, canvas geometry, and scientific data, backed by immutable baseline snapshots, continuous version chains, and deterministic isolation diffs.
+---
+
+# Scientific Figure Local Edit & Continuous Version Protection (G03)
+
+Operate directly on `/input/case.json`, `task.md`, `environment/resources.yaml`, and input figure/script assets under `/input`. Work in `/app/work` and deliver actual edited figure artifacts, immutable version snapshots, a verified version/rollback manifest, and `/app/output/result.json`. Never mutate `/input`, never overwrite the baseline in place, and never alter pixels, DOM nodes, or data outside the declared target edit scope.
+
+## Surgical Local-Edit & Version-Protection Workflow
+
+1. **Contract Extraction & Immutable Baseline Lock (`v0`).** Read `case_id`, native `output_contract` (preserve verbatim), target edit instructions, and any multi-round edit sequence (`v0 -> v1 -> v2 ...`). Immediately archive an immutable `v0` baseline copy in `/app/work/versions/` (or the contract's version directory) with SHA-256 digest and canvas geometry (`width`, `height`, `viewBox`, DPI) before touching anything.
+2. **Explicit Edit-Scope Declaration.** Before editing, map every requested change to a bounded, verifiable scope:
+   - **SVG / Vector**: exact target element `id`s (`--allow-id` / `--allow-id-prefix`) or coordinate boxes (`--allow-bbox x,y,w,h`).
+   - **Script Source (Python/Matplotlib/R)**: exact target function/symbol (`--allow-symbol`) or 1-indexed line span (`--allow-lines start:end`).
+   - **Raster (PNG)**: exact pixel bounding box (`--allow-bbox x,y,w,h`) in native image coordinates.
+3. **Modality-Specific Surgical Editing (Zero Collateral Drift).**
+   - **SVG**: Patch only target DOM nodes; preserve root `width`, `height`, `viewBox`, aspect ratio, untouched panels, axes, ticks, legends, font families, colors, and data paths verbatim. Keep text editable (`svg.fonttype = "none"`); verify well-formed XML.
+   - **Plotting Script**: Modify only the declared target panel/annotation block; freeze data loading, statistical transforms, random seeds, `figsize`, margins, DPI, and sibling panels so re-rendering reproduces untouched regions identically.
+   - **Raster PNG**: Apply edits strictly through a hard pixel mask inside `--allow-bbox`; copy all outside pixels verbatim from the parent version; preserve exact pixel dimensions, aspect ratio, color mode, and `pHYs` DPI (no global resampling or lossy re-encoding).
+4. **Continuous Multi-Round Version Chain & Rollback Integrity.** For every edit round `v_k` (`v1`, `v2`, ...), archive a new immutable artifact (never overwrite `v0` or `v_{k-1}`), link `parent_version: "v_{k-1}"`, record SHA-256 + per-edit changelog (`target_ids`/`target_bboxes`, rationale), and confirm rollback to any earlier version restores its exact SHA-256 bytes.
+5. **Scientific Fidelity & Honesty Gate.** Never silently alter untouched experimental data, error bars, scale bars, or units. If the target region is ambiguous, a raster-only figure lacks editable source required for a structural/data change, or the requested edit would falsify scientific data, do not fabricate: emit `status: "partial"` or `"blocked"` with explicit rationale in `result.json`.
+
+## Deterministic Audit CLI (`/skills/weekly-skill/scripts/local_edit_audit.py`)
+
+Pure Python 3.9+ stdlib CLI (non-blocking by default: exits `0` with structured `errors`/`warnings`/`metrics` JSON; pass `--strict` in CI/tests to exit `1` on errors):
+
+- **Archive Immutable Snapshot (`snapshot`)**:
+  ```sh
+  python3 /skills/weekly-skill/scripts/local_edit_audit.py snapshot --source /input/fig.svg --store-dir /app/work/versions --version v0 --baseline --manifest /app/work/versions/version_manifest.json
+  ```
+- **Verify Surgical Isolation (`diff-svg` / `diff-raster` / `diff-script`)**:
+  ```sh
+  python3 /skills/weekly-skill/scripts/local_edit_audit.py diff-svg --baseline /app/work/versions/v0_fig.svg --edited /app/output/fig_v1.svg --allow-id panel_b_title -o /app/work/svg_diff.json
+  python3 /skills/weekly-skill/scripts/local_edit_audit.py diff-raster --baseline /app/work/versions/v0_fig.png --edited /app/output/fig_v1.png --allow-bbox 120,40,200,80 -o /app/work/raster_diff.json
+  python3 /skills/weekly-skill/scripts/local_edit_audit.py diff-script --baseline /app/work/versions/v0_plot.py --edited /app/output/plot_v1.py --allow-symbol draw_panel_b -o /app/work/script_diff.json
+  ```
+  Hard-flags collateral edits outside allowed IDs/bboxes/symbols, in-place baseline overwrites, canvas/viewBox/DPI drift, and broken XML/PNG/Python syntax.
+- **Verify Version Chain, Rollback & Contract (`verify-versions` / `verify-result`)**:
+  ```sh
+  python3 /skills/weekly-skill/scripts/local_edit_audit.py verify-versions --manifest /app/work/versions/version_manifest.json --original /input/fig.svg --rollback-target v0 -o /app/work/versions_audit.json
+  python3 /skills/weekly-skill/scripts/local_edit_audit.py verify-result --result /app/output/result.json --contract /input/case.json -o /app/work/result_audit.json
+  ```
+  Honors native `output_contract` verbatim, accepts `/input/...` and `/app/...` paths, plain-string or object `sources`/`uncertainties`, and optional `sha256`.
+
+## References & Package Boundaries
+
+- Full workflow & CLI reference: [README.md](README.md) | Pre-delivery G03 scorecard: [references/scorecard.md](references/scorecard.md) | Synthetic walkthrough: [example/README.md](example/README.md)
+- Out of scope: mutating `/input`, overwriting baseline snapshots in place, fabricating unrequested data changes, or delivering advice instead of actual edited artifacts.
+- Package guarantee: pure UTF-8 text files (`.md`, `.py`, `.json`, `.txt`, `.csv`), zero `.svg`/`.xml`/`.png`/binaries/symlinks/`__pycache__` in `submission/`.

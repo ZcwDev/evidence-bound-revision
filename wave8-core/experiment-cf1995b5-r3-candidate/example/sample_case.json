@@ -1,0 +1,32 @@
+{
+  "case_id": "SYNTHETIC-EXAMPLE-001",
+  "is_example": true,
+  "objective": "Optimize enzymatic assay buffer pH and incubation temperature to maximize specific activity while respecting prospective instrument booking and budget caps.",
+  "prospective_contract": {
+    "prospective_only": true,
+    "parallel_slots": 4,
+    "setup_hours": 1.0,
+    "hours_per_run": 0.5,
+    "fixed_booking_fee": 100.0,
+    "machine_cost_per_hour": 40.0,
+    "consumable_cost_per_run": 15.0,
+    "budget_cap": 1200.0,
+    "time_cap_hours": 8.0
+  },
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "prospective_only",
+      "is_measured_future_response",
+      "hypotheses",
+      "variables",
+      "controls",
+      "plans",
+      "change_records",
+      "confirmation_items",
+      "sources",
+      "uncertainties"
+    ]
+  }
+}

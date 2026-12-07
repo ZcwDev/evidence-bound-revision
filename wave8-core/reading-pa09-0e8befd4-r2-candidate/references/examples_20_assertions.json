@@ -1,0 +1,723 @@
+{
+  "illustrative_example": true,
+  "note": "20 reusable illustrative Nanopublication assertion examples demonstrating atomic decomposition, controlled predicates, evidence binding, four-graph provenance, and edge cases. Synthetic examples — NOT formal competition case answers.",
+  "schema_version": "1.0.0",
+  "status": "success",
+  "sources": [
+    "synthetic-illustrative-corpus-v1"
+  ],
+  "uncertainties": [
+    "All 20 entries are illustrative schema examples; bibliographic DOIs are marked 'unreported' to avoid fabricating real publication identifiers."
+  ],
+  "nanopublications": [
+    {
+      "head": {
+        "id": "np:ex:001#head",
+        "hasAssertion": "np:ex:001#assertion",
+        "hasProvenance": "np:ex:001#provenance",
+        "hasPublicationInfo": "np:ex:001#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:001#assertion",
+        "statement": "Cu-ZnO nanoparticles increase methanol selectivity to 68.4% compared with 41.2% for bare Cu catalysts at 250 °C and 3.0 MPa (p = 0.003, n = 6).",
+        "subject": {"label": "Cu-ZnO nanoparticles", "type": "material"},
+        "predicate": "increases",
+        "object": {"label": "methanol selectivity", "type": "property"},
+        "conditions": ["temperature: 250 °C", "pressure: 3.0 MPa", "comparator: bare Cu"],
+        "polarity": "positive",
+        "hedging": "established"
+      },
+      "provenance": {
+        "id": "np:ex:001#provenance",
+        "about_graph": "np:ex:001#assertion",
+        "evidence_span": "At 250 °C and 3.0 MPa, Cu-ZnO nanoparticles increased methanol selectivity to 68.4% compared with 41.2% for bare Cu catalysts (p = 0.003, n = 6).",
+        "locator": {"page": 4, "section": "3.2", "paragraph": 2},
+        "evidence_type": "direct_evidence",
+        "claim_origin": "primary_empirical",
+        "confidence_basis": "Direct controlled catalytic measurement with reported p-value and sample size."
+      },
+      "pubinfo": {
+        "id": "np:ex:001#pubinfo",
+        "title": "Illustrative Catalysis Study A",
+        "authors": ["L. Chen", "M. Patel"],
+        "year": 2024,
+        "version": "v1",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:002#head",
+        "hasAssertion": "np:ex:002#assertion",
+        "hasProvenance": "np:ex:002#provenance",
+        "hasPublicationInfo": "np:ex:002#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:002#assertion",
+        "statement": "Raising reaction temperature to 320 °C has no significant effect on Cu-ZnO catalyst stability over 48 h (p = 0.61).",
+        "subject": {"label": "reaction temperature 320 °C", "type": "condition"},
+        "predicate": "no_significant_effect_on",
+        "object": {"label": "Cu-ZnO catalyst stability", "type": "property"},
+        "conditions": ["temperature: 320 °C", "duration: 48 h"],
+        "polarity": "null",
+        "hedging": "established"
+      },
+      "provenance": {
+        "id": "np:ex:002#provenance",
+        "evidence_span": "Raising the reaction temperature to 320 °C showed no significant effect on Cu-ZnO catalyst stability over 48 h (p = 0.61).",
+        "locator": {"page": 4, "section": "3.2", "paragraph": 2},
+        "evidence_type": "direct_evidence",
+        "claim_origin": "primary_empirical",
+        "confidence_basis": "Direct null-effect result preserving explicit non-significance."
+      },
+      "pubinfo": {
+        "id": "np:ex:002#pubinfo",
+        "title": "Illustrative Catalysis Study A",
+        "authors": ["L. Chen", "M. Patel"],
+        "year": 2024,
+        "version": "v1",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:003#head",
+        "hasAssertion": "np:ex:003#assertion",
+        "hasProvenance": "np:ex:003#provenance",
+        "hasPublicationInfo": "np:ex:003#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:003#assertion",
+        "statement": "Surface oxygen vacancies correlate with CO2 adsorption energy in prior work by Kim et al. (2021).",
+        "subject": {"label": "surface oxygen vacancies", "type": "structural_feature"},
+        "predicate": "correlates_with",
+        "object": {"label": "CO2 adsorption energy", "type": "property", "curie": "CHEBI:16526"},
+        "conditions": ["attributed_to: Kim et al. (2021)"],
+        "polarity": "positive",
+        "hedging": "hedged"
+      },
+      "provenance": {
+        "id": "np:ex:003#provenance",
+        "about_graph": "np:ex:003#assertion",
+        "evidence_span": "Previous studies by Kim et al. (2021) reported that surface oxygen vacancies correlate with CO2 adsorption energy.",
+        "locator": {"page": 2, "section": "1", "paragraph": 3},
+        "evidence_type": "secondary_citation",
+        "claim_origin": "cited_prior_work",
+        "confidence_basis": "Explicitly attributed to cited prior work using secondary_citation; separated from primary empirical claims."
+      },
+      "pubinfo": {
+        "id": "np:ex:003#pubinfo",
+        "title": "Illustrative Catalysis Study A",
+        "authors": ["L. Chen", "M. Patel"],
+        "year": 2024,
+        "version": "v1",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:004#head",
+        "hasAssertion": "np:ex:004#assertion",
+        "hasProvenance": "np:ex:004#provenance",
+        "hasPublicationInfo": "np:ex:004#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:004#assertion",
+        "statement": "Metformin treatment decreases fasting blood glucose by 1.4 mmol/L in patients with type 2 diabetes over 12 weeks (p < 0.001).",
+        "subject": {"label": "Metformin", "type": "chemical", "curie": "CHEBI:6801"},
+        "predicate": "decreases",
+        "object": {"label": "fasting blood glucose", "type": "clinical_measurement"},
+        "conditions": ["cohort: patients with type 2 diabetes", "duration: 12 weeks"],
+        "polarity": "positive",
+        "hedging": "established"
+      },
+      "provenance": {
+        "id": "np:ex:004#provenance",
+        "evidence_span": "In patients with type 2 diabetes, 12-week metformin treatment decreased fasting blood glucose by 1.4 mmol/L (p < 0.001) and reduced HbA1c by 0.8% (p = 0.002).",
+        "locator": {"page": 5, "section": "Results", "paragraph": 1},
+        "evidence_type": "direct_evidence",
+        "claim_origin": "primary_empirical",
+        "confidence_basis": "First atomic claim split from a parallel coordination sentence."
+      },
+      "pubinfo": {
+        "id": "np:ex:004#pubinfo",
+        "title": "Illustrative Clinical Trial B",
+        "authors": ["A. Gomez"],
+        "year": 2023,
+        "version": "unreported",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:005#head",
+        "hasAssertion": "np:ex:005#assertion",
+        "hasProvenance": "np:ex:005#provenance",
+        "hasPublicationInfo": "np:ex:005#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:005#assertion",
+        "statement": "Metformin treatment reduces HbA1c by 0.8% in patients with type 2 diabetes over 12 weeks (p = 0.002).",
+        "subject": {"label": "Metformin", "type": "chemical", "curie": "CHEBI:6801"},
+        "predicate": "reduces",
+        "object": {"label": "HbA1c", "type": "clinical_measurement"},
+        "conditions": ["cohort: patients with type 2 diabetes", "duration: 12 weeks"],
+        "polarity": "positive",
+        "hedging": "established"
+      },
+      "provenance": {
+        "id": "np:ex:005#provenance",
+        "evidence_span": "In patients with type 2 diabetes, 12-week metformin treatment decreased fasting blood glucose by 1.4 mmol/L (p < 0.001) and reduced HbA1c by 0.8% (p = 0.002).",
+        "locator": {"page": 5, "section": "Results", "paragraph": 1},
+        "evidence_type": "direct_evidence",
+        "claim_origin": "primary_empirical",
+        "confidence_basis": "Second atomic claim split from the same parallel coordination sentence."
+      },
+      "pubinfo": {
+        "id": "np:ex:005#pubinfo",
+        "title": "Illustrative Clinical Trial B",
+        "authors": ["A. Gomez"],
+        "year": 2023,
+        "version": "unreported",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:006#head",
+        "hasAssertion": "np:ex:006#assertion",
+        "hasProvenance": "np:ex:006#provenance",
+        "hasPublicationInfo": "np:ex:006#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:006#assertion",
+        "statement": "Compound X activates AMPK phosphorylation in vitro at 10 μM.",
+        "subject": {"label": "Compound X", "type": "chemical"},
+        "predicate": "activates",
+        "object": {"label": "AMPK phosphorylation", "type": "biological_process"},
+        "conditions": ["setting: in vitro", "concentration: 10 μM"],
+        "polarity": "positive",
+        "hedging": "established"
+      },
+      "provenance": {
+        "id": "np:ex:006#provenance",
+        "evidence_span": "At 10 μM in vitro, Compound X activated AMPK phosphorylation, which in turn suppressed mTORC1 signaling.",
+        "locator": {"page": 7, "section": "3.4", "paragraph": 1},
+        "evidence_type": "direct_evidence",
+        "claim_origin": "primary_empirical",
+        "confidence_basis": "First link decomposed from a two-step causal chain."
+      },
+      "pubinfo": {
+        "id": "np:ex:006#pubinfo",
+        "title": "Illustrative Signaling Study C",
+        "authors": ["R. Li"],
+        "year": 2025,
+        "version": "v2",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:007#head",
+        "hasAssertion": "np:ex:007#assertion",
+        "hasProvenance": "np:ex:007#provenance",
+        "hasPublicationInfo": "np:ex:007#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:007#assertion",
+        "statement": "AMPK phosphorylation suppresses mTORC1 signaling in vitro following 10 μM Compound X treatment.",
+        "subject": {"label": "AMPK phosphorylation", "type": "biological_process"},
+        "predicate": "suppresses",
+        "object": {"label": "mTORC1 signaling", "type": "pathway"},
+        "conditions": ["setting: in vitro", "upstream_trigger: 10 μM Compound X"],
+        "polarity": "positive",
+        "hedging": "established"
+      },
+      "provenance": {
+        "id": "np:ex:007#provenance",
+        "evidence_span": "At 10 μM in vitro, Compound X activated AMPK phosphorylation, which in turn suppressed mTORC1 signaling.",
+        "locator": {"page": 7, "section": "3.4", "paragraph": 1},
+        "evidence_type": "direct_evidence",
+        "claim_origin": "primary_empirical",
+        "confidence_basis": "Second link decomposed from the same causal chain."
+      },
+      "pubinfo": {
+        "id": "np:ex:007#pubinfo",
+        "title": "Illustrative Signaling Study C",
+        "authors": ["R. Li"],
+        "year": 2025,
+        "version": "v2",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:008#head",
+        "hasAssertion": "np:ex:008#assertion",
+        "hasProvenance": "np:ex:008#provenance",
+        "hasPublicationInfo": "np:ex:008#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:008#assertion",
+        "statement": "Higher daily ultra-processed food intake is associated with increased cardiovascular mortality in observational cohort adults (HR 1.18, p = 0.01).",
+        "subject": {"label": "daily ultra-processed food intake", "type": "exposure"},
+        "predicate": "associated_with",
+        "object": {"label": "cardiovascular mortality", "type": "clinical_outcome"},
+        "conditions": ["design: observational cohort", "population: adults"],
+        "polarity": "positive",
+        "hedging": "hedged"
+      },
+      "provenance": {
+        "id": "np:ex:008#provenance",
+        "evidence_span": "In this observational cohort, higher daily ultra-processed food intake was associated with cardiovascular mortality (HR 1.18, p = 0.01), which may reflect residual confounding.",
+        "locator": {"page": 6, "section": "Results", "paragraph": 4},
+        "evidence_type": "direct_evidence",
+        "claim_origin": "primary_empirical",
+        "confidence_basis": "Preserves observational association without upgrading to causation."
+      },
+      "pubinfo": {
+        "id": "np:ex:008#pubinfo",
+        "title": "Illustrative Epidemiology Cohort D",
+        "authors": ["K. Sato"],
+        "year": 2024,
+        "version": "v1",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:009#head",
+        "hasAssertion": "np:ex:009#assertion",
+        "hasProvenance": "np:ex:009#provenance",
+        "hasPublicationInfo": "np:ex:009#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:009#assertion",
+        "statement": "SparseGraphNet outperforms BaselineGCN by 4.2% macro-F1 on the Benchmark-X node classification dataset.",
+        "subject": {"label": "SparseGraphNet", "type": "method"},
+        "predicate": "outperforms",
+        "object": {"label": "BaselineGCN", "type": "method"},
+        "conditions": ["dataset: Benchmark-X", "metric: macro-F1", "margin: +4.2%"],
+        "polarity": "positive",
+        "hedging": "established"
+      },
+      "provenance": {
+        "id": "np:ex:009#provenance",
+        "evidence_spans": [
+          "SparseGraphNet achieved 84.6% macro-F1 on Benchmark-X, outperforming BaselineGCN (80.4%) by 4.2%.",
+          "Table 2, Row SparseGraphNet: Benchmark-X macro-F1 = 84.6%; Row BaselineGCN = 80.4%."
+        ],
+        "locators": [
+          {"page": 8, "section": "4.1", "paragraph": 1},
+          {"page": 8, "table": "Table 2", "row": "SparseGraphNet vs BaselineGCN", "col": "Benchmark-X macro-F1"}
+        ],
+        "evidence_type": "direct_evidence",
+        "claim_origin": "primary_empirical",
+        "confidence_basis": "Cross-validated between prose Results and Table 2 values."
+      },
+      "pubinfo": {
+        "id": "np:ex:009#pubinfo",
+        "title": "Illustrative Graph ML Paper E",
+        "authors": ["D. Park"],
+        "year": 2025,
+        "version": "v1",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:010#head",
+        "hasAssertion": "np:ex:010#assertion",
+        "hasProvenance": "np:ex:010#provenance",
+        "hasPublicationInfo": "np:ex:010#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:010#assertion",
+        "statement": "Perovskite film bandgap is measured as 1.58 eV at 298 K.",
+        "subject": {"label": "Perovskite film bandgap", "type": "material_property"},
+        "predicate": "measured_as",
+        "object": {"label": "1.58 eV", "type": "quantitative_value"},
+        "conditions": ["temperature: 298 K"],
+        "polarity": "positive",
+        "hedging": "established"
+      },
+      "provenance": {
+        "id": "np:ex:010#provenance",
+        "evidence_span": "UV-Vis Tauc analysis at 298 K measured the perovskite film bandgap as 1.58 eV (Fig. 2b).",
+        "locator": {"page": 3, "figure": "Fig. 2", "panel": "b"},
+        "evidence_type": "direct_evidence",
+        "claim_origin": "primary_empirical",
+        "confidence_basis": "Direct optical measurement anchored to Fig. 2b."
+      },
+      "pubinfo": {
+        "id": "np:ex:010#pubinfo",
+        "title": "Illustrative Photovoltaics Paper F",
+        "authors": ["H. Weber"],
+        "year": 2024,
+        "version": "v1",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:011#head",
+        "hasAssertion": "np:ex:011#assertion",
+        "hasProvenance": "np:ex:011#provenance",
+        "hasPublicationInfo": "np:ex:011#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:011#assertion",
+        "statement": "Enzyme E1 inhibits protease P2 only at pH 5.5 in vitro.",
+        "subject": {"label": "Enzyme E1", "type": "protein"},
+        "predicate": "inhibits",
+        "object": {"label": "protease P2", "type": "protein"},
+        "conditions": ["pH: 5.5", "scope: only at pH 5.5", "setting: in vitro"],
+        "polarity": "positive",
+        "hedging": "established"
+      },
+      "provenance": {
+        "id": "np:ex:011#provenance",
+        "evidence_span": "Enzyme E1 inhibited protease P2 only at pH 5.5 in vitro, with no inhibition observed at pH 7.4.",
+        "locator": {"page": 5, "section": "3.1", "paragraph": 3},
+        "evidence_type": "direct_evidence",
+        "claim_origin": "primary_empirical",
+        "confidence_basis": "Explicit pH and in vitro scope qualifiers preserved."
+      },
+      "pubinfo": {
+        "id": "np:ex:011#pubinfo",
+        "title": "Illustrative Enzymology Study G",
+        "authors": ["N. Okafor"],
+        "year": 2023,
+        "version": "v1",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:012#head",
+        "hasAssertion": "np:ex:012#assertion",
+        "hasProvenance": "np:ex:012#provenance",
+        "hasPublicationInfo": "np:ex:012#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:012#assertion",
+        "statement": "Gene SOX9 is expressed in chondrocyte progenitor cells in mice.",
+        "subject": {"label": "SOX9", "type": "gene"},
+        "predicate": "expressed_in",
+        "object": {"label": "chondrocyte progenitor cells", "type": "cell_type"},
+        "conditions": ["species: mice"],
+        "polarity": "positive",
+        "hedging": "established"
+      },
+      "provenance": {
+        "id": "np:ex:012#provenance",
+        "evidence_span": "Single-cell RNA-seq confirmed that SOX9 is expressed in chondrocyte progenitor cells in mice (Fig. 1c).",
+        "locator": {"page": 2, "figure": "Fig. 1", "panel": "c"},
+        "evidence_type": "direct_evidence",
+        "claim_origin": "primary_empirical",
+        "confidence_basis": "Direct scRNA-seq expression result with species qualifier."
+      },
+      "pubinfo": {
+        "id": "np:ex:012#pubinfo",
+        "title": "Illustrative Developmental Biology Study H",
+        "authors": ["S. Rossi"],
+        "year": 2024,
+        "version": "v1",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:013#head",
+        "hasAssertion": "np:ex:013#assertion",
+        "hasProvenance": "np:ex:013#provenance",
+        "hasPublicationInfo": "np:ex:013#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:013#assertion",
+        "statement": "Ligand L4 binds to receptor R7 with Kd = 14.2 nM at 25 °C.",
+        "subject": {"label": "Ligand L4", "type": "chemical"},
+        "predicate": "binds_to",
+        "object": {"label": "receptor R7", "type": "protein"},
+        "conditions": ["temperature: 25 °C", "affinity: Kd = 14.2 nM"],
+        "polarity": "positive",
+        "hedging": "established"
+      },
+      "provenance": {
+        "id": "np:ex:013#provenance",
+        "evidence_span": "Surface plasmon resonance at 25 °C showed that Ligand L4 binds to receptor R7 with Kd = 14.2 nM.",
+        "locator": {"page": 6, "section": "3.3", "paragraph": 1},
+        "evidence_type": "direct_evidence",
+        "claim_origin": "primary_empirical",
+        "confidence_basis": "Direct SPR binding affinity measurement."
+      },
+      "pubinfo": {
+        "id": "np:ex:013#pubinfo",
+        "title": "Illustrative Biophysics Study I",
+        "authors": ["E. Lindqvist"],
+        "year": 2024,
+        "version": "v1",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:014#head",
+        "hasAssertion": "np:ex:014#assertion",
+        "hasProvenance": "np:ex:014#provenance",
+        "hasPublicationInfo": "np:ex:014#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:014#assertion",
+        "statement": "Mitochondrial depolarization may induce apoptosis in hypoxic tumor spheroids (hypothesis).",
+        "subject": {"label": "mitochondrial depolarization", "type": "biological_process"},
+        "predicate": "induces",
+        "object": {"label": "apoptosis", "type": "biological_process", "curie": "GO:0006915"},
+        "conditions": ["context: hypoxic tumor spheroids"],
+        "polarity": "positive",
+        "hedging": "hypothesis"
+      },
+      "provenance": {
+        "id": "np:ex:014#provenance",
+        "evidence_span": "We hypothesize that mitochondrial depolarization may induce apoptosis in hypoxic tumor spheroids, although direct rescue assays were not performed.",
+        "locator": {"page": 9, "section": "Discussion", "paragraph": 2},
+        "evidence_type": "indirect_inference",
+        "claim_origin": "primary_empirical",
+        "confidence_basis": "Explicitly marked as author hypothesis in Discussion without direct experimental rescue."
+      },
+      "pubinfo": {
+        "id": "np:ex:014#pubinfo",
+        "title": "Illustrative Oncology Study J",
+        "authors": ["M. Novak"],
+        "year": 2025,
+        "version": "v1",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:015#head",
+        "hasAssertion": "np:ex:015#assertion",
+        "hasProvenance": "np:ex:015#provenance",
+        "hasPublicationInfo": "np:ex:015#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:015#assertion",
+        "statement": "Combined Fig. 3a and Table 1 results indicate that electrolyte additive A2 improves 500-cycle capacity retention by 11.5% under fast-charging conditions.",
+        "subject": {"label": "electrolyte additive A2", "type": "material"},
+        "predicate": "increases",
+        "object": {"label": "500-cycle capacity retention", "type": "property"},
+        "conditions": ["regime: fast-charging conditions", "cycles: 500", "delta: +11.5%"],
+        "polarity": "positive",
+        "hedging": "established"
+      },
+      "provenance": {
+        "id": "np:ex:015#provenance",
+        "evidence_spans": [
+          "Under fast-charging conditions, cells with additive A2 retained 89.2% capacity after 500 cycles (Fig. 3a).",
+          "Table 1 reports baseline control retention of 77.7% after 500 cycles, yielding an 11.5% improvement."
+        ],
+        "locators": [
+          {"page": 5, "figure": "Fig. 3", "panel": "a"},
+          {"page": 4, "table": "Table 1", "row": "Control", "col": "500-cycle retention"}
+        ],
+        "evidence_type": "indirect_inference",
+        "claim_origin": "primary_empirical",
+        "confidence_basis": "Cross-modal synthesis combining Fig. 3a (89.2%) and Table 1 (77.7%)."
+      },
+      "pubinfo": {
+        "id": "np:ex:015#pubinfo",
+        "title": "Illustrative Battery Study K",
+        "authors": ["Y. Tanaka"],
+        "year": 2024,
+        "version": "v1",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:016#head",
+        "hasAssertion": "np:ex:016#assertion",
+        "hasProvenance": "np:ex:016#provenance",
+        "hasPublicationInfo": "np:ex:016#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:016#assertion",
+        "statement": "Hydrolysis of ester S1 is catalyzed by lipase L2 at 37 °C.",
+        "subject": {"label": "hydrolysis of ester S1", "type": "reaction"},
+        "predicate": "catalyzed_by",
+        "object": {"label": "lipase L2", "type": "enzyme"},
+        "conditions": ["temperature: 37 °C"],
+        "polarity": "positive",
+        "hedging": "established"
+      },
+      "provenance": {
+        "id": "np:ex:016#provenance",
+        "evidence_span": "At 37 °C, hydrolysis of ester S1 was catalyzed by lipase L2 with a turnover frequency of 42 s^-1.",
+        "locator": {"page": 3, "section": "2.3", "paragraph": 1},
+        "evidence_type": "direct_evidence",
+        "claim_origin": "primary_empirical",
+        "confidence_basis": "Direct kinetic assay confirming catalysis direction."
+      },
+      "pubinfo": {
+        "id": "np:ex:016#pubinfo",
+        "title": "Illustrative Biocatalysis Study L",
+        "authors": ["C. Dubois"],
+        "year": 2023,
+        "version": "v1",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:017#head",
+        "hasAssertion": "np:ex:017#assertion",
+        "hasProvenance": "np:ex:017#provenance",
+        "hasPublicationInfo": "np:ex:017#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:017#assertion",
+        "statement": "Baseline serum CRP level predicts 30-day ICU readmission in sepsis patients (AUC = 0.79).",
+        "subject": {"label": "baseline serum CRP level", "type": "biomarker"},
+        "predicate": "predicts",
+        "object": {"label": "30-day ICU readmission", "type": "clinical_outcome"},
+        "conditions": ["cohort: sepsis patients", "metric: AUC = 0.79"],
+        "polarity": "positive",
+        "hedging": "established"
+      },
+      "provenance": {
+        "id": "np:ex:017#provenance",
+        "evidence_span": "In sepsis patients, baseline serum CRP level predicted 30-day ICU readmission with an AUC of 0.79 (95% CI 0.72-0.86).",
+        "locator": {"page": 4, "section": "Results", "paragraph": 2},
+        "evidence_type": "direct_evidence",
+        "claim_origin": "primary_empirical",
+        "confidence_basis": "Direct ROC validation metric with 95% confidence interval."
+      },
+      "pubinfo": {
+        "id": "np:ex:017#pubinfo",
+        "title": "Illustrative Critical Care Study M",
+        "authors": ["P. Silva"],
+        "year": 2024,
+        "version": "v1",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:018#head",
+        "hasAssertion": "np:ex:018#assertion",
+        "hasProvenance": "np:ex:018#provenance",
+        "hasPublicationInfo": "np:ex:018#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:018#assertion",
+        "statement": "Abstract claims 92.0% accuracy on Dataset-Z, which contradicts Table 4 reporting 88.5% accuracy on Dataset-Z.",
+        "subject": {"label": "Abstract accuracy claim (92.0%)", "type": "reported_metric"},
+        "predicate": "contradicts",
+        "object": {"label": "Table 4 accuracy value (88.5%)", "type": "reported_metric"},
+        "conditions": ["dataset: Dataset-Z"],
+        "polarity": "negative",
+        "hedging": "established"
+      },
+      "provenance": {
+        "id": "np:ex:018#provenance",
+        "evidence_spans": [
+          "Abstract: Our model achieves 92.0% accuracy on Dataset-Z.",
+          "Table 4, Row Proposed Model, Col Dataset-Z Accuracy: 88.5%."
+        ],
+        "locators": [
+          {"page": 1, "section": "Abstract", "paragraph": 1},
+          {"page": 7, "table": "Table 4", "row": "Proposed Model", "col": "Dataset-Z Accuracy"}
+        ],
+        "evidence_type": "direct_evidence",
+        "claim_origin": "primary_empirical",
+        "conflict": true,
+        "confidence_basis": "Internal numerical discrepancy between Abstract (92.0%) and Table 4 (88.5%); flagged as conflict."
+      },
+      "pubinfo": {
+        "id": "np:ex:018#pubinfo",
+        "title": "Illustrative Conflict Case N",
+        "authors": ["unreported"],
+        "year": "unreported",
+        "version": "unreported",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:019#head",
+        "hasAssertion": "np:ex:019#assertion",
+        "hasProvenance": "np:ex:019#provenance",
+        "hasPublicationInfo": "np:ex:019#pubinfo"
+      },
+      "status": "unsupported",
+      "assertion": {
+        "id": "np:ex:019#assertion",
+        "statement": "Long-term 5-year toxicity of Nanoparticle N9 in humans is not supported by any evidence in the provided manuscript.",
+        "subject": {"label": "Nanoparticle N9", "type": "material"},
+        "predicate": "associated_with",
+        "object": {"label": "5-year human toxicity", "type": "clinical_outcome"},
+        "conditions": ["horizon: 5 years", "species: humans"],
+        "polarity": "null",
+        "hedging": "hypothesis"
+      },
+      "provenance": {
+        "id": "np:ex:019#provenance",
+        "evidence_span": "",
+        "locator": {"section": "unreported"},
+        "evidence_type": "unreported",
+        "claim_origin": "primary_empirical",
+        "confidence_basis": "Marked unsupported because the manuscript only reports 14-day murine toxicity and contains no 5-year human data."
+      },
+      "pubinfo": {
+        "id": "np:ex:019#pubinfo",
+        "title": "Illustrative Missing Evidence Case O",
+        "authors": ["J. Kim"],
+        "year": 2024,
+        "version": "v1",
+        "identifiers": {"doi": "unreported"}
+      }
+    },
+    {
+      "head": {
+        "id": "np:ex:020#head",
+        "hasAssertion": "np:ex:020#assertion",
+        "hasProvenance": "np:ex:020#provenance",
+        "hasPublicationInfo": "np:ex:020#pubinfo"
+      },
+      "assertion": {
+        "id": "np:ex:020#assertion",
+        "statement": "Protein P5 is localized in the nuclear envelope under heat-shock conditions.",
+        "subject": {"label": "Protein P5", "type": "protein"},
+        "predicate": "localized_in",
+        "object": {"label": "nuclear envelope", "type": "cellular_component"},
+        "conditions": ["stress: heat-shock conditions"],
+        "polarity": "positive",
+        "hedging": "established"
+      },
+      "provenance": {
+        "id": "np:ex:020#provenance",
+        "evidence_spans": [
+          "Confocal microscopy showed that Protein P5 is localized in the nuclear envelope under heat-shock conditions (Fig. 4a).",
+          "Subcellular fractionation confirmed nuclear envelope enrichment of Protein P5 under heat-shock conditions (Fig. 4d)."
+        ],
+        "locators": [
+          {"page": 6, "figure": "Fig. 4", "panel": "a"},
+          {"page": 6, "figure": "Fig. 4", "panel": "d"}
+        ],
+        "evidence_type": "direct_evidence",
+        "claim_origin": "primary_empirical",
+        "confidence_basis": "Deduplicated canonical assertion merging two independent experimental evidence spans."
+      },
+      "merged_from": ["np:ex:020b"],
+      "pubinfo": {
+        "id": "np:ex:020#pubinfo",
+        "title": "Illustrative Cell Biology Study P",
+        "authors": ["F. Alvarez"],
+        "year": 2025,
+        "version": "v1",
+        "identifiers": {"doi": "unreported"}
+      }
+    }
+  ]
+}

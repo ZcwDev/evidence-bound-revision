@@ -1,0 +1,93 @@
+{
+  "case_id": "EXAMPLE_DEMO_001",
+  "note": "ILLUSTRATIVE EXAMPLE OUTPUT ONLY — NOT A FORMAL BENCHMARK RESULT",
+  "status": "partial",
+  "input_count": 3,
+  "sources": [
+    {
+      "id": "S1",
+      "file": "jmir_3369_excerpt.txt",
+      "status": "readable",
+      "location": "Abstract Results, p. 1, para. 2",
+      "quote": "the automated classifier achieved a recall of 66.7% and a precision of 41.2%."
+    }
+  ],
+  "normalized": [
+    {
+      "id": "R1",
+      "measure": "recall",
+      "value": "0.667",
+      "unit": "fraction",
+      "source": "jmir_3369_excerpt.txt",
+      "location": "Abstract Results, p. 1, para. 2",
+      "context": "all 949 citations",
+      "quote": "achieved a recall of 66.7%"
+    },
+    {
+      "id": "R2",
+      "measure": "precision",
+      "value": "0.412",
+      "unit": "fraction",
+      "source": "jmir_3369_excerpt.txt",
+      "location": "Abstract Results, p. 1, para. 2",
+      "context": "all 949 citations",
+      "quote": "a precision of 41.2%"
+    }
+  ],
+  "duplicates": [],
+  "conflicts": [],
+  "issues": [
+    {
+      "id": "R3",
+      "reason": "declared_missing_value",
+      "declaration": "Not reported in subgroup B due to small sample size (Table 2, p. 4)"
+    }
+  ],
+  "changes": [
+    {
+      "id": "R1",
+      "rule": "decimal-and-linear-scale:recall:%",
+      "factor": "0.01",
+      "raw": {
+        "id": "R1",
+        "measure": "recall",
+        "value": "66.7",
+        "unit": "%",
+        "source": "jmir_3369_excerpt.txt"
+      },
+      "result": {
+        "id": "R1",
+        "measure": "recall",
+        "value": "0.667",
+        "unit": "fraction",
+        "source": "jmir_3369_excerpt.txt"
+      }
+    },
+    {
+      "id": "R2",
+      "rule": "decimal-and-linear-scale:precision:%",
+      "factor": "0.01",
+      "raw": {
+        "id": "R2",
+        "measure": "precision",
+        "value": "41.2",
+        "unit": "%",
+        "source": "jmir_3369_excerpt.txt"
+      },
+      "result": {
+        "id": "R2",
+        "measure": "precision",
+        "value": "0.412",
+        "unit": "fraction",
+        "source": "jmir_3369_excerpt.txt"
+      }
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "R3",
+      "type": "declared_missing_value",
+      "detail": "F1 score for subgroup B is reported as NR in Table 2 (p. 4, row 1); left blank rather than imputed."
+    }
+  ]
+}

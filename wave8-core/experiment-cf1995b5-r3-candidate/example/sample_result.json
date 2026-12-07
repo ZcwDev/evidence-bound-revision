@@ -1,0 +1,200 @@
+{
+  "case_id": "SYNTHETIC-EXAMPLE-001",
+  "is_example": true,
+  "status": "needs_verification",
+  "prospective_only": true,
+  "has_historical_response_data": false,
+  "is_measured_future_response": false,
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Adjusting reaction buffer pH within [6.5, 8.0] and temperature within [25, 37] C alters initial reaction velocity (umol/min/mg) relative to baseline (pH 7.0, 25 C)."
+    }
+  ],
+  "variables": {
+    "independent": [
+      {"name": "buffer_pH", "unit": "pH", "domain": [6.5, 8.0]},
+      {"name": "temperature_c", "unit": "C", "domain": [25.0, 37.0]}
+    ],
+    "dependent": [
+      {"name": "initial_velocity", "unit": "umol/min/mg", "readout": "UV-Vis absorbance at 340 nm every 15 s for 5 min"}
+    ],
+    "controlled": ["substrate_concentration_mM=2.0", "enzyme_concentration_uM=0.5", "reaction_volume_uL=200"],
+    "confounders": ["enzyme_lot_activity", "plate_edge_evaporation", "pipetting_order"]
+  },
+  "controls": [
+    {
+      "name": "no_enzyme_blank",
+      "type": "blank",
+      "rules_out": "non-enzymatic substrate hydrolysis and buffer background absorbance",
+      "pass_criterion": "delta_A340_per_min < 0.002"
+    },
+    {
+      "name": "heat_inactivated_enzyme",
+      "type": "negative",
+      "rules_out": "protein-matrix optical interference without catalytic activity",
+      "pass_criterion": "activity < 5% of baseline positive control"
+    },
+    {
+      "name": "reference_lot_standard",
+      "type": "positive",
+      "rules_out": "instrument calibration drift or substrate degradation",
+      "pass_criterion": "within +/-10% of reference lot historical range"
+    }
+  ],
+  "plans": [
+    {
+      "plan_id": "v1-screening",
+      "version": "v1",
+      "goal": "Low-cost corner screening across pH and temperature bounds",
+      "biological_replicates": 2,
+      "technical_replicates": 2,
+      "parameter_domains": [
+        {"name": "buffer_pH", "min": 6.5, "max": 8.0, "value": 7.0, "provenance": "literature"},
+        {"name": "temperature_c", "min": 25.0, "max": 37.0, "value": 30.0, "provenance": "equipment_manual"}
+      ],
+      "dilutions": [
+        {
+          "name": "substrate_working_solution",
+          "c1": "20 mM",
+          "v1": "100 uL",
+          "c2": "2 mM",
+          "v2": "1000 uL",
+          "solvent_volume": "900 uL"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Clarify enzyme stock by centrifugation at 12000 x g (11500 RPM, rotor radius 8.1 cm) for 5 min at 4 C.",
+          "rcf_g": 12000,
+          "rpm": 11500,
+          "rotor_radius_cm": 8.1,
+          "duration_min": 5,
+          "temperature_c": 4,
+          "equipment": "Eppendorf 5424R",
+          "substitutable": true
+        },
+        {
+          "step": 2,
+          "instruction": "Dispense 180 uL buffer-substrate mix and 20 uL enzyme (0.5 uM final) into 96-well UV-transparent plate; incubate 10 min at 30 C and read A340 every 15 s for 5 min.",
+          "duration_min": 15,
+          "temperature_c": 30,
+          "volume_ul": 200,
+          "equipment": "SpectraMax M5",
+          "substitutable": true
+        }
+      ],
+      "schedule_cost": {
+        "design_points": 4,
+        "replicates_per_point": 2,
+        "control_runs": 3,
+        "confirmation_runs": 0,
+        "contingency_runs": 1,
+        "total_runs": 12,
+        "parallel_slots": 4,
+        "batches": 3,
+        "setup_hours": 1.0,
+        "hours_per_run": 0.5,
+        "machine_hours": 7.0,
+        "wall_hours": 2.5,
+        "fixed_booking_fee": 100.0,
+        "machine_cost_per_hour": 40.0,
+        "consumable_cost_per_run": 15.0,
+        "total_cost": 560.0,
+        "budget_cap": 1200.0,
+        "time_cap_hours": 8.0
+      }
+    },
+    {
+      "plan_id": "v2-balanced-pareto",
+      "version": "v2",
+      "goal": "Balanced replicated design adding center point and n_bio=3 for variance estimation",
+      "biological_replicates": 3,
+      "technical_replicates": 2,
+      "changes_from_baseline": "Increased biological_replicates from 2 to 3 and added 1 center point (pH 7.25, 31 C) to detect curvature without exceeding budget.",
+      "schedule_cost": {
+        "design_points": 5,
+        "replicates_per_point": 3,
+        "control_runs": 3,
+        "confirmation_runs": 2,
+        "contingency_runs": 0,
+        "total_runs": 20,
+        "parallel_slots": 4,
+        "batches": 5,
+        "setup_hours": 1.0,
+        "hours_per_run": 0.5,
+        "machine_hours": 11.0,
+        "wall_hours": 3.5,
+        "fixed_booking_fee": 100.0,
+        "machine_cost_per_hour": 40.0,
+        "consumable_cost_per_run": 15.0,
+        "total_cost": 840.0,
+        "budget_cap": 1200.0,
+        "time_cap_hours": 8.0
+      }
+    },
+    {
+      "plan_id": "v3-high-resolution",
+      "version": "v3",
+      "goal": "High-resolution 3x3 grid near budget cap with confirmation and contingency runs",
+      "biological_replicates": 3,
+      "technical_replicates": 3,
+      "changes_from_baseline": "Expanded design_points from 5 to 7 with randomized plate blocking to eliminate edge evaporation bias.",
+      "schedule_cost": {
+        "design_points": 7,
+        "replicates_per_point": 3,
+        "control_runs": 3,
+        "confirmation_runs": 2,
+        "contingency_runs": 2,
+        "total_runs": 28,
+        "parallel_slots": 4,
+        "batches": 7,
+        "setup_hours": 1.0,
+        "hours_per_run": 0.5,
+        "machine_hours": 15.0,
+        "wall_hours": 4.5,
+        "fixed_booking_fee": 100.0,
+        "machine_cost_per_hour": 40.0,
+        "consumable_cost_per_run": 15.0,
+        "total_cost": 1120.0,
+        "budget_cap": 1200.0,
+        "time_cap_hours": 8.0
+      }
+    }
+  ],
+  "change_records": [
+    {
+      "from_version": "v1",
+      "to_version": "v2",
+      "bottleneck_addressed": "n_bio=2 had insufficient degrees of freedom for variance estimation and no curvature check",
+      "delta": "design_points: 4->5; replicates_per_point: 2->3; total_cost: 560->840 (+280); wall_hours: 2.5->3.5 (+1.0 h)"
+    },
+    {
+      "from_version": "v2",
+      "to_version": "v3",
+      "bottleneck_addressed": "coarser pH/temperature spacing risked missing narrow optimum; added randomized plate blocking",
+      "delta": "design_points: 5->7; contingency_runs: 0->2; total_cost: 840->1120 (+280); wall_hours: 3.5->4.5 (+1.0 h)"
+    }
+  ],
+  "safety": {
+    "ppe": "Nitrile gloves, safety goggles, and lab coat.",
+    "engineering_controls": "Prepare buffers in certified chemical fume hood if volatile acids/bases are used for pH adjustment.",
+    "waste_disposal": "Collect aqueous enzyme/substrate waste in labeled bio-compatible chemical waste container per institutional EHS SOP."
+  },
+  "confirmation_items": [
+    {
+      "id": "CONF-01",
+      "category": "equipment_availability",
+      "blocking": true,
+      "status": "pending",
+      "description": "Confirm SpectraMax M5 booking slot and prospective fee schedule before execution."
+    }
+  ],
+  "sources": [
+    "example/sample_case.json"
+  ],
+  "uncertainties": [
+    "Enzyme lot-specific thermal stability above 35 C is unverified prior to pilot run."
+  ]
+}

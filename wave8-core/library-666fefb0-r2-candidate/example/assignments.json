@@ -1,0 +1,146 @@
+{
+  "case_id": "synthetic-demo-002",
+  "synthetic_notice": "SYNTHETIC EXAMPLE ONLY - NOT AN OFFICIAL CASE OUTPUT",
+  "assignments": [
+    {
+      "path": "raman_preprint_v1.md",
+      "sha256": "0e0fb48097df1d0c54677c1bb3423fbd7d0fba57b130dd871772a8812a33515c",
+      "primary_label": "spectroscopy",
+      "secondary_labels": [
+        "preprint",
+        "2d-materials"
+      ],
+      "status": "classified",
+      "confidence": 0.96,
+      "rationale": "Primary scientific contribution is experimental temperature-dependent Raman spectroscopy characterization of monolayer MoS2; assigned to 'spectroscopy' with 'preprint' and '2d-materials' as secondary tags.",
+      "version_role": "preprint",
+      "duplicate_of": null,
+      "target_path": "spectroscopy/2024_Chen_In-Situ_Raman_Spectroscopy_Monolayer_MoS2_preprint_v1.md",
+      "evidence": [
+        {
+          "locator": "raman_preprint_v1.md:L7-L8",
+          "line_start": 7,
+          "line_end": 8,
+          "quote": "We measure temperature-dependent Raman spectroscopy shifts of monolayer MoS2 flakes"
+        }
+      ],
+      "uncertainties": []
+    },
+    {
+      "path": "raman_published_v2.md",
+      "sha256": "a64f03391b92f758685d17677ace16a33d7544d138b348d82ae9541f85b4b458",
+      "primary_label": "spectroscopy",
+      "secondary_labels": [
+        "published",
+        "2d-materials"
+      ],
+      "status": "classified",
+      "confidence": 0.98,
+      "rationale": "Published peer-reviewed version of the monolayer MoS2 Raman spectroscopy study with revised calibration tables; retained separately from preprint v1 due to distinct SHA-256 and venue/DOI metadata.",
+      "version_role": "published",
+      "duplicate_of": null,
+      "target_path": "spectroscopy/2025_Chen_In-Situ_Raman_Spectroscopy_Monolayer_MoS2_published_v2.md",
+      "evidence": [
+        {
+          "locator": "raman_published_v2.md:L4-L5",
+          "line_start": 4,
+          "line_end": 5,
+          "quote": "Venue: Journal of Synthetic Photonics (Published Version v2)"
+        }
+      ],
+      "uncertainties": []
+    },
+    {
+      "path": "raman_published_copy.md",
+      "sha256": "a64f03391b92f758685d17677ace16a33d7544d138b348d82ae9541f85b4b458",
+      "primary_label": "spectroscopy",
+      "secondary_labels": [
+        "published",
+        "2d-materials"
+      ],
+      "status": "classified",
+      "confidence": 0.98,
+      "rationale": "Byte-identical SHA-256 duplicate of raman_published_v2.md; mapped to the canonical published copy via duplicate_of without destructive deletion.",
+      "version_role": "duplicate",
+      "duplicate_of": "raman_published_v2.md",
+      "target_path": "spectroscopy/2025_Chen_In-Situ_Raman_Spectroscopy_Monolayer_MoS2_published_v2.md",
+      "evidence": [
+        {
+          "locator": "raman_published_copy.md:L5",
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "DOI: 10.0000/synthetic.raman.2025.002"
+        }
+      ],
+      "uncertainties": []
+    },
+    {
+      "path": "中文综述_催化剂机器学习.md",
+      "sha256": "1e6217a88a033664c4907a88f1aa2909b069ac10bb48ec702d1d05e6f2faa358",
+      "primary_label": "machine-learning",
+      "secondary_labels": [
+        "review",
+        "electrocatalysis"
+      ],
+      "status": "classified",
+      "confidence": 0.92,
+      "rationale": "Interdisciplinary boundary decision: primary contribution is a systematic review of GNN and active-learning modeling methods and benchmarks ('machine-learning'), while the target application domain ('electrocatalysis') and document type ('review') are recorded in secondary_labels.",
+      "version_role": "standalone",
+      "duplicate_of": null,
+      "target_path": "machine-learning/2025_王明_机器学习加速电催化材料筛选.md",
+      "evidence": [
+        {
+          "locator": "中文综述_催化剂机器学习.md:L7",
+          "line_start": 7,
+          "line_end": 7,
+          "quote": "本文系统综述图神经网络与主动学习在电催化析氢反应（HER）催化剂高通量筛选中的建模方法与基准数据集。"
+        }
+      ],
+      "uncertainties": []
+    },
+    {
+      "path": "ambiguous_note_2025.txt",
+      "sha256": "fca47a907e89b9cab6fd06127cceb90c289c048d0ad4b81ee5f65f23e9c46875",
+      "primary_label": "needs_review",
+      "secondary_labels": [],
+      "status": "needs_review",
+      "confidence": 0.45,
+      "ambiguous": true,
+      "candidate_labels": [
+        "machine-learning",
+        "spectroscopy"
+      ],
+      "rationale": "Scratch note spans both neural surrogate training and spectrometer calibration and explicitly states no primary manuscript assignment has been decided; routed to needs_review.",
+      "version_role": "standalone",
+      "duplicate_of": null,
+      "target_path": "needs_review/2025_unknown_ambiguous_note_2025.txt",
+      "evidence": [
+        {
+          "locator": "ambiguous_note_2025.txt:L4",
+          "line_start": 4,
+          "line_end": 4,
+          "quote": "No primary manuscript assignment decided yet."
+        }
+      ],
+      "uncertainties": [
+        "U1"
+      ]
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "U1",
+      "category": "ambiguous_boundary",
+      "severity": "medium",
+      "affected_ids": [
+        "ambiguous_note_2025.txt"
+      ],
+      "candidate_labels": [
+        "machine-learning",
+        "spectroscopy"
+      ],
+      "evidence_locator": "ambiguous_note_2025.txt:L2-L4",
+      "description": "Cross-topic scratch note mentions both neural surrogate training (machine-learning) and optical spectrometer calibration (spectroscopy) with no primary manuscript decision; routed to needs_review instead of guessing."
+    }
+  ]
+}

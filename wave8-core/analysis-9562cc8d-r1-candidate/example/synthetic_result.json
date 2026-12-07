@@ -1,0 +1,25 @@
+{
+  "case_id": "synthetic-viz-example-001",
+  "status": "completed",
+  "note": "SYNTHETIC EXAMPLE ONLY — NOT A FORMAL BENCHMARK CASE",
+  "figures": [
+    {
+      "figure_id": "fig1_synthetic_strength",
+      "chart_type": "boxplot_with_jitter",
+      "script": "example/synthetic_plot.py",
+      "caption": "Synthetic example: Compressive response (MPa) across Control (n = 5) and Treated (n = 5; 1 NA excluded without imputation) arms. Error bars denote mean +/- SD."
+    }
+  ],
+  "sources": [
+    "example/synthetic_experiment.csv",
+    "example/synthetic_figure_spec.json",
+    "example/synthetic_plot.py"
+  ],
+  "uncertainties": [
+    {
+      "id": "U1",
+      "severity": "low",
+      "description": "Row S11 in Treated has response_mpa=NA and was excluded from mean/SD without imputation (n_valid=5 of 6)."
+    }
+  ]
+}

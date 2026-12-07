@@ -1,0 +1,22 @@
+{
+  "case_id": "example-synthetic-001",
+  "note": "[EXAMPLE ONLY] Synthetic illustrative input excerpt.",
+  "segments": [
+    {
+      "para_id": "P001",
+      "page": 1,
+      "section": "Abstract",
+      "kind": "paragraph",
+      "source": "Heterogeneous catalysis using LiFePO4 nanoparticles achieved a 92.4% conversion rate at 37 °C (p < 0.001) [1, 2].",
+      "source_ref": "paper_example.pdf#p1-P001"
+    },
+    {
+      "para_id": "P002",
+      "page": 1,
+      "section": "Results",
+      "kind": "paragraph",
+      "source": "However, no significant difference was observed at 10 mg/kg (Fig. 2a), which may suggest a saturation threshold described by $\\Delta G = -RT \\ln K$ (Smith et al., 2023).",
+      "source_ref": "paper_example.pdf#p1-P002"
+    }
+  ]
+}

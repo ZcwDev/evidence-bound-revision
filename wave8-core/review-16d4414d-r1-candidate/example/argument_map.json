@@ -1,0 +1,120 @@
+{
+  "is_example": true,
+  "manuscript_file": "manuscript.txt",
+  "status": "partial",
+  "overall_verdict": "major_revision",
+  "coverage": {
+    "truncated": false,
+    "claimed_full_review": false,
+    "reviewed_sections": ["Abstract", "1. Introduction", "2. Methods", "3. Results", "4. Discussion"],
+    "unchecked_sections": ["Supplementary Table S2 (not provided in input)"]
+  },
+  "facet_coverage": {
+    "factual_verification": "checked",
+    "citation_support": "needs_review (Lin et al., 2022 full text not attached)",
+    "methodology_design": "checked",
+    "statistical_reporting": "checked",
+    "argument_chain": "checked",
+    "academic_norms": "checked"
+  },
+  "excluded_non_flaws": [
+    {
+      "locator": "1. Introduction, line 7",
+      "claim_attribution": "cited_prior_work",
+      "note": "Lin et al. (2022) view is attributed to prior authors, not an author self-contradiction."
+    },
+    {
+      "locator": "2. Methods, line 10; 3. Results, line 13",
+      "claim_attribution": "intentional_control",
+      "note": "Daytime-shift cohort (n=40) is an intentional unexposed control; its null gradient (p=0.41) is expected, not a flaw."
+    },
+    {
+      "locator": "4. Discussion, line 21",
+      "claim_attribution": "hypothetical_or_limitation",
+      "note": "First sentence explicitly hedges causality for hormonal pathways; only the second sentence commits causal overclaim."
+    }
+  ],
+  "argument_chains": [
+    {
+      "id": "AC-1",
+      "premise": "Observational cross-sectional survey of 180 night-shift nurses at Hospital A.",
+      "evidence": "r = -0.34 (p = 0.004); 17.9% faster PVT in >=7 h vs <5 h group (Table 1).",
+      "warrant": "Unstated causal identification and universal generalizability across clinical roles.",
+      "conclusion": "Claims extending daytime sleep directly causes universal cognitive recovery across all healthcare workers."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-01",
+      "facet": "argument_chain",
+      "category": "insufficient_evidence",
+      "flaw_type": "correlation_as_causation",
+      "claim_attribution": "author_claim",
+      "severity": "fatal",
+      "affects_main_conclusion": true,
+      "severity_rationale": "Overturns the headline causal claim because Methods explicitly state an observational cross-sectional design with no intervention.",
+      "locator": "Abstract, line 4; 4. Discussion, line 21",
+      "verbatim_quote": "proves that extending daytime sleep directly restores cognitive vigilance in all healthcare workers",
+      "evidence_basis": "Section 2 (Methods, line 10) states 'This observational cross-sectional study surveyed 180 night-shift nurses... No randomization or sleep intervention was performed.'",
+      "revision_guidance": "Replace causal verbs ('proves', 'directly restores', 'causes') in Abstract (line 4) and Discussion (line 21) with associative wording (e.g., 'was associated with faster reaction times in this single-hospital night-shift nurse cohort') and remove extrapolation to surgeons/paramedics."
+    },
+    {
+      "id": "F-02",
+      "facet": "factual_verification",
+      "category": "factual_error",
+      "flaw_type": "cross_section_contradiction",
+      "claim_attribution": "author_claim",
+      "severity": "major",
+      "affects_main_conclusion": true,
+      "severity_rationale": "Headline effect size in Abstract (28%) contradicts Results text (18%) and Table 1 (17.9%).",
+      "locator": "Abstract, line 4 vs. 3. Results, line 13 & Table 1, line 18",
+      "verbatim_quote": "Longer daytime sleep duration improved reaction-time scores by 28%",
+      "conflicting_quote": "longer self-reported daytime sleep was associated with 18% faster PVT reaction times",
+      "evidence_basis": "Table 1 shows 279 ms vs 340 ms (17.9% faster), matching Results (18%) but conflicting with Abstract (28%).",
+      "revision_guidance": "Correct Abstract line 4 from '28%' to '18% (17.9% in Table 1)' and align phrasing from 'improved' to 'was associated with faster reaction times'."
+    },
+    {
+      "id": "F-03",
+      "facet": "statistical_reporting",
+      "category": "factual_error",
+      "flaw_type": "p_gt_005_as_no_effect",
+      "claim_attribution": "author_claim",
+      "severity": "major",
+      "affects_main_conclusion": false,
+      "severity_rationale": "Misinterprets non-significant p=0.14 as proof of no difference without an equivalence test or power calculation.",
+      "locator": "3. Results, line 13",
+      "verbatim_quote": "Comparing nurses with >=7 h vs 5-6 h sleep yielded p = 0.14, demonstrating that there is no difference between 5-6 h and >=7 h of sleep.",
+      "evidence_basis": "A non-significant p-value reflects absence of evidence at the chosen alpha, not evidence of equivalence.",
+      "revision_guidance": "Revise Results line 13 to report the effect estimate with 95% CI and state 'did not reach statistical significance (p = 0.14)', or perform a formal TOST equivalence test before claiming equivalence."
+    },
+    {
+      "id": "F-04",
+      "facet": "academic_norms",
+      "category": "reporting_norm",
+      "flaw_type": "unfulfilled_promise",
+      "claim_attribution": "author_claim",
+      "severity": "minor",
+      "affects_main_conclusion": false,
+      "severity_rationale": "Introduction promises an age-moderation analysis that is omitted from Results.",
+      "locator": "1. Introduction, line 7 vs. 3. Results, line 13",
+      "verbatim_quote": "whether age moderates this relationship",
+      "evidence_basis": "Results line 13 explicitly states 'Subgroup analysis by age was not reported here'.",
+      "revision_guidance": "Either report the age-interaction regression results in Section 3 (with sample sizes and p-values) or remove the age-moderation objective from Introduction line 7."
+    },
+    {
+      "id": "F-05",
+      "facet": "methodology_design",
+      "category": "insufficient_evidence",
+      "flaw_type": "missing_evidence_needs_review",
+      "claim_attribution": "author_claim",
+      "status": "needs_review",
+      "severity": "suggestion",
+      "affects_main_conclusion": false,
+      "severity_rationale": "Referenced Supplementary Table S2 is absent from the input package, preventing verification of covariate adjustment.",
+      "locator": "3. Results, line 13",
+      "verbatim_quote": "detailed regression outputs are referenced as Supplementary Table S2 (not attached).",
+      "evidence_basis": "Supplementary Table S2 is not provided in the input snapshot.",
+      "revision_guidance": "Attach Supplementary Table S2 showing full covariate-adjusted regression models (including caffeine intake and shift tenure) before final review sign-off."
+    }
+  ]
+}

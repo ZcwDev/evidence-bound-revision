@@ -1,0 +1,31 @@
+{
+  "_notice": "SYNTHETIC EXAMPLE ONLY - NOT A FORMAL CASE OUTPUT",
+  "case_id": "example-synthetic-001",
+  "slides": [
+    {
+      "slide": 1,
+      "source_locator": "paper.pdf#page=1 (Abstract)",
+      "claim": "Adaptive time-stepping reduces solver runtime while preserving conservation accuracy.",
+      "metrics": {}
+    },
+    {
+      "slide": 2,
+      "source_locator": "paper.pdf#page=6, Table 2",
+      "claim": "Evaluated on 120 benchmark meshes with 94.2% accuracy and 2.4x speedup.",
+      "metrics": {
+        "benchmark_meshes": 120,
+        "accuracy_pct": "94.2%",
+        "speedup": 2.4
+      }
+    },
+    {
+      "slide": 3,
+      "source_locator": "paper.pdf#page=9, Section 5 (Limitations)",
+      "claim": "Speedup narrows to 1.3x under stiff boundary conditions; 3D turbulent cases remain untested.",
+      "metrics": {
+        "stiff_speedup": 1.3,
+        "dimension": 3
+      }
+    }
+  ]
+}

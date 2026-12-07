@@ -1,0 +1,126 @@
+{
+  "_synthetic_notice": "SYNTHETIC ILLUSTRATIVE EXAMPLE ONLY — NOT A FORMAL BENCHMARK CASE OR ANSWER.",
+  "study_design": "observational",
+  "multiple_testing": {
+    "method": "holm",
+    "family_size": 3
+  },
+  "summary_stats": [
+    {
+      "column": "biomarker_mg_l",
+      "group_col": "arm",
+      "group": "exposed",
+      "n_valid": 5,
+      "n_missing": 1,
+      "mean": 14.92,
+      "median": 14.9,
+      "sample_sd": 0.9524,
+      "iqr": 1.4,
+      "min": 13.8,
+      "max": 16.1
+    },
+    {
+      "column": "biomarker_mg_l",
+      "group_col": "arm",
+      "group": "unexposed",
+      "n_valid": 5,
+      "n_missing": 0,
+      "mean": 10.5,
+      "median": 10.5,
+      "sample_sd": 0.5701,
+      "iqr": 0.8,
+      "min": 9.8,
+      "max": 11.2
+    },
+    {
+      "column": "biomarker_mg_l",
+      "group_col": "arm",
+      "group": "singleton_arm",
+      "n_valid": 1,
+      "n_missing": 0,
+      "mean": 12.0,
+      "median": 12.0,
+      "sample_sd": null,
+      "iqr": 0.0,
+      "min": 12.0,
+      "max": 12.0
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "exposed_vs_unexposed_welch",
+      "type": "welch",
+      "value_col": "biomarker_mg_l",
+      "group_col": "arm",
+      "group_a": "exposed",
+      "group_b": "unexposed",
+      "n_a": 5,
+      "n_b": 5,
+      "mean_diff": 4.42,
+      "t_stat": 8.9043,
+      "df": 6.5404,
+      "p_value": 0.00006832,
+      "adjusted_p_value": 0.00020496,
+      "multiple_testing_method": "holm",
+      "cohens_d": 5.6316,
+      "hedges_g": 5.0866,
+      "ci95": [3.2293, 5.6107],
+      "assumption_checks": {
+        "normality": "Small-sample groups (n=5 vs n=5); symmetric distributions with low skewness; nonparametric sensitivity recommended.",
+        "homoscedasticity": "Unequal sample SDs (0.952 vs 0.570, variance ratio 2.79); Welch unequal-variance t-test selected.",
+        "sample_size": "singleton_arm (n=1, sample_sd=null) excluded from inferential testing; SYN-06 missing excluded without zero-filling."
+      },
+      "test_selection_justification": "Two independent arms with unequal sample variances; Welch two-sample t-test with Holm-Bonferroni multiplicity control across the 3-contrast family.",
+      "claim": "In this synthetic observational cohort, exposed subjects had higher mean biomarker_mg_l than unexposed subjects (diff = +4.42 mg/L, 95% CI [3.23, 5.61], Hedges' g = 5.09, Holm-adjusted p = 0.000205); this observational association does not establish causation."
+    },
+    {
+      "id": "followup_vs_baseline_paired",
+      "type": "paired",
+      "col_a": "followup_mg_l",
+      "col_b": "baseline_mg_l",
+      "n_pairs": 11,
+      "mean_diff": 2.2636,
+      "t_stat": 3.2921,
+      "df": 10.0,
+      "p_value": 0.008121,
+      "adjusted_p_value": 0.016242,
+      "multiple_testing_method": "holm",
+      "cohens_d": 0.9926,
+      "hedges_g": 0.9163,
+      "ci95": [0.7316, 3.7957],
+      "assumption_checks": {
+        "normality": "Paired differences (n=11) checked for skewness/kurtosis; within-subject pairing respected.",
+        "sample_size": "11 complete pairs analyzed; 1 incomplete pair (SYN-06) excluded without zero-filling."
+      },
+      "test_selection_justification": "Repeated baseline-to-followup measurements on the same subjects require a paired t-test with Holm-Bonferroni multiplicity adjustment.",
+      "claim": "Across n = 11 complete pairs (1 incomplete pair excluded without zero-filling), followup_mg_l was associated with a mean increase of +2.26 mg/L over baseline_mg_l (95% CI [0.73, 3.80], Hedges' g = 0.92, Holm-adjusted p = 0.0162)."
+    },
+    {
+      "id": "followup_on_baseline_ols",
+      "type": "ols",
+      "col_x": "baseline_mg_l",
+      "col_y": "followup_mg_l",
+      "n": 11,
+      "slope": 0.8758,
+      "intercept": 3.5534,
+      "r_squared": 0.0418,
+      "adj_r_squared": -0.0647,
+      "se_slope": 1.3974,
+      "t_stat": 0.6267,
+      "df": 9.0,
+      "p_value": 0.546425,
+      "adjusted_p_value": 0.546425,
+      "multiple_testing_method": "holm",
+      "ci95": [-2.2855, 4.0370],
+      "assumption_checks": {
+        "residual_normality": "Jarque-Bera residual normality check plausible (JB=1.51, p=0.469).",
+        "sample_size": "n = 11 complete pairs; 1 incomplete row (SYN-06) excluded without zero-filling."
+      },
+      "test_selection_justification": "Simple OLS regression quantifies linear association between continuous baseline_mg_l and followup_mg_l with Holm-Bonferroni adjustment.",
+      "claim": "Linear regression showed no statistically significant linear association between baseline_mg_l and followup_mg_l (slope = 0.88, 95% CI [-2.29, 4.04], R^2 = 0.042, Holm-adjusted p = 0.546); non-significant != equivalence."
+    }
+  ],
+  "claims": [
+    "Observational association only (correlation != causation); singleton_arm (n=1) is reported descriptively with sample_sd: null and excluded from inferential testing."
+  ]
+}

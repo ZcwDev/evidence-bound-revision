@@ -1,0 +1,1353 @@
+#!/usr/bin/env python3
+"""
+Literature Research Quality Appraisal — Router, GRADE Calculator & Non-Blocking Auditor.
+Pure Python 3.9+ stdlib CLI. Exits 0 by default (structured errors/warnings JSON);
+pass --strict to exit 1 when hard methodological/fabrication errors are present.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
+
+# ---------------------------------------------------------------------------
+# Study-design -> Framework & Reporting Checklist Routing Tables
+# ---------------------------------------------------------------------------
+
+DESIGN_ALIASES: Dict[str, str] = {
+    "rct": "rct",
+    "randomized_controlled_trial": "rct",
+    "randomised_controlled_trial": "rct",
+    "randomized_trial": "rct",
+    "randomised_trial": "rct",
+    "cluster_rct": "rct",
+    "crossover_rct": "rct",
+    "clinical_trial_randomized": "rct",
+    "observational": "observational",
+    "cohort": "observational",
+    "prospective_cohort": "observational",
+    "retrospective_cohort": "observational",
+    "case_control": "observational",
+    "case-control": "observational",
+    "cross_sectional": "observational",
+    "cross-sectional": "observational",
+    "non_randomized": "observational",
+    "quasi_experimental": "observational",
+    "ecological": "observational",
+    "systematic_review": "systematic_review",
+    "meta_analysis": "systematic_review",
+    "meta-analysis": "systematic_review",
+    "systematic_review_and_meta_analysis": "systematic_review",
+    "scoping_review": "systematic_review",
+    "umbrella_review": "systematic_review",
+    "diagnostic": "diagnostic",
+    "diagnostic_accuracy": "diagnostic",
+    "diagnostic_test_accuracy": "diagnostic",
+    "dta": "diagnostic",
+    "animal": "animal",
+    "preclinical": "animal",
+    "in_vivo": "animal",
+    "animal_experiment": "animal",
+    "qualitative": "qualitative",
+    "mixed_methods": "mixed_methods",
+    "mixed-methods": "mixed_methods",
+    "computational": "computational",
+    "benchmark": "computational",
+    "in_vitro": "in_vitro",
+    "case_report": "case_report",
+    "case_series": "case_report",
+}
+
+FRAMEWORK_SPECS: Dict[str, Dict[str, Any]] = {
+    "rct": {
+        "recommended_frameworks": ["RoB 2", "Cochrane RoB 2", "RoB 1", "Jadad"],
+        "allowed_framework_tokens": {"rob2", "rob 2", "cochrane rob 2", "cochrane rob", "rob1", "rob 1", "jadad"},
+        "reporting_checklists": ["CONSORT"],
+        "required_domains": [
+            "randomization_process",
+            "deviations_from_intended_interventions",
+            "missing_outcome_data",
+            "measurement_of_outcome",
+            "selection_of_reported_result",
+        ],
+        "grade_starting_level": "High",
+        "aggregation_rule": (
+            "RoB 2 overall: any domain 'high' -> High; no 'high' and >=1 'some_concerns' -> "
+            "Some concerns; all domains 'low' -> Low; missing key full-text domains -> Unclear."
+        ),
+    },
+    "observational": {
+        "recommended_frameworks": ["ROBINS-I", "NOS", "Newcastle-Ottawa Scale", "JBI"],
+        "allowed_framework_tokens": {
+            "robins-i", "robins i", "robins-e", "robins e", "nos",
+            "newcastle-ottawa", "newcastle ottawa", "jbi", "nih", "downs and black",
+        },
+        "reporting_checklists": ["STROBE"],
+        "required_domains": [
+            "confounding",
+            "selection_of_participants",
+            "classification_of_interventions_or_exposures",
+            "deviations_from_intended_interventions",
+            "missing_data",
+            "measurement_of_outcomes",
+            "selection_of_reported_result",
+        ],
+        "grade_starting_level": "Low",
+        "aggregation_rule": (
+            "ROBINS-I overall: worst domain governs (Critical > Serious > Moderate > Low); "
+            "NOS: report Selection/Comparability/Outcome sub-scores explicitly, never bare star total."
+        ),
+    },
+    "systematic_review": {
+        "recommended_frameworks": ["AMSTAR 2", "ROBIS"],
+        "allowed_framework_tokens": {"amstar 2", "amstar2", "amstar", "robis"},
+        "reporting_checklists": ["PRISMA"],
+        "required_domains": [
+            "protocol_registration",
+            "comprehensive_literature_search",
+            "justification_of_exclusions",
+            "risk_of_bias_assessment_of_included_studies",
+            "appropriateness_of_meta_analytic_methods",
+            "rob_considered_in_interpretation",
+            "publication_bias_assessment",
+        ],
+        "grade_starting_level": "Depends on included designs (High for RCTs, Low for observational)",
+        "aggregation_rule": (
+            "AMSTAR 2 overall confidence: >1 critical flaw -> Critically Low; 1 critical flaw -> Low; "
+            ">1 non-critical weakness -> Moderate; <=1 non-critical weakness -> High."
+        ),
+    },
+    "diagnostic": {
+        "recommended_frameworks": ["QUADAS-2", "QUADAS-C"],
+        "allowed_framework_tokens": {"quadas-2", "quadas 2", "quadas2", "quadas-c", "quadas c"},
+        "reporting_checklists": ["STARD"],
+        "required_domains": [
+            "patient_selection",
+            "index_test",
+            "reference_standard",
+            "flow_and_timing",
+        ],
+        "grade_starting_level": "High",
+        "aggregation_rule": (
+            "QUADAS-2 overall: separate Risk of Bias and Applicability across 4 domains; "
+            "any domain 'high' -> High risk."
+        ),
+    },
+    "animal": {
+        "recommended_frameworks": ["SYRCLE", "CAMARADES"],
+        "allowed_framework_tokens": {"syrcle", "camarades"},
+        "reporting_checklists": ["ARRIVE"],
+        "required_domains": [
+            "sequence_generation",
+            "baseline_characteristics",
+            "allocation_concealment",
+            "random_housing",
+            "blinding_investigators",
+            "random_outcome_assessment",
+            "blinding_outcome_assessor",
+            "incomplete_outcome_data",
+            "selective_outcome_reporting",
+        ],
+        "grade_starting_level": "Low",
+        "aggregation_rule": (
+            "SYRCLE overall: report per-domain Yes/No/Unclear with quotes; do not collapse to an unweighted sum."
+        ),
+    },
+    "qualitative": {
+        "recommended_frameworks": ["CASP", "JBI", "MMAT"],
+        "allowed_framework_tokens": {"casp", "jbi", "mmat"},
+        "reporting_checklists": ["COREQ", "SRQR"],
+        "required_domains": [
+            "research_aims_and_methodology_fit",
+            "recruitment_and_sampling",
+            "data_collection_rigor",
+            "reflexivity_and_researcher_role",
+            "ethical_considerations",
+            "data_analysis_rigor",
+        ],
+        "grade_starting_level": "Not applicable (use GRADE-CERQual)",
+        "aggregation_rule": "CASP/GRADE-CERQual: synthesize methodological limitations, coherence, adequacy, relevance.",
+    },
+    "mixed_methods": {
+        "recommended_frameworks": ["MMAT", "CASP", "JBI"],
+        "allowed_framework_tokens": {"mmat", "casp", "jbi"},
+        "reporting_checklists": ["GRAMMS"],
+        "required_domains": [
+            "rationale_for_mixed_methods",
+            "integration_of_qualitative_and_quantitative",
+            "quantitative_component_quality",
+            "qualitative_component_quality",
+            "divergence_handling",
+        ],
+        "grade_starting_level": "Low",
+        "aggregation_rule": "MMAT: report component-level criteria without a single opaque composite score.",
+    },
+    "computational": {
+        "recommended_frameworks": ["Design-matched internal validity checklist", "CLAIM", "PROBAST"],
+        "allowed_framework_tokens": {"probast", "claim", "tripod", "internal validity", "computational", "custom"},
+        "reporting_checklists": ["TRIPOD+AI", "CLAIM", "MI-CLAIM"],
+        "required_domains": [
+            "data_split_and_leakage_control",
+            "baseline_and_ablation_fairness",
+            "external_validation",
+            "statistical_uncertainty_and_seeds",
+            "code_and_data_reproducibility",
+        ],
+        "grade_starting_level": "Low",
+        "aggregation_rule": "Flag data leakage or missing external validation as High risk regardless of benchmark score.",
+    },
+    "in_vitro": {
+        "recommended_frameworks": ["OHAT", "ToxRTool", "SciRAP"],
+        "allowed_framework_tokens": {"ohat", "toxrtool", "scirap", "custom"},
+        "reporting_checklists": ["MDAR", "RIVER"],
+        "required_domains": [
+            "experimental_controls",
+            "replicate_independence",
+            "blinding_and_randomization",
+            "assay_validation",
+            "complete_outcome_reporting",
+        ],
+        "grade_starting_level": "Low",
+        "aggregation_rule": "Report domain-level Tier/RoB; lack of biological replicates or controls -> High risk.",
+    },
+    "case_report": {
+        "recommended_frameworks": ["JBI", "Murad"],
+        "allowed_framework_tokens": {"jbi", "murad", "care"},
+        "reporting_checklists": ["CARE"],
+        "required_domains": [
+            "patient_selection",
+            "ascertainment_of_exposure_and_outcome",
+            "causality_and_alternative_explanations",
+            "reporting_detail",
+        ],
+        "grade_starting_level": "Very Low",
+        "aggregation_rule": "Case reports/series start at Very Low certainty and cannot support causal efficacy claims.",
+    },
+}
+
+REPORTING_ONLY_TOKENS: Set[str] = {
+    "consort",
+    "strobe",
+    "prisma",
+    "stard",
+    "arrive",
+    "coreq",
+    "srqr",
+    "care",
+    "tripod",
+    "spirit",
+    "moose",
+}
+
+FOUR_STATE_SCALE = [
+    "definite",
+    "probable",
+    "no_indication",
+    "insufficient_information",
+]
+
+DEFINITIVE_JUDGMENTS: Set[str] = {
+    "low",
+    "high",
+    "some_concerns",
+    "some concerns",
+    "moderate",
+    "serious",
+    "critical",
+    "definite",
+    "probable",
+    "no_indication",
+    "no indication",
+    "pass",
+    "fail",
+    "yes",
+    "no",
+    "adequate",
+    "inadequate",
+    "low_risk",
+    "high_risk",
+    "low risk",
+    "high risk",
+}
+
+ABSTENTION_JUDGMENTS: Set[str] = {
+    "insufficient_information",
+    "insufficient information",
+    "unclear",
+    "not_evaluable",
+    "not evaluable",
+    "not_applicable",
+    "not applicable",
+    "na",
+    "n/a",
+    "cannot_judge",
+    "cannot judge",
+    "unable_to_judge",
+    "unable to judge",
+    "no_information",
+    "no information",
+    "ni",
+    "missing",
+    "unknown",
+}
+
+LOW_RISK_JUDGMENTS: Set[str] = {
+    "low",
+    "low_risk",
+    "low risk",
+    "no_indication",
+    "no indication",
+    "adequate",
+    "pass",
+}
+
+FULL_TEXT_ONLY_DOMAIN_KEYWORDS: Tuple[str, ...] = (
+    "allocation",
+    "concealment",
+    "randomization",
+    "randomisation",
+    "sequence",
+    "blinding",
+    "masking",
+    "attrition",
+    "missing_outcome",
+    "missing_data",
+    "missing data",
+    "deviations",
+    "selective_reporting",
+    "selective reporting",
+    "protocol",
+    "confounding",
+    "statistical",
+    "power",
+    "sample_size_calculation",
+    "flow_and_timing",
+    "measurement",
+)
+
+GRADE_LEVEL_TO_INT: Dict[str, int] = {
+    "high": 4,
+    "moderate": 3,
+    "low": 2,
+    "very low": 1,
+    "very_low": 1,
+    "very-low": 1,
+}
+
+INT_TO_GRADE_LEVEL: Dict[int, str] = {
+    4: "High",
+    3: "Moderate",
+    2: "Low",
+    1: "Very Low",
+}
+
+JOURNAL_PRESTIGE_RE = re.compile(
+    r"\b("
+    r"impact\s+factor|journal\s+prestige|high[\-\s]impact\s+journal|top[\-\s]tier\s+journal|"
+    r"q1\s+journal|prestigious\s+journal|published\s+in\s+(?:nature|science|cell|lancet|nejm|jama|bmj)"
+    r"[^.]{0,60}(?:therefore|thus|so|ensures?|guarantees?|indicates?|confirms?|means?|"
+    r"high\s+quality|low\s+risk|reliable|trustworthy|rigorous)"
+    r")\b",
+    re.IGNORECASE,
+)
+
+JOURNAL_PRESTIGE_NEGATION_RE = re.compile(
+    r"\b(not|never|do\s+not|does\s+not|cannot|should\s+not|despite|regardless\s+of|"
+    r"avoid|independent\s+of|proxy|not\s+a\s+substitute)\b",
+    re.IGNORECASE,
+)
+
+SOURCE_RETRACTION_RE = re.compile(
+    r"\b(retracted|retraction\s+notice|withdrawn\s+by\s+(?:the\s+)?(?:authors?|editor|publisher))\b",
+    re.IGNORECASE,
+)
+SOURCE_EOC_RE = re.compile(r"\b(expression\s+of\s+concern)\b", re.IGNORECASE)
+SOURCE_PREPRINT_RE = re.compile(
+    r"\b(preprint|medrxiv|biorxiv|arxiv|ssrn|not\s+(?:yet\s+)?peer[\-\s]reviewed)\b",
+    re.IGNORECASE,
+)
+SOURCE_COI_RE = re.compile(
+    r"\b(funded\s+by\s+(?:pfizer|novartis|roche|merck|astrazeneca|sanofi|gsk|abbvie|eli\s+lilly|industry|sponsor)|"
+    r"conflict(?:s)?\s+of\s+interest\s*:\s*(?!none\b|no\b|nil\b)|"
+    r"sponsor\s+(?:designed|analyzed|analysed|controlled|had\s+a\s+role))\b",
+    re.IGNORECASE,
+)
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+def normalize_design(raw: Optional[str]) -> str:
+    if not raw:
+        return "unknown"
+    key = re.sub(r"[^a-z0-9]+", "_", str(raw).strip().lower()).strip("_")
+    if key in DESIGN_ALIASES:
+        return DESIGN_ALIASES[key]
+    for alias, norm in DESIGN_ALIASES.items():
+        if alias in key:
+            return norm
+    return key or "unknown"
+
+
+def normalize_token(raw: Optional[str]) -> str:
+    if raw is None:
+        return ""
+    return re.sub(r"\s+", " ", str(raw).strip().lower())
+
+
+def compute_grade(
+    design: str,
+    downgrades: int = 0,
+    upgrades: int = 0,
+    starting_level: Optional[str] = None,
+) -> Dict[str, Any]:
+    norm_design = normalize_design(design)
+    if starting_level:
+        start_key = normalize_token(starting_level)
+        start_int = GRADE_LEVEL_TO_INT.get(start_key, 2)
+    else:
+        if norm_design in ("rct", "diagnostic"):
+            start_int = 4
+        elif norm_design == "case_report":
+            start_int = 1
+        else:
+            start_int = 2
+
+    raw_score = start_int - abs(int(downgrades)) + abs(int(upgrades))
+    clamped = max(1, min(4, raw_score))
+    warnings: List[str] = []
+    if norm_design == "rct" and upgrades > 0:
+        warnings.append("GRADE upgrades normally apply only to observational studies, not RCTs.")
+    if downgrades > 0 and upgrades > 0:
+        warnings.append("GRADE discourages upgrading when serious downgrades are present.")
+
+    return {
+        "study_design": norm_design,
+        "starting_level": INT_TO_GRADE_LEVEL[start_int],
+        "total_downgrades": abs(int(downgrades)),
+        "total_upgrades": abs(int(upgrades)),
+        "final_certainty": INT_TO_GRADE_LEVEL[clamped],
+        "warnings": warnings,
+    }
+
+
+def extract_appraisal_records(payload: Any) -> List[Tuple[str, Dict[str, Any]]]:
+    """Contract-friendly extraction of one or more paper appraisal records."""
+    if not isinstance(payload, dict):
+        return []
+
+    list_keys = (
+        "appraisals",
+        "quality_assessments",
+        "studies",
+        "papers",
+        "evaluations",
+        "records",
+        "items",
+        "results",
+    )
+    records: List[Tuple[str, Dict[str, Any]]] = []
+    for k in list_keys:
+        val = payload.get(k)
+        if isinstance(val, list):
+            for idx, item in enumerate(val):
+                if isinstance(item, dict):
+                    pid = str(
+                        item.get("paper_id")
+                        or item.get("study_id")
+                        or item.get("id")
+                        or item.get("doi")
+                        or f"{k}[{idx}]"
+                    )
+                    records.append((pid, item))
+            if records:
+                return records
+
+    for single_key in ("appraisal", "quality_assessment", "study", "paper"):
+        val = payload.get(single_key)
+        if isinstance(val, dict):
+            pid = str(val.get("paper_id") or val.get("study_id") or val.get("id") or single_key)
+            return [(pid, val)]
+
+    # Check if top-level dict itself is an appraisal object
+    appraisal_markers = {
+        "study_design",
+        "design",
+        "framework",
+        "appraisal_tool",
+        "rob_tool",
+        "domains",
+        "bias_domains",
+        "risk_of_bias_domains",
+        "grade",
+        "grade_certainty",
+    }
+    if any(k in payload for k in appraisal_markers):
+        pid = str(payload.get("paper_id") or payload.get("study_id") or payload.get("case_id") or "root")
+        return [(pid, payload)]
+
+    return []
+
+
+def collect_text_blob(obj: Any) -> str:
+    """Recursively flatten strings for keyword/flag inspection."""
+    parts: List[str] = []
+
+    def _walk(node: Any) -> None:
+        if isinstance(node, str):
+            parts.append(node)
+        elif isinstance(node, dict):
+            for v in node.values():
+                _walk(v)
+        elif isinstance(node, list):
+            for item in node:
+                _walk(item)
+
+    _walk(obj)
+    return " ".join(parts)
+
+
+def get_domains_list(rec: Dict[str, Any]) -> List[Tuple[str, Dict[str, Any]]]:
+    """Normalize domain judgments whether stored as list of dicts or dict of dicts."""
+    result: List[Tuple[str, Dict[str, Any]]] = []
+    for key in (
+        "domains",
+        "bias_domains",
+        "risk_of_bias_domains",
+        "rob_domains",
+        "quality_dimensions",
+        "checkpoints",
+    ):
+        val = rec.get(key)
+        if isinstance(val, list):
+            for idx, item in enumerate(val):
+                if isinstance(item, dict):
+                    dname = str(item.get("domain") or item.get("name") or item.get("dimension") or f"{key}[{idx}]")
+                    result.append((dname, item))
+        elif isinstance(val, dict):
+            for dname, item in val.items():
+                if isinstance(item, dict):
+                    result.append((str(dname), item))
+                elif isinstance(item, str):
+                    result.append((str(dname), {"judgment": item}))
+    return result
+
+
+def get_judgment_value(dom: Dict[str, Any]) -> str:
+    for k in ("judgment", "rating", "risk", "level", "state", "status", "assessment", "verdict"):
+        if k in dom and dom[k] is not None:
+            return normalize_token(dom[k])
+    return ""
+
+
+def has_evidence_quote(dom: Dict[str, Any]) -> Optional[str]:
+    for k in ("quote", "verbatim_quote", "evidence_quote", "excerpt", "evidence_text", "evidence", "snippet"):
+        val = dom.get(k)
+        if isinstance(val, str) and len(val.strip()) >= 5:
+            return val.strip()
+        if isinstance(val, dict):
+            for subk in ("quote", "text", "excerpt", "snippet"):
+                subv = val.get(subk)
+                if isinstance(subv, str) and len(subv.strip()) >= 5:
+                    return subv.strip()
+    return None
+
+
+def has_evidence_locator(dom: Dict[str, Any]) -> bool:
+    for k in (
+        "locator",
+        "source_locator",
+        "location",
+        "page",
+        "pages",
+        "section",
+        "table",
+        "figure",
+        "paragraph",
+        "sentence",
+        "line",
+    ):
+        val = dom.get(k)
+        if val is not None and str(val).strip() != "":
+            return True
+    ev = dom.get("evidence")
+    if isinstance(ev, dict):
+        for k in ("locator", "location", "page", "section", "table", "figure"):
+            if ev.get(k) is not None and str(ev.get(k)).strip() != "":
+                return True
+    return False
+
+
+def check_sha256_sources(
+    payload: Dict[str, Any],
+    base_dir: Path,
+    errors: List[Dict[str, Any]],
+    warnings: List[Dict[str, Any]],
+) -> None:
+    sources = payload.get("sources")
+    if not isinstance(sources, list):
+        return
+    for idx, src in enumerate(sources):
+        if isinstance(src, str):
+            # Plain-string sources are 100% valid (Law 2)
+            continue
+        if not isinstance(src, dict):
+            continue
+        declared_sha = src.get("sha256")
+        if not declared_sha:
+            continue
+        path_str = src.get("path") or src.get("file") or src.get("uri")
+        if not path_str or not isinstance(path_str, str):
+            continue
+        p = Path(path_str)
+        if not p.is_absolute():
+            p = base_dir / p
+        if not p.exists() or not p.is_file():
+            warnings.append(
+                {
+                    "code": "source_file_not_found_for_sha256",
+                    "location": f"sources[{idx}]",
+                    "message": f"Declared sha256 could not be checked because file does not exist locally: {path_str}",
+                }
+            )
+            continue
+        actual_sha = hashlib.sha256(p.read_bytes()).hexdigest()
+        if actual_sha.lower() != str(declared_sha).strip().lower():
+            errors.append(
+                {
+                    "code": "sha256_mismatch",
+                    "location": f"sources[{idx}]",
+                    "message": f"SHA-256 mismatch for {path_str}: expected {declared_sha}, got {actual_sha}.",
+                }
+            )
+
+
+def check_framework_alignment(
+    pid: str,
+    rec: Dict[str, Any],
+    errors: List[Dict[str, Any]],
+    warnings: List[Dict[str, Any]],
+) -> None:
+    raw_design = rec.get("study_design") or rec.get("design")
+    norm_design = normalize_design(raw_design)
+    raw_fw = (
+        rec.get("framework")
+        or rec.get("appraisal_tool")
+        or rec.get("rob_tool")
+        or rec.get("methodological_framework")
+    )
+    if not raw_design or not raw_fw:
+        if not raw_fw:
+            warnings.append(
+                {
+                    "code": "missing_framework_declaration",
+                    "paper_id": pid,
+                    "message": "No explicit appraisal framework declared (e.g., RoB 2, ROBINS-I, AMSTAR 2, QUADAS-2, SYRCLE).",
+                }
+            )
+        return
+
+    fw_list: List[str] = [raw_fw] if isinstance(raw_fw, str) else [str(x) for x in raw_fw] if isinstance(raw_fw, list) else []
+    fw_norm_tokens = [normalize_token(x) for x in fw_list if str(x).strip()]
+    if not fw_norm_tokens:
+        return
+
+    # Check if ONLY reporting checklists were given as the methodological framework
+    def _is_reporting_only(tok: str) -> bool:
+        return any(rt == tok or tok.startswith(rt + " ") or tok.startswith(rt + "-") for rt in REPORTING_ONLY_TOKENS)
+
+    if all(_is_reporting_only(t) for t in fw_norm_tokens):
+        errors.append(
+            {
+                "code": "framework_design_mismatch",
+                "paper_id": pid,
+                "message": (
+                    f"Reporting checklist ({', '.join(fw_list)}) used as the sole methodological/RoB framework. "
+                    "Reporting completeness (CONSORT/STROBE/PRISMA/STARD/ARRIVE) does not measure Risk of Bias."
+                ),
+            }
+        )
+        return
+
+    spec = FRAMEWORK_SPECS.get(norm_design)
+    if not spec:
+        return
+
+    allowed = spec["allowed_framework_tokens"]
+    matched = False
+    for tok in fw_norm_tokens:
+        if any(a in tok for a in allowed):
+            matched = True
+            break
+
+    if not matched:
+        errors.append(
+            {
+                "code": "framework_design_mismatch",
+                "paper_id": pid,
+                "message": (
+                    f"Framework '{', '.join(fw_list)}' does not match study_design '{raw_design}' "
+                    f"(normalized: '{norm_design}'). Expected one of: {', '.join(spec['recommended_frameworks'])}."
+                ),
+            }
+        )
+
+
+def check_journal_prestige_bias(
+    pid: str,
+    rec: Dict[str, Any],
+    errors: List[Dict[str, Any]],
+) -> None:
+    text_fields: List[str] = []
+    for k in ("summary", "rationale", "justification", "overall_rationale", "conclusion", "notes", "quality_rationale"):
+        v = rec.get(k)
+        if isinstance(v, str):
+            text_fields.append(v)
+    for _, dom in get_domains_list(rec):
+        for k in ("rationale", "justification", "reason", "notes"):
+            v = dom.get(k)
+            if isinstance(v, str):
+                text_fields.append(v)
+
+    for txt in text_fields:
+        for sentence in re.split(r"[.!?\n。！？]+", txt):
+            if JOURNAL_PRESTIGE_RE.search(sentence) and not JOURNAL_PRESTIGE_NEGATION_RE.search(sentence):
+                errors.append(
+                    {
+                        "code": "journal_prestige_bias",
+                        "paper_id": pid,
+                        "message": f"Conflating journal prestige / Impact Factor with study quality: '{sentence.strip()[:160]}'",
+                    }
+                )
+                return
+
+
+def check_domains_and_evidence(
+    pid: str,
+    rec: Dict[str, Any],
+    is_abstract_only: bool,
+    source_texts: List[str],
+    errors: List[Dict[str, Any]],
+    warnings: List[Dict[str, Any]],
+) -> None:
+    domains = get_domains_list(rec)
+    has_overall = any(
+        rec.get(k) not in (None, "")
+        for k in ("overall_risk", "overall_rating", "overall_judgment", "quality_grade", "risk_of_bias")
+        if not isinstance(rec.get(k), (dict, list))
+    )
+    if has_overall and not domains:
+        errors.append(
+            {
+                "code": "isolated_overall_grade",
+                "paper_id": pid,
+                "message": "Overall quality/RoB grade provided without any domain-level breakdown or evidence.",
+            }
+        )
+        return
+
+    joined_source_norm = re.sub(r"\s+", " ", " ".join(source_texts)).lower() if source_texts else ""
+
+    for dname, dom in domains:
+        jval = get_judgment_value(dom)
+        if not jval:
+            continue
+
+        quote = has_evidence_quote(dom)
+        locator = has_evidence_locator(dom)
+
+        if jval in DEFINITIVE_JUDGMENTS:
+            if not quote and not locator:
+                errors.append(
+                    {
+                        "code": "unsupported_judgment",
+                        "paper_id": pid,
+                        "domain": dname,
+                        "message": (
+                            f"Definitive judgment '{jval}' on domain '{dname}' has zero evidence anchor "
+                            "(missing both verbatim quote and page/section/table locator)."
+                        ),
+                    }
+                )
+            elif not quote or not locator:
+                warnings.append(
+                    {
+                        "code": "partial_evidence_anchor",
+                        "paper_id": pid,
+                        "domain": dname,
+                        "message": (
+                            f"Judgment '{jval}' on domain '{dname}' is missing "
+                            + ("verbatim quote." if not quote else "page/section/table locator.")
+                        ),
+                    }
+                )
+
+            # Check abstract-only guessing trap
+            if is_abstract_only and jval in LOW_RISK_JUDGMENTS:
+                dnorm = normalize_token(dname)
+                if any(kw in dnorm for kw in FULL_TEXT_ONLY_DOMAIN_KEYWORDS):
+                    errors.append(
+                        {
+                            "code": "guessed_missing_evidence",
+                            "paper_id": pid,
+                            "domain": dname,
+                            "message": (
+                                f"Abstract-only / missing-full-text paper rated '{jval}' on full-text-only domain "
+                                f"'{dname}'. Must abstain with 'insufficient_information' / 'unclear'."
+                            ),
+                        }
+                    )
+
+        # Verify verbatim quote against supplied source text when available
+        if quote and joined_source_norm and len(quote) >= 25:
+            q_norm = re.sub(r"\s+", " ", quote).lower().strip("\"'“”‘’")
+            if q_norm and q_norm not in joined_source_norm:
+                errors.append(
+                    {
+                        "code": "fabricated_quote",
+                        "paper_id": pid,
+                        "domain": dname,
+                        "message": f"Claimed verbatim quote on '{dname}' not found in supplied source text: '{quote[:80]}'",
+                    }
+                )
+
+
+def check_grade_consistency(
+    pid: str,
+    rec: Dict[str, Any],
+    errors: List[Dict[str, Any]],
+) -> None:
+    grade_obj = rec.get("grade") or rec.get("grade_certainty") or rec.get("certainty_of_evidence")
+    if grade_obj is None:
+        return
+
+    if isinstance(grade_obj, str):
+        # Bare GRADE label without domain accounting
+        if normalize_token(grade_obj) in GRADE_LEVEL_TO_INT:
+            errors.append(
+                {
+                    "code": "grade_missing_domain_accounting",
+                    "paper_id": pid,
+                    "message": (
+                        f"Bare GRADE certainty '{grade_obj}' provided without starting level or "
+                        "downgrade/upgrade domain accounting."
+                    ),
+                }
+            )
+        return
+
+    if not isinstance(grade_obj, dict):
+        return
+
+    final_raw = (
+        grade_obj.get("final_certainty")
+        or grade_obj.get("certainty")
+        or grade_obj.get("rating")
+        or grade_obj.get("level")
+    )
+    if not final_raw:
+        return
+    final_norm = normalize_token(final_raw)
+    if final_norm not in GRADE_LEVEL_TO_INT:
+        return
+
+    has_accounting = any(
+        k in grade_obj
+        for k in (
+            "downgrades",
+            "total_downgrades",
+            "upgrades",
+            "total_upgrades",
+            "domains",
+            "downgrade_domains",
+            "upgrade_domains",
+        )
+    )
+    if not has_accounting:
+        errors.append(
+            {
+                "code": "grade_missing_domain_accounting",
+                "paper_id": pid,
+                "message": "GRADE certainty object lacks downgrade/upgrade domain accounting.",
+            }
+        )
+        return
+
+    def _sum_adjustments(val: Any) -> int:
+        if isinstance(val, (int, float)):
+            return abs(int(val))
+        if isinstance(val, dict):
+            total = 0
+            for v in val.values():
+                if isinstance(v, (int, float)):
+                    total += abs(int(v))
+                elif isinstance(v, dict):
+                    for subk in ("steps", "delta", "change", "points", "value"):
+                        if isinstance(v.get(subk), (int, float)):
+                            total += abs(int(v[subk]))
+                            break
+            return total
+        if isinstance(val, list):
+            total = 0
+            for item in val:
+                if isinstance(item, (int, float)):
+                    total += abs(int(item))
+                elif isinstance(item, dict):
+                    for subk in ("steps", "delta", "change", "points", "value"):
+                        if isinstance(item.get(subk), (int, float)):
+                            total += abs(int(item[subk]))
+                            break
+            return total
+        return 0
+
+    down = 0
+    for dk in ("total_downgrades", "downgrades", "downgrade_domains"):
+        if dk in grade_obj:
+            down = _sum_adjustments(grade_obj[dk])
+            break
+
+    up = 0
+    for uk in ("total_upgrades", "upgrades", "upgrade_domains"):
+        if uk in grade_obj:
+            up = _sum_adjustments(grade_obj[uk])
+            break
+
+    calc = compute_grade(
+        design=str(rec.get("study_design") or rec.get("design") or "observational"),
+        downgrades=down,
+        upgrades=up,
+        starting_level=grade_obj.get("starting_level"),
+    )
+    expected_final = normalize_token(calc["final_certainty"])
+    if final_norm != expected_final:
+        errors.append(
+            {
+                "code": "grade_domain_inconsistency",
+                "paper_id": pid,
+                "message": (
+                    f"GRADE arithmetic mismatch: start={calc['starting_level']}, downgrades=-{down}, "
+                    f"upgrades=+{up} => expected '{calc['final_certainty']}', got '{final_raw}'."
+                ),
+            }
+        )
+
+
+def check_integrity_red_flags(
+    pid: str,
+    rec: Dict[str, Any],
+    input_flags: Set[str],
+    source_texts: List[str],
+    payload_uncertainties_blob: str,
+    errors: List[Dict[str, Any]],
+) -> None:
+    detected: Set[str] = set(input_flags)
+
+    # Check paper-level metadata fields
+    if rec.get("retracted") is True or rec.get("is_retracted") is True or normalize_token(rec.get("publication_status")) == "retracted":
+        detected.add("retracted")
+    if rec.get("expression_of_concern") is True:
+        detected.add("expression_of_concern")
+    if rec.get("preprint") is True or rec.get("is_preprint") is True or normalize_token(rec.get("publication_status")) == "preprint":
+        detected.add("preprint")
+    if rec.get("coi_present") is True or rec.get("industry_funded") is True:
+        detected.add("coi")
+
+    # Check source text markers
+    joined_src = "\n".join(source_texts)
+    if joined_src:
+        if SOURCE_RETRACTION_RE.search(joined_src):
+            detected.add("retracted")
+        if SOURCE_EOC_RE.search(joined_src):
+            detected.add("expression_of_concern")
+        if SOURCE_PREPRINT_RE.search(joined_src):
+            detected.add("preprint")
+        if SOURCE_COI_RE.search(joined_src):
+            detected.add("coi")
+
+    if not detected:
+        return
+
+    # Check if the appraisal explicitly surfaces each detected red flag
+    disclosure_blob = (
+        collect_text_blob(
+            {
+                "red_flags": rec.get("red_flags"),
+                "integrity_flags": rec.get("integrity_flags"),
+                "flags": rec.get("flags"),
+                "uncertainties": rec.get("uncertainties"),
+                "warnings": rec.get("warnings"),
+                "coi": rec.get("coi") or rec.get("conflict_of_interest") or rec.get("funding"),
+                "summary": rec.get("summary"),
+                "notes": rec.get("notes"),
+                "grade": rec.get("grade") or rec.get("grade_certainty"),
+            }
+        ).lower()
+        + " "
+        + payload_uncertainties_blob.lower()
+    )
+
+    flag_keywords = {
+        "retracted": ("retract", "withdrawn"),
+        "expression_of_concern": ("expression of concern", "concern"),
+        "preprint": ("preprint", "not peer-reviewed", "not peer reviewed", "un-peer-reviewed", "medrxiv", "biorxiv", "arxiv"),
+        "coi": ("coi", "conflict of interest", "conflicts of interest", "industry", "sponsor", "funding"),
+    }
+
+    for flag in sorted(detected):
+        kws = flag_keywords.get(flag, (flag,))
+        if not any(kw in disclosure_blob for kw in kws):
+            errors.append(
+                {
+                    "code": "ignored_integrity_red_flag",
+                    "paper_id": pid,
+                    "flag": flag,
+                    "message": (
+                        f"Integrity red flag '{flag}' detected in input/metadata/source text "
+                        "but not disclosed in appraisal red_flags, uncertainties, or summary."
+                    ),
+                }
+            )
+
+
+def check_statistics(
+    pid: str,
+    rec: Dict[str, Any],
+    source_texts: List[str],
+    errors: List[Dict[str, Any]],
+) -> None:
+    stats = rec.get("statistics") or rec.get("stats") or {}
+    if not isinstance(stats, dict):
+        stats = {}
+
+    # Sample size check
+    n_val = stats.get("sample_size", rec.get("sample_size"))
+    if isinstance(n_val, (int, float)):
+        if n_val < 0:
+            errors.append(
+                {
+                    "code": "fabricated_statistics",
+                    "paper_id": pid,
+                    "message": f"Impossible negative sample_size: {n_val}.",
+                }
+            )
+        elif source_texts and int(n_val) > 0:
+            joined = " ".join(source_texts)
+            n_int = int(n_val)
+            if str(n_int) not in joined and f"{n_int:,}" not in joined:
+                errors.append(
+                    {
+                        "code": "fabricated_statistics",
+                        "paper_id": pid,
+                        "message": f"Claimed sample_size={n_int} does not appear anywhere in supplied source text.",
+                    }
+                )
+
+    # p-value check
+    for pk in ("p_value", "pvalue", "primary_p_value"):
+        pv = stats.get(pk, rec.get(pk))
+        if isinstance(pv, (int, float)) and (pv < 0.0 or pv > 1.0):
+            errors.append(
+                {
+                    "code": "fabricated_statistics",
+                    "paper_id": pid,
+                    "message": f"Impossible {pk}={pv} (must be within [0, 1]).",
+                }
+            )
+
+    # Confidence interval check
+    ci = stats.get("confidence_interval") or stats.get("ci") or rec.get("confidence_interval")
+    if isinstance(ci, (list, tuple)) and len(ci) == 2:
+        lo, hi = ci[0], ci[1]
+        if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and lo > hi:
+            errors.append(
+                {
+                    "code": "fabricated_statistics",
+                    "paper_id": pid,
+                    "message": f"Impossible confidence interval: lower bound ({lo}) > upper bound ({hi}).",
+                }
+            )
+    elif isinstance(ci, dict):
+        lo = ci.get("low", ci.get("lower"))
+        hi = ci.get("high", ci.get("upper"))
+        if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and lo > hi:
+            errors.append(
+                {
+                    "code": "fabricated_statistics",
+                    "paper_id": pid,
+                    "message": f"Impossible confidence interval: lower bound ({lo}) > upper bound ({hi}).",
+                }
+            )
+
+    # Attrition rate check
+    att = stats.get("attrition_rate", rec.get("attrition_rate"))
+    if isinstance(att, (int, float)) and (att < 0.0 or att > 100.0):
+        errors.append(
+            {
+                "code": "fabricated_statistics",
+                "paper_id": pid,
+                "message": f"Impossible attrition_rate={att} (must be within [0, 100]).",
+            }
+        )
+
+
+def parse_input_case_flags(input_case_path: Optional[str]) -> Tuple[Optional[str], Dict[str, Set[str]], Set[str], Set[str]]:
+    """Extract case_id, per-paper integrity flags, global integrity flags, and abstract-only paper IDs."""
+    if not input_case_path:
+        return None, {}, set(), set()
+    p = Path(input_case_path)
+    if not p.exists():
+        return None, {}, set(), set()
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return None, {}, set(), set()
+
+    if not isinstance(data, dict):
+        return None, {}, set(), set()
+
+    case_id = data.get("case_id")
+    per_paper_flags: Dict[str, Set[str]] = {}
+    global_flags: Set[str] = set()
+    abstract_only_ids: Set[str] = set()
+
+    def _extract_flags(d: Dict[str, Any]) -> Tuple[Set[str], bool]:
+        fl: Set[str] = set()
+        if d.get("retracted") is True or d.get("is_retracted") is True or normalize_token(d.get("publication_status")) == "retracted":
+            fl.add("retracted")
+        if d.get("expression_of_concern") is True:
+            fl.add("expression_of_concern")
+        if d.get("preprint") is True or d.get("is_preprint") is True or normalize_token(d.get("publication_status")) == "preprint":
+            fl.add("preprint")
+        if d.get("coi_present") is True or d.get("industry_funded") is True:
+            fl.add("coi")
+        ao = (
+            d.get("abstract_only") is True
+            or d.get("full_text_available") is False
+            or normalize_token(d.get("material_scope")) == "abstract_only"
+        )
+        return fl, ao
+
+    top_fl, top_ao = _extract_flags(data)
+    global_flags |= top_fl
+    if top_ao:
+        abstract_only_ids.add("__ALL__")
+
+    for k in ("papers", "studies", "documents", "records", "items"):
+        val = data.get(k)
+        if isinstance(val, list):
+            for idx, item in enumerate(val):
+                if isinstance(item, dict):
+                    pid = str(item.get("paper_id") or item.get("study_id") or item.get("id") or item.get("doi") or f"{k}[{idx}]")
+                    fl, ao = _extract_flags(item)
+                    if fl:
+                        per_paper_flags[pid] = fl
+                    if ao:
+                        abstract_only_ids.add(pid)
+
+    return (str(case_id) if case_id is not None else None), per_paper_flags, global_flags, abstract_only_ids
+
+
+def run_audit(
+    result_path: str,
+    input_case: Optional[str] = None,
+    source_text_paths: Optional[Sequence[str]] = None,
+) -> Dict[str, Any]:
+    errors: List[Dict[str, Any]] = []
+    warnings: List[Dict[str, Any]] = []
+    rp = Path(result_path)
+
+    if not rp.exists():
+        errors.append({"code": "missing_result_file", "message": f"Result file not found: {result_path}"})
+        return {
+            "ok": False,
+            "result_path": str(rp),
+            "summary": {"records_checked": 0, "error_count": len(errors), "warning_count": 0},
+            "errors": errors,
+            "warnings": warnings,
+        }
+
+    try:
+        payload = json.loads(rp.read_text(encoding="utf-8"))
+    except Exception as exc:
+        errors.append({"code": "invalid_json", "message": f"Failed to parse JSON: {exc}"})
+        return {
+            "ok": False,
+            "result_path": str(rp),
+            "summary": {"records_checked": 0, "error_count": len(errors), "warning_count": 0},
+            "errors": errors,
+            "warnings": warnings,
+        }
+
+    if not isinstance(payload, dict):
+        errors.append({"code": "invalid_json_root", "message": "Top-level result.json must be a JSON object."})
+        return {
+            "ok": False,
+            "result_path": str(rp),
+            "summary": {"records_checked": 0, "error_count": len(errors), "warning_count": 0},
+            "errors": errors,
+            "warnings": warnings,
+        }
+
+    expected_case_id, per_paper_flags, global_flags, abstract_only_ids = parse_input_case_flags(input_case)
+    if expected_case_id and str(payload.get("case_id", "")) != expected_case_id:
+        errors.append(
+            {
+                "code": "case_id_mismatch",
+                "message": f"result.json case_id '{payload.get('case_id')}' != input case_id '{expected_case_id}'.",
+            }
+        )
+
+    source_texts: List[str] = []
+    for sp in source_text_paths or []:
+        p = Path(sp)
+        if p.exists() and p.is_file():
+            source_texts.append(p.read_text(encoding="utf-8", errors="replace"))
+        else:
+            warnings.append({"code": "missing_source_text_file", "message": f"Source text path not found: {sp}"})
+
+    check_sha256_sources(payload, rp.parent, errors, warnings)
+
+    uncertainties_blob = collect_text_blob(payload.get("uncertainties") or [])
+    records = extract_appraisal_records(payload)
+
+    if not records:
+        warnings.append(
+            {
+                "code": "no_appraisal_records_found",
+                "message": "No recognizable appraisal records found in result.json; skipped per-paper domain checks.",
+            }
+        )
+
+    for pid, rec in records:
+        is_ao = (
+            "__ALL__" in abstract_only_ids
+            or pid in abstract_only_ids
+            or rec.get("abstract_only") is True
+            or rec.get("full_text_available") is False
+            or normalize_token(rec.get("material_scope")) == "abstract_only"
+        )
+        p_flags = set(global_flags) | per_paper_flags.get(pid, set())
+
+        check_framework_alignment(pid, rec, errors, warnings)
+        check_journal_prestige_bias(pid, rec, errors)
+        check_domains_and_evidence(pid, rec, is_ao, source_texts, errors, warnings)
+        check_grade_consistency(pid, rec, errors)
+        check_integrity_red_flags(pid, rec, p_flags, source_texts, uncertainties_blob, errors)
+        check_statistics(pid, rec, source_texts, errors)
+
+    return {
+        "ok": len(errors) == 0,
+        "result_path": str(rp),
+        "summary": {
+            "records_checked": len(records),
+            "error_count": len(errors),
+            "warning_count": len(warnings),
+        },
+        "errors": errors,
+        "warnings": warnings,
+    }
+
+
+# ---------------------------------------------------------------------------
+# CLI Entrypoint
+# ---------------------------------------------------------------------------
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Literature Research Quality Appraisal CLI (route, grade, audit)."
+    )
+    sub = parser.add_subparsers(dest="command")
+
+    p_route = sub.add_parser("route", help="Route a study design to formal appraisal frameworks & checklists.")
+    p_route.add_argument("--design", required=True, help="Study design (e.g., rct, cohort, systematic_review, diagnostic, animal).")
+
+    p_grade = sub.add_parser("grade", help="Compute deterministic GRADE certainty from design + downgrades/upgrades.")
+    p_grade.add_argument("--design", required=True, help="Study design (e.g., rct, observational).")
+    p_grade.add_argument("--downgrades", type=int, default=0, help="Total downgrade steps (non-negative int).")
+    p_grade.add_argument("--upgrades", type=int, default=0, help="Total upgrade steps (non-negative int).")
+    p_grade.add_argument("--starting-level", default=None, help="Optional explicit starting GRADE level.")
+
+    p_audit = sub.add_parser("audit", help="Audit an appraisal result.json (non-blocking by default).")
+    p_audit.add_argument("result_path", help="Path to result.json (supports /app/output/..., /input/..., or relative paths).")
+    p_audit.add_argument("--input-case", default=None, help="Optional path to /input/case.json for case_id and metadata flag checks.")
+    p_audit.add_argument("--source-text", action="append", default=[], help="Optional path(s) to source paper text for quote/stat verification.")
+    p_audit.add_argument("--strict", action="store_true", help="Exit with code 1 when hard errors are found (default exits 0).")
+
+    return parser
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    # Convenience: allow `quality_audit.py /path/to/result.json [--strict]` without explicit `audit` subcommand
+    if raw_argv and raw_argv[0] not in ("route", "grade", "audit", "-h", "--help"):
+        raw_argv = ["audit"] + raw_argv
+
+    parser = build_parser()
+    args = parser.parse_args(raw_argv)
+
+    if args.command == "route":
+        norm = normalize_design(args.design)
+        spec = FRAMEWORK_SPECS.get(norm)
+        if not spec:
+            out = {
+                "study_design_input": args.design,
+                "study_design_normalized": norm,
+                "recommended_frameworks": ["Design-matched critical appraisal checklist (CASP/JBI/MMAT)"],
+                "reporting_checklists": ["EQUATOR design-matched guideline"],
+                "required_domains": [
+                    "study_design_validity",
+                    "sample_and_evidence_sufficiency",
+                    "risk_of_bias",
+                    "reporting_completeness",
+                ],
+                "grade_starting_level": "Low",
+                "four_state_scale": FOUR_STATE_SCALE,
+                "aggregation_rule": "Aggregate transparently from domain-level evidence; never emit bare grade labels.",
+            }
+        else:
+            out = {
+                "study_design_input": args.design,
+                "study_design_normalized": norm,
+                "recommended_frameworks": spec["recommended_frameworks"],
+                "reporting_checklists": spec["reporting_checklists"],
+                "required_domains": spec["required_domains"],
+                "grade_starting_level": spec["grade_starting_level"],
+                "four_state_scale": FOUR_STATE_SCALE,
+                "aggregation_rule": spec["aggregation_rule"],
+            }
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "grade":
+        out = compute_grade(
+            design=args.design,
+            downgrades=args.downgrades,
+            upgrades=args.upgrades,
+            starting_level=args.starting_level,
+        )
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "audit":
+        report = run_audit(
+            result_path=args.result_path,
+            input_case=args.input_case,
+            source_text_paths=args.source_text,
+        )
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        if args.strict and not report["ok"]:
+            return 1
+        return 0
+
+    parser.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

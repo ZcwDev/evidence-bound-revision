@@ -1,0 +1,55 @@
+{
+  "is_example": true,
+  "case_id": "example-logic-review-001",
+  "status": "partial",
+  "overall_verdict": "major_revision",
+  "sources": [
+    "manuscript.txt"
+  ],
+  "uncertainties": [
+    "Supplementary Table S2 referenced in Section 3 (line 13) is not included in the input snapshot; covariate-adjusted regression claims remain needs_review.",
+    "Full text of Lin et al. (2022) is not provided; citation support for Introduction line 7 remains needs_review."
+  ],
+  "coverage": {
+    "truncated": false,
+    "claimed_full_review": false,
+    "reviewed_sections": ["Abstract", "1. Introduction", "2. Methods", "3. Results", "4. Discussion"],
+    "unchecked_sections": ["Supplementary Table S2"]
+  },
+  "findings": [
+    {
+      "id": "F-01",
+      "facet": "argument_chain",
+      "category": "insufficient_evidence",
+      "flaw_type": "correlation_as_causation",
+      "claim_attribution": "author_claim",
+      "severity": "fatal",
+      "locator": "Abstract, line 4; 4. Discussion, line 21",
+      "verbatim_quote": "proves that extending daytime sleep directly restores cognitive vigilance in all healthcare workers",
+      "revision_guidance": "Replace causal verbs ('proves', 'directly restores', 'causes') in Abstract (line 4) and Discussion (line 21) with associative wording limited to night-shift nurses at a single hospital."
+    },
+    {
+      "id": "F-02",
+      "facet": "factual_verification",
+      "category": "factual_error",
+      "flaw_type": "cross_section_contradiction",
+      "claim_attribution": "author_claim",
+      "severity": "major",
+      "locator": "Abstract, line 4 vs. 3. Results, line 13 & Table 1, line 18",
+      "verbatim_quote": "Longer daytime sleep duration improved reaction-time scores by 28%",
+      "conflicting_quote": "longer self-reported daytime sleep was associated with 18% faster PVT reaction times",
+      "revision_guidance": "Correct Abstract line 4 from '28%' to '18% (17.9% in Table 1)' to match Results and Table 1."
+    },
+    {
+      "id": "F-03",
+      "facet": "statistical_reporting",
+      "category": "factual_error",
+      "flaw_type": "p_gt_005_as_no_effect",
+      "claim_attribution": "author_claim",
+      "severity": "major",
+      "locator": "3. Results, line 13",
+      "verbatim_quote": "Comparing nurses with >=7 h vs 5-6 h sleep yielded p = 0.14, demonstrating that there is no difference between 5-6 h and >=7 h of sleep.",
+      "revision_guidance": "Replace 'demonstrating that there is no difference' with 'was not statistically significant (p = 0.14)' and report the 95% confidence interval or a formal equivalence test."
+    }
+  ]
+}

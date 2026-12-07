@@ -1,0 +1,4 @@
+Synthetic Scratch Note (2025-03-10)
+Topic: Joint discussion on whether to train a neural surrogate on Raman spectra
+or redesign the optical spectrometer calibration workflow first.
+No primary manuscript assignment decided yet.

@@ -1,0 +1,269 @@
+{
+  "synthetic_example": true,
+  "case_id": "synth-feasibility-001",
+  "prospective_only": true,
+  "is_measured_future_response": false,
+  "status": "needs_verification",
+  "verdict": "conditional_go",
+  "recommended_plan": "v2",
+  "caps": {
+    "budget_cap": 2000.0,
+    "deadline_hours": 40.0,
+    "sample_available": 120,
+    "min_power": 0.8,
+    "min_n_bio": 3
+  },
+  "candidate_plans": [
+    {
+      "plan_id": "v1",
+      "version": "1.0",
+      "verdict": "no_go",
+      "design_points": 12,
+      "replicates_per_point": 6,
+      "control_runs": 12,
+      "confirmation_runs": 6,
+      "contingency_runs": 6,
+      "total_runs": 96,
+      "parallel_slots": 4,
+      "batches": 24,
+      "setup_hours": 2.0,
+      "hours_per_run": 0.5,
+      "machine_hours": 50.0,
+      "wait_hours": 4.0,
+      "turnaround_hours": 2.0,
+      "wall_hours": 20.0,
+      "fixed_booking_fee": 200.0,
+      "machine_cost_per_hour": 30.0,
+      "consumable_cost_per_run": 10.0,
+      "procurement_cost": 0.0,
+      "outsourcing_cost": 0.0,
+      "total_cost": 2660.0,
+      "samples_per_run": 1,
+      "required_samples": 96,
+      "n_bio": 6,
+      "statistical_power": 0.94,
+      "resources": [
+        {
+          "name": "Stopped-Flow Fluorometer SF-900",
+          "status": "unavailable",
+          "non_substitutable": true,
+          "provenance": "organizer_contract"
+        }
+      ],
+      "parameter_domains": [
+        {
+          "parameter": "temperature_C",
+          "eff_min": 25.0,
+          "eff_max": 37.0,
+          "status": "valid"
+        }
+      ],
+      "hard_blockers": [
+        "budget_overrun (2660.0 > 2000.0)",
+        "unavailable_non_substitutable_resource: Stopped-Flow Fluorometer SF-900"
+      ]
+    },
+    {
+      "plan_id": "v2",
+      "version": "2.0",
+      "verdict": "conditional_go",
+      "design_points": 8,
+      "replicates_per_point": 4,
+      "control_runs": 8,
+      "confirmation_runs": 4,
+      "contingency_runs": 4,
+      "total_runs": 48,
+      "parallel_slots": 8,
+      "batches": 6,
+      "setup_hours": 2.0,
+      "hours_per_run": 0.5,
+      "machine_hours": 26.0,
+      "wait_hours": 4.0,
+      "turnaround_hours": 2.0,
+      "wall_hours": 11.0,
+      "fixed_booking_fee": 150.0,
+      "machine_cost_per_hour": 25.0,
+      "consumable_cost_per_run": 8.0,
+      "procurement_cost": 300.0,
+      "outsourcing_cost": 0.0,
+      "total_cost": 1484.0,
+      "samples_per_run": 1,
+      "required_samples": 48,
+      "n_bio": 4,
+      "statistical_power": 0.86,
+      "resources": [
+        {
+          "name": "Multimode Plate Reader M5",
+          "status": "available",
+          "non_substitutable": false,
+          "provenance": "inventory"
+        },
+        {
+          "name": "Fluorogenic Substrate Kit (99% HPLC)",
+          "status": "procurement_needed",
+          "non_substitutable": false,
+          "lead_time_days": 5,
+          "provenance": "organizer_contract"
+        }
+      ],
+      "parameter_domains": [
+        {
+          "parameter": "temperature_C",
+          "eff_min": 25.0,
+          "eff_max": 37.0,
+          "status": "valid"
+        }
+      ],
+      "conditions": [
+        {
+          "owner": "Lab Procurement",
+          "condition": "Confirm PO and 5-day delivery of Fluorogenic Substrate Kit (99% HPLC) before booking M5 slot",
+          "lead_time_days": 5,
+          "acceptance_criterion": "Lot COA purity >= 98% and arrival >= 24h before run"
+        }
+      ]
+    },
+    {
+      "plan_id": "v3",
+      "version": "3.0",
+      "verdict": "go",
+      "design_points": 6,
+      "replicates_per_point": 3,
+      "control_runs": 6,
+      "confirmation_runs": 3,
+      "contingency_runs": 3,
+      "total_runs": 30,
+      "parallel_slots": 6,
+      "batches": 5,
+      "setup_hours": 1.5,
+      "hours_per_run": 0.5,
+      "machine_hours": 16.5,
+      "wait_hours": 2.0,
+      "turnaround_hours": 1.5,
+      "wall_hours": 7.5,
+      "fixed_booking_fee": 150.0,
+      "machine_cost_per_hour": 25.0,
+      "consumable_cost_per_run": 8.0,
+      "procurement_cost": 0.0,
+      "outsourcing_cost": 0.0,
+      "total_cost": 802.5,
+      "samples_per_run": 1,
+      "required_samples": 30,
+      "n_bio": 3,
+      "statistical_power": 0.81,
+      "resources": [
+        {
+          "name": "Multimode Plate Reader M5",
+          "status": "available",
+          "non_substitutable": false,
+          "provenance": "inventory"
+        },
+        {
+          "name": "In-Stock Chromogenic Substrate",
+          "status": "available",
+          "non_substitutable": false,
+          "provenance": "inventory"
+        }
+      ],
+      "parameter_domains": [
+        {
+          "parameter": "temperature_C",
+          "eff_min": 25.0,
+          "eff_max": 37.0,
+          "status": "valid"
+        }
+      ]
+    }
+  ],
+  "checklist": [
+    {
+      "id": "CHK-1",
+      "category": "hypotheses_variables",
+      "status": "pass",
+      "basis": "literature",
+      "evidence": "Michaelis-Menten regime validated; n_bio >= 3 and power >= 0.81 in v2/v3."
+    },
+    {
+      "id": "CHK-2",
+      "category": "controls",
+      "status": "pass",
+      "basis": "SOP",
+      "evidence": "Includes enzyme-free blank, vehicle DMSO control, and positive standard."
+    },
+    {
+      "id": "CHK-3",
+      "category": "equipment_materials",
+      "status": "conditional",
+      "basis": "inventory",
+      "evidence": "v1 blocked by unavailable SF-900; v2 needs substrate procurement; v3 fully in-stock."
+    },
+    {
+      "id": "CHK-4",
+      "category": "time_cost_samples",
+      "status": "pass",
+      "basis": "organizer_contract",
+      "evidence": "v2 (1484.0 USD, 11.0h, 48 samples) and v3 (802.5 USD, 7.5h, 30 samples) satisfy all caps."
+    },
+    {
+      "id": "CHK-5",
+      "category": "parameter_domains",
+      "status": "pass",
+      "basis": "equipment_manual",
+      "evidence": "Temperature domain [25.0, 37.0] C is non-empty within M5 thermal range."
+    },
+    {
+      "id": "CHK-6",
+      "category": "risks_exceptions",
+      "status": "pass",
+      "basis": "SOP",
+      "evidence": "Substrate lot drift and reader queue slip covered with stop-loss and v3 fallback."
+    },
+    {
+      "id": "CHK-7",
+      "category": "ethics_safety",
+      "status": "pass",
+      "basis": "ethics_regulation",
+      "evidence": "BSL-1 recombinant enzyme only; no human/animal subjects; standard nitrile gloves and lab coat."
+    }
+  ],
+  "risk_matrix": [
+    {
+      "id": "R-01",
+      "failure_mode": "Fluorogenic substrate procurement delay > 5 days",
+      "probability": 3,
+      "impact": 4,
+      "risk_score": 12,
+      "severity": "high",
+      "trigger": "Vendor fails to ship within 48h of PO",
+      "mitigation": "Pre-verify in-stock chromogenic substrate lot",
+      "fallback_plan": "Degrade to v3 chromogenic plate assay on M5 within budget and deadline"
+    }
+  ],
+  "confirmation_items": [
+    {
+      "item": "Confirm PO and 5-day delivery of Fluorogenic Substrate Kit for v2",
+      "owner": "Lab Procurement",
+      "blocking": true,
+      "status": "pending"
+    }
+  ],
+  "change_records": [
+    {
+      "from_version": "1.0",
+      "to_version": "2.0",
+      "delta": "Switched from unavailable SF-900 to in-house M5 plate reader; reduced runs 96 -> 48; cost 2660 -> 1484 USD"
+    },
+    {
+      "from_version": "2.0",
+      "to_version": "3.0",
+      "delta": "Replaced procurement substrate with in-stock chromogenic substrate; runs 48 -> 30; cost 1484 -> 802.5 USD; power 0.86 -> 0.81"
+    }
+  ],
+  "sources": [
+    "/input/case.json",
+    "SOP-ENZ-04 section 2.1 (synthetic example)"
+  ],
+  "uncertainties": [
+    "Prospective contract prices and 5-day lead time are scenario parameters, not confirmed vendor quotes."
+  ]
+}
