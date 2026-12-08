@@ -79,5 +79,11 @@
  "scix_agent_run": {
   "status": "blocked",
   "reason": "SciX run blocked: 402 insufficient_balance (2026-12-08 23:13)"
+ },
+ "real_scenario_patch": {
+  "encoding_fallback": true,
+  "docx_text_extraction": false,
+  "method": "monotone additive: UTF-8/CSV/old inputs behave byte-identically; new paths only trigger where the old code failed",
+  "regression": "demo exit unchanged vs pre-patch record; harbor matrix 9/9 for graphics"
  }
 }

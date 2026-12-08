@@ -275,7 +275,7 @@ def run_normalize_meta(
 ) -> Dict[str, Any]:
     """Normalize metadata JSON (dict mapping path->obj or list of records) to BibTeX & CSL-JSON."""
     input_path = Path(input_path).resolve()
-    with input_path.open("r", encoding="utf-8") as fh:
+    with _open_any(input_path) as fh:
         raw = json.load(fh)
 
     records_in: List[Tuple[str, Dict[str, Any]]] = []
@@ -471,7 +471,7 @@ def run_verify_archive(
             "summary": {"error_count": 1, "warning_count": 0},
         }
 
-    with manifest_path.open("r", encoding="utf-8") as fh:
+    with _open_any(manifest_path) as fh:
         manifest = json.load(fh)
 
     if not isinstance(manifest, dict):
@@ -986,7 +986,7 @@ def run_verify_archive(
         sha256sums_checked = True
         listed_destinations: Set[str] = set()
         try:
-            raw_lines = sha256sums_path.read_text(encoding="utf-8").splitlines()
+            raw_lines = _read_text_any(sha256sums_path).splitlines()
         except OSError as exc:
             errors.append(
                 {
@@ -1208,7 +1208,7 @@ def run_verify_result(
             "summary": {"error_count": 1, "warning_count": 0},
         }
 
-    with result_path.open("r", encoding="utf-8") as fh:
+    with _open_any(result_path) as fh:
         data = json.load(fh)
 
     if not isinstance(data, dict):
@@ -1264,7 +1264,7 @@ def run_verify_result(
         cp = Path(case_path).resolve()
         if cp.is_file():
             try:
-                case_data = json.loads(cp.read_text(encoding="utf-8"))
+                case_data = json.loads(_read_text_any(cp))
                 if isinstance(case_data, dict):
                     contract_checked = True
                     for req_key in _extract_contract_keys(case_data):
@@ -1510,7 +1510,7 @@ def run_verify_result(
     archive_cross_checked = False
     if manifest_to_check is not None:
         try:
-            with manifest_to_check.open("r", encoding="utf-8") as afh:
+            with _open_any(manifest_to_check) as afh:
                 arch_data = json.load(afh)
         except (OSError, json.JSONDecodeError) as exc:
             errors.append(
@@ -1742,6 +1742,31 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.error(f"Unknown command: {args.command}")
     return 2
 
+
+
+
+# --- real-scenario robustness (added 2026-12-09): encoding fallback for input text -------------
+# UTF-8 is tried first, so every input that decoded before decodes to the identical string.
+# Only when UTF-8 fails do we fall back to the encodings common in Chinese research files.
+def _read_text_any(path, encoding="utf-8"):
+    import io as _io
+    raw = _io.open(path, "rb").read()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    for enc in ("gb18030", "cp1252", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _open_any(path, encoding="utf-8"):
+    import io as _io
+    return _io.StringIO(_read_text_any(path))
+# --- end encoding fallback -------------------------------------------------------------------
 
 if __name__ == "__main__":
     raise SystemExit(main())

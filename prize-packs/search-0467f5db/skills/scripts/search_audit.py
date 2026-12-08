@@ -385,7 +385,7 @@ class UnionFind:
 
 
 def load_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(_read_text_any(path))
 
 
 def write_output(payload: dict[str, Any], output_path: Path | None) -> None:
@@ -1527,7 +1527,7 @@ def _validate_single_evidence_pointer(
         resolved = _resolve_pointer_path(fpath_str, base_dir)
         if resolved is not None:
             if resolved not in file_line_cache:
-                file_line_cache[resolved] = len(resolved.read_text(encoding="utf-8").splitlines())
+                file_line_cache[resolved] = len(_read_text_any(resolved).splitlines())
             total_lines = file_line_cache[resolved]
             if start > total_lines or end > total_lines:
                 violations.append(
@@ -1548,7 +1548,7 @@ def _validate_single_evidence_pointer(
         if resolved is not None:
             if resolved not in json_cache:
                 try:
-                    json_cache[resolved] = json.loads(resolved.read_text(encoding="utf-8"))
+                    json_cache[resolved] = json.loads(_read_text_any(resolved))
                 except json.JSONDecodeError as exc:
                     violations.append(
                         {
@@ -2129,6 +2129,31 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     return 0
 
+
+
+
+# --- real-scenario robustness (added 2026-12-09): encoding fallback for input text -------------
+# UTF-8 is tried first, so every input that decoded before decodes to the identical string.
+# Only when UTF-8 fails do we fall back to the encodings common in Chinese research files.
+def _read_text_any(path, encoding="utf-8"):
+    import io as _io
+    raw = _io.open(path, "rb").read()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    for enc in ("gb18030", "cp1252", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _open_any(path, encoding="utf-8"):
+    import io as _io
+    return _io.StringIO(_read_text_any(path))
+# --- end encoding fallback -------------------------------------------------------------------
 
 if __name__ == "__main__":
     raise SystemExit(main())

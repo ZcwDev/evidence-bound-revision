@@ -185,10 +185,10 @@ def _is_grounded_in_sources(category: str, matched_text: str, sources: dict[str,
 
 def cmd_check_hedging(args: argparse.Namespace) -> int:
     draft_path = Path(args.draft)
-    draft_text = draft_path.read_text(encoding="utf-8")
+    draft_text = _read_text_any(draft_path)
     sources: dict[str, Any] = {}
     if args.sources:
-        sources = json.loads(Path(args.sources).read_text(encoding="utf-8"))
+        sources = json.loads(_read_text_any(Path(args.sources)))
 
     sentences = split_sentences(draft_text)
     violations: list[dict[str, Any]] = []
@@ -453,8 +453,8 @@ def _contains_any(text: str, candidates: list[str]) -> str | None:
 def cmd_verify_attribution(args: argparse.Namespace) -> int:
     draft_path = Path(args.draft)
     sources_path = Path(args.sources)
-    draft_text = draft_path.read_text(encoding="utf-8")
-    sources = json.loads(sources_path.read_text(encoding="utf-8"))
+    draft_text = _read_text_any(draft_path)
+    sources = json.loads(_read_text_any(sources_path))
 
     sentences = split_sentences(draft_text)
     record_text = str(sources.get("record_text", ""))
@@ -775,11 +775,11 @@ VALID_RESULT_STATUSES = {"completed", "partial", "failed", "blocked", "needs_rev
 
 def cmd_check_contract(args: argparse.Namespace) -> int:
     draft_path = Path(args.draft)
-    draft_text = draft_path.read_text(encoding="utf-8")
+    draft_text = _read_text_any(draft_path)
     stripped = draft_text.strip()
     contract: dict[str, Any] = {}
     if args.contract:
-        contract = json.loads(Path(args.contract).read_text(encoding="utf-8"))
+        contract = json.loads(_read_text_any(Path(args.contract)))
 
     violations: list[dict[str, Any]] = []
 
@@ -883,7 +883,7 @@ def cmd_check_contract(args: argparse.Namespace) -> int:
     # 4. Optional structured result.json check (if a run also produces result.json).
     result_summary: dict[str, Any] | None = None
     if args.result:
-        res_data = json.loads(Path(args.result).read_text(encoding="utf-8"))
+        res_data = json.loads(_read_text_any(Path(args.result)))
         case_id = str(res_data.get("case_id", "")).strip()
         status = str(res_data.get("status", "")).strip()
         sources_list = res_data.get("sources")
@@ -980,6 +980,31 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     return int(args.func(args))
 
+
+
+
+# --- real-scenario robustness (added 2026-12-09): encoding fallback for input text -------------
+# UTF-8 is tried first, so every input that decoded before decodes to the identical string.
+# Only when UTF-8 fails do we fall back to the encodings common in Chinese research files.
+def _read_text_any(path, encoding="utf-8"):
+    import io as _io
+    raw = _io.open(path, "rb").read()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    for enc in ("gb18030", "cp1252", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _open_any(path, encoding="utf-8"):
+    import io as _io
+    return _io.StringIO(_read_text_any(path))
+# --- end encoding fallback -------------------------------------------------------------------
 
 if __name__ == "__main__":
     raise SystemExit(main())

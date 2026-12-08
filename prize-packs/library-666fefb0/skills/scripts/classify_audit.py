@@ -447,7 +447,7 @@ def _load_taxonomy(taxonomy_path: Path) -> Tuple[Optional[Dict[str, Any]], List[
     if not taxonomy_path.exists():
         return None, [{"code": "missing_taxonomy", "detail": f"Taxonomy file not found: {taxonomy_path}"}]
     try:
-        data = json.loads(taxonomy_path.read_text(encoding="utf-8"))
+        data = json.loads(_read_text_any(taxonomy_path))
     except Exception as exc:
         return None, [{"code": "invalid_taxonomy_json", "detail": str(exc)}]
 
@@ -733,7 +733,7 @@ def build_verification_summary(
             audits.append({"name": name, "artifact": None, "ok": False})
             continue
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
+            data = json.loads(_read_text_any(path))
         except Exception as exc:
             errors.append({"code": "invalid_audit_artifact", "audit": name, "detail": str(exc)})
             audits.append({"name": name, "artifact": None, "ok": False})
@@ -945,7 +945,7 @@ def verify_classification(
         }
 
     try:
-        raw_assignments = json.loads(assignments_path.read_text(encoding="utf-8"))
+        raw_assignments = json.loads(_read_text_any(assignments_path))
     except Exception as exc:
         return {
             "ok": False,
@@ -1278,7 +1278,7 @@ def verify_classification(
                         }
                     )
                 else:
-                    file_text = (root / rel_path).read_text(encoding="utf-8")
+                    file_text = _read_text_any((root / rel_path))
                     for ev_idx, ev in enumerate(evidence):
                         if not isinstance(ev, dict):
                             errors.append(
@@ -1312,7 +1312,7 @@ def verify_classification(
                                 }
                             )
             elif isinstance(evidence, list) and len(evidence) > 0:
-                file_text = (root / rel_path).read_text(encoding="utf-8")
+                file_text = _read_text_any((root / rel_path))
                 for ev in evidence:
                     if isinstance(ev, dict) and ev.get("quote"):
                         ok_q, q_err = _verify_quote_in_text(
@@ -1334,7 +1334,7 @@ def verify_classification(
 
         # L1 title + body evidence policy and verified_metadata.title_source shape
         if is_readable:
-            file_text = (root / rel_path).read_text(encoding="utf-8")
+            file_text = _read_text_any((root / rel_path))
             policy_errors, policy_warnings = _evidence_policy_findings(
                 item, rel_path, inv_entry, evidence, file_text
             )
@@ -1506,7 +1506,7 @@ def verify_result(
         }
 
     try:
-        data = json.loads(result_path.read_text(encoding="utf-8"))
+        data = json.loads(_read_text_any(result_path))
     except Exception as exc:
         return {
             "ok": False,
@@ -1869,6 +1869,31 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     return 0
 
+
+
+
+# --- real-scenario robustness (added 2026-12-09): encoding fallback for input text -------------
+# UTF-8 is tried first, so every input that decoded before decodes to the identical string.
+# Only when UTF-8 fails do we fall back to the encodings common in Chinese research files.
+def _read_text_any(path, encoding="utf-8"):
+    import io as _io
+    raw = _io.open(path, "rb").read()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    for enc in ("gb18030", "cp1252", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _open_any(path, encoding="utf-8"):
+    import io as _io
+    return _io.StringIO(_read_text_any(path))
+# --- end encoding fallback -------------------------------------------------------------------
 
 if __name__ == "__main__":
     sys.exit(main())

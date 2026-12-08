@@ -314,7 +314,7 @@ def _inspect_single_asset(path: Path, base_dir: Path) -> Dict[str, Any]:
         entry["metadata"] = meta
     elif ext == ".json":
         try:
-            parsed = json.loads(path.read_text(encoding="utf-8"))
+            parsed = json.loads(_read_text_any(path))
             entry["metadata"] = {
                 "valid": True,
                 "top_type": type(parsed).__name__,
@@ -359,7 +359,7 @@ def cmd_inspect_assets(args: argparse.Namespace) -> int:
             errors.append(f"Scope file not found: {scope_path}")
         else:
             try:
-                scope_doc = json.loads(scope_path.read_text(encoding="utf-8"))
+                scope_doc = json.loads(_read_text_any(scope_path))
             except json.JSONDecodeError as exc:
                 errors.append(f"Invalid scope JSON: {exc}")
                 scope_doc = {}
@@ -389,7 +389,7 @@ def cmd_inspect_assets(args: argparse.Namespace) -> int:
             mat_tables_found: List[str] = []
             if req_tables and mat_path.exists():
                 try:
-                    mat_text = mat_path.read_text(encoding="utf-8")
+                    mat_text = _read_text_any(mat_path)
                     for tid in req_tables:
                         if str(tid) in mat_text:
                             mat_tables_found.append(str(tid))
@@ -638,7 +638,7 @@ def cmd_verify_extractions(args: argparse.Namespace) -> int:
         _emit_report({"passed": False, "errors": [f"Extractions file not found: {src}"], "warnings": []}, args.out)
         return 2
     try:
-        doc = json.loads(src.read_text(encoding="utf-8"))
+        doc = json.loads(_read_text_any(src))
     except json.JSONDecodeError as exc:
         _emit_report({"passed": False, "errors": [f"Invalid JSON: {exc}"], "warnings": []}, args.out)
         return 2
@@ -873,7 +873,7 @@ def cmd_audit_tables(args: argparse.Namespace) -> int:
         _emit_report({"passed": False, "errors": [f"Input file not found: {src}"], "warnings": []}, args.out)
         return 2
     try:
-        doc = json.loads(src.read_text(encoding="utf-8"))
+        doc = json.loads(_read_text_any(src))
     except json.JSONDecodeError as exc:
         _emit_report({"passed": False, "errors": [f"Invalid JSON: {exc}"], "warnings": []}, args.out)
         return 2
@@ -964,7 +964,7 @@ def cmd_verify_result(args: argparse.Namespace) -> int:
         _emit_report({"passed": False, "errors": [f"Result file not found: {src}"], "warnings": []}, args.out)
         return 2
     try:
-        doc = json.loads(src.read_text(encoding="utf-8"))
+        doc = json.loads(_read_text_any(src))
     except json.JSONDecodeError as exc:
         _emit_report({"passed": False, "errors": [f"Invalid JSON: {exc}"], "warnings": []}, args.out)
         return 2
@@ -1044,7 +1044,7 @@ def cmd_verify_result(args: argparse.Namespace) -> int:
             errors.append(f"Scope file not found: {scope_path}")
         else:
             try:
-                scope_doc = json.loads(scope_path.read_text(encoding="utf-8"))
+                scope_doc = json.loads(_read_text_any(scope_path))
             except json.JSONDecodeError as exc:
                 errors.append(f"Invalid scope JSON: {exc}")
                 scope_doc = {}
@@ -1171,6 +1171,31 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = parser.parse_args(argv)
     return int(args.func(args))
 
+
+
+
+# --- real-scenario robustness (added 2026-12-09): encoding fallback for input text -------------
+# UTF-8 is tried first, so every input that decoded before decodes to the identical string.
+# Only when UTF-8 fails do we fall back to the encodings common in Chinese research files.
+def _read_text_any(path, encoding="utf-8"):
+    import io as _io
+    raw = _io.open(path, "rb").read()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    for enc in ("gb18030", "cp1252", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _open_any(path, encoding="utf-8"):
+    import io as _io
+    return _io.StringIO(_read_text_any(path))
+# --- end encoding fallback -------------------------------------------------------------------
 
 if __name__ == "__main__":
     sys.exit(main())

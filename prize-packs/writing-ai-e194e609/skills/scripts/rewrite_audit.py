@@ -400,7 +400,7 @@ def load_text(path: Path, target_id: str | None = None) -> tuple[str, str]:
         if not joined.strip():
             joined = "\n".join(p["text"] for p in extracted["readonly_context"])
         return joined, sha
-    raw = path.read_text(encoding="utf-8")
+    raw = _read_text_any(path)
     if suffix == ".json":
         data = json.loads(raw, parse_constant=reject_nonfinite)
         if isinstance(data, dict) and "result" in data and isinstance(data["result"], list):
@@ -914,7 +914,7 @@ def verify_package(
     # 1. Validate native result.json if present
     if has_result:
         try:
-            res_data = json.loads(res_file.read_text(encoding="utf-8"), parse_constant=reject_nonfinite)
+            res_data = json.loads(_read_text_any(res_file), parse_constant=reject_nonfinite)
             _validate_result_payload(res_data, res_file.name, errors, warnings)
             checked_result_files.add(res_file.resolve())
             if isinstance(res_data, dict):
@@ -928,7 +928,7 @@ def verify_package(
     # 2. Validate optional companion rewrite_audit.json if present
     if has_audit:
         try:
-            audit = json.loads(audit_path.read_text(encoding="utf-8"), parse_constant=reject_nonfinite)
+            audit = json.loads(_read_text_any(audit_path), parse_constant=reject_nonfinite)
         except Exception as exc:
             return {"passed": False, "errors": errors + [f"Invalid strict JSON in {audit_filename}: {exc}"], "warnings": warnings}
 
@@ -986,7 +986,7 @@ def verify_package(
                                 if target_file.resolve() not in checked_result_files:
                                     try:
                                         r_obj = json.loads(
-                                            target_file.read_text(encoding="utf-8"),
+                                            _read_text_any(target_file),
                                             parse_constant=reject_nonfinite,
                                         )
                                         _validate_result_payload(r_obj, raw_path, errors, warnings)
@@ -994,7 +994,7 @@ def verify_package(
                                     except Exception as exc:
                                         errors.append(f"Invalid strict JSON in {raw_path}: {exc}")
                             else:
-                                content = target_file.read_text(encoding="utf-8")
+                                content = _read_text_any(target_file)
                                 for pat in META_LEAK_PATTERNS:
                                     if re.search(pat, content):
                                         errors.append(f"{raw_path} contains meta-commentary ({pat}).")
@@ -1125,6 +1125,31 @@ def main(argv: list[str] | None = None) -> int:
 
     return 2
 
+
+
+
+# --- real-scenario robustness (added 2026-12-09): encoding fallback for input text -------------
+# UTF-8 is tried first, so every input that decoded before decodes to the identical string.
+# Only when UTF-8 fails do we fall back to the encodings common in Chinese research files.
+def _read_text_any(path, encoding="utf-8"):
+    import io as _io
+    raw = _io.open(path, "rb").read()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    for enc in ("gb18030", "cp1252", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _open_any(path, encoding="utf-8"):
+    import io as _io
+    return _io.StringIO(_read_text_any(path))
+# --- end encoding fallback -------------------------------------------------------------------
 
 if __name__ == "__main__":
     sys.exit(main())

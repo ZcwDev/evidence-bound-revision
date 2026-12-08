@@ -2346,7 +2346,7 @@ def _emit_json(data: Dict[str, Any], out_path: Optional[str]) -> None:
 def _load_json_input(path: str, label: str) -> Tuple[Optional[Any], Optional[str]]:
     """Load a JSON input without raising; returns (data, error_message)."""
     try:
-        return json.loads(Path(path).read_text(encoding="utf-8")), None
+        return json.loads(_read_text_any(Path(path))), None
     except FileNotFoundError:
         return None, f"{label} file not found: {path}"
     except IsADirectoryError:
@@ -2458,6 +2458,31 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     return 2
 
+
+
+
+# --- real-scenario robustness (added 2026-12-09): encoding fallback for input text -------------
+# UTF-8 is tried first, so every input that decoded before decodes to the identical string.
+# Only when UTF-8 fails do we fall back to the encodings common in Chinese research files.
+def _read_text_any(path, encoding="utf-8"):
+    import io as _io
+    raw = _io.open(path, "rb").read()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    for enc in ("gb18030", "cp1252", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _open_any(path, encoding="utf-8"):
+    import io as _io
+    return _io.StringIO(_read_text_any(path))
+# --- end encoding fallback -------------------------------------------------------------------
 
 if __name__ == "__main__":
     sys.exit(main())

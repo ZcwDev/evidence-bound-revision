@@ -1723,7 +1723,7 @@ def verify_grounding(
     deck = parse_pptx(pptx_path)
     if not evidence_path.exists():
         raise FileNotFoundError(f"Evidence JSON not found: {evidence_path}")
-    evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+    evidence = json.loads(_read_text_any(evidence_path))
 
     entries: List[Dict[str, Any]] = []
     global_metrics: List[Dict[str, Any]] = []
@@ -1972,7 +1972,7 @@ def _verify_optional_sha256(
 def verify_result(result_path: Path, base_dir: Optional[Path] = None) -> Dict[str, Any]:
     if not result_path.exists():
         raise FileNotFoundError(f"Result JSON not found: {result_path}")
-    data = json.loads(result_path.read_text(encoding="utf-8"))
+    data = json.loads(_read_text_any(result_path))
     if not isinstance(data, dict):
         raise ValueError("result.json top-level value must be a JSON object")
 
@@ -2236,6 +2236,31 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         }
         return _emit(error_payload, getattr(args, "json_out", None), strict=strict)
 
+
+
+
+# --- real-scenario robustness (added 2026-12-09): encoding fallback for input text -------------
+# UTF-8 is tried first, so every input that decoded before decodes to the identical string.
+# Only when UTF-8 fails do we fall back to the encodings common in Chinese research files.
+def _read_text_any(path, encoding="utf-8"):
+    import io as _io
+    raw = _io.open(path, "rb").read()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    for enc in ("gb18030", "cp1252", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _open_any(path, encoding="utf-8"):
+    import io as _io
+    return _io.StringIO(_read_text_any(path))
+# --- end encoding fallback -------------------------------------------------------------------
 
 if __name__ == "__main__":
     raise SystemExit(main())

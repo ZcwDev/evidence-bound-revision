@@ -535,7 +535,7 @@ def _check_context_bleed(
 
 
 def cmd_verify_citations(result_path: Path, sources_dir: Path) -> tuple[int, dict]:
-    data = json.loads(result_path.read_text(encoding="utf-8"))
+    data = json.loads(_read_text_any(result_path))
     if not isinstance(data, dict):
         raise ValueError("Result JSON must be a top-level object.")
     if not sources_dir.is_dir():
@@ -889,7 +889,7 @@ def _check_missing_baseline(claim: dict) -> bool:
 
 
 def cmd_check_conflicts(claims_path: Path) -> tuple[int, dict]:
-    raw = json.loads(claims_path.read_text(encoding="utf-8"))
+    raw = json.loads(_read_text_any(claims_path))
     if isinstance(raw, list):
         data = {"claims": raw, "uncertainties": [], "conflicts": []}
     elif isinstance(raw, dict):
@@ -1105,7 +1105,7 @@ def _audit_missing_integrity(data: dict, findings: list[dict]) -> None:
 
 
 def cmd_verify_result(result_path: Path) -> tuple[int, dict]:
-    data = json.loads(result_path.read_text(encoding="utf-8"))
+    data = json.loads(_read_text_any(result_path))
     if not isinstance(data, dict):
         raise ValueError("Result JSON must be a top-level object.")
 
@@ -1248,6 +1248,31 @@ def main(argv: list[str] | None = None) -> int:
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return code
 
+
+
+
+# --- real-scenario robustness (added 2026-12-09): encoding fallback for input text -------------
+# UTF-8 is tried first, so every input that decoded before decodes to the identical string.
+# Only when UTF-8 fails do we fall back to the encodings common in Chinese research files.
+def _read_text_any(path, encoding="utf-8"):
+    import io as _io
+    raw = _io.open(path, "rb").read()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    for enc in ("gb18030", "cp1252", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _open_any(path, encoding="utf-8"):
+    import io as _io
+    return _io.StringIO(_read_text_any(path))
+# --- end encoding fallback -------------------------------------------------------------------
 
 if __name__ == "__main__":
     sys.exit(main())

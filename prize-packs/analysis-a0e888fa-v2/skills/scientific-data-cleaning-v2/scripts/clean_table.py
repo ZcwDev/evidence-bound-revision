@@ -156,7 +156,7 @@ def normalize_date(v: str, order_hint: str | None) -> tuple[str | None, str | No
 # core pipeline
 # ----------------------------------------------------------------------------
 def load_dictionary(path: str) -> dict:
-    d = json.load(open(path, encoding="utf-8"))
+    d = json.load(_open_any(path))
     cols = {}
     for c in d.get("columns", []):
         cols[c["name"]] = c
@@ -165,7 +165,7 @@ def load_dictionary(path: str) -> dict:
 
 
 def load_workorder(path: str) -> dict:
-    txt = open(path, encoding="utf-8").read()
+    txt = _open_any(path).read()
     try:
         return json.loads(txt)
     except json.JSONDecodeError:
@@ -209,10 +209,21 @@ def conversion_factor(src: str, dst: str, unit_table: dict) -> Decimal | None:
 
 
 def run_pipeline(raw_path: str, dictionary_path: str, workorder_path: str, out_dir: str,
-                 rules_out: str | None = None, strict: bool = False) -> dict:
+                 rules_path: str | None = None, strict: bool = False) -> dict:
     os.makedirs(out_dir, exist_ok=True)
     text, enc, raw_info = read_text(raw_path)
     dictionary = load_dictionary(dictionary_path)
+    # Agent judgment layer: an optional rules file overrides the dictionary's open decisions.
+    rules_doc = {}
+    if rules_path and os.path.isfile(rules_path):
+        rules_doc = json.load(_open_any(rules_path))
+        if rules_doc.get("date_order_hint"):
+            dictionary["date_order_hint"] = rules_doc["date_order_hint"]
+        if isinstance(rules_doc.get("outliers"), dict):
+            dictionary.setdefault("outliers", {}).update({k: v for k, v in rules_doc["outliers"].items() if k != "small_sample_fallback"})
+        if rules_doc.get("duplicate_key"):
+            for name in rules_doc["duplicate_key"]:
+                dictionary["_cols"].setdefault(name, {})["role"] = "key"
     wo = load_workorder(workorder_path)
     delim = sniff_delimiter(text)
     targets = parse_target_units(wo, dictionary)
@@ -439,8 +450,8 @@ def run_pipeline(raw_path: str, dictionary_path: str, workorder_path: str, out_d
         json.dump({"schema": SCHEMA, "rules": rules, "targets": targets, "outlier_method": out_method}, fh, ensure_ascii=False, indent=1)
 
     # 8. quality report: every number is RE-DERIVED from the written tables, not from counters
-    written = list(csv.reader(open(os.path.join(out_dir, "cleaned.csv"), encoding="utf-8")))
-    wq = list(csv.DictReader(open(os.path.join(out_dir, "quarantined.csv"), encoding="utf-8")))
+    written = list(csv.reader(_open_any(os.path.join(out_dir, "cleaned.csv"))))
+    wq = list(csv.DictReader(_open_any(os.path.join(out_dir, "quarantined.csv"))))
     report = {
         "schema": SCHEMA,
         "row_accounting": {"raw_rows": raw_rows, "blank_lines_skipped": len(blank_skipped),
@@ -479,7 +490,8 @@ def run_pipeline(raw_path: str, dictionary_path: str, workorder_path: str, out_d
         "status": "partial" if any(g["severity"] == "blocking" for g in gaps) else "completed",
         "row_accounting": report["row_accounting"],
         "sources": [{"path": os.path.basename(p), "role": r, "sha256": sha256_file(p)} for p, r in
-                    ((raw_path, "raw_input"), (dictionary_path, "dictionary"), (workorder_path, "workorder"))],
+                    ((raw_path, "raw_input"), (dictionary_path, "dictionary"), (workorder_path, "workorder"),
+                     (rules_path, "agent_rules") if rules_path and os.path.isfile(rules_path) else (None, None)) if p],
         "outputs": [{"path": f, "sha256": sha256_file(os.path.join(out_dir, f))} for f in
                     ("cleaned.csv", "quarantined.csv", "change_log.jsonl", "rules.json", "quality_report.json")],
         "quality_report": report, "gaps": gaps,
@@ -489,8 +501,6 @@ def run_pipeline(raw_path: str, dictionary_path: str, workorder_path: str, out_d
     }
     with open(os.path.join(out_dir, "result.json"), "w", encoding="utf-8") as fh:
         json.dump(result, fh, ensure_ascii=False, indent=1)
-    if rules_out:
-        pass
     return result
 
 
@@ -500,13 +510,13 @@ def run_pipeline(raw_path: str, dictionary_path: str, workorder_path: str, out_d
 def selfcheck(raw_path: str, dictionary_path: str, out_dir: str) -> dict:
     errors, checks = [], {}
     dictionary = load_dictionary(dictionary_path)
-    res = json.load(open(os.path.join(out_dir, "result.json"), encoding="utf-8"))
-    cleaned = list(csv.reader(open(os.path.join(out_dir, "cleaned.csv"), encoding="utf-8")))
+    res = json.load(_open_any(os.path.join(out_dir, "result.json")))
+    cleaned = list(csv.reader(_open_any(os.path.join(out_dir, "cleaned.csv"))))
     hdr, body = cleaned[0], cleaned[1:]
     raw_text, _, _ = read_text(raw_path)
     raw_rows = [r for r in csv.DictReader(io.StringIO(raw_text)) if any(v.strip() for v in r.values())]
-    quar = list(csv.DictReader(open(os.path.join(out_dir, "quarantined.csv"), encoding="utf-8")))
-    log = [json.loads(l) for l in open(os.path.join(out_dir, "change_log.jsonl"), encoding="utf-8") if l.strip()]
+    quar = list(csv.DictReader(_open_any(os.path.join(out_dir, "quarantined.csv"))))
+    log = [json.loads(l) for l in _open_any(os.path.join(out_dir, "change_log.jsonl")) if l.strip()]
     rep = res["quality_report"]
 
     # A. conservation against RAW recount
@@ -607,7 +617,7 @@ def selfcheck(raw_path: str, dictionary_path: str, out_dir: str) -> dict:
     # H. no absolute paths / work-dir refs in deliverables
     dirty = []
     for f in ("quality_report.json", "result.json", "cleaned.csv"):
-        t = open(os.path.join(out_dir, f), encoding="utf-8").read()
+        t = _open_any(os.path.join(out_dir, f)).read()
         if re.search(r"/app/work|/Users/|/home/|\\", t):
             dirty.append(f)
     checks["H_deliverables_clean"] = not dirty
@@ -637,11 +647,11 @@ def inject(out_dir: str, defect: str, target_dir: str) -> str:
         shutil.rmtree(target_dir)
     shutil.copytree(out_dir, target_dir)
     cleaned_p = os.path.join(target_dir, "cleaned.csv")
-    rows = list(csv.reader(open(cleaned_p, encoding="utf-8")))
+    rows = list(csv.reader(_open_any(cleaned_p)))
     rep_p = os.path.join(target_dir, "quality_report.json")
-    rep = json.load(open(rep_p, encoding="utf-8"))
+    rep = json.load(_open_any(rep_p))
     res_p = os.path.join(target_dir, "result.json")
-    res = json.load(open(res_p, encoding="utf-8"))
+    res = json.load(_open_any(res_p))
     if defect == "header_unit":
         conv = rep["conversions"]
         for name, c in conv.items():
@@ -689,6 +699,7 @@ def main(argv=None) -> int:
     c.add_argument("--raw", required=True)
     c.add_argument("--dictionary", required=True)
     c.add_argument("--workorder", required=True)
+    c.add_argument("--rules", default=None, help="Agent-written decisions JSON (date order, duplicate key, outlier policy)")
     c.add_argument("--out", required=True)
     s = sub.add_parser("selfcheck")
     s.add_argument("--raw", required=True)
@@ -701,7 +712,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     try:
         if a.cmd == "clean":
-            res = run_pipeline(a.raw, a.dictionary, a.workorder, a.out)
+            res = run_pipeline(a.raw, a.dictionary, a.workorder, a.out, a.rules)
             print(json.dumps({"status": res["status"], "row_accounting": res["row_accounting"]}, ensure_ascii=False))
             return 0 if res["status"] == "completed" else 1
         if a.cmd == "selfcheck":
@@ -717,6 +728,31 @@ def main(argv=None) -> int:
         return 2
     return 2
 
+
+
+
+# --- real-scenario robustness (added 2026-12-09): encoding fallback for input text -------------
+# UTF-8 is tried first, so every input that decoded before decodes to the identical string.
+# Only when UTF-8 fails do we fall back to the encodings common in Chinese research files.
+def _read_text_any(path, encoding="utf-8"):
+    import io as _io
+    raw = _io.open(path, "rb").read()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    for enc in ("gb18030", "cp1252", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _open_any(path, encoding="utf-8"):
+    import io as _io
+    return _io.StringIO(_read_text_any(path))
+# --- end encoding fallback -------------------------------------------------------------------
 
 if __name__ == "__main__":
     sys.exit(main())

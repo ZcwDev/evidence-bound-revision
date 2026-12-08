@@ -23,3 +23,5 @@ json.dump(d,open(p,'w'),ensure_ascii=False,indent=1)
 PYEOF
 $PY "$SK/scripts/annotation_audit.py" verify-result --result "$T/ex/sample_result.json"  >/tmp/library-c050aaed-tamper.json 2>&1 && echo "WARN  verifier accepted the tampered copy — self-check has no teeth on this example" || echo "PASS  tampered result rejected"
 rm -rf "$T"
+echo "== real-scenario: a .docx safety rule and a GB18030 .txt note must both be readable =="
+python3 "$HERE/demo/real_scenario_check.py" "$HERE/skills/scripts/annotation_audit.py" inventory --root {root} --out {out}

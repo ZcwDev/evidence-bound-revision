@@ -808,7 +808,7 @@ def verify_result(
         return _make_report("verify-result", errors, warnings, metrics)
 
     try:
-        result = json.loads(result_path.read_text(encoding="utf-8"))
+        result = json.loads(_read_text_any(result_path))
     except (json.JSONDecodeError, OSError) as exc:
         errors.append({"code": "invalid_result_json", "message": f"Failed to parse result.json: {exc}"})
         return _make_report("verify-result", errors, warnings, metrics)
@@ -828,7 +828,7 @@ def verify_result(
     # Optional native output_contract validation
     if contract_path is not None and contract_path.is_file():
         try:
-            case_doc = json.loads(contract_path.read_text(encoding="utf-8"))
+            case_doc = json.loads(_read_text_any(contract_path))
             oc = case_doc.get("output_contract") if isinstance(case_doc, dict) else None
             if isinstance(oc, dict):
                 req_fields = oc.get("required_fields") or oc.get("required_keys") or []
@@ -982,7 +982,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             )
             return _emit_report(report, args.output, args.strict)
         try:
-            spec = json.loads(spec_path.read_text(encoding="utf-8"))
+            spec = json.loads(_read_text_any(spec_path))
         except (json.JSONDecodeError, OSError) as exc:
             report = _make_report(
                 "verify-calibration",
@@ -1000,7 +1000,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             sp = Path(args.spec)
             if sp.is_file():
                 try:
-                    spec = json.loads(sp.read_text(encoding="utf-8"))
+                    spec = json.loads(_read_text_any(sp))
                 except (json.JSONDecodeError, OSError):
                     spec = None
         report = verify_figure(spec=spec, svg_path=args.svg, png_path=args.png)
@@ -1019,6 +1019,31 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     return 0
 
+
+
+
+# --- real-scenario robustness (added 2026-12-09): encoding fallback for input text -------------
+# UTF-8 is tried first, so every input that decoded before decodes to the identical string.
+# Only when UTF-8 fails do we fall back to the encodings common in Chinese research files.
+def _read_text_any(path, encoding="utf-8"):
+    import io as _io
+    raw = _io.open(path, "rb").read()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    for enc in ("gb18030", "cp1252", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _open_any(path, encoding="utf-8"):
+    import io as _io
+    return _io.StringIO(_read_text_any(path))
+# --- end encoding fallback -------------------------------------------------------------------
 
 if __name__ == "__main__":
     sys.exit(main())

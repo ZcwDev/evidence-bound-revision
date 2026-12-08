@@ -85,6 +85,23 @@ VERSION_SUFFIX_RE = re.compile(
 )
 
 
+
+def docx_to_text(path) -> Optional[str]:
+    """Extract paragraph text from a real .docx (zip + word/document.xml) with the stdlib only.
+    Returns None when the file is not a readable docx, so callers keep their previous behaviour."""
+    import zipfile as _zipfile
+    import xml.etree.ElementTree as _ET
+    try:
+        with _zipfile.ZipFile(path) as zf:
+            xml = zf.read("word/document.xml")
+        root = _ET.fromstring(xml)
+        ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+        paras = ["".join(x.text or "" for x in p.iter(ns + "t")) for p in root.iter(ns + "p")]
+        text = "\n".join(paras)
+        return text if text.strip() else None
+    except Exception:  # noqa: BLE001
+        return None
+
 def utc_now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -308,10 +325,18 @@ def run_inventory(root_str: str) -> tuple[dict[str, Any], int]:
             report["files"].append(rec)
             continue
 
-        if ext in BINARY_DOCUMENT_EXTENSIONS:
+        docx_text = docx_to_text(fpath) if ext == ".docx" else None
+        if ext in BINARY_DOCUMENT_EXTENSIONS and docx_text is None:
             rec["status"] = "binary_unextracted"
             rec["notes"] = "Binary document; requires real PDF/Office/OCR extraction before quoting."
             report["summary"]["binary_files"] += 1
+            report["files"].append(rec)
+            continue
+        if docx_text is not None:
+            rec["line_count"] = len(docx_text.splitlines())
+            rec["status"] = "readable"
+            rec["notes"] = "Text extracted from .docx (word/document.xml, one paragraph per line)."
+            report["summary"]["readable_text_files"] += 1
             report["files"].append(rec)
             continue
 
@@ -322,7 +347,10 @@ def run_inventory(root_str: str) -> tuple[dict[str, Any], int]:
                 rec["notes"] = "Binary content detected (NUL bytes)."
                 report["summary"]["binary_files"] += 1
             else:
-                text = raw_bytes.decode("utf-8")
+                try:
+                    text = raw_bytes.decode("utf-8"); rec["notes"] = None
+                except UnicodeDecodeError:
+                    text = raw_bytes.decode("gb18030"); rec["notes"] = "Decoded as GB18030 (not valid UTF-8)."
                 rec["line_count"] = len(text.splitlines())
                 rec["status"] = "readable"
                 report["summary"]["readable_text_files"] += 1
@@ -506,7 +534,7 @@ def run_verify_notes(notes_path_str: str, root_str: str) -> tuple[dict[str, Any]
         return report, 1
 
     try:
-        payload = json.loads(notes_path.read_text(encoding="utf-8"))
+        payload = json.loads(_read_text_any(notes_path))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         report["ok"] = False
         report["errors"].append(f"Failed to read notes JSON: {exc}")
@@ -857,7 +885,7 @@ def run_verify_result(result_path_str: str) -> tuple[dict[str, Any], int]:
     }
 
     try:
-        data = json.loads(result_path.read_text(encoding="utf-8"))
+        data = json.loads(_read_text_any(result_path))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         report["ok"] = False
         report["errors"].append(f"Failed to read result JSON: {exc}")
@@ -1202,6 +1230,31 @@ def main(argv: list[str] | None = None) -> int:
     write_or_print_json(report, args.out)
     return code
 
+
+
+
+# --- real-scenario robustness (added 2026-12-09): encoding fallback for input text -------------
+# UTF-8 is tried first, so every input that decoded before decodes to the identical string.
+# Only when UTF-8 fails do we fall back to the encodings common in Chinese research files.
+def _read_text_any(path, encoding="utf-8"):
+    import io as _io
+    raw = _io.open(path, "rb").read()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    for enc in ("gb18030", "cp1252", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _open_any(path, encoding="utf-8"):
+    import io as _io
+    return _io.StringIO(_read_text_any(path))
+# --- end encoding fallback -------------------------------------------------------------------
 
 if __name__ == "__main__":
     sys.exit(main())

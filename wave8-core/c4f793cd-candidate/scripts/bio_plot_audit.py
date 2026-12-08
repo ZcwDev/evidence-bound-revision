@@ -295,7 +295,7 @@ def gate_verify_stats(args: argparse.Namespace) -> Dict[str, Any]:
         _add_issue(errors, "SUMMARY_NOT_FOUND", f"Summary JSON not found: {summary_path}")
         return {"gate": "verify-stats", "status": "fail", "errors": errors, "warnings": warnings, "metrics": metrics}
 
-    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    summary = json.loads(_read_text_any(summary_path))
     cols = summary.get("columns") if isinstance(summary.get("columns"), dict) else {}
     agg = args.agg or summary.get("technical_aggregation") or "mean"
     if agg not in ("mean", "median"):
@@ -505,7 +505,7 @@ def _parse_float_attr(val: Optional[str]) -> Optional[float]:
 
 def _audit_svg(svg_path: Path, errors: List[Dict[str, Any]], warnings: List[Dict[str, Any]], metrics: Dict[str, Any]) -> Tuple[str, int]:
     """Audit editable SVG structure, viewBox, font sizes >= 10 pt, raw dots, and text overlaps."""
-    raw_text = svg_path.read_text(encoding="utf-8")
+    raw_text = _read_text_any(svg_path)
     try:
         root = ET.fromstring(raw_text)
     except ET.ParseError as exc:
@@ -668,7 +668,7 @@ def gate_verify_figure(args: argparse.Namespace) -> Dict[str, Any]:
         if not sp.exists():
             _add_issue(errors, "SPEC_NOT_FOUND", f"Plot spec JSON not found: {sp}")
         else:
-            spec = json.loads(sp.read_text(encoding="utf-8"))
+            spec = json.loads(_read_text_any(sp))
 
     svg_text = ""
     svg_circles = 0
@@ -810,7 +810,7 @@ def gate_verify_result(args: argparse.Namespace) -> Dict[str, Any]:
         return {"gate": "verify-result", "status": "fail", "errors": errors, "warnings": warnings, "metrics": metrics}
 
     base_dir = Path(args.base_dir) if args.base_dir else res_path.parent
-    result = json.loads(res_path.read_text(encoding="utf-8"))
+    result = json.loads(_read_text_any(res_path))
     if not isinstance(result, dict):
         _add_issue(errors, "RESULT_NOT_OBJECT", "result.json root must be a JSON object.")
         return {"gate": "verify-result", "status": "fail", "errors": errors, "warnings": warnings, "metrics": metrics}
@@ -819,7 +819,7 @@ def gate_verify_result(args: argparse.Namespace) -> Dict[str, Any]:
     if args.contract:
         cp = Path(args.contract)
         if cp.exists():
-            cdata = json.loads(cp.read_text(encoding="utf-8"))
+            cdata = json.loads(_read_text_any(cp))
             oc = cdata.get("output_contract", cdata) if isinstance(cdata, dict) else {}
             req_fields = oc.get("required_fields") or oc.get("required") or []
             if isinstance(req_fields, list):
@@ -981,6 +981,31 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 1
     return 0
 
+
+
+
+# --- real-scenario robustness (added 2026-12-09): encoding fallback for input text -------------
+# UTF-8 is tried first, so every input that decoded before decodes to the identical string.
+# Only when UTF-8 fails do we fall back to the encodings common in Chinese research files.
+def _read_text_any(path, encoding="utf-8"):
+    import io as _io
+    raw = _io.open(path, "rb").read()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    for enc in ("gb18030", "cp1252", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _open_any(path, encoding="utf-8"):
+    import io as _io
+    return _io.StringIO(_read_text_any(path))
+# --- end encoding fallback -------------------------------------------------------------------
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -320,7 +320,7 @@ def _check_record_dates(item: Dict[str, Any], loc: str, errors: List[Dict[str, A
 
 def cmd_normalize(records_path: str) -> Tuple[Dict[str, Any], int]:
     """Canonicalize patent numbers/DOIs, deduplicate exact matches, and group families."""
-    data = json.loads(Path(records_path).read_text(encoding="utf-8"))
+    data = json.loads(_read_text_any(Path(records_path)))
     if isinstance(data, dict):
         raw_records = data.get("records") or data.get("items") or data.get("patents") or []
     elif isinstance(data, list):
@@ -462,7 +462,7 @@ def cmd_normalize(records_path: str) -> Tuple[Dict[str, Any], int]:
 def _load_corpus_ids(path: Optional[str]) -> Optional[Set[str]]:
     if not path:
         return None
-    raw_text = Path(path).read_text(encoding="utf-8").strip()
+    raw_text = _read_text_any(Path(path)).strip()
     if not raw_text:
         return set()
     ids: List[str] = []
@@ -1042,7 +1042,7 @@ def cmd_audit(
     strict: bool = False,
 ) -> Tuple[Dict[str, Any], int]:
     """Contract-friendly audit of result.json catching real patent-domain errors."""
-    result = json.loads(Path(result_path).read_text(encoding="utf-8"))
+    result = json.loads(_read_text_any(Path(result_path)))
     if not isinstance(result, dict):
         raise ValueError("result.json top-level must be a JSON object.")
 
@@ -1327,6 +1327,31 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     print(payload)
     return code
 
+
+
+
+# --- real-scenario robustness (added 2026-12-09): encoding fallback for input text -------------
+# UTF-8 is tried first, so every input that decoded before decodes to the identical string.
+# Only when UTF-8 fails do we fall back to the encodings common in Chinese research files.
+def _read_text_any(path, encoding="utf-8"):
+    import io as _io
+    raw = _io.open(path, "rb").read()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    for enc in ("gb18030", "cp1252", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _open_any(path, encoding="utf-8"):
+    import io as _io
+    return _io.StringIO(_read_text_any(path))
+# --- end encoding fallback -------------------------------------------------------------------
 
 if __name__ == "__main__":
     sys.exit(main())

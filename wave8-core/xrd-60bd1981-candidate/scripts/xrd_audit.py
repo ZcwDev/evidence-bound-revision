@@ -154,7 +154,7 @@ def cmd_verify_data(args: argparse.Namespace) -> Dict[str, Any]:
             "checks": {},
         }
 
-    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    spec = json.loads(_read_text_any(spec_path))
     base_dirs = [spec_path.parent]
     if args.base_dir:
         base_dirs.insert(0, Path(args.base_dir))
@@ -588,7 +588,7 @@ def cmd_verify_figure(args: argparse.Namespace) -> Dict[str, Any]:
         if not spec_path.exists():
             errors.append(f"Spec/manifest file not found: {spec_path}")
         else:
-            spec = json.loads(spec_path.read_text(encoding="utf-8"))
+            spec = json.loads(_read_text_any(spec_path))
             series = spec.get("series", [])
             x_range = spec.get("x_range")
 
@@ -694,7 +694,7 @@ def cmd_verify_result(args: argparse.Namespace) -> Dict[str, Any]:
             "checks": {},
         }
 
-    result = json.loads(res_path.read_text(encoding="utf-8"))
+    result = json.loads(_read_text_any(res_path))
     base_dirs = [res_path.parent]
     if args.base_dir:
         base_dirs.insert(0, Path(args.base_dir))
@@ -702,7 +702,7 @@ def cmd_verify_result(args: argparse.Namespace) -> Dict[str, Any]:
     if args.contract:
         c_path = Path(args.contract)
         if c_path.exists():
-            contract_raw = json.loads(c_path.read_text(encoding="utf-8"))
+            contract_raw = json.loads(_read_text_any(c_path))
             contract = contract_raw.get("output_contract", contract_raw)
             req_fields = contract.get("required_fields") or contract.get("required") or []
             for field in req_fields:
@@ -839,6 +839,31 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 1
     return 0
 
+
+
+
+# --- real-scenario robustness (added 2026-12-09): encoding fallback for input text -------------
+# UTF-8 is tried first, so every input that decoded before decodes to the identical string.
+# Only when UTF-8 fails do we fall back to the encodings common in Chinese research files.
+def _read_text_any(path, encoding="utf-8"):
+    import io as _io
+    raw = _io.open(path, "rb").read()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    for enc in ("gb18030", "cp1252", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _open_any(path, encoding="utf-8"):
+    import io as _io
+    return _io.StringIO(_read_text_any(path))
+# --- end encoding fallback -------------------------------------------------------------------
 
 if __name__ == "__main__":
     sys.exit(main())

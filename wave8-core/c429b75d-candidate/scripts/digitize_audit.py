@@ -227,7 +227,7 @@ def verify_calibration(cal_path: str, max_residual_px: float = 2.0) -> Dict[str,
         return {"gate": "verify-calibration", "ok": False, "errors": errors, "warnings": warnings, "metrics": {}}
 
     try:
-        data = json.loads(p.read_text(encoding="utf-8"))
+        data = json.loads(_read_text_any(p))
     except Exception as exc:
         errors.append({"code": "invalid_json", "message": f"Cannot parse calibration JSON: {exc}"})
         return {"gate": "verify-calibration", "ok": False, "errors": errors, "warnings": warnings, "metrics": {}}
@@ -291,7 +291,7 @@ def _inspect_svg(
         return {"exists": False}
 
     try:
-        root = ET.fromstring(svg_path.read_text(encoding="utf-8"))
+        root = ET.fromstring(_read_text_any(svg_path))
     except Exception as exc:
         errors.append({"code": "invalid_svg_xml", "message": f"Malformed SVG XML: {exc}"})
         return {"exists": True, "valid_xml": False}
@@ -557,7 +557,7 @@ def verify_recovery(
     spec: Dict[str, Any] = {}
     if sp.exists():
         try:
-            spec = json.loads(sp.read_text(encoding="utf-8"))
+            spec = json.loads(_read_text_any(sp))
         except Exception as exc:
             errors.append({"code": "invalid_spec_json", "message": f"Cannot parse spec JSON: {exc}"})
     else:
@@ -740,7 +740,7 @@ def verify_result(
         return {"gate": "verify-result", "ok": False, "errors": errors, "warnings": warnings, "metrics": {}}
 
     try:
-        res = json.loads(rp.read_text(encoding="utf-8"))
+        res = json.loads(_read_text_any(rp))
     except Exception as exc:
         errors.append({"code": "invalid_result_json", "message": f"Cannot parse result.json: {exc}"})
         return {"gate": "verify-result", "ok": False, "errors": errors, "warnings": warnings, "metrics": {}}
@@ -757,7 +757,7 @@ def verify_result(
         cp = Path(contract_path)
         if cp.exists():
             try:
-                contract = json.loads(cp.read_text(encoding="utf-8"))
+                contract = json.loads(_read_text_any(cp))
                 req_fields = contract.get("required_fields") or contract.get("required") or []
                 for field in req_fields:
                     if field not in res or res[field] in (None, "", []):
@@ -889,6 +889,31 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return _emit_report(report, args.output, args.strict)
     return 1
 
+
+
+
+# --- real-scenario robustness (added 2026-12-09): encoding fallback for input text -------------
+# UTF-8 is tried first, so every input that decoded before decodes to the identical string.
+# Only when UTF-8 fails do we fall back to the encodings common in Chinese research files.
+def _read_text_any(path, encoding="utf-8"):
+    import io as _io
+    raw = _io.open(path, "rb").read()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    for enc in ("gb18030", "cp1252", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _open_any(path, encoding="utf-8"):
+    import io as _io
+    return _io.StringIO(_read_text_any(path))
+# --- end encoding fallback -------------------------------------------------------------------
 
 if __name__ == "__main__":
     sys.exit(main())

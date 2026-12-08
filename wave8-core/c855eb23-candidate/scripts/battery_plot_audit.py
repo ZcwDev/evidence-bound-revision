@@ -146,14 +146,14 @@ def audit_data(
         if not metrics_path.exists():
             _add_issue(errors, "missing_metrics_file", f"Metrics file not found: {metrics_path}")
         else:
-            metrics_doc = json.loads(metrics_path.read_text(encoding="utf-8"))
+            metrics_doc = json.loads(_read_text_any(metrics_path))
 
     spec_doc: Dict[str, Any] = {}
     if spec_path:
         if not spec_path.exists():
             _add_issue(errors, "missing_spec_file", f"Spec file not found: {spec_path}")
         else:
-            spec_doc = json.loads(spec_path.read_text(encoding="utf-8"))
+            spec_doc = json.loads(_read_text_any(spec_path))
 
     has_any_crate = False
 
@@ -605,7 +605,7 @@ def audit_figure(
         if not spec_path.exists():
             _add_issue(errors, "missing_spec_file", f"Plot spec not found: {spec_path}")
         else:
-            spec_doc = json.loads(spec_path.read_text(encoding="utf-8"))
+            spec_doc = json.loads(_read_text_any(spec_path))
 
     # Inspect SVG
     svg_text_all = ""
@@ -614,7 +614,7 @@ def audit_figure(
         if not svg_path.exists():
             _add_issue(errors, "missing_svg_file", f"SVG file not found: {svg_path}")
         else:
-            svg_raw = svg_path.read_text(encoding="utf-8")
+            svg_raw = _read_text_any(svg_path)
             try:
                 root = ET.fromstring(svg_raw)
             except ET.ParseError as exc:
@@ -869,7 +869,7 @@ def audit_result(
         return {"gate": "verify-result", "ok": False, "errors": errors, "warnings": warnings}
 
     try:
-        doc = json.loads(result_path.read_text(encoding="utf-8"))
+        doc = json.loads(_read_text_any(result_path))
     except json.JSONDecodeError as exc:
         _add_issue(errors, "invalid_result_json", f"Invalid JSON in {result_path}: {exc}")
         return {"gate": "verify-result", "ok": False, "errors": errors, "warnings": warnings}
@@ -885,7 +885,7 @@ def audit_result(
         if not contract_path.exists():
             _add_issue(errors, "missing_contract_file", f"Contract file not found: {contract_path}")
         else:
-            c_doc = json.loads(contract_path.read_text(encoding="utf-8"))
+            c_doc = json.loads(_read_text_any(contract_path))
             contract = c_doc.get("output_contract", c_doc) if isinstance(c_doc, dict) else {}
             req_fields = contract.get("required_fields") or contract.get("required") or []
             if isinstance(req_fields, list):
@@ -1075,6 +1075,31 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     return _emit(report, args.output, args.strict)
 
+
+
+
+# --- real-scenario robustness (added 2026-12-09): encoding fallback for input text -------------
+# UTF-8 is tried first, so every input that decoded before decodes to the identical string.
+# Only when UTF-8 fails do we fall back to the encodings common in Chinese research files.
+def _read_text_any(path, encoding="utf-8"):
+    import io as _io
+    raw = _io.open(path, "rb").read()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    for enc in ("gb18030", "cp1252", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _open_any(path, encoding="utf-8"):
+    import io as _io
+    return _io.StringIO(_read_text_any(path))
+# --- end encoding fallback -------------------------------------------------------------------
 
 if __name__ == "__main__":
     sys.exit(main())

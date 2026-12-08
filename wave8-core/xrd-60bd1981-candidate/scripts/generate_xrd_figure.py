@@ -239,7 +239,7 @@ def load_scan(path: Path) -> Tuple[np.ndarray, np.ndarray, Dict[str, Any]]:
 
 
 def load_cards(path: Path) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
-    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload = json.loads(_read_text_any(path))
     cards = payload.get("reference_phases") or payload.get("phases") or []
     if not cards:
         raise ValueError(f"no reference phases in {path}")
@@ -1137,7 +1137,7 @@ def write_failure(
     }
     # Honor output_contract.required_fields even when refusing (platform checks presence).
     try:
-        case_doc = json.loads(Path(getattr(write_failure, "_case_path", "") or "").read_text(encoding="utf-8")) if getattr(write_failure, "_case_path", None) else {}
+        case_doc = json.loads(_read_text_any(Path(getattr(write_failure, "_case_path", "") or ""))) if getattr(write_failure, "_case_path", None) else {}
     except Exception:  # noqa: BLE001
         case_doc = {}
     for field in (case_doc.get("output_contract") or {}).get("required_fields") or []:
@@ -1166,7 +1166,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     case: Dict[str, Any] = {}
     case_id = "synthetic-xrd-60bd1981-r2-001"
     if args.case and args.case.is_file():
-        case = json.loads(args.case.read_text(encoding="utf-8"))
+        case = json.loads(_read_text_any(args.case))
         case_id = str(case.get("case_id") or case_id)
 
     try:
@@ -1390,7 +1390,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     # File names: honor output_contract.required_files when it names png/svg; else keep defaults.
     req_files = []
     try:
-        _cd = json.loads(Path(args.case).read_text(encoding="utf-8")) if args.case and Path(args.case).is_file() else {}
+        _cd = json.loads(_read_text_any(Path(args.case))) if args.case and Path(args.case).is_file() else {}
         req_files = [str(f) for f in ((_cd.get("output_contract") or {}).get("required_files") or [])]
     except Exception:  # noqa: BLE001
         req_files = []
@@ -1656,7 +1656,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     }
     # Any other required field from the case contract must exist (possibly empty).
     try:
-        case_doc = json.loads(Path(args.case).read_text(encoding="utf-8")) if args.case and Path(args.case).is_file() else {}
+        case_doc = json.loads(_read_text_any(Path(args.case))) if args.case and Path(args.case).is_file() else {}
     except Exception:  # noqa: BLE001
         case_doc = {}
     for field in (case_doc.get("output_contract") or {}).get("required_fields") or []:
@@ -1692,6 +1692,31 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     )
     return 0
 
+
+
+
+# --- real-scenario robustness (added 2026-12-09): encoding fallback for input text -------------
+# UTF-8 is tried first, so every input that decoded before decodes to the identical string.
+# Only when UTF-8 fails do we fall back to the encodings common in Chinese research files.
+def _read_text_any(path, encoding="utf-8"):
+    import io as _io
+    raw = _io.open(path, "rb").read()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    for enc in ("gb18030", "cp1252", "latin-1"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def _open_any(path, encoding="utf-8"):
+    import io as _io
+    return _io.StringIO(_read_text_any(path))
+# --- end encoding fallback -------------------------------------------------------------------
 
 if __name__ == "__main__":
     raise SystemExit(main())
