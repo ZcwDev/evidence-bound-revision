@@ -1,0 +1,271 @@
+{
+ "manuscript_file": "manuscript.txt",
+ "reference_text": "references/abraham2021_sirca.txt",
+ "checks": [
+  {
+   "id": "CHK-01",
+   "facet": "citation_support",
+   "manuscript_locator": {
+    "document_page": 1,
+    "document_line": 3,
+    "file_line": 3
+   },
+   "manuscript_quote": "Basheer et al. (2021) randomized 118 medical students into an immersion arm (n = 61) and a traditional journal-club group (n = 57).",
+   "source_file": "references/abraham2021_sirca.txt",
+   "source_available": true,
+   "sub_claims": [
+    {
+     "id": "CHK-01.1",
+     "claim_dimension": "numerical_value",
+     "source_locator": {
+      "section": "Abstract",
+      "page": 1,
+      "line": 17,
+      "file_line": 17
+     },
+     "source_quote": "One hundred and eighteen medical students were randomized into two groups.",
+     "verdict": "supported",
+     "rationale": "Compared number, unit and direction against source line 17 (Abstract) verbatim."
+    },
+    {
+     "id": "CHK-01.2",
+     "claim_dimension": "numerical_value",
+     "source_locator": {
+      "section": "Abstract",
+      "page": 1,
+      "line": 17,
+      "file_line": 17
+     },
+     "source_quote": "Sixty-one students (immersion arm) were trained in critical appraisal using a simulated RCT",
+     "verdict": "supported",
+     "rationale": "Compared number, unit and direction against source line 17 (Abstract) verbatim."
+    },
+    {
+     "id": "CHK-01.3",
+     "claim_dimension": "numerical_value",
+     "source_locator": {
+      "section": "Abstract",
+      "page": 1,
+      "line": 17,
+      "file_line": 17
+     },
+     "source_quote": "Fifty-seven students (traditional group) were trained using a journal club with a checklist.",
+     "verdict": "supported",
+     "rationale": "Compared number, unit and direction against source line 17 (Abstract) verbatim."
+    }
+   ],
+   "verdict": "supported",
+   "signal_type": "passed",
+   "severity": "none",
+   "rationale": "118 randomized, 61 immersion, 57 traditional all match the abstract verbatim.",
+   "revision_guidance": "No change needed.",
+   "replacement_text": "Basheer et al. (2021) randomized 118 medical students into an immersion arm (n = 61) and a traditional journal-club group (n = 57)."
+  },
+  {
+   "id": "CHK-02",
+   "facet": "citation_support",
+   "manuscript_locator": {
+    "document_page": 1,
+    "document_line": 4,
+    "file_line": 4
+   },
+   "manuscript_quote": "Post-intervention Fresno scores were 68.12 (SD 14.72) in the immersion group versus 50.2 (SD 16.2) in the traditional group, a mean difference of 17.92 points (95% CI 12.26-23.57).",
+   "source_file": "references/abraham2021_sirca.txt",
+   "source_available": true,
+   "sub_claims": [
+    {
+     "id": "CHK-02.1",
+     "claim_dimension": "numerical_value",
+     "source_locator": {
+      "section": "Abstract",
+      "page": 1,
+      "line": 18,
+      "file_line": 18
+     },
+     "source_quote": "post-test scores were 50.2 (SD - 16.2) and 68.12 (SD - 14.72) respectively (post-intervention mean difference - 17.92; 95% CI 12.26 - 23.57; p<0.0000001)",
+     "verdict": "supported",
+     "rationale": "Compared number, unit and direction against source line 18 (Abstract) verbatim."
+    }
+   ],
+   "verdict": "supported",
+   "signal_type": "passed",
+   "severity": "none",
+   "rationale": "68.12 vs 50.2, SDs, mean difference 17.92 and CI 12.26-23.57 match the abstract.",
+   "revision_guidance": "No change needed.",
+   "replacement_text": "Post-intervention Fresno scores were 68.12 (SD 14.72) in the immersion group versus 50.2 (SD 16.2) in the traditional group, a mean difference of 17.92 points (95% CI 12.26-23.57)."
+  },
+  {
+   "id": "CHK-03",
+   "facet": "factual_verification",
+   "manuscript_locator": {
+    "document_page": 1,
+    "document_line": 5,
+    "file_line": 5
+   },
+   "manuscript_quote": "The authors report that the between-group difference in post-test scores reached 27.92 points.",
+   "source_file": "references/abraham2021_sirca.txt",
+   "source_available": true,
+   "sub_claims": [
+    {
+     "id": "CHK-03.1",
+     "claim_dimension": "numerical_value",
+     "source_locator": {
+      "section": "Abstract",
+      "page": 1,
+      "line": 18,
+      "file_line": 18
+     },
+     "source_quote": "post-test scores were 50.2 (SD - 16.2) and 68.12 (SD - 14.72) respectively (post-intervention mean difference - 17.92; 95% CI 12.26 - 23.57; p<0.0000001)",
+     "verdict": "contradicted",
+     "distortion_type": "wrong_number_or_unit",
+     "rationale": "Compared number, unit and direction against source line 18 (Abstract) verbatim."
+    }
+   ],
+   "verdict": "contradicted",
+   "distortion_type": "wrong_number_or_unit",
+   "signal_type": "factual_error",
+   "severity": "major",
+   "rationale": "Source reports a post-intervention mean difference of 17.92 (95% CI 12.26-23.57), not 27.92.",
+   "revision_guidance": "Replace 27.92 with 17.92 and quote the CI.",
+   "replacement_text": "Post-intervention Fresno scores were 68.12 (SD 14.72) in the immersion group versus 50.2 (SD 16.2) in the traditional group, a mean difference of 17.92 points (95% CI 12.26-23.57)."
+  },
+  {
+   "id": "CHK-04",
+   "facet": "citation_support",
+   "manuscript_locator": {
+    "document_page": 1,
+    "document_line": 6,
+    "file_line": 6
+   },
+   "manuscript_quote": "The immersion approach quadrupled the number of students reaching 65% or more on the Fresno test (Basheer et al., 2021).",
+   "source_file": "references/abraham2021_sirca.txt",
+   "source_available": true,
+   "sub_claims": [
+    {
+     "id": "CHK-04.1",
+     "claim_dimension": "direction_effect_size",
+     "source_locator": {
+      "section": "Abstract",
+      "page": 1,
+      "line": 18,
+      "file_line": 18
+     },
+     "source_quote": "Odds of achieving 65% or more in post-intervention Fresno test score was significantly higher in immersion group (29.8% vs 8.2%; OR 4.76; 95% CI 1.62-13.97; p = 0.001)",
+     "verdict": "partially_supported",
+     "distortion_type": "relative_vs_absolute_risk",
+     "rationale": "Compared number, unit and direction against source line 18 (Abstract) verbatim."
+    }
+   ],
+   "verdict": "partially_supported",
+   "distortion_type": "relative_vs_absolute_risk",
+   "signal_type": "insufficient_evidence",
+   "severity": "major",
+   "rationale": "The source reports an odds ratio of 4.76 for reaching 65%+ (29.8% vs 8.2%). An odds ratio is not a ratio of student counts; 'quadrupled the number of students' overstates it.",
+   "revision_guidance": "Report the proportions and the odds ratio with its CI instead of 'quadrupled'.",
+   "replacement_text": "The immersion approach raised the odds of reaching 65% or more on the Fresno test (29.8% vs 8.2%; OR 4.76, 95% CI 1.62-13.97; Basheer et al., 2021)."
+  },
+  {
+   "id": "CHK-05",
+   "facet": "argument_chain",
+   "manuscript_locator": {
+    "document_page": 1,
+    "document_line": 7,
+    "file_line": 7
+   },
+   "manuscript_quote": "Simulated randomized trials therefore improve critical appraisal skills in all health-professions learners and should replace journal clubs everywhere.",
+   "source_file": "references/abraham2021_sirca.txt",
+   "source_available": true,
+   "sub_claims": [
+    {
+     "id": "CHK-05.1",
+     "claim_dimension": "population_scope",
+     "source_locator": {
+      "section": "Abstract",
+      "page": 1,
+      "line": 19,
+      "file_line": 19
+     },
+     "source_quote": "Simulated RCT is effective in imparting critical appraisal and EBM practice skills to medical students.",
+     "verdict": "partially_supported",
+     "distortion_type": "overgeneralized_scope",
+     "rationale": "Compared number, unit and direction against source line 19 (Abstract) verbatim."
+    }
+   ],
+   "verdict": "partially_supported",
+   "distortion_type": "overgeneralized_scope",
+   "signal_type": "insufficient_evidence",
+   "severity": "major",
+   "rationale": "The study covered 118 medical students in one setting and claims effectiveness 'to medical students'; 'all health-professions learners' and 'replace journal clubs everywhere' go beyond the evidence.",
+   "revision_guidance": "Limit the claim to medical students in this study and present journal-club replacement as a hypothesis.",
+   "replacement_text": "Simulated randomized trials therefore improve critical appraisal skills among medical students in this single study; whether it can replace journal clubs elsewhere needs further study."
+  },
+  {
+   "id": "CHK-06",
+   "facet": "citation_support",
+   "manuscript_locator": {
+    "document_page": 1,
+    "document_line": 8,
+    "file_line": 8
+   },
+   "manuscript_quote": "Basheer et al. (2021) followed participants for six months and found that the gains persisted.",
+   "source_file": "references/abraham2021_sirca.txt",
+   "source_available": true,
+   "sub_claims": [
+    {
+     "id": "CHK-06.1",
+     "claim_dimension": "citation_attribution",
+     "source_locator": {
+      "section": "Discussion",
+      "page": 1,
+      "line": 93,
+      "file_line": 93
+     },
+     "source_quote": "First, the improvement in EBM competencies was noted immediately after the intervention.",
+     "verdict": "misattributed_citation",
+     "distortion_type": "claim_absent_from_source",
+     "rationale": "Compared number, unit and direction against source line 93 (Discussion) verbatim."
+    }
+   ],
+   "verdict": "misattributed_citation",
+   "distortion_type": "claim_absent_from_source",
+   "signal_type": "factual_error",
+   "severity": "critical",
+   "rationale": "The paper reports immediate post-intervention measurement and names the lack of longer follow-up as a limitation; it contains no six-month follow-up.",
+   "revision_guidance": "Delete the sentence or replace it with the authors' actual limitation.",
+   "replacement_text": "The authors themselves caution that the improvement in EBM competencies was noted immediately after the intervention (Basheer et al., 2021)."
+  },
+  {
+   "id": "CHK-07",
+   "facet": "factual_verification",
+   "manuscript_locator": {
+    "document_page": 1,
+    "document_line": 9,
+    "file_line": 9
+   },
+   "manuscript_quote": "The authors themselves caution that the improvement in EBM competencies was noted immediately after the intervention (Basheer et al., 2021).",
+   "source_file": "references/abraham2021_sirca.txt",
+   "source_available": true,
+   "sub_claims": [
+    {
+     "id": "CHK-07.1",
+     "claim_dimension": "population_scope",
+     "source_locator": {
+      "section": "Discussion",
+      "page": 1,
+      "line": 93,
+      "file_line": 93
+     },
+     "source_quote": "First, the improvement in EBM competencies was noted immediately after the intervention.",
+     "verdict": "supported",
+     "rationale": "Compared number, unit and direction against source line 93 (Discussion) verbatim."
+    }
+   ],
+   "verdict": "supported",
+   "signal_type": "passed",
+   "severity": "none",
+   "rationale": "Matches the limitations paragraph verbatim in meaning.",
+   "revision_guidance": "No change needed.",
+   "replacement_text": "The authors themselves caution that the improvement in EBM competencies was noted immediately after the intervention (Basheer et al., 2021)."
+  }
+ ]
+}

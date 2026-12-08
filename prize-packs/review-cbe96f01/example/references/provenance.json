@@ -1,0 +1,13 @@
+{
+ "reference_id": "basheer2021",
+ "pmcid": "PMC8712214",
+ "doi": "10.7759/cureus.19946",
+ "citation": "Basheer A, Iqbal N, et al. (2021) Cureus 13(11):e19946",
+ "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8712214/fullTextXML",
+ "license": "CC BY 4.0",
+ "retrieved": "2026-12-08",
+ "is_retracted": false,
+ "local_file": "references/abraham2021_sirca.txt",
+ "sha256": "44f8f31a1601ab4d857deab2c71781fc7778a134fd93266964d922bfc244a6f0",
+ "header_correction": "2026-12-09: author/DOI corrected per the paper metadata (agent-flagged); file kept under the original name for path stability"
+}

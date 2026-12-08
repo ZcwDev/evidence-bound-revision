@@ -1,0 +1,9 @@
+Learning to appraise evidence: what a simulated randomized trial teaches us (student essay draft)
+
+Basheer et al. (2021) randomized 118 medical students into an immersion arm (n = 61) and a traditional journal-club group (n = 57).
+Post-intervention Fresno scores were 68.12 (SD 14.72) in the immersion group versus 50.2 (SD 16.2) in the traditional group, a mean difference of 17.92 points (95% CI 12.26-23.57).
+The authors report that the between-group difference in post-test scores reached 27.92 points.
+The immersion approach quadrupled the number of students reaching 65% or more on the Fresno test (Basheer et al., 2021).
+Simulated randomized trials therefore improve critical appraisal skills in all health-professions learners and should replace journal clubs everywhere.
+Basheer et al. (2021) followed participants for six months and found that the gains persisted.
+The authors themselves caution that the improvement in EBM competencies was noted immediately after the intervention (Basheer et al., 2021).
