@@ -1,0 +1,40 @@
+{
+ "track": "reading",
+ "challenge_id": "challenge-da62e8d4",
+ "release": "r3-candidate",
+ "skill_name": "paper-reproduction-method-verification",
+ "generated": "2026-12-08T22:47:17",
+ "submitted": false,
+ "model_calls": 0,
+ "github_url": null,
+ "github_http": null,
+ "github_bonus_points": 5,
+ "skill_sha256": "038eca6220f6c20b854eb0c7879f502cdac63a060a8408920ec5146864bf975b",
+ "scripts": [
+  "reading_task_audit.py"
+ ],
+ "tests": null,
+ "verify_result_release": null,
+ "scoring_dims": [
+  {
+   "dimension": "实际效果",
+   "points": 40
+  },
+  {
+   "dimension": "使用增益",
+   "points": 25
+  },
+  {
+   "dimension": "创新增益",
+   "points": 15
+  },
+  {
+   "dimension": "可靠体验",
+   "points": 10
+  },
+  {
+   "dimension": "生态贡献",
+   "points": 10
+  }
+ ]
+}

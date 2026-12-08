@@ -1,0 +1,91 @@
+{
+ "challenge": "challenge-bace1c46",
+ "track": "search",
+ "release": "r3-candidate",
+ "demo_input": {
+  "case": "input/case.json",
+  "papers": [
+   "paper_a_rct.md",
+   "paper_b_cohort.md",
+   "paper_c_diagnostic.md",
+   "paper_d_review.md",
+   "paper_e_abstract.md"
+  ],
+  "result": "input/result.json"
+ },
+ "commands": [
+  "python3 -I skills/scripts/quality_audit.py route --design rct > output/route-rct.json",
+  "python3 -I skills/scripts/quality_audit.py grade --design rct --framework RoB2 --downgrades 1 --upgrades 0 > output/grade-rct.json",
+  "python3 -I skills/scripts/quality_audit.py audit input/result.json --input-case input/case.json --source-text input/paper_a_rct.md --source-text input/paper_b_cohort.md --source-text input/paper_c_diagnostic.md --source-text input/paper_d_review.md --source-text input/paper_e_abstract.md --strict > output/audit.json"
+ ],
+ "measured": {
+  "route_seconds": 0.11,
+  "grade_seconds": 0.09,
+  "audit_seconds": 0.12,
+  "records": 5,
+  "source_files_mapped": 5,
+  "errors": 0,
+  "grade": "Moderate (High -1)"
+ },
+ "failure_path": {
+  "action": "appraisals[0].overall_risk high -> low 后 audit --strict",
+  "exit": 1,
+  "codes": [
+   "overall_aggregation_mismatch"
+  ]
+ },
+ "artifacts": [
+  {
+   "path": "input/case.json",
+   "bytes": 1429,
+   "sha256": "a3d41a7278bcd34397a5ce5336339611581c337cc87f6002c20bd3d9d30a91a5"
+  },
+  {
+   "path": "input/result.json",
+   "bytes": 30845,
+   "sha256": "f1d0c789d9f9106ede0d8e718f767a40d5937ddca5da302367d3c9137a744551"
+  },
+  {
+   "path": "output/audit.json",
+   "bytes": 240,
+   "sha256": "fbaadf9d8f53518681ee95c96caa578d28b1b47bea901a2e20317ac0bb7d65c8"
+  },
+  {
+   "path": "output/grade-rct.json",
+   "bytes": 155,
+   "sha256": "a0a32313759a900fca148ad96a4927af357cd1fb910af5df407f637b71be42fa"
+  },
+  {
+   "path": "output/route-rct.json",
+   "bytes": 743,
+   "sha256": "71ca803e6f92666f15c2346bec02ab47421ec31d3d42156a37b8a443b9611da9"
+  },
+  {
+   "path": "output/result.json",
+   "bytes": 30845,
+   "sha256": "f1d0c789d9f9106ede0d8e718f767a40d5937ddca5da302367d3c9137a744551"
+  }
+ ],
+ "note": "五篇论文来自 holdout 材料，用于演示逐篇隔离与框架路由；不是真实投稿。",
+ "trace": {
+  "path": "trace.clean.jsonl",
+  "events": 34,
+  "bytes": 24555,
+  "sha256": "cf81f4fd86f78d0940aafd22d00371698f18b9d27a6ef6136297e08229ca6dff",
+  "validate": {
+   "valid": true,
+   "usable_events": 34
+  }
+ },
+ "dry_run": {
+  "bundle_sha256": "2dadc7d3aa852db8b5115b78174a389c9ad474720554d85349a2e3238121243a",
+  "bundle_bytes": 353430,
+  "expected_outputs": 8,
+  "trace_steps": 34,
+  "exit": 0
+ },
+ "environment": {
+  "python": "3.9.6"
+ },
+ "unsubmitted": true
+}

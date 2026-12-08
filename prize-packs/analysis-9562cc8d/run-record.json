@@ -1,0 +1,40 @@
+{
+ "track": "analysis",
+ "challenge_id": "challenge-9562cc8d",
+ "release": "r2-candidate",
+ "skill_name": "scientific-data-visualization",
+ "generated": "2026-12-08T22:49:21",
+ "submitted": false,
+ "model_calls": 0,
+ "github_url": null,
+ "github_http": null,
+ "github_bonus_points": 5,
+ "skill_sha256": "90702fef54c67ae879c388946e85989e975593440bbe72bc6a1f53f61642e584",
+ "scripts": [
+  "viz_audit.py"
+ ],
+ "tests": null,
+ "verify_result_release": null,
+ "scoring_dims": [
+  {
+   "dimension": "实际效果",
+   "points": 40
+  },
+  {
+   "dimension": "使用增益",
+   "points": 25
+  },
+  {
+   "dimension": "创新增益",
+   "points": 15
+  },
+  {
+   "dimension": "可靠体验",
+   "points": 10
+  },
+  {
+   "dimension": "生态贡献",
+   "points": 10
+  }
+ ]
+}

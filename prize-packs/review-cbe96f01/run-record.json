@@ -1,0 +1,46 @@
+{
+ "kind": "run-record",
+ "schema": "prize-packs/run-record@1",
+ "generated": "2026-12-08T20:13:25",
+ "note": "v2 = R3 audit CLI + two new hard rules + a REAL open-access paper example. No model calls, no submission.",
+ "real_reference": {
+  "pmcid": "PMC8712214",
+  "license": "CC BY 4.0",
+  "sha256": "19860df14f0b68c7ae7c0d53ac30544fdb3cdee8189fbc07592925daab845034"
+ },
+ "runs": {
+  "inventory": {
+   "exit": 0,
+   "seconds": 0.033
+  },
+  "verify-checks --strict": {
+   "exit": 0,
+   "seconds": 0.051
+  },
+  "verify-result --strict": {
+   "exit": 0,
+   "seconds": 0.031
+  }
+ },
+ "tamper_tests": {
+  "source_quote_68.12_to_68.21": "fabricated_source_quote",
+  "manuscript_quote_118_to_119": "fabricated_manuscript_quote",
+  "relabelling_27.92_supported": "supported_verdict_contradicts_numeric_evidence:decimal_mismatch",
+  "invented_source_for_absent_claim": "fabricated_quote_for_unavailable_source + invented_path + verdict_requires_available_source",
+  "wrong_source_line_number": "source_quote_not_at_stated_file_line"
+ },
+ "source_sha256": {
+  "SKILL.md": "47c3ca99bd1a89ebaede6b464c6c106f6ab50fe36789210e11fd949aa8d42378",
+  "scripts/fact_verify_audit.py": "6bb01760fbb8e8b9dbbcebf3ad0839b8259dbc0327cf5f60e416ad23c05310b1"
+ },
+ "new_rules": [
+  "quote_not_at_stated_file_line (error, was warning)",
+  "decimal_mismatch for supported verdicts"
+ ],
+ "not_done": [
+  "基础 Agent 对照（平台在正式案例上生成）",
+  "PDF 原页码核验（示例为 XML 转文本，无印刷页码）",
+  "撤稿/版本在线核查（示例只记录 provenance）"
+ ],
+ "submitted": false
+}

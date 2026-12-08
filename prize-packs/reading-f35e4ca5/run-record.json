@@ -1,0 +1,40 @@
+{
+ "track": "reading",
+ "challenge_id": "challenge-f35e4ca5",
+ "release": "r3-candidate",
+ "skill_name": "scientific-chart-figure-parser",
+ "generated": "2026-12-08T22:47:17",
+ "submitted": false,
+ "model_calls": 0,
+ "github_url": null,
+ "github_http": null,
+ "github_bonus_points": 5,
+ "skill_sha256": "0b7978b696bd1e55b863356c4015b29110bdfa9533d377c89bec8b9db17f7b12",
+ "scripts": [
+  "figure_audit.py"
+ ],
+ "tests": null,
+ "verify_result_release": null,
+ "scoring_dims": [
+  {
+   "dimension": "实际效果",
+   "points": 40
+  },
+  {
+   "dimension": "使用增益",
+   "points": 25
+  },
+  {
+   "dimension": "创新增益",
+   "points": 15
+  },
+  {
+   "dimension": "可靠体验",
+   "points": 10
+  },
+  {
+   "dimension": "生态贡献",
+   "points": 10
+  }
+ ]
+}

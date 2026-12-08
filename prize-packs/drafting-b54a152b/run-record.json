@@ -1,0 +1,90 @@
+{
+ "challenge": "challenge-b54a152b",
+ "track": "drafting",
+ "release": "r7-candidate",
+ "demo_input": {
+  "discussion": "input/discussion.md",
+  "sources": "input/sources.json",
+  "contract": "input/contract.json",
+  "case": "input/case.json"
+ },
+ "commands": [
+  "python3 -I skills/scripts/drafting_audit.py check-hedging --draft input/discussion.md --sources input/sources.json --output output/hedging.json --strict",
+  "python3 -I skills/scripts/drafting_audit.py verify-attribution --draft input/discussion.md --sources input/sources.json --output output/attribution.json --strict",
+  "python3 -I skills/scripts/drafting_audit.py check-contract --draft input/discussion.md --contract input/contract.json --output output/contract.json --strict"
+ ],
+ "measured": {
+  "seconds": {
+   "hedging": 0.09,
+   "attribution": 0.09,
+   "contract": 0.09
+  },
+  "sentences": 11,
+  "preserved_qualifiers": 2,
+  "citations_checked": 1,
+  "non_ws_chars": 470,
+  "word_count": 28,
+  "errors": 0
+ },
+ "failure_path": {
+  "action": "Chen et al. (2023) 改成 Wang et al. (2024) 后 verify-attribution --strict",
+  "exit": 2,
+  "codes": [
+   "unverified_or_fabricated_citation"
+  ]
+ },
+ "artifacts": [
+  {
+   "path": "input/discussion.md",
+   "bytes": 1337,
+   "sha256": "5c26f33a90f99666b6adb2ce26902a068d01441c0abecdb6eb9964d18e85df7a"
+  },
+  {
+   "path": "input/sources.json",
+   "bytes": 1386,
+   "sha256": "436fc5bc6dd99f0e12d41192c87199c737f7bd43d0457515a2d7d934b47b321c"
+  },
+  {
+   "path": "output/hedging.json",
+   "bytes": 634,
+   "sha256": "833f08f8cf67408c8ad142edf2cb797cae03ac3352136f46267faf8ea56eb6ab"
+  },
+  {
+   "path": "output/attribution.json",
+   "bytes": 396,
+   "sha256": "d35e4b67dd1e8131c0013fe2cfe485bc8888334007b3090458d3d66f5310431a"
+  },
+  {
+   "path": "output/contract.json",
+   "bytes": 403,
+   "sha256": "f64fbf123492e99a15061dbcb2818cf245a270298725872c653e68398dbce5eb"
+  },
+  {
+   "path": "output/discussion.md",
+   "bytes": 1337,
+   "sha256": "5c26f33a90f99666b6adb2ce26902a068d01441c0abecdb6eb9964d18e85df7a"
+  }
+ ],
+ "note": "示例是 holdout 材料 DRF-HO-01，不是真实投稿。",
+ "trace": {
+  "path": "trace.clean.jsonl",
+  "events": 28,
+  "bytes": 31163,
+  "sha256": "500fa91ce7540c7f4d58ea0e651f45f55f08014560881266704ba841e5a56b1f",
+  "validate": {
+   "valid": true,
+   "usable_events": 28
+  }
+ },
+ "dry_run": {
+  "bundle_sha256": "e79bffd4e5de5075fb9e2b61e9091f3ae1c141d0483bc7c915cbb9e92d3a0dd3",
+  "bundle_bytes": 216011,
+  "expected_outputs": 4,
+  "trace_steps": 28,
+  "exit": 0
+ },
+ "environment": {
+  "python": "3.9.6"
+ },
+ "unsubmitted": true
+}

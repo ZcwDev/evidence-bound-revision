@@ -1,0 +1,5 @@
+sample_id,collected_date,analyte_conc,unit,missing_flag,notes
+S-001,2026-01-05,12.5,mg/L,valid,valid measurement
+S-002,2026-01-06,8.4,mg/L,valid,unit variant equivalent to mg/L
+S-003,2026-01-07,0.0,mg/L,true_zero,true zero control blank
+S-004,2026-01-08,,mg/L,entry_missing,instrument sentinel missing code

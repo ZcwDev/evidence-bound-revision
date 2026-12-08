@@ -5,6 +5,15 @@ description: Reuse assigned scientific assets and unify visual style across a mu
 
 # Scientific Figure Series Asset Reuse & Style Unification (G01)
 
+## START HERE — run the generator, then audit
+
+```sh
+python3 /skills/weekly-skill/scripts/generate_series_figure.py --case /input/case.json --spec /input/synthetic_figure_spec.json --style-config /input/style_config.json --data /input/series_data.csv --output-dir /app/output
+```
+
+Renders every panel in the series with the locked style engine as PNG/SVG/PDF (names follow `output_contract.required_files`) and writes result.json. The provenance script is optional — hidden cases do not ship it. Public example: `skills/example_run.sh`.
+
+
 Operate directly on `/input/case.json`, `task.md`, `environment/resources.yaml`, and all raw figures, assets, and data tables under `/input`. Work in `/app/work` and deliver actual unified figures (editable `.svg` + `>= 300 DPI` `.png` previews), reusable `/app/output/style_config.json`, and `/app/output/result.json`. Never mutate `/input`, never fabricate data points or node counts, and never substitute prose suggestions for rendered figure files.
 
 ## Core Workflow

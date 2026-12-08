@@ -1,0 +1,119 @@
+{
+  "_example_notice": "SYNTHETIC EXAMPLE ONLY - NOT A FORMAL CASE INPUT OR OUTPUT",
+  "case_id": "example-case-001",
+  "status": "partial",
+  "verification_scope": {
+    "mode": "offline_reconciliation",
+    "live_api_calls": 0,
+    "record_status": "offline_reconciled",
+    "live_verification_status": "not_live_verified"
+  },
+  "canonicalization_policy": {
+    "identifier_priority": ["doi", "pmid", "arxiv_id", "title_year_author"],
+    "year": "earliest_year_online_first; keep the conflict flagged",
+    "venue": "full_title_over_abbreviation; retain aliases",
+    "version": "publisher_version_over_preprint; never merge distinct known DOIs",
+    "title": "longest_nonempty"
+  },
+  "query_id_mapping": {
+    "derived": true,
+    "native_query_id_present": false,
+    "rule": "record.source -> plan.query_logs[].database",
+    "map": {"crossref": "Q1", "europepmc": "Q2", "publisher_api": "Q3"},
+    "note": "Synthetic records carry a native query_id in this example; real inputs without one must declare the mapping as derived."
+  },
+  "source_tiering": {
+    "policy": "Tier the record as well as the source.",
+    "Green": {"criteria": "Peer-reviewed publisher or index record with DOI/PMID.", "sources": ["crossref", "europepmc"], "records": ["doi:10.1234/example-alpha"]},
+    "Yellow": {"criteria": "Preprint without a confirmed version of record.", "sources": ["arxiv"], "records": []},
+    "Red": {"criteria": "Retracted, excluded, or irreconcilable metadata.", "sources": [], "records": []}
+  },
+  "relevance_ranking": [
+    {
+      "rank": 1,
+      "topic": "retrieval audit methodology",
+      "canonical_ids": ["doi:10.1234/example-alpha"],
+      "evidence_tier": "Green",
+      "rationale": "Synthetic peer-reviewed record directly on the example topic."
+    }
+  ],
+  "deduplicated_records": [
+    {
+      "canonical_id": "doi:10.1234/example-alpha",
+      "doi": "10.1234/example-alpha",
+      "title": "Synthetic Example Study on Retrieval Audits",
+      "year": 2023,
+      "venue": "Journal of Example Methods",
+      "is_preprint": false,
+      "retracted": false,
+      "screening_id": "SL-01",
+      "screening_decision": "included",
+      "verification_status": "offline_reconciled",
+      "live_verification_status": "not_live_verified",
+      "has_metadata_conflicts": false,
+      "metadata_conflict_ids": [],
+      "evidence_tier": "Green"
+    }
+  ],
+  "screening_log": [
+    {
+      "screening_id": "SL-01",
+      "canonical_id": "doi:10.1234/example-alpha",
+      "decision": "included",
+      "reason": "Synthetic peer-reviewed record passes the inclusion screen.",
+      "query_id": "Q1",
+      "evidence_tier": "Green",
+      "evidence": "example_crossref.json#/items/0"
+    }
+  ],
+  "failed_queries": [
+    {
+      "query_id": "Q3",
+      "source": "publisher_api",
+      "status": "rate_limited",
+      "http_status": 429,
+      "observed": false,
+      "hits": null,
+      "error": "HTTP 429 Too Many Requests",
+      "evidence": "example_pub_429.json"
+    }
+  ],
+  "sources": [
+    {"source": "crossref", "query_id": "Q1", "tier": "Green", "status": "complete", "evidence": "example_crossref.json"},
+    {"source": "europepmc", "query_id": "Q2", "tier": "Green", "status": "complete", "evidence": "example_epmc.json"},
+    {"source": "publisher_api", "query_id": "Q3", "tier": "Green", "status": "rate_limited", "http_status": 429, "evidence": "example_pub_429.json"}
+  ],
+  "query_coverage": {
+    "status": "partial",
+    "failed_queries": ["Q3"],
+    "observed_query_ratio": 0.67,
+    "coverage_complete": false
+  },
+  "incomplete_queries": ["Q3"],
+  "uncertainties": [
+    {
+      "id": "U-01",
+      "severity": "high",
+      "issue": "publisher_api returned HTTP 429 on Q3; coverage is a lower bound over observed sources only.",
+      "impact": "Publisher-only records cannot be ruled out.",
+      "remediation": "Retry Q3 after the Retry-After interval with exponential backoff; keep status=partial if still limited.",
+      "evidence": "example_pub_429.json"
+    },
+    {
+      "id": "U-02",
+      "severity": "medium",
+      "issue": "The synthetic year conflict is reconciled by the earliest-year rule but not confirmed against a publisher record.",
+      "impact": "The display year is provisional.",
+      "remediation": "Confirm the online-first versus issue year against the publisher record.",
+      "evidence": "example_crossref.json#/items/0"
+    },
+    {
+      "id": "U-03",
+      "severity": "low",
+      "issue": "No arXiv version comparison is needed in this synthetic example.",
+      "impact": "None for this fixture.",
+      "remediation": "If a preprint is added, diff its versions before inclusion.",
+      "evidence": "example_crossref.json#/items/0"
+    }
+  ]
+}

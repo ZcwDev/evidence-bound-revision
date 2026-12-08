@@ -1,0 +1,40 @@
+{
+ "track": "research",
+ "challenge_id": "challenge-041f89c5",
+ "release": "r2-candidate",
+ "skill_name": "research-topic-novelty-evaluation",
+ "generated": "2026-12-08T22:49:20",
+ "submitted": false,
+ "model_calls": 0,
+ "github_url": null,
+ "github_http": null,
+ "github_bonus_points": 5,
+ "skill_sha256": "111715e604084c8a012d2ff0a1d560cb8572201536df617e9675cae4bc513e63",
+ "scripts": [
+  "novelty_audit.py"
+ ],
+ "tests": null,
+ "verify_result_release": null,
+ "scoring_dims": [
+  {
+   "dimension": "实际效果",
+   "points": 40
+  },
+  {
+   "dimension": "使用增益",
+   "points": 25
+  },
+  {
+   "dimension": "创新增益",
+   "points": 15
+  },
+  {
+   "dimension": "可靠体验",
+   "points": 10
+  },
+  {
+   "dimension": "生态贡献",
+   "points": 10
+  }
+ ]
+}

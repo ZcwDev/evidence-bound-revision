@@ -1,0 +1,80 @@
+{
+ "challenge": "challenge-95061011",
+ "track": "reading",
+ "release": "r7-candidate",
+ "demo_input": {
+  "result": "input/result.json",
+  "report": "input/synthesis_report.md"
+ },
+ "commands": [
+  "python3 -I skills/scripts/multidoc_audit.py audit --result input/result.json --strict > output/audit.json"
+ ],
+ "measured": {
+  "seconds": {
+   "audit": 0.11
+  },
+  "docs": 3,
+  "primary_cells": 56,
+  "absent_cells": 6,
+  "comparable_subsets": 1,
+  "noncomparable_items": 10,
+  "pooling": "not_pooled",
+  "errors": 0
+ },
+ "failure_path": {
+  "action": "status partial -> complete 后 audit --strict",
+  "exit": 1,
+  "codes": [
+   "DISHONEST_COMPLETE_STATUS"
+  ]
+ },
+ "artifacts": [
+  {
+   "path": "input/result.json",
+   "bytes": 105444,
+   "sha256": "2f352b6c0aa0a07d00f6df4553a5a4add821b99514841cc92ce7469813eb7f0b"
+  },
+  {
+   "path": "input/synthesis_report.md",
+   "bytes": 26836,
+   "sha256": "0d1d5ef446884cabee7c73e14ad4715e15f0117559333ffc2e4389ea430ea3b8"
+  },
+  {
+   "path": "output/audit.json",
+   "bytes": 592,
+   "sha256": "357f9dbd5f4d8bf4036bc51850e69f3fe5da163989e270e1976e2e5e8f2e722d"
+  },
+  {
+   "path": "output/result.json",
+   "bytes": 105444,
+   "sha256": "2f352b6c0aa0a07d00f6df4553a5a4add821b99514841cc92ce7469813eb7f0b"
+  },
+  {
+   "path": "output/synthesis_report.md",
+   "bytes": 26836,
+   "sha256": "0d1d5ef446884cabee7c73e14ad4715e15f0117559333ffc2e4389ea430ea3b8"
+  }
+ ],
+ "note": "源文档未随包；示例结果来自 holdout r7 交付，审计做自洽与缺席一致性检查。",
+ "trace": {
+  "path": "trace.clean.jsonl",
+  "events": 49,
+  "bytes": 43217,
+  "sha256": "44563cd374159780f5633afa3cb3ef74d512cb8ca892a3e6af5a765d66070b56",
+  "validate": {
+   "valid": true,
+   "usable_events": 49
+  }
+ },
+ "dry_run": {
+  "bundle_sha256": "ed441f7adb39eec245950addd0e9729774bf65091d0865e756c4a12a13137bfd",
+  "bundle_bytes": 562419,
+  "expected_outputs": 3,
+  "trace_steps": 49,
+  "exit": 0
+ },
+ "environment": {
+  "python": "3.9.6"
+ },
+ "unsubmitted": true
+}

@@ -756,9 +756,19 @@ def _sha256_file(path: Path) -> str:
 
 
 def _resolve_path(raw: str, base_dir: Path) -> Path:
-    p = Path(raw)
+    """Resolve a declared artifact path against base_dir. Harbor-style absolute prefixes
+    (/app/output/..., /app/work/...) are mapped onto base_dir so the audit runs locally too."""
+    text = str(raw).strip()
+    for prefix in ("/app/output/", "/app/work/", "./output/", "output/"):
+        if text.startswith(prefix):
+            return (base_dir / text[len(prefix):]).resolve()
+    if text in ("/app/output", "/app/work", "output"):
+        return base_dir.resolve()
+    p = Path(text)
+    if p.is_absolute() and not text.startswith("/app/"):
+        return p.resolve()
     if p.is_absolute():
-        return p
+        return p.resolve()
     return (base_dir / p).resolve()
 
 

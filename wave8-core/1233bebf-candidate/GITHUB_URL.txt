@@ -1,2 +1,2 @@
-https://github.com/ZcwDev/evidence-bound-revision/tree/475109d414ca52b3112165ad9ef16911eadd9667/wave8-core/graphics-1233bebf-r2-candidate
+https://github.com/ZcwDev/evidence-bound-revision/tree/main/wave8-core/1233bebf-candidate
 SKILL.md

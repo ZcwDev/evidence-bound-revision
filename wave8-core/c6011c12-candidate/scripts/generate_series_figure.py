@@ -871,6 +871,9 @@ def write_refusal(
     }
     if not result["missing_inputs"]:
         result["missing_inputs"] = ["unspecified_contract_violation"]
+    # Every output_contract.required_fields key must exist even when refusing (e.g. style_config).
+    for field in (case.get("output_contract") or {}).get("required_fields") or []:
+        result.setdefault(field, [] if field.endswith("s") else None)
     write_json(output_dir / "result.json", result)
 
 
@@ -909,8 +912,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         (spec_path, "figure_series_spec"),
         (style_path, "locked_style_config"),
         (data_path, "raw_series_data"),
-        (PACK_ROOT / "input" / "make_synthetic_series.py", "synthetic_data_generator"),
     ]
+    # Optional provenance script (only present in the author's synthetic fixture, never in hidden cases).
+    _gen = PACK_ROOT / "input" / "make_synthetic_series.py"
+    if _gen.is_file():
+        source_paths.append((_gen, "synthetic_data_generator"))
 
     missing_files = [p for p in (case_path, spec_path, style_path, data_path) if not p.is_file()]
     if missing_files:

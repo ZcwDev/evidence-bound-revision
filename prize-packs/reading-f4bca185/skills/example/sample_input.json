@@ -1,0 +1,35 @@
+{
+  "case_id": "EXAMPLE_DEMO_001",
+  "rows": [
+    {
+      "id": "R1",
+      "measure": "recall",
+      "value": "66.7",
+      "unit": "%",
+      "locale": "dot",
+      "source": "jmir_3369_excerpt.txt",
+      "location": "Abstract Results, p. 1, para. 2",
+      "context": "all 949 citations"
+    },
+    {
+      "id": "R2",
+      "measure": "precision",
+      "value": "41.2",
+      "unit": "%",
+      "locale": "dot",
+      "source": "jmir_3369_excerpt.txt",
+      "location": "Abstract Results, p. 1, para. 2",
+      "context": "all 949 citations"
+    },
+    {
+      "id": "R3",
+      "measure": "f1 score",
+      "value": "NR",
+      "unit": "fraction",
+      "locale": "dot",
+      "source": "jmir_3369_excerpt.txt",
+      "location": "Table 2, p. 4, row 1",
+      "context": "subgroup B"
+    }
+  ]
+}

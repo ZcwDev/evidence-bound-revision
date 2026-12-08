@@ -5,6 +5,15 @@ description: Repair garbled CJK/English text, broken scientific symbols/subscrip
 
 # Scientific Figure Text Repair & Bilingual Typesetting (G04)
 
+## START HERE — run the generator, then audit
+
+```sh
+python3 /skills/weekly-skill/scripts/svg_text_repair.py harbor --case /input/case.json --output-dir /app/output
+```
+
+Applies the case's `repair_plan` (or `repair_plan.json` next to the case) to the source SVG, writes the repaired SVG + before/after ledger + PNG preview + contract-complete result.json; numbers and formulas are never altered. Public example: `skills/example_run.sh`.
+
+
 Operate directly on `/input/case.json`, `task.md`, `environment/resources.yaml`, and all source figure/glossary files under `/input`. Work in `/app/work` and deliver repaired editable `.svg` (and `>= 300 DPI` `.png` when requested), a before->after repair ledger, and `/app/output/result.json`. Never mutate `/input`, never alter non-text artwork/data, and never fabricate illegible text.
 
 ## Bilingual Text Repair & Typesetting Workflow

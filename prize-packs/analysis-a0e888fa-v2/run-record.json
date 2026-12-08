@@ -1,0 +1,76 @@
+{
+ "kind": "run-record",
+ "schema": "prize-packs/run-record@1",
+ "generated": "2026-12-08T20:01:26",
+ "note": "Public example with deliberately injected faults (see example/case-01/faults.json). Not a formal platform case; formal cases are hidden and run by the platform.",
+ "environment": {
+  "python": "3.9.6",
+  "stdlib_only": true,
+  "model_invoked": false,
+  "network_used": false
+ },
+ "runs": {
+  "clean": {
+   "exit": 0,
+   "seconds": 0.045,
+   "stdout": "{\"status\": \"completed\", \"row_accounting\": {\"raw_rows\": 17, \"blank_lines_skipped\": 1, \"kept_rows\": 14, \"dropped_rows\": 1, \"quarantined_rows\": 2, \"conservation_ok\": true}}"
+  },
+  "selfcheck": {
+   "exit": 0,
+   "seconds": 0.044,
+   "result": {
+    "ok": true,
+    "checks": {
+     "A_conservation": true,
+     "B_header_unit::conc": true,
+     "C_conversion_arithmetic": true,
+     "D_dates_iso_or_flagged": true,
+     "E_censored_preserved": true,
+     "F_qc_ran_after_conversion": true,
+     "G_report_matches_tables": true,
+     "H_deliverables_clean": true
+    },
+    "errors": []
+   }
+  },
+  "unittest": {
+   "exit": 0,
+   "seconds": 1.602,
+   "summary": "OK"
+  }
+ },
+ "inputs": {
+  "raw.csv": "366ce526878ca147de26e8254f6bd7b1cceb3e14bd6f7b77214cfa77864a5085",
+  "dictionary.json": "549d68f238dec1312ce081eb21ba7757991162fd08ff776dbd79c4634cfb647a",
+  "workorder.md": "9cbe7827f6740d3b8ef249496747c8eb2866a1c54ae7df3c4faaddc0ab4459cb",
+  "faults.json": "3dbce1e5bce7102676dbb14003cdf00d9ef6aba90a63ae9ecd1d7b3c8e15fe25"
+ },
+ "outputs": {
+  "change_log.jsonl": "6b4746825c85d7ad79e0f82f6b9b3c8e105f026830274fe7423cfede2c9a9681",
+  "cleaned.csv": "df5fbab5365eb99f4d761348bfe448697d7648c5f1f53b163bb1edec4f1e7383",
+  "quality_report.json": "78c648ebc9e3083edcae5b10b7f9798a9c811ceffb5066d0f6699a04768b4706",
+  "quarantined.csv": "91d1872ca08f3c086be481d607546e0e1acdaea14c6d2151c5d6664c4e550ba5",
+  "result.json": "204d4cd06189b5af4a823701deee05f9f28cbfd40e932865991f7ccc18f7f9f9",
+  "rules.json": "b8ed8c5414c8edc8265870c96f0650c62bbc674b4cead5859de0356b41f2754c"
+ },
+ "source_sha256": {
+  "SKILL.md": "2f17055118b9839e86d06fefeb39e88c3f37d2e544c9291959ac2b4a977e76e4",
+  "scripts/clean_table.py": "cf0a20ff06327bb46859583987a32a4b9f63d4bc30ebd445a6bd36957d624b63",
+  "tests/test_clean_table.py": "bc89b50ec0ce3a1f99db048a7f7ada2cab3702d0dfe6e1fb17d31643e42e3f57",
+  "demo/run_demo.sh": "5b24274160678a3a68ea3bf95aa119a3b4ef2e9ba5736beb1e485ebe02deda14"
+ },
+ "review_findings_addressed": {
+  "R1_header_unit_follows_conversion": "test_R1_header_unit_follows_conversion",
+  "R2_censored_semantics_not_collapsed": "test_R2_censored_semantics_not_collapsed",
+  "R3_qc_runs_after_conversion": "test_R3_qc_runs_after_conversion",
+  "R4_mdy_date_parsed_and_unparsed_flagged": "test_R4_mdy_date_parsed_and_unparsed_flagged",
+  "R5_small_sample_outlier_method_declared": "test_R5_small_sample_outlier_method_declared",
+  "R6_selfcheck_verifies_correctness": "test_R6_selfcheck_catches_each_injected_defect (6 injected defects, 6 distinct error codes)"
+ },
+ "not_done": [
+  "基础 Agent 对照（平台在正式案例上生成；本地未调用模型）",
+  "真实课题数据（当前为公开注入样例）",
+  "Excel 输入"
+ ],
+ "submitted": false
+}

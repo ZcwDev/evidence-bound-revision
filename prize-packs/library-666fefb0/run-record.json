@@ -1,0 +1,85 @@
+{
+ "challenge": "challenge-666fefb0",
+ "track": "library",
+ "release": "r5-candidate",
+ "demo_input": {
+  "corpus": "input/corpus",
+  "taxonomy": "input/taxonomy.json",
+  "assignments": "input/assignments.json",
+  "result": "input/result.json"
+ },
+ "commands": [
+  "python3 -I skills/scripts/classify_audit.py inventory --root input/corpus --output output/inventory.json --strict",
+  "python3 -I skills/scripts/classify_audit.py verify-classification --taxonomy input/taxonomy.json --assignments input/assignments.json --root input/corpus --min-confidence 0.7 --output output/classification.json --strict",
+  "python3 -I skills/scripts/classify_audit.py verify-result --result input/result.json --root input/corpus --output output/result-audit.json --strict"
+ ],
+ "measured": {
+  "seconds": {
+   "inventory": 0.1,
+   "classification": 0.09,
+   "result": 0.09
+  },
+  "files": 5,
+  "duplicate_groups": 1,
+  "version_candidates": 1,
+  "assigned": 5,
+  "needs_review": 1,
+  "errors": 0
+ },
+ "failure_path": {
+  "action": "assignments[0].evidence[0].quote 改两个字符后 verify-classification --strict",
+  "exit": 1,
+  "codes": [
+   "unverified_evidence_quote"
+  ]
+ },
+ "artifacts": [
+  {
+   "path": "input/result.json",
+   "bytes": 12667,
+   "sha256": "a3c0a9a9e959d5ed7000c0ad7dc52f18ad395940a3a9e41455de665d0fdfa03f"
+  },
+  {
+   "path": "output/inventory.json",
+   "bytes": 2939,
+   "sha256": "e7a6ef2bdad7e1828a4ed36d8b925123fdae0fbadfb1d2f4d463d370e281c19e"
+  },
+  {
+   "path": "output/classification.json",
+   "bytes": 1056,
+   "sha256": "ab5524a21e19dc8e0c6d6ab48ca9f7862d93ac4ba046eb3022deff0b90b419a9"
+  },
+  {
+   "path": "output/result-audit.json",
+   "bytes": 854,
+   "sha256": "459b5770ccd14f03288f8a1020faa4d24069934115aef24cbeaeff302f997159"
+  },
+  {
+   "path": "output/result.json",
+   "bytes": 12667,
+   "sha256": "a3c0a9a9e959d5ed7000c0ad7dc52f18ad395940a3a9e41455de665d0fdfa03f"
+  }
+ ],
+ "note": "示例语料是技能包自带的合成材料（synthetic-demo-002）。",
+ "trace": {
+  "path": "trace.clean.jsonl",
+  "events": 44,
+  "bytes": 54507,
+  "sha256": "3b92298f5af15bf157f8f5f08c7f2180e0cd90942676b72acad733168710e24e",
+  "validate": {
+   "valid": true,
+   "usable_events": 44
+  }
+ },
+ "dry_run": {
+  "bundle_sha256": "35d54caa7a01c8c7cf22875a964f79aa90d3f98ab09353e2c521155cda281f6c",
+  "bundle_bytes": 396252,
+  "expected_outputs": 4,
+  "trace_steps": 44,
+  "exit": 0
+ },
+ "environment": {
+  "python": "3.9.6"
+ },
+ "unsubmitted": true
+}

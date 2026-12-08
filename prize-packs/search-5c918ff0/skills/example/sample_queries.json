@@ -1,0 +1,38 @@
+{
+  "case_id": "EXAMPLE-MULTIDB-001",
+  "cutoff_date": "2025-12-31",
+  "conceptual_facets": {
+    "facet_A_domain": ["federated learning", "distributed machine learning"],
+    "facet_B_application": ["medical imaging", "radiology", "histopathology"],
+    "facet_C_privacy": ["differential privacy", "secure aggregation"]
+  },
+  "queries": [
+    {
+      "database": "pubmed",
+      "query": "(\"federated learning\"[tiab] OR \"distributed machine learning\"[tiab]) AND (\"Diagnostic Imaging\"[MeSH] OR \"medical imaging\"[tiab] OR \"radiology\"[tiab] OR \"histopathology\"[tiab]) AND (\"differential privacy\"[tiab] OR \"secure aggregation\"[tiab]) AND (2020/01/01:2025/12/31[dp])",
+      "status": "ok"
+    },
+    {
+      "database": "scopus",
+      "query": "TITLE-ABS-KEY(\"federated learning\" OR \"distributed machine learning\") AND TITLE-ABS-KEY(\"medical imaging\" OR \"radiology\" OR \"histopathology\") AND TITLE-ABS-KEY(\"differential privacy\" OR \"secure aggregation\") AND PUBYEAR > 2019 AND PUBYEAR < 2026",
+      "status": "ok"
+    },
+    {
+      "database": "wos",
+      "query": "TS=(\"federated learning\" OR \"distributed machine learning\") AND TS=(\"medical imaging\" OR \"radiology\" OR \"histopathology\") AND TS=(\"differential privacy\" OR \"secure aggregation\") AND PY=(2020-2025)",
+      "status": "ok"
+    },
+    {
+      "database": "arxiv",
+      "query": "(ti:\"federated learning\" OR abs:\"federated learning\" OR abs:\"distributed machine learning\") AND (ti:\"medical imaging\" OR abs:\"medical imaging\" OR abs:\"radiology\" OR abs:\"histopathology\") AND (abs:\"differential privacy\" OR abs:\"secure aggregation\")",
+      "params": {"to_date": "2025-12-31"},
+      "status": "ok"
+    },
+    {
+      "database": "ieee",
+      "query": "(\"All Metadata\":\"federated learning\" OR \"All Metadata\":\"distributed machine learning\") AND (\"All Metadata\":\"medical imaging\" OR \"All Metadata\":\"radiology\" OR \"All Metadata\":\"histopathology\") AND (\"All Metadata\":\"differential privacy\" OR \"All Metadata\":\"secure aggregation\")",
+      "params": {"to_date": "2025-12-31"},
+      "status": "unauthorized"
+    }
+  ]
+}

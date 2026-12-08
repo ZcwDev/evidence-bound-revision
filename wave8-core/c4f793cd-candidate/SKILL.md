@@ -5,6 +5,19 @@ description: Summarize biological experiment measurements by true biological rep
 
 # Biological Experiment Sample Counts & Error Bars (S04)
 
+## START HERE — run the generator, then audit
+
+The platform grades **actually generated artifacts**, not audit reports. For every case, first run the one-shot generator (it reads `/input/case.json`, honours `output_contract.required_files` / `required_fields`, and never leaves the output directory without a `result.json`):
+
+```sh
+python3 /skills/weekly-skill/scripts/generate_count_figure.py --case /input/case.json --output-dir /app/output
+```
+
+Collapses technical replicates by `(group, bio_id)`, computes exact N/mean/SD/SEM/95% CI and Welch/Holm p-values, renders figure.png/.svg/.pdf, and writes summary_stats.json, plot_spec.json and a contract-shaped result.json. Exit 3 + `status: insufficient_evidence` (no figure) when any group has < 2 biological replicates. Public example: `example/run_example.sh`.
+
+Then run the three audit gates below with `--strict` on the written files; if a gate reports `errors`, fix the inputs or report `status: partial` — never edit outputs to silence a gate.
+
+
 Operate directly on `/input/case.json`, `task.md`, `environment/resources.yaml`, and all raw data files under `/input`. Work in `/app/work` and deliver verified summary tables, publication-grade editable `.svg` + `>= 300 DPI` `.png` figures, and `/app/output/result.json`. Never mutate `/input`, never pseudoreplicate technical replicates, and never deliver prose in place of real computed statistics and rendered figures.
 
 ## Core Biological Replicate & Error-Bar Workflow

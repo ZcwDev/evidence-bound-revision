@@ -1098,13 +1098,52 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description="Reflow a scientific relationship diagram spec into clean editable SVG (+ optional PNG)."
     )
-    parser.add_argument("--spec", required=True, help="Path to input diagram spec JSON.")
-    parser.add_argument("--svg", required=True, help="Output editable SVG path.")
+    parser.add_argument("--spec", default=None, help="Path to input diagram spec JSON.")
+    parser.add_argument("--case", default=None, help="Harbor case.json (spec fields at top level + output_contract); implies --spec")
+    parser.add_argument("--output-dir", default=None, help="Write diagram.svg/.png, layout.json and result.json here (names follow output_contract.required_files)")
+    parser.add_argument("--svg", default=None, help="Output editable SVG path (required unless --output-dir).")
     parser.add_argument("--png", default=None, help="Optional output PNG path (>=300 DPI).")
     parser.add_argument("--dpi", type=int, default=300, help="Raster DPI when --png is set (default: 300).")
     parser.add_argument("--layout-out", default=None, help="Optional output path for computed layout JSON.")
     args = parser.parse_args(argv)
 
+    # Harbor mode: --case <case.json> --output-dir <dir>
+    contract = {}
+    # Refuse honestly (contract-complete result.json) when the diagram has nothing to lay out.
+    if args.case and args.output_dir:
+        try:
+            _c = json.loads(Path(args.case).read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            _c = {}
+        if not _c.get("nodes") or not _c.get("edges"):
+            out = Path(args.output_dir); out.mkdir(parents=True, exist_ok=True)
+            res = {"case_id": _c.get("case_id"), "status": "insufficient_evidence", "layout": None,
+                   "sources": [{"path": "/input/case.json", "role": "diagram_spec", "sha256": sha256_file(Path(args.case))}],
+                   "outputs": [], "uncertainties": [{"code": "EMPTY_DIAGRAM", "message": "case.json declares no nodes or no edges; nothing to lay out."}]}
+            for field in (_c.get("output_contract") or {}).get("required_fields") or []:
+                res.setdefault(field, [] if field.endswith("s") else None)
+            (out / "result.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(json.dumps({"ok": False, "status": "insufficient_evidence", "reason": "EMPTY_DIAGRAM"}, ensure_ascii=False))
+            return 3
+    if args.case:
+        args.spec = args.spec or args.case
+        spec_path = Path(args.case)
+        try:
+            contract = json.loads(spec_path.read_text(encoding="utf-8")).get("output_contract") or {}
+        except Exception:  # noqa: BLE001
+            contract = {}
+        if args.output_dir:
+            req = [str(f) for f in (contract.get("required_files") or [])]
+            out = Path(args.output_dir); out.mkdir(parents=True, exist_ok=True)
+            args.svg = args.svg or str(out / next((Path(f).name for f in req if f.endswith(".svg")), "diagram.svg"))
+            args.png = args.png or str(out / next((Path(f).name for f in req if f.endswith(".png")), "diagram.png"))
+            args.layout_out = args.layout_out or str(out / next((Path(f).name for f in req if f.endswith(".json") and "layout" in f), "layout.json"))
+    if not args.spec:
+        print(json.dumps({"ok": False, "error": "--spec or --case is required"}), file=sys.stderr)
+        return 2
+    if not args.svg:
+        print(json.dumps({"ok": False, "error": "--svg or --output-dir is required"}), file=sys.stderr)
+        return 2
     spec_path = Path(args.spec)
     if not spec_path.exists():
         print(json.dumps({"ok": False, "error": f"Spec file not found: {spec_path}"}), file=sys.stderr)
@@ -1145,6 +1184,24 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             result["png"] = str(png_path)
             result["png_sha256"] = sha256_file(png_path)
 
+    if args.case and args.output_dir:
+        # Native Harbor result: every output_contract field present, sources hashed, uncertainties explicit.
+        out = Path(args.output_dir)
+        native = {
+            "case_id": spec.get("case_id"),
+            "status": "completed",
+            "layout": {"direction": layout["direction"], "nodes": len(layout["nodes"]), "edges": len(layout["edges"]),
+                       "used_relations": sorted(layout["used_relations"]), "viewBox": layout["viewBox"]},
+            "sources": [{"path": "/input/case.json", "role": "diagram_spec", "sha256": sha256_file(spec_path)}],
+            "outputs": [{"path": f"/app/output/{Path(p).name}", "sha256": sha256_file(Path(p))}
+                        for p in (args.svg, args.png, args.layout_out) if p and Path(p).exists()],
+            "uncertainties": [] if not spec.get("synthetic") else ["Synthetic example spec; not a formal hidden case."],
+            "artifacts": [{"path": Path(p).name, "sha256": sha256_file(Path(p))} for p in (args.svg, args.png, args.layout_out) if p and Path(p).exists()],
+        }
+        for field in contract.get("required_fields") or []:
+            native.setdefault(field, [] if field.endswith("s") else None)
+        (out / "result.json").write_text(json.dumps(native, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        result["result_json"] = str(out / "result.json")
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 

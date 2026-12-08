@@ -1,0 +1,100 @@
+{
+ "challenge": "challenge-5c918ff0",
+ "track": "search",
+ "release": "r3-candidate",
+ "demo_input": {
+  "queries": "input/sample_queries.json",
+  "records": "input/sample_raw_records.json",
+  "result": "input/sample_result.json"
+ },
+ "commands": [
+  "python3 -I skills/scripts/multidb_audit.py audit-queries --queries input/sample_queries.json --strict > output/audit-queries.json",
+  "python3 -I skills/scripts/multidb_audit.py dedup --input input/sample_raw_records.json --output output/merged.json --cutoff 2025-12-31 --strict > output/dedup.json",
+  "python3 -I skills/scripts/multidb_audit.py verify-result --result input/sample_result.json --queries input/sample_queries.json --strict > output/verify-result.json"
+ ],
+ "measured": {
+  "seconds": {
+   "audit_queries": 0.1,
+   "dedup": 0.1,
+   "verify_result": 0.11
+  },
+  "databases": 5,
+  "queries": 5,
+  "concepts": 7,
+  "missing_by_db": {},
+  "prisma": {
+   "total_retrieved": 5,
+   "duplicates_removed": 2,
+   "unique_records": 3,
+   "conserved": true
+  },
+  "degraded": [
+   "ieee"
+  ],
+  "conflicts": 4,
+  "arbitration_queue": 1,
+  "errors": 0
+ },
+ "failure_path": {
+  "action": "prisma_flow.total_retrieved 5 -> 6 后 verify-result --strict",
+  "exit": 1,
+  "codes": [
+   "PRISMA_DB_SUM_MISMATCH",
+   "PRISMA_CONSERVATION_MISMATCH"
+  ]
+ },
+ "artifacts": [
+  {
+   "path": "input/sample_result.json",
+   "bytes": 16762,
+   "sha256": "5c7ee4457f8b835c5e1c669c28f6a3c433af3b0243c66a58326a49c2e523c97a"
+  },
+  {
+   "path": "output/audit-queries.json",
+   "bytes": 375,
+   "sha256": "6cd16248c5566d4e5817dbe23b6620b9614c5615dd75de5dcea20a4f153bed11"
+  },
+  {
+   "path": "output/dedup.json",
+   "bytes": 5689,
+   "sha256": "9be00eb0b1dc80dedf28cf5e42f399d24ee660ac91e5de731181aa3e62214cd9"
+  },
+  {
+   "path": "output/merged.json",
+   "bytes": 15421,
+   "sha256": "b8b744b4bd46dff65131b9ee0ce532266e3c126510d3026538a267c4c035c2a7"
+  },
+  {
+   "path": "output/verify-result.json",
+   "bytes": 147,
+   "sha256": "d6af1fc7345aa1c8d5d1047e124fb7b120fbfcd3fd86fa1467ea87c3c37deb41"
+  },
+  {
+   "path": "output/result.json",
+   "bytes": 16762,
+   "sha256": "5c7ee4457f8b835c5e1c669c28f6a3c433af3b0243c66a58326a49c2e523c97a"
+  }
+ ],
+ "note": "示例记录是技能包自带的合成数据；查询计划覆盖 5 库，原始记录里另出现 crossref/openalex，属样例设计。",
+ "trace": {
+  "path": "trace.clean.jsonl",
+  "events": 43,
+  "bytes": 29784,
+  "sha256": "0987e103c63d038af9d86a2bb60a780a0ef1b0a1657b9df48b0b1efb76dd1371",
+  "validate": {
+   "valid": true,
+   "usable_events": 43
+  }
+ },
+ "dry_run": {
+  "bundle_sha256": "ddeb773402348b8aa5232cfc758dbc8e5da5f9a3f95c2b19c7740994f50f53d8",
+  "bundle_bytes": 362900,
+  "expected_outputs": 5,
+  "trace_steps": 43,
+  "exit": 0
+ },
+ "environment": {
+  "python": "3.9.6"
+ },
+ "unsubmitted": true
+}

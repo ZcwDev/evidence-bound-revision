@@ -1,0 +1,102 @@
+{
+ "challenge": "challenge-ad3e9357",
+ "track": "search",
+ "release": "r6-candidate",
+ "demo_input": {
+  "facets": "input/sample_query_facets.json",
+  "hits": "input/sample_hits.json",
+  "records": "input/sample_records.json",
+  "result": "input/sample_result.json"
+ },
+ "commands": [
+  "python3 -I skills/scripts/query_plan.py plan --facets input/sample_query_facets.json --out output/query_plan.json",
+  "python3 -I skills/scripts/query_plan.py check --plan output/query_plan.json --strict",
+  "python3 -I skills/scripts/query_plan.py merge --plan output/query_plan.json --hits input/sample_hits.json --out output/merged.json --strict",
+  "python3 -I skills/scripts/patent_audit.py normalize --records input/sample_records.json --out output/normalized.json",
+  "python3 -I skills/scripts/patent_audit.py audit --result input/sample_result.json --target-priority-date 2020-06-15 --out output/audit.json --strict"
+ ],
+ "measured": {
+  "seconds": {
+   "plan": 0.09,
+   "check": 0.1,
+   "merge": 0.09,
+   "normalize": 0.09,
+   "audit": 0.09
+  },
+  "facets": 3,
+  "subqueries": 7,
+  "hits": 9,
+  "unique": 6,
+  "duplicates_merged": 3,
+  "retained": 5,
+  "excluded_post_cutoff": 1,
+  "normalized": {
+   "input": 5,
+   "deduped": 4,
+   "families": 2
+  },
+  "audit_status": "partial",
+  "errors": 0
+ },
+ "failure_path": {
+  "action": "final_prior_art[0].priority_date 改成 2021-01-01 后 audit --strict",
+  "exit": 1,
+  "codes": [
+   "date_inversion"
+  ]
+ },
+ "artifacts": [
+  {
+   "path": "input/sample_result.json",
+   "bytes": 8870,
+   "sha256": "8771950a95081b54ca33408a64a0fcea2f4a73fb1dff9a432ddc7801422e99b6"
+  },
+  {
+   "path": "output/query_plan.json",
+   "bytes": 11070,
+   "sha256": "17ffa584979c4573dd8ba544ef35a2fb8ac4a987c50cc78f9b52fc43b7afd681"
+  },
+  {
+   "path": "output/merged.json",
+   "bytes": 10350,
+   "sha256": "c83b6230aea59c14753974f2d60247cc0db8fdc36791cb9d3136176c666cbb65"
+  },
+  {
+   "path": "output/normalized.json",
+   "bytes": 3918,
+   "sha256": "03feb90d9a5cfca1a58004b561d4cf286c1a94cebe81f77b722dce474485339a"
+  },
+  {
+   "path": "output/audit.json",
+   "bytes": 439,
+   "sha256": "536e4b040c451e57e0c9be22013e267e7191766b7165ab8223e64f466b7eb44c"
+  },
+  {
+   "path": "output/result.json",
+   "bytes": 8870,
+   "sha256": "8771950a95081b54ca33408a64a0fcea2f4a73fb1dff9a432ddc7801422e99b6"
+  }
+ ],
+ "note": "示例是技能包自带的合成专利记录。",
+ "trace": {
+  "path": "trace.clean.jsonl",
+  "events": 65,
+  "bytes": 92755,
+  "sha256": "2e855d2ff285ad38cafb8c86022892e0e29092edf23a04388703ec0f2ccdb0c8",
+  "validate": {
+   "valid": true,
+   "usable_events": 65
+  }
+ },
+ "dry_run": {
+  "bundle_sha256": "6388955470eb1104c0aa25c32f09b80069743f83cf72898f04c452057f5ebfbe",
+  "bundle_bytes": 616974,
+  "expected_outputs": 5,
+  "trace_steps": 65,
+  "exit": 0
+ },
+ "environment": {
+  "python": "3.9.6"
+ },
+ "unsubmitted": true
+}

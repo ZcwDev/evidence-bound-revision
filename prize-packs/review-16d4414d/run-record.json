@@ -1,0 +1,118 @@
+{
+ "challenge": "challenge-16d4414d",
+ "track": "review",
+ "release": "r4-candidate",
+ "demo_input": {
+  "manuscript": "input/manuscript.txt",
+  "argument_map": "input/argument_map.json",
+  "result": "input/result.json",
+  "stats": "input/statistical-checks.json"
+ },
+ "commands": [
+  "python3 -I skills/scripts/logic_review_audit.py inventory --root input --strict --output output/inventory.json",
+  "python3 -I skills/scripts/logic_review_audit.py verify-stats --checks input/statistical-checks.json --strict --output output/stats.json",
+  "python3 -I skills/scripts/logic_review_audit.py verify-review --review input/argument_map.json --manuscript input/manuscript.txt --strict --output output/review-audit.json",
+  "python3 -I skills/scripts/logic_review_audit.py verify-result --result input/result.json --manuscript input/manuscript.txt --root input --strict --output output/result-audit.json"
+ ],
+ "measured": {
+  "inventory_seconds": 0.1,
+  "stats_seconds": 0.08,
+  "review_seconds": 0.09,
+  "result_seconds": 0.1,
+  "findings": 5,
+  "severity": {
+   "fatal": 1,
+   "major": 2,
+   "minor": 1,
+   "suggestion": 1
+  },
+  "categories": [
+   "causal_overclaim",
+   "internal_contradiction",
+   "statistical_error",
+   "reporting_norm",
+   "insufficient_evidence"
+  ],
+  "sample_size_check": "180 = 52+76+52, ok",
+  "errors": 0
+ },
+ "failure_path": {
+  "action": "把 F-01 的 verbatim_quote 里 proves 改成 shows 后跑 verify-review --strict",
+  "exit": 1,
+  "codes": [
+   "fabricated_or_mismatched_quote"
+  ]
+ },
+ "artifacts": [
+  {
+   "path": "input/manuscript.txt",
+   "bytes": 2053,
+   "sha256": "db9529eabc2a0478cb8b3eee3306d413f7e7d6bb53ddd6a383cbd4573be3d681"
+  },
+  {
+   "path": "input/argument_map.json",
+   "bytes": 7999,
+   "sha256": "295d8cea4c157d4cfde946ae1cf7ca44c155f799ec9ea4c606becb50fb09a8e4"
+  },
+  {
+   "path": "input/result.json",
+   "bytes": 4512,
+   "sha256": "5c4a3f28ef1578aa24593a7ef1c134d6f4b730360e60795720c900cf79345bcf"
+  },
+  {
+   "path": "input/statistical-checks.json",
+   "bytes": 239,
+   "sha256": "8eb709deca1fb424f84b80bdbdc70739e0016930db30b4cc19911a604e8e4431"
+  },
+  {
+   "path": "output/inventory.json",
+   "bytes": 2121,
+   "sha256": "0c7a28ea307cfa076979704f670b104f1bd17caddf0c906c7c0309b780b84e54"
+  },
+  {
+   "path": "output/stats.json",
+   "bytes": 487,
+   "sha256": "bc17e622fe2ebc246dc8f237282dd385ed94fc7317710d26b9d9445a540975f1"
+  },
+  {
+   "path": "output/review-audit.json",
+   "bytes": 1106,
+   "sha256": "9593be38817d5f4bf7662945bcbb827f6447d3db7738feb77b27c0131a69c9c9"
+  },
+  {
+   "path": "output/result-audit.json",
+   "bytes": 946,
+   "sha256": "e00358754921d5164ac4a0804cf9315f59504c58b754883f1626612da1c878e0"
+  },
+  {
+   "path": "trace.clean.jsonl",
+   "bytes": 43585,
+   "sha256": "23a50ec4dabffe1baf51cac83a6124ba9bb9831e2ba1ad617e4db10e1664695b"
+  }
+ ],
+ "note": "示例材料是技能包自带的合成手稿（is_example: true），不是真实投稿；演示的是审稿逻辑与确定性复核。",
+ "environment": {
+  "python": "3.9.6"
+ },
+ "unsubmitted": true,
+ "note_counts": "argument_map 有 5 条 finding（含 minor/suggestion）；交付 result.json 只列 3 条 major 及以上，因此 result-audit 的 finding_count 是 3。",
+ "trace": {
+  "path": "trace.clean.jsonl",
+  "events": 63,
+  "bytes": 43585,
+  "sha256": "23a50ec4dabffe1baf51cac83a6124ba9bb9831e2ba1ad617e4db10e1664695b",
+  "validate": {
+   "valid": true,
+   "usable_events": 63
+  },
+  "source": "真实 agent 会话（子代理跑四项审计与引文篡改路径）导出；去掉环境 preamble 与 Todo 提醒"
+ },
+ "dry_run": {
+  "bundle_sha256": "d82d0240771039bd5d8aebf353b24cd254efe9df6470dd0c1d4ee8bca487849b",
+  "bundle_bytes": 338404,
+  "expected_outputs": 5,
+  "trace_steps": 63,
+  "exit": 0,
+  "saved_bundle": "prize-packs/review-16d4414d/playground-arm.zip"
+ }
+}

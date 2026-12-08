@@ -5,6 +5,19 @@ description: Compose publication-grade multi-channel fluorescence microscopy fig
 
 # Fluorescence Microscopy Multi-Channel Panels & Scale Bars (S03)
 
+## START HERE — run the generator, then audit
+
+The platform grades **actually generated artifacts**, not audit reports. For every case, first run the one-shot generator (it reads `/input/case.json`, honours `output_contract.required_files` / `required_fields`, and never leaves the output directory without a `result.json`):
+
+```sh
+python3 /skills/weekly-skill/scripts/generate_microscopy_figure.py --case /input/case.json --output-dir /app/output
+```
+
+Writes figure.png (byte-exact panel pixels), figure.svg (editable), figure.pdf, panel_spec.json and a contract-complete result.json in one pass; refuses with `status: insufficient_evidence` (exit 2, still writing result.json with every required field) when `um_per_px`, a frame, or an inset scale-bar length is missing. Public example: `example/run_example.sh`.
+
+Then run the three audit gates below with `--strict` on the written files; if a gate reports `errors`, fix the inputs or report `status: partial` — never edit outputs to silence a gate.
+
+
 Operate directly on `/input/case.json`, `task.md`, `environment/resources.yaml`, and all source microscopy images/metadata under `/input`. Work in `/app/work` and deliver actual composed figures (editable `.svg` + `>= 300 DPI` lossless `.png`/`.tif`), calibration & LUT audit metadata, and `/app/output/result.json`. Never mutate `/input`, never fabricate microscopy signals or missing `um_per_px` calibration, and never substitute prose for real rendered figures.
 
 ## Core Fluorescence Composition & Integrity Workflow

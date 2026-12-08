@@ -853,7 +853,12 @@ def sha256_file(path: Path) -> str:
 
 
 def resolve_path(raw_path: str, base_dir: Optional[Path]) -> Optional[Path]:
-    p = Path(raw_path)
+    """Resolve declared artifact paths; Harbor prefixes (/app/output/, /app/work/) map onto base_dir."""
+    text = str(raw_path).strip()
+    for prefix in ("/app/output/", "/app/work/"):
+        if text.startswith(prefix) and base_dir is not None:
+            return base_dir / text[len(prefix):]
+    p = Path(text)
     if p.is_absolute():
         return p
     if base_dir is not None:

@@ -1,0 +1,92 @@
+{
+ "challenge": "challenge-8354c69a",
+ "track": "experiment",
+ "release": "r7-candidate",
+ "demo_input": {
+  "endpoints": "input/sample_endpoints.csv",
+  "manifest": "input/sample_manifest.csv",
+  "cv": "input/sample_cv_predictions.csv",
+  "result": "input/sample_result.json"
+ },
+ "commands": [
+  "python3 -I skills/scripts/experiment_audit.py reconcile-endpoints input/sample_endpoints.csv --manifest input/sample_manifest.csv -o output/endpoints-audit.json",
+  "python3 -I skills/scripts/experiment_audit.py paired-cv input/sample_cv_predictions.csv --metric accuracy -o output/cv-audit.json",
+  "python3 -I skills/scripts/experiment_audit.py verify-result input/sample_result.json -o output/result-audit.json --strict"
+ ],
+ "measured": {
+  "seconds": {
+   "endpoints": 0.11,
+   "cv": 0.11,
+   "result": 0.12
+  },
+  "rows": 5,
+  "verified": 4,
+  "conflicts": 1,
+  "conflict": "R03: sample_id S2 vs S2_CTRL; timepoint 15 vs 10",
+  "cv": {
+   "A": 0.85,
+   "B": 0.95,
+   "delta": 0.1,
+   "wins_b": 3,
+   "wins_a": 1,
+   "ties": 1
+  },
+  "errors": 0
+ },
+ "failure_path": {
+  "action": "result status partial_with_conflicts -> complete 后 verify-result --strict",
+  "exit": 2,
+  "codes": [
+   "honest_status_required"
+  ]
+ },
+ "artifacts": [
+  {
+   "path": "input/sample_result.json",
+   "bytes": 1881,
+   "sha256": "701e61e43cb5d47b710f370459e0793cf1b1ff89412f4e476fac9aa4bd1877c1"
+  },
+  {
+   "path": "output/endpoints-audit.json",
+   "bytes": 2115,
+   "sha256": "dd0dc10e2f0de82da8bcac431d979314e80523f4cea763c1684d39262b213a85"
+  },
+  {
+   "path": "output/cv-audit.json",
+   "bytes": 1767,
+   "sha256": "dbffbbdbe1c08f8108872f87f2143e65850f175bee2b185cb805f7e611c23ea1"
+  },
+  {
+   "path": "output/result-audit.json",
+   "bytes": 829,
+   "sha256": "9b65049d23779e7d146acc76f330d6bc5a6ff51e157c52f2132360e999605db7"
+  },
+  {
+   "path": "output/result.json",
+   "bytes": 1881,
+   "sha256": "701e61e43cb5d47b710f370459e0793cf1b1ff89412f4e476fac9aa4bd1877c1"
+  }
+ ],
+ "note": "示例是技能包自带的合成读数；R03 冲突是样例里预置的。",
+ "trace": {
+  "path": "trace.clean.jsonl",
+  "events": 39,
+  "bytes": 43554,
+  "sha256": "0ed2fea9fc11f0da58479836f0657ec1bd32dc0ca1f16d5ad794ab749e0dbdba",
+  "validate": {
+   "valid": true,
+   "usable_events": 39
+  }
+ },
+ "dry_run": {
+  "bundle_sha256": "e7291f29b652b3f14e307b869056f1255daf31f0b0eb566eee099e652fd71d3a",
+  "bundle_bytes": 302870,
+  "expected_outputs": 4,
+  "trace_steps": 39,
+  "exit": 0
+ },
+ "environment": {
+  "python": "3.9.6"
+ },
+ "unsubmitted": true
+}

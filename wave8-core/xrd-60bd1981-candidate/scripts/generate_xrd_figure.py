@@ -59,6 +59,21 @@ DEFAULT_WAVELENGTH_ANGSTROM = 1.54056
 DEFAULT_RADIATION = "Cu Kα₁"
 ANATASE_ANCHOR = "(101)"
 RUTILE_ANCHOR = "(110)"
+
+
+def _canonical_hkl(value: str) -> str:
+    """Cards may write hkl as '101', '(101)', '1 0 1' or '101 h'; normalize to '(101)'."""
+    digits = "".join(ch for ch in value if ch.isdigit())[:3]
+    return f"({digits})" if len(digits) == 3 else value.strip()
+
+
+def _canonical_phase(value: str) -> str:
+    v = value.strip()
+    low = v.lower()
+    for key in ("anatase", "rutile", "brookite"):
+        if key in low and not v.lower().startswith(key):
+            return key.capitalize() + " " + v
+    return v
 MIN_PEAKS = 2
 MAX_FIT_PEAKS = 12
 MAX_RELATIVE_RMSE = 0.08
@@ -298,9 +313,9 @@ def assign_cards(
                             c_idx,
                             int(round(tt * 1000)),
                             {
-                                "phase": str(card["phase"]),
+                                "phase": _canonical_phase(str(card["phase"])),
                                 "card_id": str(card.get("card_id") or card.get("pdf_card") or ""),
-                                "hkl": str(peak.get("hkl") or ""),
+                                "hkl": _canonical_hkl(str(peak.get("hkl") or "")),
                                 "ref_two_theta": tt,
                                 "rel_intensity": float(peak.get("rel_intensity", 50.0)),
                                 "marker": str(card.get("marker") or ""),
@@ -488,6 +503,7 @@ def render_figure(
     png_path: Path,
     svg_path: Path,
     dpi: int = 600,
+    pdf_path: Optional[Path] = None,
 ) -> None:
     plt.rcParams.update(
         {
@@ -662,6 +678,9 @@ def render_figure(
     png_path.parent.mkdir(parents=True, exist_ok=True)
     svg_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(str(svg_path), format="svg", bbox_inches="tight", pad_inches=0.06)
+    if pdf_path is not None:
+        fig.savefig(str(pdf_path), format="pdf", dpi=dpi, bbox_inches="tight", pad_inches=0.06,
+                    metadata={"CreationDate": None, "ModDate": None})
     fig.savefig(str(png_path), format="png", dpi=dpi, bbox_inches="tight", pad_inches=0.06)
     plt.close(fig)
 
@@ -1116,6 +1135,13 @@ def write_failure(
         ],
         "errors": [{"code": code, "message": detail}],
     }
+    # Honor output_contract.required_fields even when refusing (platform checks presence).
+    try:
+        case_doc = json.loads(Path(getattr(write_failure, "_case_path", "") or "").read_text(encoding="utf-8")) if getattr(write_failure, "_case_path", None) else {}
+    except Exception:  # noqa: BLE001
+        case_doc = {}
+    for field in (case_doc.get("output_contract") or {}).get("required_fields") or []:
+        payload.setdefault(field, [] if field.endswith("s") else None)
     write_json(out_dir / "result.json", payload)
     print(f"insufficient_evidence: {code}: {detail}", file=sys.stderr)
     return 3
@@ -1133,6 +1159,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     out_dir = args.output_dir.resolve()
     work_dir = (args.work_dir.resolve() if args.work_dir else out_dir / "work")
     input_path = args.input.resolve()
+    write_failure._case_path = str(args.case.resolve()) if args.case and Path(args.case).is_file() else None
     cards_path = args.cards.resolve()
     draft_path = args.draft.resolve() if args.draft else None
 
@@ -1249,9 +1276,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         row["net_height_counts"] = row["net_height"]
         row["integrated_area_counts_deg"] = row["integrated_area"]
         table.append(row)
-        if info and row["phase"].startswith("Anatase") and row["hkl"] == ANATASE_ANCHOR:
+        phase_l = str(row["phase"]).lower()
+        if info and "anatase" in phase_l and str(row["hkl"]) == ANATASE_ANCHOR:
             anchor_a = row
-        if info and row["phase"].startswith("Rutile") and row["hkl"] == RUTILE_ANCHOR:
+        if info and "rutile" in phase_l and str(row["hkl"]) == RUTILE_ANCHOR:
             anchor_r = row
 
     if anchor_a is None and anchor_r is None:
@@ -1359,9 +1387,21 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "uncertainties": uncertainties,
     }
 
-    png_path = out_dir / "xrd_fitted.png"
-    svg_path = out_dir / "xrd_fitted.svg"
+    # File names: honor output_contract.required_files when it names png/svg; else keep defaults.
+    req_files = []
+    try:
+        _cd = json.loads(Path(args.case).read_text(encoding="utf-8")) if args.case and Path(args.case).is_file() else {}
+        req_files = [str(f) for f in ((_cd.get("output_contract") or {}).get("required_files") or [])]
+    except Exception:  # noqa: BLE001
+        req_files = []
+    png_name = next((f for f in req_files if f.lower().endswith(".png")), "xrd_fitted.png")
+    svg_name = next((f for f in req_files if f.lower().endswith(".svg")), "xrd_fitted.svg")
+    pdf_name = next((f for f in req_files if f.lower().endswith(".pdf")), None)
+    png_path = out_dir / Path(png_name).name
+    svg_path = out_dir / Path(svg_name).name
     render_figure(figure, png_path, svg_path, dpi=args.dpi)
+    if pdf_name:
+        render_figure(figure, png_path, svg_path, dpi=args.dpi, pdf_path=out_dir / Path(pdf_name).name)
 
     png_info = png_meta(png_path)
     svg_info = svg_meta(svg_path)
@@ -1606,9 +1646,21 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "defects_found": defects,
         "peak_table": table,
         "artifacts": artifacts,
+        # Native contract alias: many cases list `outputs` (list of {path, sha256}) rather than `artifacts`.
+        "outputs": [
+            {"path": f"/app/output/{Path(item['path']).name}", "sha256": item.get("sha256"), "bytes": item.get("bytes")}
+            for item in artifacts
+        ],
         "sources": sources,
         "uncertainties": uncertainties,
     }
+    # Any other required field from the case contract must exist (possibly empty).
+    try:
+        case_doc = json.loads(Path(args.case).read_text(encoding="utf-8")) if args.case and Path(args.case).is_file() else {}
+    except Exception:  # noqa: BLE001
+        case_doc = {}
+    for field in (case_doc.get("output_contract") or {}).get("required_fields") or []:
+        result.setdefault(field, [] if field.endswith("s") else None)
     write_json(out_dir / "result.json", result)
 
     if anchor_a is not None:

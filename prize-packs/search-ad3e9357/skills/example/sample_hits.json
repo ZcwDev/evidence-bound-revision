@@ -1,0 +1,96 @@
+{
+  "note": "SYNTHETIC EXAMPLE HITS ONLY - NOT A REAL CASE",
+  "case_id": "SYNTHETIC-EXAMPLE-001",
+  "hits": [
+    {
+      "query_id": "F1_SUBJECT__cpc",
+      "query": "CPC:H01M10/0562 OR IPC:H01M10/0562",
+      "records": [
+        {
+          "publication_number": "WO2019142810A1",
+          "kind_code": "A1",
+          "title": "Sulfide Solid Electrolyte Layer with Polymer Buffer Interface",
+          "priority_date": "2018-03-14",
+          "filing_date": "2019-01-18",
+          "publication_date": "2019-07-25",
+          "source": "local_wo_merged_ocr_pdf"
+        },
+        {
+          "publication_number": "US10847291B2",
+          "kind_code": "B2",
+          "title": "Sulfide Solid Electrolyte Layer with Polymer Buffer Interface",
+          "priority_date": "2018-03-14",
+          "filing_date": "2019-03-11",
+          "publication_date": "2020-11-24",
+          "source": "local_uspto_facsimile_corpus"
+        },
+        {
+          "publication_number": "EP3691042A1",
+          "kind_code": "A1",
+          "title": "Halide-Doped Interlayer for Lithium Metal Anode Stabilization",
+          "priority_date": "2018-09-20",
+          "filing_date": "2019-09-12",
+          "publication_date": "2020-08-05",
+          "source": "local_patent_metadata_table"
+        },
+        {
+          "publication_number": "EP3691042B1",
+          "kind_code": "B1",
+          "title": "Halide-Doped Interlayer for Lithium Metal Anode Stabilization",
+          "priority_date": "2018-09-20",
+          "filing_date": "2019-09-12",
+          "publication_date": "2021-03-10",
+          "source": "local_patent_metadata_table"
+        },
+        {
+          "publication_number": "CN112849201A",
+          "kind_code": "A",
+          "title": "Sulfide Solid Electrolyte with Halide Interlayer",
+          "priority_date": "2020-10-20",
+          "filing_date": "2020-11-03",
+          "publication_date": "2021-05-28",
+          "source": "local_patent_metadata_table"
+        }
+      ]
+    },
+    {
+      "query_id": "F1_SUBJECT__kw1",
+      "query": "(sulfide OR sulphide)",
+      "records": [
+        {
+          "publication_number": "WO 2019/142810 A1",
+          "kind_code": "A1",
+          "source": "local_wo_merged_ocr_pdf"
+        },
+        {
+          "publication_number": "US10847291B2",
+          "kind_code": "B2",
+          "source": "local_patent_metadata_table"
+        }
+      ]
+    },
+    {
+      "query_id": "F2_PROCESS__kw1",
+      "query": "(\"atomic layer deposition\" OR ALD)",
+      "records": [
+        {
+          "publication_number": "US10847291B2",
+          "kind_code": "B2",
+          "source": "synthetic_third_source"
+        }
+      ]
+    },
+    {
+      "query_id": "F3_MATERIAL__kw1",
+      "query": "(LiNbO3 OR \"lithium niobate\")",
+      "records": [
+        {
+          "doi": "https://doi.org/10.1038/s41560-019-0421-x",
+          "title": "Interfacial Engineering of Sulfide Solid-State Batteries",
+          "publication_date": "2019-06-10",
+          "source": "local_scientific_papers"
+        }
+      ]
+    }
+  ]
+}

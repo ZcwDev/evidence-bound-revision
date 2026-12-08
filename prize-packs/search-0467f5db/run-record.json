@@ -1,0 +1,109 @@
+{
+ "challenge": "challenge-0467f5db",
+ "track": "search",
+ "release": "r11-candidate",
+ "demo_input": {
+  "records": "input/sample_records.json",
+  "coverage": "input/sample_coverage_input.json",
+  "batch": "input/sample_batch_input.json",
+  "plan": "input/sample_plan.json",
+  "results": "input/sample_results.json",
+  "result": "input/sample_result.json"
+ },
+ "commands": [
+  "python3 -I skills/scripts/search_audit.py dedup-records --records input/sample_records.json --output output/dedup.json",
+  "python3 skills/coverage.py input/sample_coverage_input.json output/coverage.json --strict",
+  "python3 skills/batch_identity.py input/sample_batch_input.json output/batch.json --strict",
+  "python3 -I skills/scripts/search_audit.py verify-coverage --plan input/sample_plan.json --results input/sample_results.json --strict > output/verify-coverage.json",
+  "python3 -I skills/scripts/search_audit.py verify-result --result input/sample_result.json --strict > output/verify-result.json"
+ ],
+ "measured": {
+  "seconds": {
+   "dedup": 0.09,
+   "coverage": 0.05,
+   "batch": 0.03,
+   "verify_coverage": 0.1,
+   "verify_result": 0.09
+  },
+  "dedup": {
+   "input": 3,
+   "unique": 2,
+   "duplicates_removed": 1,
+   "metadata_conflicts": 3
+  },
+  "coverage": {
+   "baseline": "1/2",
+   "supplement": "1/2",
+   "combined": "2/2"
+  },
+  "prisma": "3 -> 1 -> 2 -> 0 -> 2",
+  "tiers": "Green 1 / Yellow 1 / Red 0",
+  "errors": 0
+ },
+ "failure_path": {
+  "action": "status partial -> complete 后 verify-result --strict",
+  "exit": 1,
+  "codes": [
+   "partial_status_required"
+  ]
+ },
+ "artifacts": [
+  {
+   "path": "input/sample_result.json",
+   "bytes": 4732,
+   "sha256": "9b9e6b684c3bb50e68f3b07507c830b67b04bd16391f110f2af87ddc39126d98"
+  },
+  {
+   "path": "output/dedup.json",
+   "bytes": 6535,
+   "sha256": "cc04a4fdd8a5eff79901f41d98e6847012a5d1de00fb5f0007143f013192f66e"
+  },
+  {
+   "path": "output/coverage.json",
+   "bytes": 3075,
+   "sha256": "6b794ae4c906e58aac728ff104d90007a52bd607d687a79f6aeee8a0907e9287"
+  },
+  {
+   "path": "output/batch.json",
+   "bytes": 3423,
+   "sha256": "ffb3f1885d0fe79890e539665b722745837e952d78e1f8b65b044dde5d483598"
+  },
+  {
+   "path": "output/verify-coverage.json",
+   "bytes": 648,
+   "sha256": "fcdba861518e3b607a3e318dc3624838865875ff79deca15a32d10b588dc34b6"
+  },
+  {
+   "path": "output/verify-result.json",
+   "bytes": 719,
+   "sha256": "5b3de6f06e35e3b5d7652ef82bea9e878e88d474efca38b51a82b4f8733b3998"
+  },
+  {
+   "path": "output/result.json",
+   "bytes": 4732,
+   "sha256": "9b9e6b684c3bb50e68f3b07507c830b67b04bd16391f110f2af87ddc39126d98"
+  }
+ ],
+ "note": "示例记录是技能包自带的合成数据，用于演示对账逻辑。",
+ "trace": {
+  "path": "trace.clean.jsonl",
+  "events": 56,
+  "bytes": 56972,
+  "sha256": "461f0f4217911fbec76f55f9aa2652bddece1d5a7895047f73695b549d32d7c3",
+  "validate": {
+   "valid": true,
+   "usable_events": 56
+  }
+ },
+ "dry_run": {
+  "bundle_sha256": "12e4432154b0ce225bce55fb7c8e7977e967015034334000a58d5f7e5eca91ec",
+  "bundle_bytes": 434702,
+  "expected_outputs": 6,
+  "trace_steps": 56,
+  "exit": 0
+ },
+ "environment": {
+  "python": "3.9.6"
+ },
+ "unsubmitted": true
+}

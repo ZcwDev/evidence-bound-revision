@@ -1,0 +1,100 @@
+{
+ "challenge": "challenge-a0e888fa",
+ "track": "analysis",
+ "release": "r3-candidate",
+ "demo_input": {
+  "raw": "input/synthetic_raw.csv",
+  "cleaned": "input/synthetic_cleaned.csv",
+  "quarantined": "input/synthetic_quarantined.csv",
+  "log": "input/synthetic_change_log.jsonl",
+  "report": "input/synthetic_quality_report.json",
+  "result": "input/synthetic_result.json"
+ },
+ "commands": [
+  "python3 -I skills/scripts/cleaning_audit.py profile-raw --csv input/synthetic_raw.csv --key sample_id --strict -o output/raw-profile.json",
+  "python3 -I skills/scripts/cleaning_audit.py verify-cleaning --raw input/synthetic_raw.csv --cleaned input/synthetic_cleaned.csv --quarantined input/synthetic_quarantined.csv --log input/synthetic_change_log.jsonl --report input/synthetic_quality_report.json --key sample_id --strict -o output/cleaning-audit.json",
+  "python3 -I skills/scripts/cleaning_audit.py verify-result --result input/synthetic_result.json --base-dir input --input-dir input --strict -o output/result-audit.json"
+ ],
+ "measured": {
+  "seconds": {
+   "profile": 0.09,
+   "cleaning": 0.09,
+   "result": 0.09
+  },
+  "raw_rows": 6,
+  "anomalies": {
+   "near_duplicate_keys": 1,
+   "sentinel_-999": 1,
+   "true_zero": 1,
+   "unit_variant": "ug/mL",
+   "negative_value": -15.0
+  },
+  "conservation": "6 = 4 kept + 1 dropped + 1 quarantined",
+  "change_log_entries": 5,
+  "errors": 0
+ },
+ "failure_path": {
+  "action": "cleaned.csv 里 S-001 浓度 12.5 -> 13.5、报告不更新后 verify-cleaning --strict",
+  "exit": 1,
+  "type": "report_sha256_mismatch"
+ },
+ "artifacts": [
+  {
+   "path": "input/synthetic_raw.csv",
+   "bytes": 408,
+   "sha256": "ae18254ee686dfd55e8b2789dcec83c11135d703ed44149c839a6d114d57fa46"
+  },
+  {
+   "path": "input/synthetic_cleaned.csv",
+   "bytes": 307,
+   "sha256": "569a1a75903f9f95fbd7f53bcd5d2b72bd548dce7a79a9acac36f343dc9da53e"
+  },
+  {
+   "path": "input/synthetic_result.json",
+   "bytes": 1152,
+   "sha256": "2f68f70ceb277b533bf26995048449770c4290b5f3c8d4846e3b0a4fb16d5a05"
+  },
+  {
+   "path": "output/raw-profile.json",
+   "bytes": 5273,
+   "sha256": "0b73430a22b4661bb284dde848c5ec54dc1a7190d8e6a1c97865c890203f1a60"
+  },
+  {
+   "path": "output/cleaning-audit.json",
+   "bytes": 1896,
+   "sha256": "be7898b052f6c38d436de3f1d4f2ade84d0347f0df245095523473870c80a04f"
+  },
+  {
+   "path": "output/result-audit.json",
+   "bytes": 463,
+   "sha256": "993ddc6d9fcefaaa3fec221e5bb5f9bbcf1abbf53ce9618c3189625290f6a447"
+  },
+  {
+   "path": "output/result.json",
+   "bytes": 1152,
+   "sha256": "2f68f70ceb277b533bf26995048449770c4290b5f3c8d4846e3b0a4fb16d5a05"
+  }
+ ],
+ "note": "示例是技能包自带的合成表；profile 的异常是原材料本身带的，不是脚本改动。",
+ "trace": {
+  "path": "trace.clean.jsonl",
+  "events": 50,
+  "bytes": 50764,
+  "sha256": "8ca7fb65ce81ac5911f185bb057cafd932165476474fb330ca5c85814247f803",
+  "validate": {
+   "valid": true,
+   "usable_events": 50
+  }
+ },
+ "dry_run": {
+  "bundle_sha256": "4549f10c719f89cd4a8ed3889606749b9c114fb0c3bee3d0e5f84177b762da07",
+  "bundle_bytes": 355142,
+  "expected_outputs": 4,
+  "trace_steps": 50,
+  "exit": 0
+ },
+ "environment": {
+  "python": "3.9.6"
+ },
+ "unsubmitted": true
+}

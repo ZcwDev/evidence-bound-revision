@@ -1,0 +1,24 @@
+{
+ "case_id": "XRD-EXAMPLE-001",
+ "synthetic": true,
+ "synthetic_disclosure": "Public example: synthetic anatase+rutile scan; not a formal hidden case.",
+ "title": "Anatase/rutile TiO2 XRD",
+ "plot": {
+  "two_theta_column": "two_theta",
+  "intensity_column": "intensity"
+ },
+ "output_contract": {
+  "required_fields": [
+   "case_id",
+   "status",
+   "sources",
+   "uncertainties",
+   "outputs"
+  ],
+  "required_files": [
+   "figure.png",
+   "figure.svg",
+   "figure.pdf"
+  ]
+ }
+}

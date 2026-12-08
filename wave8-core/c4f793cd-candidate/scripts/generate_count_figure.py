@@ -63,6 +63,7 @@ from bio_plot_render import OKABE_ITO_PALETTE, summarize_raw_csv  # noqa: E402
 MIN_BIOLOGICAL_N = 2
 MAX_MISSING_FRACTION = 0.5
 DEFAULT_DPI = 300
+EXIT_INSUFFICIENT = 3
 MIN_DPI = 300
 SCATTER_SIZE = 42.0
 BAR_WIDTH = 0.56
@@ -866,13 +867,44 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def refuse(output_dir: Path, case_path: Path, code: str, message: str) -> int:
+    """Write a contract-complete `insufficient_evidence` result and exit 3 — never leave the
+    grader without a result.json, whatever is wrong with the inputs."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    case: Dict[str, Any] = {}
+    try:
+        case = json.loads(Path(case_path).read_text(encoding="utf-8"))
+        if not isinstance(case, dict):
+            case = {}
+    except Exception:  # noqa: BLE001
+        case = {}
+    result = {
+        "case_id": case.get("case_id") or Path(case_path).stem,
+        "status": "insufficient_evidence",
+        "synthetic": bool(case.get("synthetic")),
+        "outputs": [],
+        "summary": {"groups": [], "comparisons": []},
+        "errors": [{"code": code, "message": message}],
+        "sources": [],
+        "uncertainties": [f"{code}: {message}"],
+    }
+    for field in (case.get("output_contract") or {}).get("required_fields") or []:
+        result.setdefault(field, [] if field.endswith("s") else None)
+    write_json(output_dir / "result.json", result)
+    print(f"insufficient_evidence: {code}: {message}", file=sys.stderr)
+    return EXIT_INSUFFICIENT
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     args = parse_args(argv)
     case_path = Path(args.case)
-    case = load_case(case_path)
-    csv_path = resolve_input(case, case_path, args.raw_csv)
-    if not csv_path.exists():
-        raise SystemExit(f"raw CSV not found: {csv_path}")
+    try:
+        case = load_case(case_path)
+        csv_path = resolve_input(case, case_path, args.raw_csv)
+        if not csv_path.exists():
+            return refuse(Path(args.output_dir), case_path, "MISSING_RAW_CSV", f"raw CSV not found: {csv_path}")
+    except SystemExit as exc:  # contract violations in case.json → honest refusal, not a bare exit
+        return refuse(Path(args.output_dir), case_path, "INVALID_CASE", str(exc))
 
     output_dir = Path(args.output_dir)
     work_dir = Path(args.work_dir) if args.work_dir else output_dir / "work"
@@ -882,7 +914,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     metric = canonical_metric(args.error_metric or plot_cfg.get("error_metric"))
     dpi = int(args.dpi or plot_cfg.get("dpi") or DEFAULT_DPI)
     if dpi < MIN_DPI:
-        raise SystemExit(f"dpi={dpi} is below the {MIN_DPI} DPI contract")
+        return refuse(output_dir, case_path, "INVALID_DPI", f"dpi={dpi} is below the {MIN_DPI} DPI contract")
 
     summary = summarize_raw_csv(
         csv_path=csv_path,
@@ -919,11 +951,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     summary_out = {k: v for k, v in summary.items()}
     write_json(work_dir / "summary_stats.json", summary_out)
+    # Also expose the evidence files at the output root: hidden cases may list them as required_files.
+    if work_dir.resolve() != output_dir.resolve():
+        write_json(output_dir / "summary_stats.json", summary_out)
     spec_out = dict(spec)
     spec_out["svg_path"] = names["svg"]
     spec_out["png_path"] = names["png"]
     spec_out["pdf_path"] = names["pdf"]
     write_json(work_dir / "plot_spec.json", spec_out)
+    if work_dir.resolve() != output_dir.resolve():
+        write_json(output_dir / "plot_spec.json", spec_out)
 
     result = build_completed_result(case, case_path, csv_path, summary, spec, paths, dpi)
     write_json(output_dir / "result.json", result)

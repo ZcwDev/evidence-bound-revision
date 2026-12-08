@@ -1,0 +1,94 @@
+{
+  "is_example": true,
+  "case_id": "example-logic-review-001",
+  "status": "partial",
+  "overall_verdict": {
+    "decision": "major_revision",
+    "confidence": "high",
+    "rationale": "F-01 is a fatal causal overclaim from a cross-sectional survey, and F-02/F-03 are major factual and statistical defects; the manuscript is not acceptable before these are corrected.",
+    "severity_summary": {"fatal": 1, "critical": 0, "major": 2, "minor": 0, "suggestion": 0},
+    "decisive_findings": ["F-01", "F-02", "F-03"],
+    "conditions_for_reconsideration": [
+      "Downgrade all causal claims in Abstract (line 4) and Discussion (line 21) to associative cross-sectional phrasing limited to single-hospital night-shift nurses.",
+      "Reconcile the Abstract headline effect size (28%) with Results (18%) and Table 1 (17.9%).",
+      "Replace the p = 0.14 'no difference' claim in Section 3 (line 13) with a 95% CI or formal equivalence test, and supply missing Supplementary Table S2."
+    ]
+  },
+  "sources": [
+    "manuscript.txt"
+  ],
+  "uncertainties": [
+    "Supplementary Table S2 referenced in Section 3 (line 13) is not included in the input snapshot; covariate-adjusted regression claims remain needs_review.",
+    "Full text of Lin et al. (2022) is not provided; citation support for Introduction line 7 remains needs_review."
+  ],
+  "coverage": {
+    "truncated": false,
+    "claimed_full_review": false,
+    "reviewed_sections": ["Abstract", "1. Introduction", "2. Methods", "3. Results", "4. Discussion"],
+    "unchecked_sections": ["Supplementary Table S2"]
+  },
+  "statistical_checks": {
+    "sample_sizes": [
+      {
+        "id": "SC-01",
+        "declared_total": 180,
+        "arm_counts": {"<5 h": 52, "5-6 h": 76, ">=7 h": 52},
+        "section_totals": {"Abstract": 180, "Methods": 180, "Table 1": 180}
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "F-01",
+      "facet": "argument_chain",
+      "category": "causal_overclaim",
+      "flaw_type": "correlation_as_causation",
+      "claim_attribution": "author_claim",
+      "severity": "fatal",
+      "severity_rationale": {
+        "affects_main_conclusion": true,
+        "fixability": "text_downgrade_required",
+        "affects_reproducibility": false
+      },
+      "locator": "Abstract, paragraph 1, line 4",
+      "verbatim_quote": "proves that extending daytime sleep directly restores cognitive vigilance in all healthcare workers",
+      "secondary_locator": "4. Discussion, paragraph 1, line 21",
+      "secondary_quote": "our results prove that increasing daytime sleep causes universal cognitive recovery across all clinical professions, including surgeons and paramedics.",
+      "revision_guidance": "Replace causal verbs in Abstract (line 4) with drop-in wording: 'was associated with faster reaction times among night-shift nurses at a single hospital; causal effects cannot be inferred from this cross-sectional design.'"
+    },
+    {
+      "id": "F-02",
+      "facet": "factual_verification",
+      "category": "internal_contradiction",
+      "flaw_type": "cross_section_contradiction",
+      "claim_attribution": "author_claim",
+      "severity": "major",
+      "severity_rationale": {
+        "affects_main_conclusion": true,
+        "fixability": "direct_numeric_correction",
+        "affects_reproducibility": true
+      },
+      "locator": "Abstract, paragraph 1, line 4",
+      "verbatim_quote": "Longer daytime sleep duration improved reaction-time scores by 28%",
+      "conflicting_locator": "3. Results, paragraph 1, line 13",
+      "conflicting_quote": "longer self-reported daytime sleep was associated with 18% faster PVT reaction times",
+      "revision_guidance": "Correct Abstract line 4 from 'improved reaction-time scores by 28%' to 'was associated with 18% faster PVT reaction times (17.9% in Table 1: 279 ms vs 340 ms)'."
+    },
+    {
+      "id": "F-03",
+      "facet": "statistical_reporting",
+      "category": "statistical_error",
+      "flaw_type": "p_gt_005_as_no_effect",
+      "claim_attribution": "author_claim",
+      "severity": "major",
+      "severity_rationale": {
+        "affects_main_conclusion": false,
+        "fixability": "statistical_rephrasing_or_TOST",
+        "affects_reproducibility": true
+      },
+      "locator": "3. Results, paragraph 1, line 13",
+      "verbatim_quote": "Comparing nurses with >=7 h vs 5-6 h sleep yielded p = 0.14, demonstrating that there is no difference between 5-6 h and >=7 h of sleep.",
+      "revision_guidance": "Replace 'demonstrating that there is no difference' with 'was not statistically significant (p = 0.14; 95% CI should be reported), which does not establish equivalence without a formal TOST analysis.'"
+    }
+  ]
+}

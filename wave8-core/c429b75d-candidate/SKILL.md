@@ -5,6 +5,19 @@ description: Recover quantitative (x, y) curve data with explicit pixel-to-data 
 
 # Scientific Curve Image Digitization & Editable Redraw (S05)
 
+## START HERE — run the generator, then audit
+
+The platform grades **actually generated artifacts**, not audit reports. For every case, first run the one-shot generator (it reads `/input/case.json`, honours `output_contract.required_files` / `required_fields`, and never leaves the output directory without a `result.json`):
+
+```sh
+python3 /skills/weekly-skill/scripts/generate_digitized_curve.py --case /input/case.json --output-dir /app/output
+```
+
+Calibrates every panel's axes from declared tick anchors, separates series by colour (`hex` or `rgb`), writes recovered_data.csv with per-point uncertainty, calibration.json, redraw_spec.json, the redrawn SVG + >=300 DPI PNG (names follow `output_contract.required_files`), overlay_qa.png and result.json. Occluded columns stay blank — never filled. Public example: `example/run_example.sh`.
+
+Then run the three audit gates below with `--strict` on the written files; if a gate reports `errors`, fix the inputs or report `status: partial` — never edit outputs to silence a gate.
+
+
 Operate directly on `/input/case.json`, `task.md`, `environment/resources.yaml`, and all source curve images under `/input`. Work in `/app/work` and deliver actual recovered CSV tables, calibration metadata, editable `.svg` + `>= 300 DPI` `.png` redrawn figures, overlay QA verification, and `/app/output/result.json`. Never mutate `/input`, never fabricate occluded curve segments, and never substitute prose for real data and rendered figures.
 
 ## Core Digitization & Redraw Workflow

@@ -1,40 +1,17 @@
-# Clearly Synthetic Walkthrough (Text-Only Example)
+# Public example (synthetic) — Harbor-layout rehearsal
 
-> All numbers, filenames, and fluorescence conditions below are **100% synthetic** and provided solely to illustrate the workflow without bundling binary images or SVG files inside `submission/`.
+`case-01/` is a **100% synthetic** example, not a formal hidden case: four 16-bit frames (two groups × two channels)
+with injected nuclei / tubulin blobs, `um_per_px = 0.325`, a 20 µm parent scale bar and a 2× inset with its own 5 µm bar.
+Every number is declared in `case-01/case.json`; the frames live in `case-01/frames/`.
 
-## Synthetic Scenario
-- **Groups**: `Control` vs `Treated (10 uM)`
-- **Channels**: `DAPI` (`#00FFFF`, Cyan, display `[100, 3200]`, `gamma=1.0`), `alpha-Tubulin` (`#FF00FF`, Magenta, display `[150, 4095]`, `gamma=1.0`), plus `Merge` and a `2x` zoomed `Inset` of ROI `[160, 140, 128, 128]`.
-- **Source calibration**: `512 x 512 px`, `um_per_px = 0.325`, displayed at `scale_factor = 0.5` (`256 x 256 px`).
-- **Parent scale bar**: `20 um` -> `bar_px = (20 / 0.325) * 0.5 = 30.7692 px` (~12.0% of panel width).
-- **Inset scale bar**: ROI `128 px` rendered at `256 px` -> `zoom_factor = 2.0`, `um_per_px_inset = 0.1625`, `5 um` bar -> `bar_px_inset = 5 / 0.1625 = 30.7692 px`.
-
-## Step 1 — Compute Calibration
 ```sh
-python3 /skills/weekly-skill/scripts/microscopy_panel.py calibrate \
-  --um-per-px 0.325 --panel-width-px 512 --bar-um 20 --scale-factor 0.5 \
-  --inset-roi 160,140,128,128 --inset-width-px 256 --inset-bar-um 5 \
-  -o /app/work/cal_snippet.json
+sh example/run_example.sh
 ```
 
-## Step 2 — Compose Editable SVG & 300-DPI PNG
-```sh
-python3 /skills/weekly-skill/scripts/microscopy_panel.py compose \
-  --spec /app/work/panel_spec.json \
-  --svg /app/output/fluorescence_grid.svg \
-  --png /app/output/fluorescence_grid.png --dpi 300
-```
+What it proves: the generator reads `/input/case.json` style layouts, composes panels with exact `bar_px = bar_um / um_per_px`,
+wraps long LUT footers inside the canvas, writes byte-exact panel pixels into `figure.png` (overlay composited, no resampling),
+exports editable `figure.svg` and vector `figure.pdf`, fills every `output_contract.required_fields` in `result.json`
+(also when refusing with `insufficient_evidence` / `failed`), and passes the three audit gates in `--strict` mode.
 
-## Step 3 — Run 3-Gate Non-Blocking Audit
-```sh
-python3 /skills/weekly-skill/scripts/microscopy_audit.py verify-calibration \
-  --spec /app/work/panel_spec.json -o /app/work/cal_audit.json
-
-python3 /skills/weekly-skill/scripts/microscopy_audit.py verify-figure \
-  --spec /app/work/panel_spec.json \
-  --svg /app/output/fluorescence_grid.svg \
-  --png /app/output/fluorescence_grid.png -o /app/work/figure_audit.json
-
-python3 /skills/weekly-skill/scripts/microscopy_audit.py verify-result \
-  --result /app/output/result.json --base-dir /app/output -o /app/work/result_audit.json
-```
+Refusal path: remove `um_per_px` or the inset bar length from `case.json` → exit 2, `status: insufficient_evidence`,
+no figure files, `result.json` still complete.

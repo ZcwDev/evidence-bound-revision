@@ -1,0 +1,67 @@
+{
+  "note": "SYNTHETIC EXAMPLE DATA ONLY - NOT A REAL CASE",
+  "records": [
+    {
+      "record_id": "rec-us-grant-1",
+      "type": "patent",
+      "publication_number": "US 10,847,291 B2",
+      "family_id": "FAM-SYNTH-01",
+      "family_basis": "observed_links_only",
+      "title": "Sulfide Solid Electrolyte Layer with Polymer Buffer Interface",
+      "cpc": ["H01M10/0562", "H01M10/0525"],
+      "priority_date": "2018-03-14",
+      "filing_date": "2019-03-11",
+      "publication_date": "2020-11-24",
+      "grant_date": "2020-11-24",
+      "source": "local_uspto_facsimile_corpus"
+    },
+    {
+      "record_id": "rec-us-grant-dup",
+      "type": "patent",
+      "publication_number": "US10847291B2",
+      "family_id": "FAM-SYNTH-01",
+      "family_basis": "observed_links_only",
+      "title": "Sulfide Solid Electrolyte Layer with Polymer Buffer Interface",
+      "cpc": ["H01M10/0562"],
+      "priority_date": "2018-03-14",
+      "filing_date": "2019-03-11",
+      "publication_date": "2020-11-24",
+      "grant_date": "2020-11-24",
+      "source": "local_patent_metadata_table"
+    },
+    {
+      "record_id": "rec-wo-pub-1",
+      "type": "patent",
+      "publication_number": "WO 2019/142810 A1",
+      "family_id": "FAM-SYNTH-01",
+      "family_basis": "observed_links_only",
+      "title": "Sulfide Solid Electrolyte Layer with Polymer Buffer Interface",
+      "ipc": ["H01M10/0562"],
+      "priority_date": "2018-03-14",
+      "filing_date": "2019-01-18",
+      "publication_date": "2019-07-25",
+      "source": "local_wo_merged_ocr_pdf"
+    },
+    {
+      "record_id": "rec-ep-pub-1",
+      "type": "patent",
+      "publication_number": "EP-3691042-A1",
+      "family_id": "FAM-SYNTH-02",
+      "family_basis": "observed_links_only",
+      "title": "Halide-Doped Interlayer for Lithium Metal Anode Stabilization",
+      "cpc": ["H01M4/62", "H01M10/0562"],
+      "priority_date": "2018-09-20",
+      "filing_date": "2019-09-12",
+      "publication_date": "2020-08-05",
+      "source": "local_patent_metadata_table"
+    },
+    {
+      "record_id": "rec-npl-1",
+      "type": "scientific",
+      "doi": "https://doi.org/10.1038/s41560-019-0421-x",
+      "title": "Interfacial Engineering of Sulfide Solid-State Batteries",
+      "publication_date": "2019-06-10",
+      "source": "local_scientific_papers"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+ "case_id": "S04-SPARSE-NEG",
+ "synthetic": true,
+ "synthetic_disclosure": "Public example: synthetic counts with technical replicates; not a formal hidden case.",
+ "data": {
+  "path": "sparse.csv",
+  "group_col": "group",
+  "value_col": "value",
+  "bio_id_col": "animal_id"
+ },
+ "plot": {
+  "error_bar": "sd",
+  "show_points": true,
+  "reference": "Control",
+  "outputs": {
+   "png": "figure.png",
+   "pdf": "figure.pdf",
+   "svg": "figure.svg"
+  }
+ },
+ "output_contract": {
+  "required_fields": [
+   "case_id",
+   "status",
+   "sources",
+   "uncertainties",
+   "outputs"
+  ],
+  "required_files": [
+   "figure.png",
+   "figure.svg",
+   "figure.pdf",
+   "summary_stats.json"
+  ]
+ }
+}

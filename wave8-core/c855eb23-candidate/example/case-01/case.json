@@ -1,0 +1,40 @@
+{
+ "case_id": "S06-BATTERY-EXAMPLE-001",
+ "synthetic": true,
+ "synthetic_disclosure": "Public example: synthetic cycler tables; not a formal hidden case.",
+ "electrochemistry": {
+  "voltage_window_v": [
+   3.0,
+   4.2
+  ],
+  "reference": "Li/Li+",
+  "cathode": "NMC811"
+ },
+ "plot": {
+  "figure_size_inches": [
+   16.0,
+   5.6
+  ],
+  "dpi": 300,
+  "retention_reference_cycle": 1,
+  "outputs": {
+   "png": "figure.png",
+   "pdf": "figure.pdf",
+   "svg": "figure.svg"
+  }
+ },
+ "output_contract": {
+  "required_fields": [
+   "case_id",
+   "status",
+   "sources",
+   "uncertainties",
+   "outputs"
+  ],
+  "required_files": [
+   "figure.png",
+   "figure.svg",
+   "figure.pdf"
+  ]
+ }
+}

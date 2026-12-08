@@ -1,0 +1,109 @@
+{
+  "synthetic_notice": "Illustrative synthetic screening and ranking output; not a formal test result.",
+  "case_id": "synthetic-sepsis-demo-r3",
+  "screening_decisions": [
+    {
+      "id": "SYN-01",
+      "decision": "included",
+      "relevance_tier": "direct",
+      "matched_criteria": ["P:ADULT-ICU", "I:ML", "C:SOFA-BASELINE", "O:AUROC-SENS", "T:2020-2025"],
+      "evidence_quote": "prospectively validated a gradient-boosted model across 4 adult ICUs (n=12,400 patients) against SOFA and qSOFA baselines, achieving AUROC 0.89 and 84% sensitivity",
+      "rationale": "Prospective 4-center adult ICU cohort (n=12,400) evaluating gradient-boosted sepsis detection against SOFA/qSOFA with AUROC 0.89 and 84% sensitivity.",
+      "confidence": "high"
+    },
+    {
+      "id": "SYN-02",
+      "decision": "included",
+      "relevance_tier": "direct",
+      "matched_criteria": ["P:ADULT-ICU", "I:ML", "C:SOFA-BASELINE", "O:AUROC", "T:2020-2025"],
+      "evidence_quote": "Retrospective study on two adult ICU databases (n=8,200) comparing temporal attention against SOFA baselines; AUROC improved from 0.78 to 0.85",
+      "rationale": "Retrospective two-database adult ICU cohort (n=8,200) evaluating temporal attention for primary sepsis onset against SOFA (AUROC 0.85).",
+      "confidence": "high"
+    },
+    {
+      "id": "SYN-03",
+      "decision": "included",
+      "relevance_tier": "indirect",
+      "matched_criteria": ["P:ADULT-ICU", "I:ML", "O:AUROC-SENS", "T:2020-2025"],
+      "evidence_quote": "federated transformer evaluated prospectively across 6 hospitals (n=15,000 adult ICU admissions) predicts general deterioration and secondary sepsis endpoint with AUROC 0.86 and sensitivity 81%",
+      "rationale": "Prospective 6-hospital adult ICU federated transformer (n=15,000) reporting sepsis as a secondary endpoint with AUROC 0.86 and sensitivity 81%.",
+      "confidence": "high"
+    },
+    {
+      "id": "SYN-04",
+      "decision": "excluded",
+      "reason_code": "EXC-PREPRINT-SUPERSEDED",
+      "failed_criteria": ["DEDUP-CANONICAL"],
+      "duplicate_of": "SYN-01",
+      "evidence_quote": "Preprint version of our 4-center adult ICU prospective validation (n=12,400) showing AUROC 0.89",
+      "rationale": "Preprint version of SYN-01 superseded by the formal 2025 journal publication SYN-01.",
+      "confidence": "high"
+    },
+    {
+      "id": "SYN-05",
+      "decision": "excluded",
+      "reason_code": "EXC-POP",
+      "failed_criteria": ["P:ADULT-ICU"],
+      "evidence_quote": "transcriptomic profiles from C57BL/6 mice subjected to cecal ligation and puncture.",
+      "rationale": "Preclinical mouse model (C57BL/6 mice), failing the adult human ICU population criterion (P).",
+      "confidence": "high"
+    },
+    {
+      "id": "SYN-06",
+      "decision": "needs_fulltext",
+      "reason_code": "NFT-NO-ABS",
+      "missing_info": "Abstract and full text are missing; cannot verify adult ICU population, ML intervention, or AUROC/sensitivity endpoints.",
+      "evidence_quote": null,
+      "rationale": "Abstract field is empty in the provided export; title mentions hospital wards rather than confirming adult ICU ML validation.",
+      "confidence": "low"
+    }
+  ],
+  "dedup_clusters": [
+    {
+      "canonical_id": "SYN-01",
+      "superseded_ids": ["SYN-04"],
+      "rule": "EXC-PREPRINT-SUPERSEDED"
+    }
+  ],
+  "ranked_included": [
+    {
+      "rank": 1,
+      "id": "SYN-01",
+      "year": 2025,
+      "scores": {
+        "question_relevance": 1.0,
+        "methodological_rigor": 0.92,
+        "evidence_specificity": 0.96,
+        "recency_and_completeness": 1.0
+      },
+      "composite_score": 0.972,
+      "ranking_rationale": "Rank #1: Tier-1 prospective 4-center adult ICU validation (n=12,400, low RoB, SOFA/qSOFA comparators) with full quantitative AUROC/sensitivity and 2025 peer-reviewed provenance."
+    },
+    {
+      "rank": 2,
+      "id": "SYN-02",
+      "year": 2024,
+      "scores": {
+        "question_relevance": 0.9,
+        "methodological_rigor": 0.78,
+        "evidence_specificity": 0.75,
+        "recency_and_completeness": 0.8
+      },
+      "composite_score": 0.825,
+      "ranking_rationale": "Tied at 0.825 with SYN-03; placed #2 by tie-breaker #1 (question_relevance 0.90 > 0.80) because sepsis onset is primary endpoint; Tier-2 retrospective 2-DB cohort (n=8,200, SOFA comparator)."
+    },
+    {
+      "rank": 3,
+      "id": "SYN-03",
+      "year": 2025,
+      "scores": {
+        "question_relevance": 0.8,
+        "methodological_rigor": 0.86,
+        "evidence_specificity": 0.85,
+        "recency_and_completeness": 0.8
+      },
+      "composite_score": 0.825,
+      "ranking_rationale": "Tied at 0.825 with SYN-02; placed #3 by tie-breaker #1 because sepsis is a secondary endpoint despite stronger Tier-2+ prospective 6-hospital design (n=15,000)."
+    }
+  ]
+}

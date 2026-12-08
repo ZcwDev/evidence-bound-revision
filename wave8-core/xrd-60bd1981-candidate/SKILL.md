@@ -5,6 +5,19 @@ description: Self-audit and repair X-ray diffraction (XRD) figures to publicatio
 
 # Scientific Plotting: XRD Figure Self-Audit & Publication Repair
 
+## START HERE — run the generator, then audit
+
+The platform grades **actually generated artifacts**, not audit reports. For every case, first run the one-shot generator (it reads `/input/case.json`, honours `output_contract.required_files` / `required_fields`, and never leaves the output directory without a `result.json`):
+
+```sh
+python3 /skills/weekly-skill/scripts/generate_xrd_figure.py --input /input/scan.csv --cards /input/reference_cards.json --case /input/case.json --draft /input/draft_plot_broken.py --output-dir /app/output
+```
+
+Detects peaks (6-sigma prominence), assigns them to reference cards (hkl written as `101` or `(101)`, phase names in any case), fits a global pseudo-Voigt profile, computes Scherrer size and Spurr-Myers phase fractions, audits the draft script line by line, and writes figure.png/.svg/.pdf + fit_metrics.json + peak_table.csv + result.json. Output file names follow `output_contract.required_files`. Public example: `example/run_example.sh`.
+
+Then run the three audit gates below with `--strict` on the written files; if a gate reports `errors`, fix the inputs or report `status: partial` — never edit outputs to silence a gate.
+
+
 Operate directly on raw XRD scans (`.csv`, `.xy`, `.txt`, `.dat`, `.asc`), draft plotting scripts, and any `/input/case.json` or `task.md`. Deliver actual repaired `600 DPI` `.png` + editable `.svg` figures, a reproducible `plot_xrd_fixed.py`, quantitative fitting tables, and line-level audit reports without mutating inputs or fabricating/shifting peaks.
 
 ## Core Scientific Fitting & Visual Craft Workflow

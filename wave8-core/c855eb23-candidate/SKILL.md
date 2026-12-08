@@ -5,6 +5,19 @@ description: Generate publication-grade battery electrochemistry figures (GCD vo
 
 # Battery Charge-Discharge & Cycling Performance Plotting (S02)
 
+## START HERE — run the generator, then audit
+
+The platform grades **actually generated artifacts**, not audit reports. For every case, first run the one-shot generator (it reads `/input/case.json`, honours `output_contract.required_files` / `required_fields`, and never leaves the output directory without a `result.json`):
+
+```sh
+python3 /skills/weekly-skill/scripts/generate_battery_figure.py --case /input/case.json --gcd /input/gcd.csv --cycling /input/cycling.csv --rate /input/rate.csv --output-dir /app/output
+```
+
+Reads the case document and the raw cycler tables (column aliases accepted), renders the three panels as figure.png/.svg/.pdf, recomputes CE and retention, and writes a contract-complete result.json. Exit 3 + `status: insufficient_evidence` when a voltage window or a table is missing; render failures still leave a `status: failed` result.json. Public example: `example/run_example.sh`.
+
+Then run the three audit gates below with `--strict` on the written files; if a gate reports `errors`, fix the inputs or report `status: partial` — never edit outputs to silence a gate.
+
+
 Operate directly on `/input/case.json`, `task.md`, `environment/resources.yaml`, and all raw cycler datasets under `/input`. Work in `/app/work` and deliver actual editable `.svg` and `>= 300 DPI` `.png` figures, verified electrochemistry metrics, and `/app/output/result.json`. Never mutate `/input`, never fabricate missing cycles, never silently zero-fill gaps, and never distort or hide `CE > 100%` values.
 
 ## Publication-Grade Battery Electrochemistry Plotting Workflow

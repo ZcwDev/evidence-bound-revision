@@ -1,0 +1,40 @@
+{
+ "track": "experiment",
+ "challenge_id": "challenge-ec02b694",
+ "release": "r2-candidate",
+ "skill_name": "bounded-param-optimization",
+ "generated": "2026-12-08T22:47:17",
+ "submitted": false,
+ "model_calls": 0,
+ "github_url": null,
+ "github_http": null,
+ "github_bonus_points": 5,
+ "skill_sha256": "c93412878709508847bc0d69487faba0fda9aa6cc6025202e2f5b8fd58d749d0",
+ "scripts": [
+  "exp_task_audit.py"
+ ],
+ "tests": null,
+ "verify_result_release": null,
+ "scoring_dims": [
+  {
+   "dimension": "实际效果",
+   "points": 40
+  },
+  {
+   "dimension": "使用增益",
+   "points": 25
+  },
+  {
+   "dimension": "创新增益",
+   "points": 15
+  },
+  {
+   "dimension": "可靠体验",
+   "points": 10
+  },
+  {
+   "dimension": "生态贡献",
+   "points": 10
+  }
+ ]
+}

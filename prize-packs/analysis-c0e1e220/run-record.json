@@ -1,0 +1,114 @@
+{
+ "challenge": "challenge-c0e1e220",
+ "track": "analysis",
+ "release": "r6-candidate",
+ "demo_input": {
+  "csv": "input/synthetic_cohort.csv",
+  "report": "input/synthetic_report.json",
+  "result": "input/synthetic_result.json",
+  "path_fixture": "example/synthetic_cohort.csv"
+ },
+ "commands": [
+  "python3 -I skills/scripts/stats_audit.py profile-data --csv input/synthetic_cohort.csv --group arm -o output/profile.json --strict",
+  "python3 -I skills/scripts/stats_audit.py verify-stats --report input/synthetic_report.json --csv input/synthetic_cohort.csv -o output/stats-audit.json --strict",
+  "python3 -I skills/scripts/stats_audit.py verify-result --result input/synthetic_result.json --base-dir . -o output/result-audit.json --strict"
+ ],
+ "measured": {
+  "seconds": {
+   "profile": 0.1,
+   "stats": 0.11,
+   "result": 0.11
+  },
+  "rows": 12,
+  "cols": 5,
+  "groups": {
+   "exposed": 6,
+   "unexposed": 5,
+   "singleton_arm": 1
+  },
+  "welch": {
+   "mean_diff": 4.42,
+   "t": 8.9043,
+   "df": 6.5404,
+   "p": 6.8317e-05,
+   "g": 5.0866
+  },
+  "paired": {
+   "n_pairs": 11,
+   "mean_diff": 2.2636,
+   "t": 3.2921,
+   "p": 0.0081206
+  },
+  "ols": {
+   "slope": 0.8758,
+   "r2": 0.04181,
+   "p": 0.54643,
+   "dw": 0.4981
+  },
+  "families": 3,
+  "errors": 0
+ },
+ "failure_path": {
+  "action": "verify-result 在错误 base-dir 下报 missing_source_file；补 example/ 路径夹具后 0 错",
+  "exit": "2 -> 0"
+ },
+ "artifacts": [
+  {
+   "path": "input/synthetic_cohort.csv",
+   "bytes": 426,
+   "sha256": "5224668bf89a3a8031f5205ee98df601363c05e31695c1b8f84860606336b834"
+  },
+  {
+   "path": "input/synthetic_report.json",
+   "bytes": 6857,
+   "sha256": "a537187694df70cff311fdc75e44a30089a5e306cc2b4b518cc382091c850d0f"
+  },
+  {
+   "path": "input/synthetic_result.json",
+   "bytes": 1632,
+   "sha256": "2319fd2031dd3f6cc1532de873b4f4e8a38ce8186b044745984ddb3c5a277fa7"
+  },
+  {
+   "path": "output/profile.json",
+   "bytes": 17149,
+   "sha256": "b5b7f5ed6068bf2fcb6df95b2bce6538e9f3a46cbd16bc5955fe9e3d88b4bb6b"
+  },
+  {
+   "path": "output/stats-audit.json",
+   "bytes": 10729,
+   "sha256": "6bf383d8cbfbc86b2bb86898f7f9d26d3ecfd8d829f0d1d7189578e6946e7111"
+  },
+  {
+   "path": "output/result-audit.json",
+   "bytes": 344,
+   "sha256": "1f57aefb5d646eaab80ce265d498796922da4df396c8206bf98700e7153ebe02"
+  },
+  {
+   "path": "output/result.json",
+   "bytes": 1632,
+   "sha256": "2319fd2031dd3f6cc1532de873b4f4e8a38ce8186b044745984ddb3c5a277fa7"
+  }
+ ],
+ "note": "示例是技能包自带的合成队列；example/ 是为了让 result.json 里的相对路径能解析。",
+ "trace": {
+  "path": "trace.clean.jsonl",
+  "events": 45,
+  "bytes": 45604,
+  "sha256": "dbe9f650c2b02449a8404b02eaac1f58b09da31a614b2d8cf24ada5df7e7a177",
+  "validate": {
+   "valid": true,
+   "usable_events": 45
+  }
+ },
+ "dry_run": {
+  "bundle_sha256": "5da6354e39b8e81133b3445816901d2acb21634e3bd140924ffc390886a60492",
+  "bundle_bytes": 471322,
+  "expected_outputs": 4,
+  "trace_steps": 45,
+  "exit": 0
+ },
+ "environment": {
+  "python": "3.9.6"
+ },
+ "unsubmitted": true
+}

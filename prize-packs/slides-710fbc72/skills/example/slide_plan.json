@@ -1,0 +1,42 @@
+{
+  "_notice": "SYNTHETIC EXAMPLE ONLY - NOT A FORMAL CASE OUTPUT",
+  "case_id": "example-synthetic-001",
+  "audience": "Interdisciplinary computational physics seminar",
+  "duration_minutes": 5,
+  "layout_grid": {
+    "left_margin_in": 0.70,
+    "right_margin_in": 0.70,
+    "text_frame_margin_left_in": 0.0,
+    "slide_number_slot": "bottom-right; left=11.55 in, top=6.75 in, width=1.083 in, 12 pt right-aligned",
+    "source_footer": "real paper/data locator only; no internal artifact names"
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "layout": "Title Slide",
+      "question": "What problem does this study address?",
+      "claim": "Adaptive time-stepping reduces solver runtime while preserving conservation accuracy.",
+      "visual": "Native title and subtitle placeholders",
+      "speaking_seconds": 45,
+      "source_locator": "paper.pdf#page=1 (Abstract)"
+    },
+    {
+      "slide": 2,
+      "layout": "Title and Content",
+      "question": "How much faster and more accurate is the proposed solver?",
+      "claim": "On 120 benchmark meshes, the adaptive scheme achieves 94.2% accuracy with 2.4x speedup.",
+      "visual": "Editable 2-row comparison table",
+      "speaking_seconds": 150,
+      "source_locator": "paper.pdf#page=6, Table 2"
+    },
+    {
+      "slide": 3,
+      "layout": "Title and Content",
+      "question": "What are the scope limits and next steps?",
+      "claim": "Speedup narrows to 1.3x under stiff boundary conditions; 3D turbulent cases remain untested.",
+      "visual": "Concise bullet summary with caveats in speaker notes",
+      "speaking_seconds": 105,
+      "source_locator": "paper.pdf#page=9, Section 5 (Limitations)"
+    }
+  ]
+}

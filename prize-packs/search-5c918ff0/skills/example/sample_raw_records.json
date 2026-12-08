@@ -1,0 +1,69 @@
+{
+  "note": "Illustrative synthetic multi-DB records for CLI self-check only.",
+  "database_status": [
+    {"database": "pubmed", "status": "ok", "http_status": 200, "retrieved": 1},
+    {"database": "crossref", "status": "ok", "http_status": 200, "retrieved": 1},
+    {"database": "arxiv", "status": "ok", "http_status": 200, "retrieved": 1},
+    {"database": "openalex", "status": "ok", "http_status": 200, "retrieved": 1},
+    {"database": "scopus", "status": "ok", "http_status": 200, "retrieved": 1},
+    {"database": "ieee", "status": "unauthorized", "http_status": 403, "retrieved": null, "reason": "Institutional API license required"}
+  ],
+  "records": [
+    {
+      "source_db": "pubmed",
+      "raw_id": "38112233",
+      "pmid": "38112233",
+      "doi": "10.1038/s41746-024-01001-1",
+      "title": "Differentially private federated learning for multi-center chest radiology",
+      "authors": ["Chen, Wei", "Patel, Asha"],
+      "year": 2024,
+      "pub_date": "2024-02-14",
+      "journal": "npj Digital Medicine",
+      "doc_type": "journal-article",
+      "abstract": "Multi-center evaluation of DP-SGD federated models across four hospital networks."
+    },
+    {
+      "source_db": "crossref",
+      "raw_id": "cr-001",
+      "DOI": "https://doi.org/10.1038/s41746-024-01001-1",
+      "title": ["Differentially private federated learning for multi-center chest radiology"],
+      "author": [{"family": "Chen", "given": "Wei"}, {"family": "Patel", "given": "Asha"}],
+      "issued": {"date-parts": [[2023, 12, 20]]},
+      "container-title": ["npj Digital Medicine"],
+      "type": "journal-article"
+    },
+    {
+      "source_db": "arxiv",
+      "raw_id": "2310.04512v2",
+      "arxiv_id": "2310.04512v2",
+      "title": "Differentially Private Federated Learning for Multi-Center Chest Radiology",
+      "authors": ["Wei Chen", "Asha Patel"],
+      "published": "2023-10-08",
+      "journal": "arXiv",
+      "doc_type": "preprint",
+      "abstract": "Preprint version of our multi-center DP federated radiology benchmark."
+    },
+    {
+      "source_db": "openalex",
+      "raw_id": "W4390011223",
+      "doi": "10.1016/j.media.2024.103055",
+      "title": "Secure aggregation protocols for histopathology foundation models",
+      "authors": ["Gomez, Lucia", "Tanaka, Kenji"],
+      "publication_year": 2024,
+      "primary_location": {"source": {"display_name": "Medical Image Analysis"}},
+      "type": "journal-article",
+      "abstract": "Communication-efficient secure aggregation for whole-slide pathology."
+    },
+    {
+      "source_db": "scopus",
+      "raw_id": "2-s2.0-85199001122",
+      "prism:doi": "10.1109/tmi.2022.3199001",
+      "title": "Privacy-preserving federated MRI reconstruction under non-IID shifts",
+      "authors": ["Muller, Hannah"],
+      "prism:coverDate": "2022-09-01",
+      "prism:publicationName": "IEEE Transactions on Medical Imaging",
+      "doc_type": "journal-article",
+      "abstract": "Empirical study of non-IID drift in federated MRI."
+    }
+  ]
+}

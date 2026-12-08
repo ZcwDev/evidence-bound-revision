@@ -1,0 +1,15 @@
+{
+  "schema": "cleaning-dictionary/1",
+  "date_order_hint": "mdy",
+  "columns": [
+    {"name": "sample_id", "role": "key"},
+    {"name": "run_id", "role": "text"},
+    {"name": "collected_date", "role": "date"},
+    {"name": "conc (ug/mL)", "role": "measurement", "canonical_unit": "mg/L", "significant_digits": 4,
+     "qc": {"min": 0, "max": 1000}, "missing_tokens": ["-999"]},
+    {"name": "temp_C", "role": "measurement", "qc": {"min": -10, "max": 60}},
+    {"name": "notes", "role": "text"}
+  ],
+  "units": {"mg/L": {"ug/mL": 1, "ug/ml": 1, "g/L": 1000, "ng/mL": 0.001}},
+  "outliers": {"min_n": 10, "iqr_k": 3.0}
+}

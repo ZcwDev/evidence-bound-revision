@@ -1,0 +1,123 @@
+{
+ "radiation": "Cu Kα",
+ "wavelength_angstrom": 1.5406,
+ "reference_phases": [
+  {
+   "phase": "anatase TiO2",
+   "card_id": "JCPDS 21-1272",
+   "peaks": [
+    {
+     "two_theta": 25.281,
+     "hkl": "101",
+     "rel_intensity": 100
+    },
+    {
+     "two_theta": 37.8,
+     "hkl": "004",
+     "rel_intensity": 20
+    },
+    {
+     "two_theta": 48.049,
+     "hkl": "200",
+     "rel_intensity": 35
+    },
+    {
+     "two_theta": 53.89,
+     "hkl": "105",
+     "rel_intensity": 20
+    },
+    {
+     "two_theta": 55.06,
+     "hkl": "211",
+     "rel_intensity": 20
+    },
+    {
+     "two_theta": 62.69,
+     "hkl": "204",
+     "rel_intensity": 14
+    },
+    {
+     "two_theta": 68.76,
+     "hkl": "116",
+     "rel_intensity": 12
+    },
+    {
+     "two_theta": 70.309,
+     "hkl": "220",
+     "rel_intensity": 6
+    },
+    {
+     "two_theta": 75.029,
+     "hkl": "215",
+     "rel_intensity": 10
+    }
+   ]
+  },
+  {
+   "phase": "rutile TiO2",
+   "card_id": "JCPDS 21-1276",
+   "peaks": [
+    {
+     "two_theta": 27.446,
+     "hkl": "110",
+     "rel_intensity": 100
+    },
+    {
+     "two_theta": 36.085,
+     "hkl": "101",
+     "rel_intensity": 50
+    },
+    {
+     "two_theta": 39.187,
+     "hkl": "200",
+     "rel_intensity": 8
+    },
+    {
+     "two_theta": 41.225,
+     "hkl": "111",
+     "rel_intensity": 25
+    },
+    {
+     "two_theta": 44.05,
+     "hkl": "210",
+     "rel_intensity": 10
+    },
+    {
+     "two_theta": 54.322,
+     "hkl": "211",
+     "rel_intensity": 60
+    },
+    {
+     "two_theta": 56.64,
+     "hkl": "220",
+     "rel_intensity": 20
+    },
+    {
+     "two_theta": 62.74,
+     "hkl": "002",
+     "rel_intensity": 10
+    },
+    {
+     "two_theta": 64.038,
+     "hkl": "310",
+     "rel_intensity": 10
+    },
+    {
+     "two_theta": 65.49,
+     "hkl": "221",
+     "rel_intensity": 8
+    },
+    {
+     "two_theta": 69.01,
+     "hkl": "301",
+     "rel_intensity": 8
+    },
+    {
+     "two_theta": 69.79,
+     "hkl": "112",
+     "rel_intensity": 10
+    }
+   ]
+  }
+ ]
+}

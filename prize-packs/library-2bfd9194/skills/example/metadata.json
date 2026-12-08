@@ -1,0 +1,25 @@
+{
+  "实验记录_v1.txt": {
+    "project": "demo_lab",
+    "type": "notes",
+    "group": "demo_001_log",
+    "version": 1,
+    "metadata_origin": "example_synthetic_declaration"
+  },
+  "alias_copy.txt": {
+    "project": "demo_lab",
+    "type": "notes",
+    "group": "demo_001_log",
+    "version": 1,
+    "alias_of": "实验记录_v1.txt",
+    "metadata_origin": "example_synthetic_declaration"
+  },
+  "实验记录_v2.txt": {
+    "project": "demo_lab",
+    "type": "notes",
+    "group": "demo_001_log",
+    "version": 2,
+    "supersedes": "实验记录_v1.txt",
+    "metadata_origin": "example_synthetic_declaration"
+  }
+}

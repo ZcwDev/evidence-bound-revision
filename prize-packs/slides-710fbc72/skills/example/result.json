@@ -1,0 +1,35 @@
+{
+  "_notice": "SYNTHETIC EXAMPLE ONLY - NOT A FORMAL CASE OUTPUT",
+  "case_id": "example-synthetic-001",
+  "status": "completed",
+  "artifacts": {
+    "editable_pptx": "example_deck.pptx",
+    "preview_pdf": "example_deck.pdf",
+    "preview_pngs": [
+      "slide-1.png",
+      "slide-2.png",
+      "slide-3.png"
+    ],
+    "evidence_map": "evidence.json"
+  },
+  "sources": [
+    "paper.pdf#page=1 (Abstract)",
+    "paper.pdf#page=6, Table 2",
+    "paper.pdf#page=9, Section 5 (Limitations)"
+  ],
+  "uncertainties": [
+    "Synthetic example only; 3D turbulent regimes were not evaluated in the hypothetical source."
+  ],
+  "slide_numbering": {
+    "mode": "all_visible_pages",
+    "numbered": [1, 2, 3],
+    "exempt": [],
+    "slot": "bottom-right, 12 pt, right-aligned"
+  },
+  "change_record": [
+    "Preserved native Title Slide and Title and Content layouts from template.",
+    "Placed one visible page number in the same bottom-right slot on title and content slides.",
+    "Zeroed text-frame left insets so title, rule, subtitle, body, and footer share one 0.70 in grid line.",
+    "Rendered PDF and PNG previews via LibreOffice and pdftoppm."
+  ]
+}

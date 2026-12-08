@@ -1,0 +1,37 @@
+{
+  "_synthetic_notice": "SYNTHETIC ILLUSTRATIVE EXAMPLE ONLY — NOT A FORMAL BENCHMARK CASE OR ANSWER.",
+  "case_id": "synthetic-cohort-demo-003",
+  "status": "partial",
+  "study_design": "observational",
+  "sources": [
+    {
+      "path": "example/synthetic_cohort.csv",
+      "sha256": "5224668bf89a3a8031f5205ee98df601363c05e31695c1b8f84860606336b834",
+      "role": "raw_input_csv"
+    }
+  ],
+  "summary": "Synthetic observational cohort example demonstrating singleton-safe descriptive stats, Shapiro-Wilk primary normality with Jarque-Bera sensitivity, Welch, paired, and OLS linear regression recomputation with effect sizes, 95% CIs (population parameter intervals, not the range of individual observations), pre-declared family-aware Holm multiplicity control, and non-causal interpretation.",
+  "uncertainties": [
+    {
+      "id": "UNC-01",
+      "category": "insufficient_sample_size",
+      "severity": "medium",
+      "affected_ids": [
+        "singleton_arm",
+        "exposed_vs_unexposed_welch"
+      ],
+      "description": "Group singleton_arm has n_valid=1 (sample_sd=null) and was excluded from parametric comparisons; arm sizes (n=5 vs n=5) are small, forcing status=partial."
+    },
+    {
+      "id": "UNC-02",
+      "category": "observational_confounding",
+      "severity": "high",
+      "affected_ids": [
+        "exposed_vs_unexposed_welch",
+        "followup_vs_baseline_paired",
+        "followup_on_baseline_ols"
+      ],
+      "description": "Synthetic observational design without confounder covariates; unmeasured confounding cannot be ruled out and results are strictly associative."
+    }
+  ]
+}

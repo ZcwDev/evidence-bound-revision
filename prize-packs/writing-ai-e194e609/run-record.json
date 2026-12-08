@@ -1,0 +1,26 @@
+{
+ "track": "writing",
+ "challenge_id": "ai-e194e609",
+ "release": "r7-candidate",
+ "skill_name": "meaning-preserving-passage-rewrite",
+ "generated": "2026-12-08T22:48:07",
+ "submitted": false,
+ "model_calls": 0,
+ "github_url": null,
+ "github_http": null,
+ "github_bonus_points": 5,
+ "skill_sha256": "55349424c7d8d43377f36db4c24a062112520e5c11489b90372b7b529a2b40f7",
+ "scripts": [
+  "rewrite_audit.py"
+ ],
+ "tests": null,
+ "verify_result_release": {
+  "command": "rewrite_audit.py verify-package --strict",
+  "exit": 0,
+  "passed": true,
+  "violations": 0
+ },
+ "scoring_dims": [],
+ "rsi_status": "R4/R5/R6 独立盲审仅 +1.5~+2，冻结（ledger 第 2 节）；本题剩 2 次",
+ "recommendation": "不建议提交：本地多轮 RSI 已证伪增益，且额度不足以试错；本包只为保证该题有奖金包与合规材料。"
+}

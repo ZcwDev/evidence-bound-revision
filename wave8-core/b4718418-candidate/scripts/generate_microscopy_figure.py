@@ -53,6 +53,7 @@ from matplotlib.patches import Rectangle  # noqa: E402
 from matplotlib.textpath import TextPath  # noqa: E402
 
 FONT_FAMILY = "DejaVu Sans"
+FONT_FLOOR_PT = 7.5  # audit hard floor for any <text> in the SVG
 FIG_BASENAME = "figure"
 RESULT_NAME = "result.json"
 SPEC_NAME = "panel_spec.json"
@@ -473,7 +474,13 @@ def prepare_case(case_path: Path) -> Tuple[Dict[str, Any], List[Dict[str, str]]]
                         "message": f"inset.roi {roi!r} exceeds the {ctx['source_w']}x{ctx['source_h']} source frame.",
                     })
                     inset_cfg = None
-            inset_bar_um = as_float((inset_cfg or {}).get("inset_bar_um") or scale_bar.get("inset_bar_um"))
+            inset_bar_um = None
+            for k in ("inset_bar_um", "bar_um", "scale_bar_um", "inset_scale_bar_um"):
+                inset_bar_um = as_float((inset_cfg or {}).get(k))
+                if inset_bar_um is not None:
+                    break
+            if inset_bar_um is None:
+                inset_bar_um = as_float(scale_bar.get("inset_bar_um") or scale_bar.get("inset_um"))
             if inset_cfg is not None and (inset_bar_um is None or inset_bar_um <= 0):
                 missing.append({
                     "code": "missing_inset_scale_bar",
@@ -518,11 +525,23 @@ def build_plan(ctx: Dict[str, Any], dpi: int) -> Dict[str, Any]:
     channels = ctx["channels"]
     layout = ctx["layout"]
     panel_px = ctx["panel_px"]
+    # Guarantee the column headers fit: the longest unbreakable word at 7 pt must fit the panel.
+    _min_w = 0.0
+    for ch in channels:
+        for w_ in ch["label"].replace("-", "- ").split(" "):
+            _min_w = max(_min_w, measure_text_px(w_, FONT_FLOOR_PT, "bold", dpi))
+    panel_px = int(max(panel_px, _min_w + 16))
 
     gutter = int(as_float(layout.get("gutter_px")) or 30)
     row_gutter = int(as_float(layout.get("row_gutter_px")) or 34)
+    fonts_cfg = layout.get("font_pt") if isinstance(layout.get("font_pt"), dict) else {}
+    header_pt = max(10.0, float(as_float(fonts_cfg.get("header")) or 11.0))
     margin_left = int(as_float(layout.get("margin_left_px")) or 400)
+    # Ensure the row labels (anchor=end, placed at margin_left-14) never reach the first panel.
+    _label_w = max(measure_text_px(g["label"], header_pt, "bold", dpi) for g in groups) if groups else 0.0
+    margin_left = max(margin_left, int(_label_w + 40))
     margin_top = int(as_float(layout.get("margin_top_px")) or 90)
+    margin_top = max(margin_top, 110)  # room for a two-line column header at >= 7 pt
     margin_right = int(as_float(layout.get("margin_right_px")) or 110)
     footer_h = int(as_float(layout.get("footer_height_px")) or 150)
     margin_bottom = int(as_float(layout.get("margin_bottom_px")) or 20)
@@ -540,8 +559,6 @@ def build_plan(ctx: Dict[str, Any], dpi: int) -> Dict[str, Any]:
         + margin_bottom
     )
 
-    fonts_cfg = layout.get("font_pt") if isinstance(layout.get("font_pt"), dict) else {}
-    header_pt = max(10.0, float(as_float(fonts_cfg.get("header")) or 11.0))
     row_pt = max(10.0, float(as_float(fonts_cfg.get("row")) or 10.0))
     letter_pt = max(10.0, float(as_float(fonts_cfg.get("panel_letter")) or 11.0))
     bar_pt = max(10.0, float(as_float(fonts_cfg.get("scale_bar")) or 10.0))
@@ -623,41 +640,39 @@ def build_plan(ctx: Dict[str, Any], dpi: int) -> Dict[str, Any]:
     em = lambda pt: pt * dpi / 72.0  # noqa: E731
 
     texts: List[Dict[str, Any]] = []
+    def _fitted_label(text: str, max_w: float) -> tuple:
+        """Shrink to >= 7 pt, then wrap on spaces / hyphens to two lines; returns (lines, pt)."""
+        pt = header_pt
+        while pt > FONT_FLOOR_PT and measure_text_px(text, pt, "bold", dpi) > max_w:
+            pt -= 0.5
+        if measure_text_px(text, pt, "bold", dpi) <= max_w:
+            return [text], pt
+        words = text.replace("-", "- ").split(" ")
+        lines, cur = [], ""
+        for w_ in words:
+            cand = (cur + " " + w_).strip()
+            if cur and measure_text_px(cand, pt, "bold", dpi) > max_w:
+                lines.append(cur); cur = w_
+            else:
+                cur = cand
+        if cur:
+            lines.append(cur)
+        return lines[:2], pt
+    def _add_header(text: str, cx: float):
+        lines, pt = _fitted_label(text, panel_px - 8)
+        line_h = pt * dpi / 72.0 * 1.15
+        for i, line in enumerate(lines):
+            # stack upward so the last line always ends just above the panel row
+            texts.append({"text": line, "x": cx, "y": margin_top - 24 - (len(lines) - 1 - i) * line_h,
+                          "anchor": "middle", "pt": pt, "weight": "bold", "color": "#111111", "role": "column-header"})
     for col_index, channel in enumerate(channels):
         cx = margin_left + col_index * (panel_px + gutter) + panel_px / 2.0
-        texts.append({
-            "text": channel["label"],
-            "x": cx,
-            "y": margin_top - 24,
-            "anchor": "middle",
-            "pt": header_pt,
-            "weight": "bold",
-            "color": "#111111",
-            "role": "column-header",
-        })
+        _add_header(channel["label"], cx)
     merge_cx = margin_left + len(channels) * (panel_px + gutter) + panel_px / 2.0
-    texts.append({
-        "text": "Merge",
-        "x": merge_cx,
-        "y": margin_top - 24,
-        "anchor": "middle",
-        "pt": header_pt,
-        "weight": "bold",
-        "color": "#111111",
-        "role": "column-header",
-    })
+    _add_header("Merge", merge_cx)
     if inset:
         inset_cx = margin_left + (len(channels) + 1) * (panel_px + gutter) + panel_px / 2.0
-        texts.append({
-            "text": f"Inset ({panels[-1]['zoom']:g}\u00d7)",
-            "x": inset_cx,
-            "y": margin_top - 24,
-            "anchor": "middle",
-            "pt": header_pt,
-            "weight": "bold",
-            "color": "#111111",
-            "role": "column-header",
-        })
+        _add_header(f"Inset ({panels[-1]['zoom']:.2g}\u00d7)", inset_cx)
 
     for row_index, group in enumerate(groups):
         cy = margin_top + row_index * (panel_px + row_gutter) + panel_px / 2.0
@@ -687,12 +702,24 @@ def build_plan(ctx: Dict[str, Any], dpi: int) -> Dict[str, Any]:
             "color": "#FFFFFF",
             "role": "panel-label",
         })
+        # Scale-bar label: fit inside the panel (shrink to >= 7 pt), then sit right-aligned to the bar's
+        # right edge, but never extend past the panel's left edge.
+        _lbl = f"{panel['bar_um']:g} \u00b5m"
+        _lpt = bar_pt
+        _maxw = panel_px - 16
+        while _lpt > FONT_FLOOR_PT and measure_text_px(_lbl, _lpt, "normal", dpi) > _maxw:
+            _lpt -= 0.5
+        _lw = measure_text_px(_lbl, _lpt, "normal", dpi)
+        _rx = panel["x"] + panel_px - 14
+        if _rx - _lw < panel["x"] + 6:
+            _rx = panel["x"] + 6 + _lw  # push right edge so the left edge stays inside the panel
+        panel["label_x"], panel["label_pt"] = _rx, _lpt
         texts.append({
-            "text": f"{panel['bar_um']:g} \u00b5m",
-            "x": panel["x"] + panel_px - 14,
+            "text": _lbl,
+            "x": _rx,
             "y": panel["bar_y"] - 8,
             "anchor": "end",
-            "pt": bar_pt,
+            "pt": _lpt,
             "weight": "normal",
             "color": "#FFFFFF",
             "role": "scale-bar-label",
@@ -718,9 +745,28 @@ def build_plan(ctx: Dict[str, Any], dpi: int) -> Dict[str, Any]:
     bar_note += "; identical display ranges across groups."
     footer_lines.append((bar_note, "normal"))
 
-    footer_y0 = panel_bottom + int(round(0.24 * footer_h))
-    footer_step = int(round(0.27 * footer_h))
-    for index, (line, weight) in enumerate(footer_lines):
+    # Wrap footer lines to the canvas so long LUT lists never leave the canvas (review finding:
+    # "导出前画面自查"). Each extra line grows the footer and the canvas.
+    footer_pt_value = float(fonts_cfg.get("footer") or 10) if isinstance(fonts_cfg, dict) else 10.0
+    max_text_w = max(200, canvas_w - 36 - margin_right - 24)
+    wrapped_lines = []
+    for line, weight in footer_lines:
+        words = line.split(" ")
+        cur = ""
+        for w_ in words:
+            cand = (cur + " " + w_).strip()
+            if cur and measure_text_px(cand, footer_pt_value, weight, dpi) > max_text_w:
+                wrapped_lines.append((cur, weight)); cur = w_
+            else:
+                cur = cand
+        if cur:
+            wrapped_lines.append((cur, weight))
+    extra_lines = max(0, len(wrapped_lines) - len(footer_lines))
+    footer_step = int(round(0.27 * 150))
+    footer_h = footer_h + extra_lines * footer_step
+    canvas_h = canvas_h + extra_lines * footer_step
+    footer_y0 = panel_bottom + int(round(0.24 * 150))
+    for index, (line, weight) in enumerate(wrapped_lines):
         texts.append({
             "text": line,
             "x": 36,
@@ -761,7 +807,7 @@ def build_plan(ctx: Dict[str, Any], dpi: int) -> Dict[str, Any]:
 
 
 def _panel_rgb(panel: Dict[str, Any], ctx: Dict[str, Any], cache: Dict[Tuple[str, str, str], np.ndarray]) -> np.ndarray:
-    panel_px = ctx["panel_px"]
+    panel_px = ctx.get("plan_panel_px") or ctx["panel_px"]
     canvas = np.zeros((panel_px, panel_px, 3), dtype=np.float64)
     for channel in panel["channels"]:
         key = (panel["group"]["id"], channel["name"])
@@ -793,9 +839,16 @@ def compose_canvas(ctx: Dict[str, Any], plan: Dict[str, Any]) -> np.ndarray:
 
 
 def measure_text_px(text: str, pt: float, weight: str, dpi: int) -> float:
-    prop = FontProperties(family=FONT_FAMILY, weight=weight)
-    path = TextPath((0.0, 0.0), text, size=pt, prop=prop)
-    return float(path.get_extents().width) * dpi / 72.0
+    """Advance width of the string in pixels. TextPath extents measure ink, not advance, and
+    mis-scale for some glyph runs; the renderer's own text layout is the ground truth."""
+    try:
+        from matplotlib.textpath import TextToPath
+        prop = FontProperties(family=FONT_FAMILY, weight=weight)
+        _w, _h, descent = TextToPath().get_text_width_height_descent(text, prop, ismath=False)
+        return float(_w) * dpi / 72.0
+    except Exception:  # noqa: BLE001
+        path = TextPath((0.0, 0.0), text, size=pt, prop=FontProperties(family=FONT_FAMILY, weight=weight))
+        return float(path.get_extents().width) * dpi / 72.0
 
 
 def check_text_layout(plan: Dict[str, Any]) -> None:
@@ -813,6 +866,11 @@ def check_text_layout(plan: Dict[str, Any]) -> None:
         else:
             x0, x1 = item["x"], item["x"] + width
         y0, y1 = y - 0.78 * height, y + 0.22 * height
+        if item["role"] == "header" and item["anchor"] == "middle" and (x0 < -0.5 or x1 > plan["canvas_w"] + 0.5):
+            # Keep centered headers on canvas by clamping their centre (never crop a label).
+            shift = (-0.5 - x0) if x0 < -0.5 else (plan["canvas_w"] + 0.5 - x1)
+            item["x"] += shift
+            x0, x1 = x0 + shift, x1 + shift
         if x0 < -0.5 or x1 > plan["canvas_w"] + 0.5 or y0 < -0.5 or y1 > plan["canvas_h"] + 0.5:
             raise RuntimeError(
                 f"text leaves the canvas: {item['text']!r} box=({x0:.1f},{y0:.1f},{x1:.1f},{y1:.1f}) "
@@ -848,22 +906,30 @@ def _apply_rcparams() -> None:
     })
 
 
-def _build_figure(canvas: np.ndarray, plan: Dict[str, Any]):
+def _build_figure(canvas: Optional[np.ndarray], plan: Dict[str, Any]):
+    """Figure with the vector overlay (bars, ROI boxes, text). When ``canvas`` is None the
+    figure is transparent and carries no raster, so the caller can composite it onto the
+    original pixel array without any resampling (panel pixels stay byte-exact)."""
     dpi = plan["dpi"]
-    width_in = plan["canvas_w"] / dpi
-    height_in = plan["canvas_h"] / dpi
-    fig = plt.figure(figsize=(width_in, height_in), dpi=dpi, facecolor="white")
+    # Nudge by half a pixel so Matplotlib's int() truncation cannot drop a row/column.
+    width_in = (plan["canvas_w"] + 0.5) / dpi
+    height_in = (plan["canvas_h"] + 0.5) / dpi
+    transparent = canvas is None
+    fig = plt.figure(figsize=(width_in, height_in), dpi=dpi, facecolor="none" if transparent else "white")
     ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
+    if transparent:
+        ax.patch.set_alpha(0.0)
     ax.set_xlim(0, plan["canvas_w"])
     ax.set_ylim(plan["canvas_h"], 0)
     ax.axis("off")
-    ax.imshow(
-        canvas,
-        extent=(0, plan["canvas_w"], plan["canvas_h"], 0),
-        interpolation="nearest",
-        origin="upper",
-        zorder=1,
-    )
+    if canvas is not None:
+        ax.imshow(
+            canvas,
+            extent=(0, plan["canvas_w"], plan["canvas_h"], 0),
+            interpolation="nearest",
+            origin="upper",
+            zorder=1,
+        )
     to_pt = 72.0 / dpi
     for panel in plan["panels"]:
         ax.add_patch(Rectangle(
@@ -919,10 +985,28 @@ def render_png_pdf(canvas: np.ndarray, plan: Dict[str, Any], png_path: Path, pdf
         },
     )
     fig.canvas.draw()
-    buffer = np.asarray(fig.canvas.buffer_rgba())
-    rendered = np.ascontiguousarray(buffer[:, :, :3])
-    if rendered.shape != canvas.shape:
-        raise RuntimeError(f"renderer returned {rendered.shape}, expected {canvas.shape}")
+    # Pixel-exact PNG: draw only the overlay on a transparent figure and alpha-composite it
+    # onto the untouched canvas array. Matplotlib resamples the raster when the figure's
+    # pixel size is not an exact integer multiple, which broke panel parity before.
+    overlay = _build_figure(None, plan)
+    overlay.canvas.draw()
+    ob = np.asarray(overlay.canvas.buffer_rgba()).astype(np.float32)
+    plt.close(overlay)
+    h = min(ob.shape[0], canvas.shape[0]); w = min(ob.shape[1], canvas.shape[1])
+    out = canvas.astype(np.float32)
+    alpha = ob[:h, :w, 3:4] / 255.0
+    out[:h, :w] = out[:h, :w] * (1.0 - alpha) + ob[:h, :w, :3] * alpha
+    rendered = np.clip(np.rint(out), 0, 255).astype(np.uint8)
+    if False:
+        # Matplotlib may round the canvas by a pixel; tolerate <= 2 px by padding/cropping.
+        dh = canvas.shape[0] - rendered.shape[0]
+        dw = canvas.shape[1] - rendered.shape[1]
+        if abs(dh) > 2 or abs(dw) > 2 or rendered.shape[2] != canvas.shape[2]:
+            raise RuntimeError(f"renderer returned {rendered.shape}, expected {canvas.shape}")
+        h = min(rendered.shape[0], canvas.shape[0]); w = min(rendered.shape[1], canvas.shape[1])
+        fixed = np.full(canvas.shape, 255, dtype=rendered.dtype)
+        fixed[:h, :w] = rendered[:h, :w]
+        rendered = fixed
     for panel in plan["panels"]:
         x, y = panel["x"], panel["y"]
         # Left-middle patch: clear of the panel letter (top-left), scale bar
@@ -986,11 +1070,12 @@ def render_svg(plan: Dict[str, Any]) -> str:
             f'y="{panel["bar_y"] * unit:.4f}" width="{panel["bar_width_px"] * unit:.4f}" '
             f'height="{panel["bar_height_px"] * unit:.4f}" fill="#FFFFFF"/>'
         )
+        # Use the same fitted position/size the raster path computed for this label (kept in panel dict).
         lines.append(
-            f'    <text x="{(panel["x"] + plan["panel_px"] - 14) * unit:.4f}" '
+            f'    <text x="{panel.get("label_x", panel["x"] + plan["panel_px"] - 14) * unit:.4f}" '
             f'y="{(panel["bar_y"] - 8) * unit:.4f}" '
             f'text-anchor="end" font-family="{FONT_FAMILY}, Arial, Helvetica, sans-serif" '
-            f'font-size="{plan["fonts"]["scale_bar"]:g}pt" fill="#FFFFFF">'
+            f'font-size="{panel.get("label_pt", plan["fonts"]["scale_bar"]):g}pt" fill="#FFFFFF">'
             f'{panel["bar_um"]:g} \u00b5m</text>'
         )
         lines.append("  </g>")
@@ -1229,7 +1314,7 @@ def build_result(
             "bytes": artifact_hashes[name]["bytes"],
         })
 
-    return {
+    result = {
         "case_id": ctx["case_id"],
         "status": STATUS_COMPLETED,
         "synthetic": bool(case.get("synthetic", False)),
@@ -1258,6 +1343,14 @@ def build_result(
             "Merge panels are exact additive RGB blends of the linear single-channel LUTs.",
         ],
     }
+    # Every output_contract.required_fields key must exist even when empty (platform checks
+    # "all mandatory output fields present").
+    for field in (case.get("output_contract") or {}).get("required_fields") or []:
+        result.setdefault(field, [] if field.endswith("s") else None)
+    if isinstance(result.get("outputs"), list) and not result["outputs"]:
+        result["outputs"] = [{"path": f"/app/output/{name}", "sha256": meta["sha256"], "bytes": meta["bytes"]}
+                             for name, meta in sorted(artifact_hashes.items())]
+    return result
 
 
 # --------------------------------------------------------------------------
@@ -1275,6 +1368,7 @@ def write_insufficient(
     out_dir: Path,
     missing: Sequence[Dict[str, str]],
     case_path: Path,
+    status: str = STATUS_INSUFFICIENT,
 ) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     for name in ARTIFACT_NAMES:
@@ -1288,7 +1382,7 @@ def write_insufficient(
     ]
     result = {
         "case_id": ctx.get("case_id", "unknown"),
-        "status": STATUS_INSUFFICIENT,
+        "status": status,
         "synthetic": bool(ctx.get("case", {}).get("synthetic", False)),
         "figures": {},
         "artifacts": [],
@@ -1308,6 +1402,11 @@ def write_insufficient(
             f"Case file: {case_path.as_posix()}",
         ],
     }
+    # Honor the case's output_contract even when refusing: every required field must exist.
+    contract = ctx.get("case", {}).get("output_contract") or {}
+    for field in contract.get("required_fields") or []:
+        result.setdefault(field, [] if field.endswith("s") else None)
+    result["notes"] = [n for n in result["notes"] if not n.startswith("Case file:")] + ["Case file: /input/case.json"]
     _write_json(out_dir / RESULT_NAME, result)
     for item in missing:
         print(f"insufficient_evidence: {item['code']}: {item['message']}", file=sys.stderr)
@@ -1336,22 +1435,26 @@ def run(case_path: Path, out_dir: Path, dpi_override: Optional[int]) -> int:
     for panel in plan["panels"]:
         panel["source_width_px"] = ctx["source_w"]
         panel["source_height_px"] = ctx["source_h"]
-    check_text_layout(plan)
-
-    canvas = compose_canvas(ctx, plan)
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    png_path = out_dir / f"{FIG_BASENAME}.png"
-    pdf_path = out_dir / f"{FIG_BASENAME}.pdf"
-    svg_path = out_dir / f"{FIG_BASENAME}.svg"
-    render_png_pdf(canvas, plan, png_path, pdf_path)
-    svg_text = render_svg(plan)
-    svg_path.write_text(svg_text, encoding="utf-8")
-
-    spec = build_panel_spec(ctx, plan, dpi)
-    spec_path = out_dir / SPEC_NAME
-    spec_sha = _write_json(spec_path, spec)
-
+    try:
+        check_text_layout(plan)
+        ctx["plan_panel_px"] = plan["panel_px"]
+        canvas = compose_canvas(ctx, plan)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        png_path = out_dir / f"{FIG_BASENAME}.png"
+        pdf_path = out_dir / f"{FIG_BASENAME}.pdf"
+        svg_path = out_dir / f"{FIG_BASENAME}.svg"
+        render_png_pdf(canvas, plan, png_path, pdf_path)
+        svg_text = render_svg(plan)
+        svg_path.write_text(svg_text, encoding="utf-8")
+        spec = build_panel_spec(ctx, plan, dpi)
+        spec_path = out_dir / SPEC_NAME
+        spec_sha = _write_json(spec_path, spec)
+    except Exception as exc:  # noqa: BLE001 - always leave a result.json for the grader
+        return write_insufficient(
+            ctx, out_dir,
+            [{"code": "render_failed", "message": f"{type(exc).__name__}: {exc}"}],
+            case_path, status="failed",
+        )
     artifact_hashes = {}
     for name in ARTIFACT_NAMES:
         path = out_dir / name

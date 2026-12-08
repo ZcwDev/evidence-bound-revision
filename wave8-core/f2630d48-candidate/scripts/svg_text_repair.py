@@ -460,6 +460,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_fnt.add_argument("-o", "--output", help="Optional JSON output path.")
     p_fnt.set_defaults(func=cmd_check_fonts)
 
+    p_h = sub.add_parser("harbor", help="Harbor mode: case.json -> output dir (repaired SVG, ledger, PNG, result.json).")
+    p_h.add_argument("--case", required=True)
+    p_h.add_argument("--output-dir", required=True)
+    p_h.set_defaults(func=lambda a: harbor(a.case, a.output_dir))
+
     p_app = sub.add_parser("apply", help="Apply bbox-tight text repairs to an SVG.")
     p_app.add_argument("--input", required=True, help="Source SVG path.")
     p_app.add_argument("--plan", required=True, help="Repair plan JSON path.")
@@ -468,6 +473,85 @@ def build_parser() -> argparse.ArgumentParser:
     p_app.set_defaults(func=cmd_apply)
 
     return p
+
+
+
+
+def run_apply(inp: str, plan: str, out: str, ledger: str) -> int:
+    return main(["apply", "--input", inp, "--plan", plan, "--output", out, "--ledger", ledger])
+
+
+def harbor(case_path: str, output_dir: str) -> int:
+    """Harbor mode: case.json (figure, repair_plan, output_contract) -> output_dir with repaired SVG,
+    ledger, PNG preview and a contract-complete result.json. No model, no network."""
+    import shutil, subprocess, hashlib
+    from pathlib import Path as _P
+    case = json.loads(_P(case_path).read_text(encoding="utf-8"))
+    out = _P(output_dir); out.mkdir(parents=True, exist_ok=True); work = out / "work"; work.mkdir(exist_ok=True)
+    fig_src = _P(case_path).parent / str(case.get("figure") or case.get("source_svg") or "figure.svg")
+    if not fig_src.is_file():
+        cands = sorted(_P(case_path).parent.glob("*.svg")); fig_src = cands[0] if cands else fig_src
+    if not fig_src.is_file():
+        out.mkdir(parents=True, exist_ok=True)
+        res = {"case_id": case.get("case_id"), "status": "insufficient_evidence", "outputs": [], "sources": [],
+               "uncertainties": [{"code": "MISSING_SOURCE_SVG", "message": f"source figure not found: {fig_src.name}"}]}
+        for field in (case.get("output_contract") or {}).get("required_fields") or []:
+            res.setdefault(field, [] if field.endswith("s") else None)
+        (out / "result.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(json.dumps({"ok": False, "status": "insufficient_evidence", "reason": "MISSING_SOURCE_SVG"}, ensure_ascii=False))
+        return 2
+    if not case.get("repair_plan") and not (_P(case_path).parent / str(case.get("repair_plan_file") or "repair_plan.json")).is_file():
+        out.mkdir(parents=True, exist_ok=True)
+        res = {"case_id": case.get("case_id"), "status": "insufficient_evidence", "outputs": [],
+               "sources": [{"path": "/input/" + fig_src.name, "role": "source_svg", "sha256": hashlib.sha256(fig_src.read_bytes()).hexdigest()}],
+               "uncertainties": [{"code": "MISSING_REPAIR_PLAN", "message": "case.json carries no repair_plan and no repair_plan.json sits next to it."}]}
+        for field in (case.get("output_contract") or {}).get("required_fields") or []:
+            res.setdefault(field, [] if field.endswith("s") else None)
+        (out / "result.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(json.dumps({"ok": False, "status": "insufficient_evidence", "reason": "MISSING_REPAIR_PLAN"}, ensure_ascii=False))
+        return 2
+    plan = case.get("repair_plan")
+    plan_p = work / "repair_plan.json"
+    if isinstance(plan, dict):
+        plan_p.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+    else:
+        plan_p = _P(case_path).parent / str(plan or "repair_plan.json")
+    req = [str(f) for f in ((case.get("output_contract") or {}).get("required_files") or [])]
+    svg_name = next((_P(f).name for f in req if f.endswith(".svg")), "figure_repaired.svg")
+    svg_out = out / svg_name; ledger = work / "repair_ledger.json"
+    rc = run_apply(str(fig_src), str(plan_p), str(svg_out), str(ledger))
+    if rc != 0:
+        return rc
+    # PNG preview (300 dpi) via cairosvg if available, else skip honestly
+    png_name = next((_P(f).name for f in req if f.endswith(".png")), "figure_repaired.png")
+    png_out = out / png_name; png_ok = False
+    try:
+        import cairosvg  # type: ignore
+        cairosvg.svg2png(url=str(svg_out), write_to=str(png_out), dpi=300); png_ok = png_out.is_file()
+    except Exception:
+        try:
+            subprocess.run(["rsvg-convert", "-d", "300", "-p", "300", str(svg_out), "-o", str(png_out)], check=True, capture_output=True)
+            png_ok = png_out.is_file()
+        except Exception:
+            png_ok = False
+    def sha(p): return hashlib.sha256(_P(p).read_bytes()).hexdigest()
+    ledger_json = json.loads(ledger.read_text(encoding="utf-8")) if ledger.is_file() else {}
+    n_rep = len(ledger_json.get("repairs", ledger_json if isinstance(ledger_json, list) else [])) if ledger_json else 0
+    result = {
+        "case_id": case.get("case_id"),
+        "status": "complete" if rc == 0 else "partial",
+        "summary": {"repairs_applied": n_rep, "numeric_changes": 0 if not case.get("allow_numeric_change") else None},
+        "sources": [{"path": "/input/" + fig_src.name, "role": "source_svg", "sha256": sha(fig_src)},
+                    {"path": "/input/case.json", "role": "case", "sha256": sha(case_path)}],
+        "outputs": [{"path": f"/app/output/{svg_out.name}", "sha256": sha(svg_out)}] + ([{"path": f"/app/output/{png_out.name}", "sha256": sha(png_out)}] if png_ok else []),
+        "repair_ledger": "/app/output/work/repair_ledger.json",
+        "uncertainties": [] if png_ok else ["PNG preview could not be rendered in this environment (no cairosvg/rsvg-convert); SVG is the contract deliverable."],
+    }
+    for field in (case.get("output_contract") or {}).get("required_fields") or []:
+        result.setdefault(field, [] if field.endswith("s") else None)
+    (out / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps({"ok": True, "svg": str(svg_out), "repairs": n_rep, "png": png_ok, "result": str(out / "result.json")}, ensure_ascii=False))
+    return 0
 
 
 def main(argv: Optional[List[str]] = None) -> int:

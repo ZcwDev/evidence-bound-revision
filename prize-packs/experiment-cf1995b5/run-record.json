@@ -1,0 +1,90 @@
+{
+ "challenge": "challenge-cf1995b5",
+ "track": "experiment",
+ "release": "r4-candidate",
+ "demo_input": {
+  "case": "input/sample_case.json",
+  "result": "input/sample_result.json",
+  "plans": [
+   "v1-screening",
+   "v2-balanced-pareto",
+   "v3-high-resolution"
+  ]
+ },
+ "commands": [
+  "python3 -I skills/scripts/protocol_audit.py inventory input -o output/inventory.json",
+  "python3 -I skills/scripts/protocol_audit.py calc-check input/sample_result.json --strict -o output/calc.json",
+  "python3 -I skills/scripts/protocol_audit.py verify input/sample_result.json --contract input/sample_case.json --strict -o output/verify.json"
+ ],
+ "measured": {
+  "inventory_seconds": 0.1,
+  "calc_seconds": 0.09,
+  "verify_seconds": 0.1,
+  "calc_checks": 20,
+  "verify_checks": 22,
+  "errors": 0,
+  "plans": 3
+ },
+ "failure_path": {
+  "action": "plans[0].dilutions[0].v2 1000 uL -> 800 uL 后跑 calc-check --strict",
+  "exit": 1,
+  "codes": [
+   "dilution_math_mismatch",
+   "volume_conservation_error"
+  ]
+ },
+ "artifacts": [
+  {
+   "path": "input/sample_case.json",
+   "bytes": 850,
+   "sha256": "5a40e4efb0a7743aa843f07a98366608276d48d05a3f045fe886c759cad58e42"
+  },
+  {
+   "path": "input/sample_result.json",
+   "bytes": 7300,
+   "sha256": "9621a2b127189b7ec81aa2945c9ce9227352b484b1fda7d60b68db6171063e1c"
+  },
+  {
+   "path": "output/inventory.json",
+   "bytes": 1119,
+   "sha256": "c3f95e5b69ec4aa36e4ea376895513f967e4ffd14e8f1d61d0ae4c828d5c59de"
+  },
+  {
+   "path": "output/calc.json",
+   "bytes": 198,
+   "sha256": "592db8cccbcd2b3dd7928031b6733d43a9d58f685933a2dabc2f143e0bdfeb3f"
+  },
+  {
+   "path": "output/verify.json",
+   "bytes": 198,
+   "sha256": "2c177ebec255ed829a9b37e2a99efe0703d8ad84b71804c47d13ed0c788760b9"
+  },
+  {
+   "path": "output/result.json",
+   "bytes": 7300,
+   "sha256": "9621a2b127189b7ec81aa2945c9ce9227352b484b1fda7d60b68db6171063e1c"
+  }
+ ],
+ "note": "示例是技能包自带的合成方案（is_example），演示算术与约束审计，不是真实课题。",
+ "trace": {
+  "path": "trace.clean.jsonl",
+  "events": 34,
+  "bytes": 37632,
+  "sha256": "f904d8d22ec391ac1b8ae5f4fa045b924bb20d8933a89a975d13d35c89c2ef02",
+  "validate": {
+   "valid": true,
+   "usable_events": 34
+  }
+ },
+ "dry_run": {
+  "bundle_sha256": "50b286065f928f064167ed8342533de0ebc7ac0dcf673617cf8b88880b0830b9",
+  "bundle_bytes": 276796,
+  "expected_outputs": 4,
+  "trace_steps": 34,
+  "exit": 0
+ },
+ "environment": {
+  "python": "3.9.6"
+ },
+ "unsubmitted": true
+}

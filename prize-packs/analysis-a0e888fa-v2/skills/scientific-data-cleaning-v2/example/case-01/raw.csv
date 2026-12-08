@@ -1,0 +1,19 @@
+sample_id,run_id,collected_date,conc (ug/mL),temp_C,notes
+S-001,1,2026/01/05,12.5,25.1,valid measurement
+ s-001 ,1,2026/01/05,12.5,25.1,valid measurement
+S-002,1,2026-01-06,8.4,24.8,unit variant equivalent to mg/L
+S-003,1,3/11/2024,0.0,25.0,true zero control blank
+S-004,1,2024-03-08,-999,25.2,instrument sentinel missing code
+S-005,1,2024-03-09,<0.05,25.3,below detection limit
+S-006,1,2024-03-10,>100,25.4,above upper limit
+S-002,2,2024-03-11,7.9,25.5,"re-run of S-002 with a different value -> conflicting duplicate; keep larger run_id"
+S-008,1,2024-03-12,2400,25.6,possible contamination
+S-009,1,2024-03-13,ND,25.7,not detected
+S-010,1,2024-03-14,11.1,25.8,Õý³£
+S-011,1,2024-03-15,12.9,25.9,
+S-012,1,2024-03-16,13.0,26.0,
+S-013,1,2024-03-17,12.8,26.1,
+S-014,1,2024-03-18,12.7,26.2,
+S-015,1,2024-03-19,,26.3,blank cell
+S-016,1,2024-03-20,12.6
+, ,,,,

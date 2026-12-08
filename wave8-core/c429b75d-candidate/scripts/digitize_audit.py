@@ -712,7 +712,13 @@ def verify_recovery(
 
 
 def _resolve_artifact_path(raw_path: str, base_dir: Optional[Path]) -> Optional[Path]:
-    p = Path(raw_path)
+    """Map Harbor-style absolute prefixes (/app/output/..., /app/work/...) onto base_dir so the
+    audit can verify hashes locally as well as inside the sandbox."""
+    text = str(raw_path).strip()
+    for prefix in ("/app/output/", "/app/work/"):
+        if text.startswith(prefix) and base_dir is not None:
+            return base_dir / text[len(prefix):]
+    p = Path(text)
     if p.is_absolute():
         return p
     if base_dir is not None:

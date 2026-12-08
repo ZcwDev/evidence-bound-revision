@@ -1,0 +1,63 @@
+{
+  "note": "SYNTHETIC EXAMPLE ONLY — NOT A FORMAL BENCHMARK CASE",
+  "figure_id": "fig1_synthetic_strength",
+  "chart_type": "boxplot_with_jitter",
+  "goal": "comparison",
+  "group_col": "arm",
+  "value_col": "response_mpa",
+  "palette": "okabe-ito",
+  "colors": ["#0072B2", "#D55E00"],
+  "raw_markers": ["o", "s"],
+  "summary_marker": "*",
+  "grayscale_safe": true,
+  "redundant_encoding": true,
+  "legend": {
+    "entries": ["Control raw (circle)", "Treated raw (square)", "Box: IQR & median; Whiskers: 1.5xIQR", "Star: Mean +/- SD"]
+  },
+  "min_font_pt": 7,
+  "min_line_width_pt": 0.75,
+  "axes": {
+    "x": {
+      "label": "Experimental Arm",
+      "type": "categorical",
+      "scale": "linear"
+    },
+    "y": {
+      "label": "Compressive Response (MPa)",
+      "type": "continuous",
+      "unit": "MPa",
+      "scale": "linear",
+      "limits": [0, 22]
+    }
+  },
+  "error_bars": {
+    "present": true,
+    "type": "SD"
+  },
+  "summary_values": [
+    {
+      "group": "Control",
+      "n": 5,
+      "mean": 11.0,
+      "median": 11.0,
+      "sd": 1.581139,
+      "min": 9.0,
+      "max": 13.0
+    },
+    {
+      "group": "Treated",
+      "n": 5,
+      "mean": 16.0,
+      "median": 16.0,
+      "sd": 1.581139,
+      "min": 14.0,
+      "max": 18.0
+    }
+  ],
+  "caption": "Synthetic example: Compressive response (MPa) across Control (n = 5) and Treated (n = 5; 1 NA excluded without imputation) arms. Boxes show IQR and median; error bars denote mean +/- SD; individual points overlaid with fixed-seed jitter (Welch's t-test, illustrative synthetic data).",
+  "export": {
+    "format": "pdf",
+    "dpi": 300,
+    "width_mm": 89
+  }
+}

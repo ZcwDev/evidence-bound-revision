@@ -1,0 +1,4 @@
+{
+  "case_id": "DRF-HO-01",
+  "task": "Draft a concise, publication-ready Chinese Discussion section (~350-550 Chinese characters, pure editable prose, no JSON/meta/self-eval tables) grounded strictly in inputs/sources.json. Cover F1 (exact burst pressure and exact temporal anchor 固化结束后 1 小时), F2 (null Day-7 edema result), and F3 (Chen et al. 2023 comparison). Keep necessary scientific scope qualifiers (single-center, Day-28 follow-up) without redundant defensive hedging or turning the outline question into an unsupported defect claim, and do NOT conflate 未报告 (a_priori_power_calculation) with 明确未做."
+}

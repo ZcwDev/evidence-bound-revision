@@ -1,0 +1,95 @@
+{
+ "challenge": "challenge-7c37626c",
+ "track": "reading",
+ "release": "r4-candidate",
+ "demo_input": {
+  "xml": "input/sample-formulas.xml.txt",
+  "vars": "input/sample-vars.json",
+  "numeric_spec": "input/sample-numeric-spec.json",
+  "result": "input/sample-result.json"
+ },
+ "commands": [
+  "python3 -I skills/scripts/formula_audit.py parse-mathml --xml input/sample-formulas.xml.txt --out output/formulas.json",
+  "python3 -I skills/scripts/formula_audit.py check-vars --formulas output/formulas.json --vars input/sample-vars.json --out output/vars-audit.json --strict",
+  "python3 -I skills/scripts/formula_audit.py verify-numeric --spec input/sample-numeric-spec.json --out output/numeric-audit.json --strict",
+  "python3 -I skills/scripts/formula_audit.py check-refs --result input/sample-result.json --formulas output/formulas.json --out output/refs-audit.json --strict"
+ ],
+ "measured": {
+  "seconds": {
+   "parse": 0.11,
+   "vars": 0.09,
+   "numeric": 0.1,
+   "refs": 0.1
+  },
+  "formulas": 1,
+  "symbols": 5,
+  "coverage": 1.0,
+  "numeric_statuses": {
+   "verified": 1,
+   "unit_mismatch": 1,
+   "mismatch": 1,
+   "insufficient_evidence": 1,
+   "misgrounded_reported_value": 1
+  },
+  "parse_errors": 0
+ },
+ "failure_path": {
+  "action": "verify-numeric 对故意做坏的 spec 跑 --strict（五类状态各 1）",
+  "exit": 1,
+  "note": "这是设计好的检测演示，不是包缺陷"
+ },
+ "artifacts": [
+  {
+   "path": "input/sample-result.json",
+   "bytes": 2214,
+   "sha256": "a837112e1e81ec65fb1fb4e67017f9278f8f0a2d44fa553177296504be12ed14"
+  },
+  {
+   "path": "output/formulas.json",
+   "bytes": 1228,
+   "sha256": "4c1468b8a555a4ed9a8e5f63753b3801bfd3b7af9fac7b3b24bb1efb1355a8bc"
+  },
+  {
+   "path": "output/vars-audit.json",
+   "bytes": 962,
+   "sha256": "bdaf118417e9d2f0a356b0f800bbc715e5cb9cb25b3262304c41d590f4e7a178"
+  },
+  {
+   "path": "output/numeric-audit.json",
+   "bytes": 3954,
+   "sha256": "9f6cf0470410121afe4bef59ff01ede4f57ecc6e23d060dce5485be4c5a3cd84"
+  },
+  {
+   "path": "output/refs-audit.json",
+   "bytes": 278,
+   "sha256": "4b0fbcc68ce1932401bf7373bf53cb13f9746c22a8cbfb5f398a9b2fdc9ac041"
+  },
+  {
+   "path": "output/result.json",
+   "bytes": 2214,
+   "sha256": "a837112e1e81ec65fb1fb4e67017f9278f8f0a2d44fa553177296504be12ed14"
+  }
+ ],
+ "note": "示例是技能包自带的合成公式与 spec；numeric spec 故意包含五类错误。",
+ "trace": {
+  "path": "trace.clean.jsonl",
+  "events": 35,
+  "bytes": 49666,
+  "sha256": "160ca57cbd19f1e532496be611a36914283cacb8cbe4b1d4997579672b79ad3f",
+  "validate": {
+   "valid": true,
+   "usable_events": 35
+  }
+ },
+ "dry_run": {
+  "bundle_sha256": "f52c3041378f6578ce62a3e432d456004d99794004f3d278061daf04d2680a7b",
+  "bundle_bytes": 361461,
+  "expected_outputs": 5,
+  "trace_steps": 35,
+  "exit": 0
+ },
+ "environment": {
+  "python": "3.9.6"
+ },
+ "unsubmitted": true
+}

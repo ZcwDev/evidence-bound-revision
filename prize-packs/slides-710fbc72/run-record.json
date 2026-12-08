@@ -1,0 +1,116 @@
+{
+ "challenge": "ppt-710fbc72",
+ "track": "slides",
+ "release": "r6-candidate",
+ "demo_input": {
+  "deck": "input/repaired_deck.pptx",
+  "slides": 5,
+  "evidence": "input/evidence.json",
+  "result": "input/result.json",
+  "previews": "input/slide-1..5.png"
+ },
+ "commands": [
+  "python3 -I skills/scripts/slides_audit.py inspect-pptx --pptx input/repaired_deck.pptx --preview-dir input --require-slide-numbers --strict --json-out output/inspect.json",
+  "python3 -I skills/scripts/slides_audit.py verify-grounding --pptx input/repaired_deck.pptx --evidence input/evidence.json --strict --json-out output/grounding.json",
+  "python3 -I skills/scripts/slides_audit.py verify-result --result input/result.json --base-dir input --strict --json-out output/result-audit.json"
+ ],
+ "measured": {
+  "inspect_seconds": 0.12,
+  "grounding_seconds": 0.11,
+  "result_seconds": 0.11,
+  "slides": 5,
+  "notes_coverage": 1.0,
+  "slide_numbers": "1-5",
+  "inspect_errors": 0,
+  "inspect_warnings": 0,
+  "grounding_mapped_slides": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "ungrounded_count": 0,
+  "result_errors": 0,
+  "preview_png": "5/5 valid, 2000x1125"
+ },
+ "failure_path": {
+  "action": "对未填充的 3 页模板跑 inspect-pptx --require-slide-numbers --strict",
+  "exit": 1,
+  "errors": 6,
+  "codes": [
+   "placeholder_text",
+   "missing_slide_number",
+   "placeholder_text",
+   "missing_slide_number",
+   "placeholder_text",
+   "missing_slide_number"
+  ]
+ },
+ "artifacts": [
+  {
+   "path": "input/repaired_deck.pptx",
+   "bytes": 45910,
+   "sha256": "26238b5a09e0e6dfe3dbb995b98d597c6de50c37ba4a543074ca63c80cb5e877"
+  },
+  {
+   "path": "input/evidence.json",
+   "bytes": 4408,
+   "sha256": "c845a99f6408d89e5e2b37a08105ba02f66f735687bd550317896006aaa14eab"
+  },
+  {
+   "path": "input/result.json",
+   "bytes": 8486,
+   "sha256": "d057539c89ba7a667d0ca002b1716f2ae17183282f575a4807c331bf9001a454"
+  },
+  {
+   "path": "input/repaired_deck.pdf",
+   "bytes": 127526,
+   "sha256": "79053ef1d6f3502d8b96e7acb344cec5f78e33202cc4d10544628f1122ce90b1"
+  },
+  {
+   "path": "output/inspect.json",
+   "bytes": 19347,
+   "sha256": "2bd0e03f9debd6d34c8c027db0a78cef4eae456a871fa5e1e592fd8537898470"
+  },
+  {
+   "path": "output/grounding.json",
+   "bytes": 472,
+   "sha256": "a80a7d05e67d567c7305f6e6d5d3b38b8e79ab583d58b0a9d09628fda6638715"
+  },
+  {
+   "path": "output/result-audit.json",
+   "bytes": 464,
+   "sha256": "3fcff3a5e82b0ae871505492e34bed9fd39db35f2f0d76ebddaea6eae3a03b7d"
+  },
+  {
+   "path": "trace.clean.jsonl",
+   "bytes": 49917,
+   "sha256": "cfdf353100959b9c17ec7eda9adea51b97589907651c6eed4941325101d46936"
+  }
+ ],
+ "environment": {
+  "python": "3.9.6"
+ },
+ "unsubmitted": true,
+ "trace": {
+  "path": "trace.clean.jsonl",
+  "events": 35,
+  "bytes": 49917,
+  "sha256": "cfdf353100959b9c17ec7eda9adea51b97589907651c6eed4941325101d46936",
+  "validate": {
+   "valid": true,
+   "usable_events": 35
+  },
+  "source": "真实 agent 会话（子代理跑三条审计与失败路径）导出；去掉环境 preamble 与 Todo 提醒"
+ },
+ "dry_run": {
+  "bundle_sha256": "972786f47441b7e66c858299921e3360ffa921d519678927e8310f7eba3bae10",
+  "bundle_bytes": 1891811,
+  "expected_outputs": 11,
+  "trace_steps": 35,
+  "exit": 0,
+  "saved_bundle": "prize-packs/slides-710fbc72/playground-arm.zip"
+ },
+ "note": "提交副本把 renderer_log 里的本机 pdftoppm 前缀替换为 pdftoppm；其余内容不变。"
+}

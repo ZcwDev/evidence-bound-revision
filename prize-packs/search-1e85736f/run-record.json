@@ -1,0 +1,40 @@
+{
+ "track": "search",
+ "challenge_id": "challenge-1e85736f",
+ "release": "r2-candidate",
+ "skill_name": "latest-literature-discovery-tracking",
+ "generated": "2026-12-08T22:49:23",
+ "submitted": false,
+ "model_calls": 0,
+ "github_url": null,
+ "github_http": null,
+ "github_bonus_points": 5,
+ "skill_sha256": "3d31ac0c7a1d2ce5d3fc08867c4e5cc4bc3d33086b01ca1ca36cb3dfa07c28f5",
+ "scripts": [
+  "tracking_audit.py"
+ ],
+ "tests": null,
+ "verify_result_release": null,
+ "scoring_dims": [
+  {
+   "dimension": "实际效果",
+   "points": 40
+  },
+  {
+   "dimension": "使用增益",
+   "points": 25
+  },
+  {
+   "dimension": "创新增益",
+   "points": 15
+  },
+  {
+   "dimension": "可靠体验",
+   "points": 10
+  },
+  {
+   "dimension": "生态贡献",
+   "points": 10
+  }
+ ]
+}

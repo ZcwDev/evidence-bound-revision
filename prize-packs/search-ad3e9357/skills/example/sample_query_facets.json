@@ -1,0 +1,35 @@
+{
+  "note": "SYNTHETIC EXAMPLE FACETS ONLY - NOT A REAL CASE",
+  "case_id": "SYNTHETIC-EXAMPLE-001",
+  "scope": "patent",
+  "target_priority_date": "2020-06-15",
+  "cutoff_operator": "<",
+  "jurisdictions": ["US", "EP", "CN", "WO", "JP"],
+  "facets": [
+    {
+      "facet_id": "F1_SUBJECT",
+      "role": "required",
+      "cpc_ipc": ["H01M10/0562"],
+      "synonym_groups": [
+        ["sulfide", "sulphide"],
+        ["argyrodite", "Li6PS5Cl"]
+      ]
+    },
+    {
+      "facet_id": "F2_PROCESS",
+      "role": "optional",
+      "cpc_ipc": ["C23C16/455", "C23C16/40"],
+      "synonym_groups": [
+        ["atomic layer deposition", "ALD"]
+      ]
+    },
+    {
+      "facet_id": "F3_MATERIAL",
+      "role": "optional",
+      "cpc_ipc": ["H01M4/62"],
+      "synonym_groups": [
+        ["LiNbO3", "lithium niobate"]
+      ]
+    }
+  ]
+}

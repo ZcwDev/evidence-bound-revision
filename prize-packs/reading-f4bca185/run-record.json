@@ -1,0 +1,81 @@
+{
+ "challenge": "challenge-f4bca185",
+ "track": "reading",
+ "release": "r8-candidate",
+ "demo_input": {
+  "input": "input/sample_input.json",
+  "rules": "input/sample_rules.json",
+  "result": "input/sample_result.json",
+  "sources": "input/sources/"
+ },
+ "commands": [
+  "python3 -I skills/normalize.py input/sample_input.json output/cleaned.json --rules input/sample_rules.json",
+  "python3 -I skills/scripts/reading_audit.py verify-citations --result input/sample_result.json --sources-dir input/sources",
+  "python3 -I skills/scripts/reading_audit.py check-conflicts --claims input/sample_result.json",
+  "python3 -I skills/scripts/reading_audit.py verify-result --result input/sample_result.json"
+ ],
+ "measured": {
+  "seconds": {
+   "normalize": 0.07,
+   "citations": 0.08,
+   "conflicts": 0.08,
+   "result": 0.08
+  },
+  "input_count": 3,
+  "normalized": 2,
+  "issues": 1,
+  "citations_checked": 3,
+  "claims_checked": 2,
+  "errors": 0,
+  "reasons_for_partial": [
+   "non_empty_issues(1)",
+   "uncertainty[0]:declared_missing_value"
+  ]
+ },
+ "failure_path": {
+  "action": "sources[0].quote 改两个字符后 verify-citations",
+  "exit": 1,
+  "codes": [
+   "fabricated_quote"
+  ]
+ },
+ "artifacts": [
+  {
+   "path": "input/sample_result.json",
+   "bytes": 2350,
+   "sha256": "c64e40e1e8a1a5849008cbf24b0c5b3983e4e55a6ac530a4f253e78aa9ddad9a"
+  },
+  {
+   "path": "output/cleaned.json",
+   "bytes": 1815,
+   "sha256": "08ad76d1668dbbf14f0a5ec0ebf923a1e54f206c26d998103a61ec065a236d4f"
+  },
+  {
+   "path": "output/result.json",
+   "bytes": 2350,
+   "sha256": "c64e40e1e8a1a5849008cbf24b0c5b3983e4e55a6ac530a4f253e78aa9ddad9a"
+  }
+ ],
+ "note": "示例来源是技能包自带的 JMIR 摘录；audit 结果在 trace 里，未落盘。",
+ "trace": {
+  "path": "trace.clean.jsonl",
+  "events": 39,
+  "bytes": 42771,
+  "sha256": "accc6314fc8a1216f88f7f7c45e172ada1dc346ca465d2d8f6d28d0076c63a09",
+  "validate": {
+   "valid": true,
+   "usable_events": 39
+  }
+ },
+ "dry_run": {
+  "bundle_sha256": "9ef1c9d268ca73cca2c358ba6cf39bd8add41fdce77cc00a7c370673fdbb6d90",
+  "bundle_bytes": 277632,
+  "expected_outputs": 2,
+  "trace_steps": 39,
+  "exit": 0
+ },
+ "environment": {
+  "python": "3.9.6"
+ },
+ "unsubmitted": true
+}

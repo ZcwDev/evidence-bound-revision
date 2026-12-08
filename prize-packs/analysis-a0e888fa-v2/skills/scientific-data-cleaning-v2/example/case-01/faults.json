@@ -1,0 +1,70 @@
+{
+ "note": "Public example. Every fault below was injected on purpose; this file plays the role the organizer's hidden provenance plays in formal cases.",
+ "faults": [
+  {
+   "row": 3,
+   "type": "key_whitespace_case",
+   "detail": " s-001 "
+  },
+  {
+   "row": 4,
+   "type": "unit_variant",
+   "detail": "ug/mL vs mg/L"
+  },
+  {
+   "row": 5,
+   "type": "date_format",
+   "detail": "M/D/YYYY"
+  },
+  {
+   "row": 6,
+   "type": "sentinel",
+   "detail": "-999"
+  },
+  {
+   "row": 7,
+   "type": "censored_below",
+   "detail": "<0.05"
+  },
+  {
+   "row": 8,
+   "type": "censored_above",
+   "detail": ">100"
+  },
+  {
+   "row": 9,
+   "type": "duplicate_conflict",
+   "detail": "S-007 duplicates S-002 key? no: same run? see workorder"
+  },
+  {
+   "row": 10,
+   "type": "outlier",
+   "detail": "2400 vs ~12"
+  },
+  {
+   "row": 11,
+   "type": "not_detected",
+   "detail": "ND"
+  },
+  {
+   "row": 12,
+   "type": "non_ascii_notes",
+   "detail": "正常 (gb18030 encoded file)"
+  },
+  {
+   "row": 16,
+   "type": "blank_cell",
+   "detail": "empty conc"
+  },
+  {
+   "row": 17,
+   "type": "ragged_record",
+   "detail": "5 fields vs 6"
+  },
+  {
+   "row": 18,
+   "type": "blank_line",
+   "detail": "whitespace only"
+  }
+ ]
+}

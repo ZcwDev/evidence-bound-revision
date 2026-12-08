@@ -1,0 +1,29 @@
+{
+ "note": "Every faulty claim below was written on purpose to exercise the verifier. The reference text is a real open-access paper and was not altered.",
+ "faults": [
+  {
+   "manuscript_line": 5,
+   "check": "CHK-03",
+   "type": "wrong_number",
+   "detail": "27.92 written instead of 17.92"
+  },
+  {
+   "manuscript_line": 6,
+   "check": "CHK-04",
+   "type": "relative_vs_absolute",
+   "detail": "odds ratio 4.76 described as 'quadrupled the number of students'"
+  },
+  {
+   "manuscript_line": 7,
+   "check": "CHK-05",
+   "type": "overgeneralized_scope",
+   "detail": "118 medical students in one study -> 'all health-professions learners', 'replace journal clubs everywhere'"
+  },
+  {
+   "manuscript_line": 8,
+   "check": "CHK-06",
+   "type": "claim_absent_from_source",
+   "detail": "six-month follow-up that the paper never did"
+  }
+ ]
+}

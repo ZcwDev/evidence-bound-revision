@@ -1,0 +1,121 @@
+{
+ "challenge": "challenge-2bfd9194",
+ "track": "library",
+ "release": "r9-candidate",
+ "demo_input": {
+  "corpus": "corpus/",
+  "metadata": "input/metadata.json",
+  "source": "arXiv 1706.03762 v1 与 v5 PDF（2026-12-08 下载），加一份重复件与交接说明"
+ },
+ "commands": [
+  "python3 scripts/library_verify.py inventory --root corpus --output output/inventory.json",
+  "python3 archive.py corpus output/archive --metadata input/metadata.json",
+  "python3 scripts/library_verify.py verify-archive --manifest output/archive/result.json --archive-root output/archive --source-root corpus --strict --output output/verify.json"
+ ],
+ "measured": {
+  "inventory_seconds": 0.046,
+  "archive_seconds": 0.055,
+  "verify_seconds": 0.043,
+  "files": 4,
+  "unique_contents": 3,
+  "deduplicated": 1,
+  "version_edges": 1,
+  "lineage_nodes": 2,
+  "verify_errors": 0,
+  "verify_warnings": 0,
+  "verify_exit": 0
+ },
+ "failure_path": {
+  "action": "删除归档中的 attention_v1.pdf 后重跑 verify-archive --strict",
+  "exit": 1,
+  "errors": [
+   "missing_archived_file",
+   "sha256sums_missing_file"
+  ]
+ },
+ "artifacts": [
+  {
+   "path": "corpus/attention_v1.pdf",
+   "bytes": 2128686,
+   "sha256": "0a9bff1be3575cf9fe26a4a3d3a9175bc791ecec90de8b9deba4cff75d2b9476"
+  },
+  {
+   "path": "corpus/attention_v5.pdf",
+   "bytes": 2201700,
+   "sha256": "bfaaec89262875f927cf1b38b2da2d775f3309b7bea3537f29b606ca67e79065"
+  },
+  {
+   "path": "corpus/Attention is all you need.pdf",
+   "bytes": 2201700,
+   "sha256": "bfaaec89262875f927cf1b38b2da2d775f3309b7bea3537f29b606ca67e79065"
+  },
+  {
+   "path": "corpus/交接说明.txt",
+   "bytes": 366,
+   "sha256": "8e0ff6864b6a0b8fd9f9ba096d61502ecfaa17b77ce14660a354da00778ee2d2"
+  },
+  {
+   "path": "input/metadata.json",
+   "bytes": 874,
+   "sha256": "c5bf75e47e0a6c69da97c28047ab69b366ae2e7990eedf67013dce55e5a9af5b"
+  },
+  {
+   "path": "evidence/portable/inventory.json",
+   "bytes": 1847,
+   "sha256": "08fd11f9ef0864cf1fb1fa601603d2f7b28cdb4507ee2a754610c6c113c341dd"
+  },
+  {
+   "path": "output/archive/result.json",
+   "bytes": 5316,
+   "sha256": "5173231240b76443729a9dc314b762b6edc72eb98ceba841510970fd27cc83b6"
+  },
+  {
+   "path": "output/archive/SHA256SUMS.txt",
+   "bytes": 516,
+   "sha256": "bceb42e0c853bf44c14d5dced616a77150296da6f2a16e541546ec5b776713de"
+  },
+  {
+   "path": "evidence/portable/archive-result.json",
+   "bytes": 4718,
+   "sha256": "2867f8a7f45ed133a0c12f2743b6b4431b3f76ba313457df0dcb2e8224e638f5"
+  },
+  {
+   "path": "evidence/portable/verify.json",
+   "bytes": 479,
+   "sha256": "eb1eced34fd05861274e978709bff4acb762b183abe39e27f2bd08acfd09d5bd"
+  }
+ ],
+ "source_provenance": {
+  "arxiv_ids": [
+   "1706.03762v1",
+   "1706.03762v5"
+  ],
+  "downloaded": "2026-12-08",
+  "note": "PDF 仅作本地演示输入，不进提交包；如需对外分发以 arXiv 许可为准"
+ },
+ "environment": {
+  "python": "3.9.6"
+ },
+ "unsubmitted": true,
+ "note_portable": "evidence/portable/ 是去掉本机路径的副本；output/ 原始 JSON 含本机路径，只在本机查看；portable 不随 outputs 提交。",
+ "trace": {
+  "path": "trace.clean.jsonl",
+  "events": 76,
+  "bytes": 85354,
+  "sha256": "f1f07d9b673ee40e41fb5fea0550aff39aa1c8373b9133cc0330c70c5aaa65e4",
+  "validate": {
+   "valid": true,
+   "usable_events": 76
+  },
+  "source": "真实 agent 会话（子代理复跑本包 demo）导出；去掉环境 preamble 与 Todo 提醒，保留任务提示与全部工具调用/结果"
+ },
+ "dry_run": {
+  "bundle_sha256": "5196e40b26d8b84acde50bec5956be7581d88f616bb21ee3bcf85a0f26fce75f",
+  "bundle_bytes": 9188892,
+  "expected_outputs": 7,
+  "trace_steps": 76,
+  "exit": 0,
+  "note": "bundle 在 product-challenge-202612/playground-arm.zip；outputs 含两个 arXiv PDF（公开演示数据），未提交",
+  "saved_bundle": "prize-packs/library-2bfd9194/playground-arm.zip"
+ }
+}

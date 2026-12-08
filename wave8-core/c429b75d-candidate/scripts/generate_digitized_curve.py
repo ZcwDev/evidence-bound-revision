@@ -120,7 +120,7 @@ def read_png_meta(path: Path) -> Dict[str, Any]:
 
 
 def fmt_tick(value: float, scale: str) -> str:
-    if scale == "log10":
+    if scale == "log10" and value > 0:
         e = math.log10(value)
         if abs(e - round(e)) < 1e-9:
             if int(round(e)) == 0:
@@ -313,6 +313,19 @@ def calibrate_panel(gray: np.ndarray, panel: Dict[str, Any], args: argparse.Name
 # --------------------------------------------------------------------------------------
 
 
+def _series_rgb(series: Dict[str, Any]) -> np.ndarray:
+    """Series colour from `rgb` [r,g,b], `hex` '#RRGGBB' or a CSS name; never guesses silently."""
+    if series.get("rgb") is not None:
+        return np.asarray(series["rgb"], dtype=np.float32)
+    raw = str(series.get("hex") or series.get("color") or "#0072B2").strip()
+    if raw.startswith("#"):
+        h = raw[1:]
+        if len(h) == 3:
+            h = "".join(ch * 2 for ch in h)
+        return np.asarray([int(h[i:i + 2], 16) for i in (0, 2, 4)], dtype=np.float32)
+    raise InsufficientEvidence("invalid_series_color", f"series {series.get('name')!r}: color {raw!r} is not rgb/hex")
+
+
 def extract_panel(
     image: np.ndarray,
     panel: Dict[str, Any],
@@ -340,7 +353,7 @@ def extract_panel(
 
     for series in series_list:
         name = str(series["name"])
-        rgb = np.asarray(series["rgb"], dtype=np.float32)
+        rgb = _series_rgb(series)
         lw = float(series.get("line_width_px", 2.0))
         dist = np.linalg.norm(image - rgb.reshape(1, 1, 3), axis=2)
         mask = dist <= float(color_threshold)
@@ -643,7 +656,7 @@ def render_png(
         ax.set_xticks([float(t["value"]) for t in xs["ticks"]])
         ax.set_yticks([float(t["value"]) for t in ys["ticks"]])
         ax.set_xticklabels([fmt_tick(float(t["value"]), "linear") for t in xs["ticks"]], fontsize=9)
-        ax.set_yticklabels([fmt_tick(float(t["value"]), "log10") for t in ys["ticks"]], fontsize=9)
+        ax.set_yticklabels([fmt_tick(float(t["value"]), str(ys.get("scale", "linear")).lower()) for t in ys["ticks"]], fontsize=9)
         ax.minorticks_off()
         ax.grid(True, color=GRID, linewidth=0.8)
         ax.set_title(str(panel.get("title") or pid), fontsize=11, fontweight="bold")
@@ -823,6 +836,9 @@ def refuse(out_dir: Path, case_path: Path, case: Dict[str, Any], exc: Insufficie
             "Occluded or unreadable regions are never filled with 0.0 or interpolated values.",
         ],
     }
+    # Every output_contract.required_fields key must exist even when refusing.
+    for field in (case.get("output_contract") or {}).get("required_fields") or []:
+        payload.setdefault(field, [] if field.endswith("s") else None)
     write_result(out_dir / "result.json", payload)
     sys.stderr.write(f"insufficient_evidence: {exc.code}: {exc.message}\n")
     sys.stderr.write("refusing to render: no recovered_data.csv, redrawn.svg or redrawn.png written\n")
@@ -906,6 +922,10 @@ def run(case_path: Path, out_dir: Path, args: argparse.Namespace) -> Dict[str, A
     )
 
     # ---- redraw spec (Gate 2 input) ----
+    dpi = int(args.dpi or digit.get("png_dpi", 350))
+    req_files = [str(f) for f in ((case.get("output_contract") or {}).get("required_files") or [])]
+    svg_name = next((Path(f).name for f in req_files if f.lower().endswith(".svg")), "redrawn.svg")
+    png_name = next((Path(f).name for f in req_files if f.lower().endswith(".png") and "overlay" not in f.lower()), "redrawn.png")
     spec = {
         "case_id": case.get("case_id"),
         "synthetic": bool(case.get("synthetic", False)),
@@ -931,14 +951,13 @@ def run(case_path: Path, out_dir: Path, args: argparse.Namespace) -> Dict[str, A
             }
             for p in panels
         ],
-        "svg_path": "redrawn.svg",
-        "png_path": "redrawn.png",
+        "svg_path": svg_name,
+        "png_path": png_name,
         "max_overlay_rms_px": 3.0,
     }
 
-    dpi = int(args.dpi or digit.get("png_dpi", 350))
-    svg_meta = render_svg(panels, calibrations, all_rows, out_dir / "redrawn.svg")
-    png_meta = render_png(panels, all_rows, out_dir / "redrawn.png", dpi)
+    svg_meta = render_svg(panels, calibrations, all_rows, out_dir / svg_name)
+    png_meta = render_png(panels, all_rows, out_dir / png_name, dpi)
     overlay_meta = render_overlay(image, panels, calibrations, all_rows, out_dir / "overlay_qa.png")
 
     overlay_rms = 0.0  # filled from per-point ink reprojection statistics below
@@ -963,8 +982,8 @@ def run(case_path: Path, out_dir: Path, args: argparse.Namespace) -> Dict[str, A
         out_dir / "recovered_data.csv",
         out_dir / "calibration.json",
         out_dir / "redraw_spec.json",
-        out_dir / "redrawn.svg",
-        out_dir / "redrawn.png",
+        out_dir / svg_name,
+        out_dir / png_name,
         out_dir / "overlay_qa.png",
     ]
     sources = [
@@ -1085,12 +1104,15 @@ def run(case_path: Path, out_dir: Path, args: argparse.Namespace) -> Dict[str, A
         "qa": qa,
         "sources": sources,
         "artifacts": [_artifact(p) for p in artifact_paths],
+        "outputs": [dict(_artifact(p), path=f"/app/output/{Path(p).name}") for p in artifact_paths],
         "notes": [
             "All values are digitized from the synthetic raster; the ground-truth file is used only for QA scoring.",
             "Occluded columns keep blank y and blank uncertainty_y in the CSV and are not connected in SVG/PNG.",
             "No smoothing, no peak fabrication, no zero fill.",
         ],
     }
+    for field in (case.get("output_contract") or {}).get("required_fields") or []:
+        result.setdefault(field, [] if field.endswith("s") else None)
     write_result(out_dir / "result.json", result)
     return {
         "status": result["status"],

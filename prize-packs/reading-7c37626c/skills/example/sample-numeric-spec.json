@@ -1,0 +1,94 @@
+{
+  "is_example": true,
+  "checks": [
+    {
+      "check_id": "synth-exact-match-with-units-and-limit",
+      "expression": "d / t",
+      "inputs": {
+        "d": 10.0,
+        "t": 2.5
+      },
+      "input_units": {
+        "d": "m",
+        "t": "s"
+      },
+      "reported_value": 4.0,
+      "reported_value_origin": "source_reported",
+      "reported_value_source": "sample-formulas.xml.txt#p-1",
+      "units": "m/s",
+      "reported_units": "m/s",
+      "rel_tol": 0.001,
+      "abs_tol": 1e-09,
+      "source_locator": "sample-formulas.xml.txt#p-1",
+      "limiting_cases": [
+        {
+          "name": "zero_displacement",
+          "limit": "d -> 0",
+          "inputs": {
+            "d": 0.0,
+            "t": 2.5
+          },
+          "expected": 0.0,
+          "rationale": "A vanishing displacement must give a vanishing mean speed."
+        }
+      ]
+    },
+    {
+      "check_id": "synth-unit-mismatch",
+      "expression": "d / t",
+      "inputs": {
+        "d": 10.0,
+        "t": 2.5
+      },
+      "input_units": {
+        "d": "m",
+        "t": "s"
+      },
+      "reported_value": 4.0,
+      "units": "m/s",
+      "reported_units": "km/s",
+      "rel_tol": 0.001,
+      "abs_tol": 1e-09,
+      "source_locator": "sample-formulas.xml.txt#p-1"
+    },
+    {
+      "check_id": "synth-sign-flip",
+      "expression": "(a - b) / c",
+      "inputs": {
+        "a": 2.0,
+        "b": 5.0,
+        "c": 1.5
+      },
+      "reported_value": 2.0,
+      "rel_tol": 0.001,
+      "abs_tol": 1e-09,
+      "source_locator": "sample-formulas.xml.txt#p-1"
+    },
+    {
+      "check_id": "synth-missing-input",
+      "expression": "alpha * sqrt(x_i ** 2) / sigma",
+      "inputs": {
+        "alpha": 2.0,
+        "x_i": 3.0,
+        "sigma": null
+      },
+      "reported_value": 4.0,
+      "rel_tol": 0.001,
+      "abs_tol": 1e-09,
+      "source_locator": "sample-formulas.xml.txt#p-2"
+    },
+    {
+      "check_id": "synth-computed-value-as-reported",
+      "expression": "d / t",
+      "inputs": {
+        "d": 5.0,
+        "t": 2.0
+      },
+      "reported_value": 2.5,
+      "reported_value_origin": "computed",
+      "rel_tol": 0.001,
+      "abs_tol": 1e-09,
+      "source_locator": "sample-formulas.xml.txt#p-2"
+    }
+  ]
+}

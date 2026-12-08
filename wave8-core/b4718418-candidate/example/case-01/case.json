@@ -1,0 +1,93 @@
+{
+ "case_id": "S03-EXAMPLE-001",
+ "synthetic": true,
+ "synthetic_disclosure": "Public example: synthetic 16-bit frames with injected nuclei/tubulin blobs; not a formal hidden case.",
+ "microscopy": {
+  "um_per_px": 0.325,
+  "source_width_px": 128,
+  "source_height_px": 128,
+  "groups": [
+   {
+    "id": "control",
+    "label": "Control"
+   },
+   {
+    "id": "treated",
+    "label": "Treated (10 uM)"
+   }
+  ],
+  "channels": [
+   {
+    "name": "DAPI",
+    "label": "DAPI (nuclei)",
+    "lut": "#00FFFF",
+    "display_min": 100,
+    "display_max": 4000,
+    "gamma": 1.0
+   },
+   {
+    "name": "Tubulin",
+    "label": "alpha-Tubulin",
+    "lut": "#FF00FF",
+    "display_min": 150,
+    "display_max": 5000,
+    "gamma": 1.0
+   }
+  ],
+  "panels": [
+   {
+    "group": "control",
+    "channel": "DAPI",
+    "file": "frames/control_dapi.png"
+   },
+   {
+    "group": "control",
+    "channel": "Tubulin",
+    "file": "frames/control_tubulin.png"
+   },
+   {
+    "group": "treated",
+    "channel": "DAPI",
+    "file": "frames/treated_dapi.png"
+   },
+   {
+    "group": "treated",
+    "channel": "Tubulin",
+    "file": "frames/treated_tubulin.png"
+   }
+  ],
+  "scale_bar": {
+   "bar_um": 20
+  },
+  "inset": {
+   "group": "treated",
+   "roi": [
+    40,
+    30,
+    48,
+    48
+   ],
+   "zoom_factor": 2,
+   "inset_bar_um": 5
+  }
+ },
+ "layout": {
+  "panel_render_px": 128,
+  "dpi": 300
+ },
+ "output_contract": {
+  "required_fields": [
+   "case_id",
+   "status",
+   "sources",
+   "uncertainties",
+   "outputs"
+  ],
+  "required_files": [
+   "figure.png",
+   "figure.svg",
+   "figure.pdf"
+  ],
+  "colorblind_policy": "colorblind-safe"
+ }
+}

@@ -1,0 +1,87 @@
+{
+  "is_example": true,
+  "case_id": "EXAMPLE-SYNTH-001",
+  "status": "completed",
+  "formulas": [
+    {
+      "formula_id": "eq-synth-1",
+      "label": "(1)",
+      "latex": "E = \\frac{\\alpha_{\\mathrm{eff}} \\cdot c_{p} \\cdot \\sqrt{x_{i}^{2}}}{\\sigma}",
+      "source_locator": "/article[1][@id='synth-article-1']/body[1]/sec[1][@id='sec-methods']/disp-formula[1][@id='eq-synth-1']"
+    }
+  ],
+  "derivations": [
+    {
+      "step": 1,
+      "depends_on": [
+        "eq-synth-1"
+      ],
+      "description": "Evaluate E using positive real x_i and sigma > 0.",
+      "assumptions": [
+        "sigma > 0",
+        "x_i real"
+      ]
+    }
+  ],
+  "numeric_checks": [
+    {
+      "check_id": "synth-speed-source-reported",
+      "expression": "d / t",
+      "inputs": {
+        "d": 10.0,
+        "t": 2.5
+      },
+      "input_units": {
+        "d": "m",
+        "t": "s"
+      },
+      "reported_value": 4.0,
+      "reported_value_origin": "source_reported",
+      "reported_value_source": "sample-formulas.xml.txt#p-1",
+      "computed_value": 4.0,
+      "units": "m/s",
+      "reported_units": "m/s",
+      "rel_tol": 0.001,
+      "abs_tol": 1e-09,
+      "source_locator": "sample-formulas.xml.txt#p-1",
+      "status": "verified"
+    },
+    {
+      "check_id": "synth-length-computed-only",
+      "expression": "sqrt(4 * alpha_eff * t)",
+      "inputs": {
+        "alpha_eff": 2.5e-06,
+        "t": 100.0
+      },
+      "input_units": {
+        "alpha_eff": "m^2/s",
+        "t": "s"
+      },
+      "reported_value": null,
+      "computed_value": 0.03162277660168379,
+      "units": "m",
+      "rel_tol": 0.001,
+      "abs_tol": 1e-09,
+      "source_locator": "sample-formulas.xml.txt#p-2",
+      "status": "computed_only",
+      "limiting_case_results": [
+        {
+          "name": "zero_time_limit",
+          "status": "verified",
+          "computed_value": 0.0,
+          "expected": 0.0,
+          "abs_error": 0.0
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "example/sample-formulas.xml.txt",
+      "locator": "eq-synth-1"
+    }
+  ],
+  "uncertainties": [
+    "Symbol \\sigma has no explicit definition or units in the synthetic snippet (marked unreported_in_source)."
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "case_id": "SYNTHETIC-EXAMPLE-001",
+  "note": "SYNTHETIC EXAMPLE OUTPUT ONLY - NOT A REAL CASE",
+  "status": "partial",
+  "target_priority_date": "2020-06-15",
+  "target_claims": [
+    {
+      "claim_number": 1,
+      "claim_type": "independent",
+      "elements": ["1a", "1b", "1c"]
+    }
+  ],
+  "query_strategy": {
+    "design": "tiered_facet_recall",
+    "design_note": "Abridged synthetic illustration; example/sample_query_facets.json defines the full 7-subquery plan shown in example/README.md.",
+    "cutoff_rule": {
+      "target_priority_date": "2020-06-15",
+      "operator": "<",
+      "rule": "A reference qualifies only if its earliest priority/filing/publication date is strictly before 2020-06-15."
+    },
+    "facet_subqueries": [
+      {
+        "query_id": "F1_SUBJECT__cpc",
+        "facet_id": "F1_SUBJECT",
+        "tier": "classification_anchor",
+        "query": "CPC:H01M10/0562 OR IPC:H01M10/0562",
+        "cpc_ipc": ["H01M10/0562"],
+        "jurisdictions": ["US", "EP", "CN", "WO", "JP"],
+        "date_filter": {"fields": ["priority_date", "filing_date", "publication_date"], "operator": "<", "value": "2020-06-15"},
+        "independent": true,
+        "hits_retrieved": 4
+      },
+      {
+        "query_id": "F1_SUBJECT__kw1",
+        "facet_id": "F1_SUBJECT",
+        "tier": "keyword_synonym_group",
+        "query": "(sulfide OR sulphide)",
+        "cpc_ipc": ["H01M10/0562"],
+        "jurisdictions": ["US", "EP", "CN", "WO", "JP"],
+        "date_filter": {"fields": ["priority_date", "filing_date", "publication_date"], "operator": "<", "value": "2020-06-15"},
+        "independent": true,
+        "hits_retrieved": 3
+      },
+      {
+        "query_id": "F2_PROCESS__kw1",
+        "facet_id": "F2_PROCESS",
+        "tier": "keyword_synonym_group",
+        "query": "(\"atomic layer deposition\" OR ALD)",
+        "cpc_ipc": ["C23C16/455", "C23C16/40"],
+        "jurisdictions": ["US", "EP", "CN", "WO", "JP"],
+        "date_filter": {"fields": ["priority_date", "filing_date", "publication_date"], "operator": "<", "value": "2020-06-15"},
+        "independent": true,
+        "hits_retrieved": 1
+      },
+      {
+        "query_id": "F3_MATERIAL__kw1",
+        "facet_id": "F3_MATERIAL",
+        "tier": "keyword_synonym_group",
+        "query": "(LiNbO3 OR \"lithium niobate\")",
+        "cpc_ipc": ["H01M4/62"],
+        "jurisdictions": ["US", "EP", "CN", "WO", "JP"],
+        "date_filter": {"fields": ["priority_date", "filing_date", "publication_date"], "operator": "<", "value": "2020-06-15"},
+        "independent": true,
+        "hits_retrieved": 1
+      }
+    ],
+    "merge_and_dedup": {
+      "union_first": "Union all sub-query hit sets before filtering.",
+      "canonical_key": "<CC><SERIAL><KIND>; NPL by normalized DOI/arXiv/PMID",
+      "dedup_rules": [
+        "Same canonical publication number -> one record with unioned matched_subqueries and provenance.",
+        "Same doc_root with different kind code (A1 vs B2) -> distinct documents.",
+        "Same normalized DOI -> one NPL record."
+      ],
+      "kind_code_policy": "Kind codes are part of the canonical key.",
+      "family_folding": "Fold observed families only after dedup and label family_basis.",
+      "cutoff_filter": {"stage": "after_merge", "operator": "<", "value": "2020-06-15", "on_or_after": "excluded_records:post_cutoff"}
+    },
+    "zero_hit_guard": {
+      "trigger": "all-facet AND returns zero while facet sub-queries return hits",
+      "action": "keep the tiered union and report both counts",
+      "never_conclude": "zero hits from one Boolean string is not evidence of no prior art"
+    },
+    "deferred_tiers": [
+      {
+        "tier": "citation_and_assignee_expansion",
+        "status": "deferred_offline",
+        "detail": "Backward/forward citation and assignee normalization need a live patent citation index; unavailable in this synthetic offline walkthrough."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source": "local_uspto_facsimile_corpus",
+      "access_tier": "green",
+      "status": "ok",
+      "query_date": "2026-12-06",
+      "path": "example/sample_records.json",
+      "field_limits": "Synthetic bibliographic metadata, CPC symbols, title, abstract, and dates only; no full claims or legal-status history.",
+      "detail": "Bundled synthetic facsimile records used for normalize and query demonstrations."
+    },
+    {
+      "source": "uspto_patent_center_legal_status_api",
+      "access_tier": "yellow",
+      "status": "offline",
+      "query_date": "2026-12-06",
+      "detail": "Official legal-status endpoint unavailable in the synthetic offline walkthrough; no definitive status is asserted."
+    },
+    {
+      "source": "commercial_inpadoc_enterprise_db",
+      "access_tier": "red",
+      "status": "paywalled",
+      "query_date": "2026-12-06",
+      "detail": "Paywalled enterprise family database not accessed or scraped; families remain observed_links_only."
+    }
+  ],
+  "families": [
+    {
+      "family_id": "FAM-SYNTH-01",
+      "family_basis": "observed_links_only",
+      "exhaustive": false,
+      "equal_claim_scope": false,
+      "members": [
+        {
+          "publication_number": "WO2019142810A1",
+          "kind_code": "A1",
+          "filing_date": "2019-01-18"
+        },
+        {
+          "publication_number": "US10847291B2",
+          "kind_code": "B2",
+          "filing_date": "2019-03-11"
+        }
+      ]
+    }
+  ],
+  "final_prior_art": [
+    {
+      "record_id": "rec-wo-pub-1",
+      "type": "patent",
+      "publication_number": "WO2019142810A1",
+      "kind_code": "A1",
+      "title": "Sulfide Solid Electrolyte Layer with Polymer Buffer Interface",
+      "ipc": ["H01M10/0562"],
+      "priority_date": "2018-03-14",
+      "filing_date": "2019-01-18",
+      "publication_date": "2019-07-25",
+      "legal_status": "unknown",
+      "prior_art_basis": "inventive_step",
+      "claim_version": "WO2019142810A1 published Claim 1, p. 28 ll. 4-19",
+      "claim_mapping": [
+        {"element_id": "1a", "status": "disclosed", "locator": "p. 28 ll. 4-10"},
+        {"element_id": "1b", "status": "disclosed", "locator": "p. 28 ll. 11-19"},
+        {"element_id": "1c", "status": "not_disclosed", "locator": "n/a"}
+      ],
+      "source": "local_wo_merged_ocr_pdf"
+    },
+    {
+      "record_id": "rec-ep-pub-1",
+      "type": "patent",
+      "publication_number": "EP3691042A1",
+      "kind_code": "A1",
+      "title": "Halide-Doped Interlayer for Lithium Metal Anode Stabilization",
+      "cpc": ["H01M4/62", "H01M10/0562"],
+      "priority_date": "2018-09-20",
+      "filing_date": "2019-09-12",
+      "publication_date": "2020-08-05",
+      "legal_status": "unknown",
+      "prior_art_basis": "inventive_step",
+      "claim_version": "EP3691042A1 published Claim 1, para. [0012]",
+      "claim_mapping": [
+        {"element_id": "1c", "status": "disclosed", "locator": "para. [0012]-[0015]"}
+      ],
+      "source": "local_patent_metadata_table"
+    },
+    {
+      "record_id": "rec-npl-1",
+      "type": "scientific",
+      "doi": "10.1038/s41560-019-0421-x",
+      "title": "Interfacial Engineering of Sulfide Solid-State Batteries",
+      "publication_date": "2019-06-10",
+      "source": "local_scientific_papers"
+    }
+  ],
+  "excluded_records": [
+    {
+      "record_id": "rec-cn-post-1",
+      "publication_number": "CN112849201A",
+      "filing_date": "2020-11-03",
+      "exclusion_reason": "post_cutoff",
+      "exclusion_detail": "Earliest qualifying date 2020-10-20 is not strictly before 2020-06-15."
+    }
+  ],
+  "uncertainties": [
+    "Live official legal-status registries (USPTO Patent Center / EP Register) were offline; legal_status is recorded as 'unknown' and FTO clearance is not asserted.",
+    "Observed family links (FAM-SYNTH-01) come from a finite local corpus and are not an exhaustive INPADOC family or proof of equal claim scope.",
+    "No granted kind code is present in this synthetic example, so no grant_date rationale is needed; real B1/B2 records with a missing grant_date must explain it here."
+  ],
+  "human_review_checklist": [
+    {
+      "priority": 1,
+      "action": "Verify official legal status and national validation for every granted member.",
+      "why": "All legal_status values are unknown because official registries are offline.",
+      "blocks_conclusion": true
+    },
+    {
+      "priority": 2,
+      "action": "Re-anchor the claim chart against full claim text for WO2019142810A1 and EP3691042A1.",
+      "why": "Only abstract/first-page claim locators are available in the synthetic corpus.",
+      "blocks_conclusion": true
+    },
+    {
+      "priority": 3,
+      "action": "Run exhaustive DOCDB/INPADOC family expansion and live citation/NPL search.",
+      "why": "Families are observed_links_only and no live citation or NPL index was queried.",
+      "blocks_conclusion": false
+    }
+  ]
+}

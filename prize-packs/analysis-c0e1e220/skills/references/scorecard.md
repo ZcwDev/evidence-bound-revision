@@ -1,0 +1,29 @@
+# Statistical Analysis & Result Interpretation — Pre-Delivery Scorecard (R6)
+
+Use this checklist before finalizing `/app/output/result.json`. Never fabricate scores; record only verifiable execution evidence.
+
+## 1. Actual Effect (40 pts)
+- [ ] **Direct raw-data / SQLite execution**: Actual files or SQLite tables under `/input` were inspected read-only, processed in `/app/work`, and deliverables written to `/app/output`.
+- [ ] **Cleaning & denominator integrity**: Missing values, invalid numeric tokens, outliers, and exact duplicates were explicitly counted (`n_total == n_valid + n_missing + n_invalid`); missing values were never zero-filled or silently dropped.
+- [ ] **Statistical accuracy & native types**: Descriptive stats (`n`, mean/median, sample SD/IQR, range, units) and inferential stats (statistic, `df`, exact `p_value`, effect size, 95% CI, OLS slope/R2/adj-R2, ANOVA Holm post-hoc pairs, multiple-testing `adjusted_p_value`) use native JSON numbers and pass `stats_audit.py verify-stats`.
+- [ ] **Reproducibility**: All scripts, package versions, random seeds, and audit JSONs are preserved so any headline number can be independently reproduced.
+
+## 2. Usage Gain (25 pts)
+- [ ] **Assumption & design gates**: Shapiro-Wilk (`W`, `p`) is the primary normality test for **within-group ANOVA residuals** and small groups (`n >= 3`); pooled-outcome Shapiro-Wilk is labelled descriptive only and never used as ANOVA evidence. Jarque-Bera is reported only as sensitivity with an explicit small-sample low-power note. Skewness/kurtosis, homoscedasticity (Brown-Forsythe/variance ratio), sample size, pairing, zero-variance, and singleton (`n=1`) guards were checked prior to hypothesis testing, with explicit `test_selection_justification`.
+- [ ] **Family-aware multiplicity & anti-p-hacking**: `multiple_testing.families` pre-declares independent families; every p-bearing comparison carries a `family_id`; Bonferroni, Holm-Bonferroni, BH-FDR, or explicit `none` is applied within each family only. Welch ANOVA and Kruskal-Wallis are not Holm-corrected as two independent hypotheses: one primary sensitivity, the other at most an uncorrected robustness check, either as separate singleton families or as one explicitly uncorrected declaration. The same rule applies to the covariate-matched `60–90 °C` omnibus layer, where classic ANOVA, Welch ANOVA, and Kruskal-Wallis address one subset-specific null; that layer is either explicitly uncorrected or split into singleton/`none` entries, never Holm m = 3. Narrative p-values in `interpretation` equal the values in `family_adjusted_p_values` (no 0.00934-style leftovers). The primary omnibus is not pooled with sensitivity checks, and an OLS slope is not pooled with its algebraically equivalent Pearson/Spearman correlation. Raw `p < 0.05` is never cherry-picked when `adjusted_p_value >= 0.05`.
+- [ ] **Machine-joinable family tables**: `family_size == len(tests)` and `family_adjusted_p_values[family_id]` keys exactly equal that family's test ids, with recomputed values. Post-hoc family metadata points to per-pair ids (or a container whose true pair count matches `family_size`).
+- [ ] **Interpretation restraint**: Every claim pairs statistical significance with practical magnitude; observational designs avoid causal language (`correlation != causation`); non-significant results are never framed as equivalence without TOST/equivalence testing; 95% CIs are never misread as individual observation ranges. Hedges' `g` is a point estimate unless a real `g` interval is reported.
+- [ ] **Budget discipline**: `stats_audit.py` invoked at most 3 times per case (non-blocking by default).
+
+## 3. Innovation Gain (15 pts)
+- [ ] **Multi-design deterministic recomputation**: Supports CSV and SQLite directly for `welch`, `paired`, `anova` + Holm pairwise post-hoc Welch/Mann-Whitney, `mann_whitney`, `pearson`, `spearman`, and `ols` linear regression with exact pure-stdlib math, including pure-stdlib Shapiro-Wilk (Royston AS R94) as the primary normality test and declarative `subset` filters for covariate-matched cohorts.
+- [ ] **Anti-fabrication & misuse traps caught**: Automated audit flags stringified numbers, zero-filled missing values, 3+ groups stuffed into 2-sample t-tests, contradictory p-values/CIs, unverified significance claims, p-value-only claims, missing/undeclared `family_id`s, pooled primary-vs-sensitivity families, same-null Welch-vs-Kruskal-Wallis co-correction in top-level or covariate-matched families, pooled OLS-slope-vs-Pearson families, size/tests mismatches, broken adjusted-p joins, pooled-outcome normality used for ANOVA, and Hedges' `g` CI overclaims.
+- [ ] **Singleton, zero-variance & encoding resilience**: Groups with `n_valid < 2` output `sample_sd: null`; zero-variance groups trigger explicit guards; non-UTF-8 bytes and ragged CSV rows are logged without crashing.
+
+## 4. Reliable Experience (10 pts)
+- [ ] **Read-only source safety**: Original input files and SQLite databases are opened read-only and never modified.
+- [ ] **Native contract & honest status**: `stats_audit.py verify-result` honors the case's native `output_contract` verbatim (accepting `/input/...` paths, plain-string or object `sources`/`uncertainties`, and verifying optional `sha256` when declared), validates nested family joins, and enforces `partial`/`insufficient_evidence` whenever blocking issues or assumption failures occur.
+
+## 5. Ecosystem Contribution (10 pts)
+- [ ] **Zero-dependency stdlib tool**: `scripts/stats_audit.py` runs on stock Python 3.9+ without external packages.
+- [ ] **Clean documentation & synthetic example**: `SKILL.md`, `README.md`, and `example/` match the shipped CLI and clearly label all example data as synthetic; reports end on a self-contained scientific statement with no audit log, script path, or arm name.

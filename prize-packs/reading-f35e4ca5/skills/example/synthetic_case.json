@@ -1,0 +1,23 @@
+{
+  "_comment": "SYNTHETIC ILLUSTRATIVE EXAMPLE ONLY — NOT AN OFFICIAL TEST CASE.",
+  "case_id": "SYNTH-FIG-001",
+  "topic_title": "Synthetic UV-Vis Spectrum, Schematic & Summary Table",
+  "output_contract": {
+    "case_id": "verbatim from case.json",
+    "status": "answered|partial|insufficient_evidence|input_error",
+    "result": "structured figures, literal_tables, reconciliations, trends",
+    "claims": "source-grounded claims with kind, evidence, source_id, location",
+    "uncertainties": "unreported items, conflicts, unreadable regions, out-of-scope figures"
+  },
+  "organizer_supplied_scope": {
+    "required_actual_image_files": [
+      {
+        "file": "artifacts/synth_uvvis_fig1.png",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      }
+    ],
+    "required_literal_source_table_ids": [
+      "SYNTH-T01"
+    ]
+  }
+}

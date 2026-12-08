@@ -1,0 +1,7 @@
+[EXAMPLE EXCERPT ONLY — Illustrative excerpt for interface demonstration, doi:10.2196/jmir.3369]
+
+Abstract — Results (p. 1, para. 2):
+Across all 949 citations screened in the validation cohort, the automated classifier achieved a recall of 66.7% and a precision of 41.2%.
+
+Table 2 (p. 4, row 1):
+All 949 citations: recall = 66.7%; F1 score = NR (not reported in subgroup B due to small sample size).

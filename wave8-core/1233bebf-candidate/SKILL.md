@@ -5,6 +5,15 @@ description: Correct scientific relationship diagram arrow endpoints, directions
 
 # Diagram Arrows Correction & Layout Reflow (G02)
 
+## START HERE — run the generator, then audit
+
+```sh
+python3 /skills/weekly-skill/scripts/diagram_reflow.py --case /input/case.json --output-dir /app/output
+```
+
+Reflows the declared diagram into an editable SVG + PNG + layout.json and writes a contract-complete result.json (names follow `output_contract.required_files`). Then run the three gates with `--strict`. Public example: `skills/example_run.sh`.
+
+
 Operate directly on `/input/case.json`, `task.md`, `environment/resources.yaml`, and all diagram specs or source SVGs under `/input`. Work in `/app/work`, deliver verified editable `.svg` (plus `>= 300 DPI` `.png` when a rasterizer is available) and `/app/output/result.json`. Never mutate `/input`, never drop or reverse scientific pathways, and never deliver prose suggestions in place of rendered diagram artifacts.
 
 ## Core Diagram Reflow & Arrow-Correction Workflow
