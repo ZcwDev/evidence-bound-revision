@@ -208,6 +208,16 @@ def conversion_factor(src: str, dst: str, unit_table: dict) -> Decimal | None:
     return None
 
 
+def _case_id_from_case_json(raw_path: str) -> str | None:
+    """Harbor layouts put case.json next to the inputs; take case_id from there when present."""
+    for cand in (os.path.join(os.path.dirname(os.path.abspath(raw_path)), "case.json"), "/input/case.json"):
+        try:
+            return json.load(open(cand, encoding="utf-8")).get("case_id") or None
+        except Exception:
+            continue
+    return None
+
+
 def run_pipeline(raw_path: str, dictionary_path: str, workorder_path: str, out_dir: str,
                  rules_path: str | None = None, strict: bool = False) -> dict:
     os.makedirs(out_dir, exist_ok=True)
@@ -486,7 +496,7 @@ def run_pipeline(raw_path: str, dictionary_path: str, workorder_path: str, out_d
         if m["method"].startswith("small_sample"):
             gaps.append({"id": f"G-SMALLN-{name}", "severity": "info", "description": f"{name}: n={m['n']} below {min_n}; outlier flag uses physical bounds + notes keywords only"})
     result = {
-        "schema": SCHEMA, "case_id": wo.get("case_id") or os.path.basename(os.path.dirname(raw_path)),
+        "schema": SCHEMA, "case_id": (wo.get("case_id") or _case_id_from_case_json(raw_path) or os.path.basename(os.path.dirname(raw_path))),
         "status": "partial" if any(g["severity"] == "blocking" for g in gaps) else "completed",
         "row_accounting": report["row_accounting"],
         "sources": [{"path": os.path.basename(p), "role": r, "sha256": sha256_file(p)} for p, r in

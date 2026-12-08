@@ -1,0 +1,62 @@
+{
+ "case_id": "example-real-sirca-001",
+ "status": "completed",
+ "summary": "Seven claims from a student essay checked against one real open-access paper (PMC8712214). 3 supported, 2 partially supported (relative-vs-absolute odds; overgeneralized scope), 1 contradicted (27.92 vs 17.92), 1 misattributed (six-month follow-up absent from source).",
+ "sources": [
+  {
+   "id": "manuscript",
+   "path": "manuscript.txt",
+   "role": "manuscript",
+   "available": true,
+   "sha256": "00ab255de92bd1b9e4fa76d03e39bb375ca902b441bb659ea0d4f78946f60294"
+  },
+  {
+   "id": "abraham2021",
+   "path": "references/abraham2021_sirca.txt",
+   "role": "reference",
+   "available": true,
+   "sha256": "44f8f31a1601ab4d857deab2c71781fc7778a134fd93266964d922bfc244a6f0"
+  }
+ ],
+ "missing_references": [],
+ "checks": [
+  {
+   "id": "CHK-01",
+   "verdict": "supported",
+   "severity": "none"
+  },
+  {
+   "id": "CHK-02",
+   "verdict": "supported",
+   "severity": "none"
+  },
+  {
+   "id": "CHK-03",
+   "verdict": "contradicted",
+   "severity": "major"
+  },
+  {
+   "id": "CHK-04",
+   "verdict": "partially_supported",
+   "severity": "major"
+  },
+  {
+   "id": "CHK-05",
+   "verdict": "partially_supported",
+   "severity": "major"
+  },
+  {
+   "id": "CHK-06",
+   "verdict": "misattributed_citation",
+   "severity": "critical"
+  },
+  {
+   "id": "CHK-07",
+   "verdict": "supported",
+   "severity": "none"
+  }
+ ],
+ "uncertainties": [
+  "Only the abstract and limitations paragraphs were used as evidence; tables and figures in the paper were not consulted for this example."
+ ]
+}

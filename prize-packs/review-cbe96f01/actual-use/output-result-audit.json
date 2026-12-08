@@ -1,0 +1,14 @@
+{
+  "command": "verify-result",
+  "strict_mode": true,
+  "passed": true,
+  "case_id": "CBE-REAL-RUN-001",
+  "status": "complete",
+  "root_verified": true,
+  "references_unavailable_detected": false,
+  "unavailable_reasons": [],
+  "error_count": 0,
+  "warning_count": 0,
+  "errors": [],
+  "warnings": []
+}

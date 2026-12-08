@@ -70,7 +70,7 @@ cd skills/scientific-data-cleaning-v2 && sh demo/run_demo.sh
 
 **示例与失败路径**：`demo/run_demo.sh` 第 3 段注入六种缺陷（表头不换、删失压扁、QC 跳过、日期不标、报告数加一、删行不记账），自检逐个报出不同错误码。
 
-**真实使用情况（如实）**：包内为公开注入样例（GB18030、17 行、13 类故障登记在 `faults.json`）；Agent「读字典→写规则」一步的 SciX 实跑因额度耗尽未完成；平台正式评测在隐藏案例上运行。
+**真实使用情况（如实）**：SciX 真实 Agent 实跑（run 8929fa1d，scix/dspro-high，379 s，27 次工具调用）：Agent 自行识别 GB18030、写出带依据的 rules.json、运行清洗与自检、交付契约完整的 6 份产物；我方独立重跑 selfcheck 8/8 通过。实跑暴露一处缺陷（case_id 取自目录名而非 case.json）已修复。证据：`actual-use/scix-run-8929fa1d.json`。
 
 **边界**：不支持 Excel 与跨表关联；不填补缺失（题面禁止）。
 

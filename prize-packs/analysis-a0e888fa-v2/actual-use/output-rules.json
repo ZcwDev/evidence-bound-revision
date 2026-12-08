@@ -1,0 +1,43 @@
+{
+ "schema": "scientific-data-cleaning/v2",
+ "rules": [
+  {
+   "rule_id": "R01",
+   "type": "structure",
+   "column": "*",
+   "detail": "quarantine ragged records instead of padding",
+   "basis": "header width"
+  },
+  {
+   "rule_id": "R02",
+   "type": "unit",
+   "column": "conc (ug/mL)",
+   "detail": "convert ug/mL -> mg/L factor 1",
+   "basis": "workorder/dictionary"
+  },
+  {
+   "rule_id": "R03",
+   "type": "duplicate",
+   "column": "sample_id",
+   "detail": "key-normalized; keep max run_id",
+   "basis": "dictionary"
+  }
+ ],
+ "targets": {
+  "conc": "mg/L"
+ },
+ "outlier_method": {
+  "conc": {
+   "method": "small_sample(n=8<10):physical_bounds+notes",
+   "n": 8,
+   "flagged": [
+    10
+   ]
+  },
+  "temp_C": {
+   "method": "iqr_k3.0",
+   "n": 14,
+   "flagged": []
+  }
+ }
+}

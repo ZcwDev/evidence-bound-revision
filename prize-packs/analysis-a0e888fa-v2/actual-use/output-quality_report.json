@@ -1,0 +1,50 @@
+{
+ "schema": "scientific-data-cleaning/v2",
+ "row_accounting": {
+  "raw_rows": 17,
+  "blank_lines_skipped": 1,
+  "kept_rows": 14,
+  "dropped_rows": 1,
+  "quarantined_rows": 2,
+  "conservation_ok": true
+ },
+ "duplicates": {
+  "dropped": 1,
+  "conflict_quarantined": 1
+ },
+ "missing_by_column": {
+  "conc": 3,
+  "temp_C": 0
+ },
+ "censored_by_column": {
+  "conc": 2,
+  "temp_C": 0
+ },
+ "qc_violations": {
+  "conc": 1,
+  "temp_C": 0
+ },
+ "dates_unparsed": 0,
+ "conversions": {
+  "conc": {
+   "from": "ug/mL",
+   "to": "mg/L",
+   "factor": "1"
+  }
+ },
+ "outliers": {
+  "conc": {
+   "method": "small_sample(n=8<10):physical_bounds+notes",
+   "n": 8,
+   "flagged": [
+    10
+   ]
+  },
+  "temp_C": {
+   "method": "iqr_k3.0",
+   "n": 14,
+   "flagged": []
+  }
+ },
+ "change_records": 39
+}

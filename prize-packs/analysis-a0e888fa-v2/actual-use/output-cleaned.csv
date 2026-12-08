@@ -1,0 +1,15 @@
+sample_id,run_id,collected_date,conc (mg/L),temp_C,notes,conc_status,temp_C_status,unit_after
+s-001,1,2026-01-05,12.5,25.1,valid measurement,numeric,numeric,conc (ug/mL):mg/L
+s-003,1,2024-03-11,0.0,25,true zero control blank,true_zero,numeric,conc (ug/mL):mg/L
+s-004,1,2024-03-08,-999,25.2,instrument sentinel missing code,entry_missing,numeric,conc (ug/mL):mg/L
+s-005,1,2024-03-09,<0.05,25.3,below detection limit,below_lod,numeric,conc (ug/mL):mg/L
+s-006,1,2024-03-10,>100,25.4,above upper limit,above_limit,numeric,conc (ug/mL):mg/L
+s-002,2,2024-03-11,7.9,25.5,re-run of S-002 with a different value -> conflicting duplicate; keep larger run_id,numeric,numeric,conc (ug/mL):mg/L
+s-008,1,2024-03-12,2400,25.6,possible contamination,numeric|qc_violation|outlier_suspect,numeric,conc (ug/mL):mg/L
+s-009,1,2024-03-13,ND,25.7,not detected,not_detected,numeric,conc (ug/mL):mg/L
+s-010,1,2024-03-14,11.1,25.8,正常,numeric,numeric,conc (ug/mL):mg/L
+s-011,1,2024-03-15,12.9,25.9,,numeric,numeric,conc (ug/mL):mg/L
+s-012,1,2024-03-16,13,26,,numeric,numeric,conc (ug/mL):mg/L
+s-013,1,2024-03-17,12.8,26.1,,numeric,numeric,conc (ug/mL):mg/L
+s-014,1,2024-03-18,12.7,26.2,,numeric,numeric,conc (ug/mL):mg/L
+s-015,1,2024-03-19,,26.3,blank cell,entry_missing,numeric,conc (ug/mL):mg/L

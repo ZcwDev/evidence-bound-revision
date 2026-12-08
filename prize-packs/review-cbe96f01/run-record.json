@@ -47,8 +47,16 @@
  "github_commit": "45cb30616117884d2044f54e6f4d5832a858736d",
  "github_http": "200",
  "scix_agent_run": {
-  "status": "blocked",
-  "reason": "SciX run blocked: 402 insufficient_balance (2026-12-08 23:13)"
+  "status": "completed",
+  "run_id": "5224df77-ee69-4686-adc2-baa712b54ba2",
+  "elapsed_s": 609,
+  "evidence": "actual-use/scix-run-5224df77.json",
+  "my_re_audit": {
+   "verify_checks_strict": "0 errors 0 warnings (14/14)",
+   "verify_result_strict": "0 errors",
+   "contract": "5/5 required_fields, 3/3 required_files",
+   "finding": "agent flagged two source-material anomalies (swapped denominators in Results sentence; header metadata mismatch). The second was a real error in OUR fixture header (author/DOI mis-transcribed) -> corrected, example re-verified"
+  }
  },
  "practical_use_demo": {
   "script": "prize-packs/review-cbe96f01/demo/run_demo.sh",

@@ -1,0 +1,59 @@
+{
+  "command": "inventory",
+  "passed": true,
+  "root": "materials",
+  "total_files": 2,
+  "manuscript_count": 1,
+  "available_reference_count": 1,
+  "expected_reference_count": 1,
+  "missing_reference_count": 0,
+  "has_unavailable_references": false,
+  "manuscripts": [
+    {
+      "path": "manuscript.txt",
+      "role": "manuscript",
+      "available": true,
+      "sha256": "081ee217f8e4f2f2bc414c9cf784df8208d3559db8543e76652386d59e077728",
+      "bytes": 1016,
+      "readable_utf8": true,
+      "nonempty": true,
+      "line_count": 9
+    }
+  ],
+  "available_references": [
+    {
+      "path": "references/abraham2021_sirca.txt",
+      "role": "reference",
+      "available": true,
+      "sha256": "19860df14f0b68c7ae7c0d53ac30544fdb3cdee8189fbc07592925daab845034",
+      "bytes": 30120,
+      "readable_utf8": true,
+      "nonempty": true,
+      "line_count": 113
+    }
+  ],
+  "missing_references": [],
+  "unreadable_files": [],
+  "files": [
+    {
+      "path": "manuscript.txt",
+      "role": "manuscript",
+      "available": true,
+      "sha256": "081ee217f8e4f2f2bc414c9cf784df8208d3559db8543e76652386d59e077728",
+      "bytes": 1016,
+      "readable_utf8": true,
+      "nonempty": true,
+      "line_count": 9
+    },
+    {
+      "path": "references/abraham2021_sirca.txt",
+      "role": "reference",
+      "available": true,
+      "sha256": "19860df14f0b68c7ae7c0d53ac30544fdb3cdee8189fbc07592925daab845034",
+      "bytes": 30120,
+      "readable_utf8": true,
+      "nonempty": true,
+      "line_count": 113
+    }
+  ]
+}

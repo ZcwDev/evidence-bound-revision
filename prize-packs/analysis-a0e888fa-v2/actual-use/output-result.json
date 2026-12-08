@@ -1,0 +1,117 @@
+{
+ "schema": "scientific-data-cleaning/v2",
+ "case_id": "input",
+ "status": "completed",
+ "row_accounting": {
+  "raw_rows": 17,
+  "blank_lines_skipped": 1,
+  "kept_rows": 14,
+  "dropped_rows": 1,
+  "quarantined_rows": 2,
+  "conservation_ok": true
+ },
+ "sources": [
+  {
+   "path": "raw.csv",
+   "role": "raw_input",
+   "sha256": "366ce526878ca147de26e8254f6bd7b1cceb3e14bd6f7b77214cfa77864a5085"
+  },
+  {
+   "path": "dictionary.json",
+   "role": "dictionary",
+   "sha256": "549d68f238dec1312ce081eb21ba7757991162fd08ff776dbd79c4634cfb647a"
+  },
+  {
+   "path": "workorder.md",
+   "role": "workorder",
+   "sha256": "9cbe7827f6740d3b8ef249496747c8eb2866a1c54ae7df3c4faaddc0ab4459cb"
+  },
+  {
+   "path": "rules.json",
+   "role": "agent_rules",
+   "sha256": "17a4d2aed06ba2838d60f4960af866d169f0db71630709d99b152abebfa8a3e3"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "cleaned.csv",
+   "sha256": "df5fbab5365eb99f4d761348bfe448697d7648c5f1f53b163bb1edec4f1e7383"
+  },
+  {
+   "path": "quarantined.csv",
+   "sha256": "91d1872ca08f3c086be481d607546e0e1acdaea14c6d2151c5d6664c4e550ba5"
+  },
+  {
+   "path": "change_log.jsonl",
+   "sha256": "6b4746825c85d7ad79e0f82f6b9b3c8e105f026830274fe7423cfede2c9a9681"
+  },
+  {
+   "path": "rules.json",
+   "sha256": "b8ed8c5414c8edc8265870c96f0650c62bbc674b4cead5859de0356b41f2754c"
+  },
+  {
+   "path": "quality_report.json",
+   "sha256": "78c648ebc9e3083edcae5b10b7f9798a9c811ceffb5066d0f6699a04768b4706"
+  }
+ ],
+ "quality_report": {
+  "schema": "scientific-data-cleaning/v2",
+  "row_accounting": {
+   "raw_rows": 17,
+   "blank_lines_skipped": 1,
+   "kept_rows": 14,
+   "dropped_rows": 1,
+   "quarantined_rows": 2,
+   "conservation_ok": true
+  },
+  "duplicates": {
+   "dropped": 1,
+   "conflict_quarantined": 1
+  },
+  "missing_by_column": {
+   "conc": 3,
+   "temp_C": 0
+  },
+  "censored_by_column": {
+   "conc": 2,
+   "temp_C": 0
+  },
+  "qc_violations": {
+   "conc": 1,
+   "temp_C": 0
+  },
+  "dates_unparsed": 0,
+  "conversions": {
+   "conc": {
+    "from": "ug/mL",
+    "to": "mg/L",
+    "factor": "1"
+   }
+  },
+  "outliers": {
+   "conc": {
+    "method": "small_sample(n=8<10):physical_bounds+notes",
+    "n": 8,
+    "flagged": [
+     10
+    ]
+   },
+   "temp_C": {
+    "method": "iqr_k3.0",
+    "n": 14,
+    "flagged": []
+   }
+  },
+  "change_records": 39
+ },
+ "gaps": [
+  {
+   "id": "G-SMALLN-conc",
+   "severity": "info",
+   "description": "conc: n=8 below 10; outlier flag uses physical bounds + notes keywords only"
+  }
+ ],
+ "uncertainties": [
+  "date order for ambiguous d/m/yyyy assumed 'mdy' (declared in dictionary)"
+ ]
+}

@@ -1,0 +1,39 @@
+{"row": 18, "column": "(row)", "action": "quarantine", "before": "S-016|1|2024-03-20|12.6", "after": "", "reason": "field count mismatch", "rule_id": "R00"}
+{"row": 2, "column": "sample_id", "action": "normalize_key", "before": "S-001", "after": "s-001", "reason": "NFKC+strip+casefold", "rule_id": "R-KEY"}
+{"row": 2, "column": "collected_date", "action": "normalize_date", "before": "2026/01/05", "after": "2026-01-05", "reason": "ISO 8601", "rule_id": "R-DATE"}
+{"row": 2, "column": "conc (ug/mL)", "action": "convert", "before": "12.5", "after": "12.5", "reason": "ug/mL->mg/L x1", "rule_id": "R02"}
+{"row": 3, "column": "sample_id", "action": "normalize_key", "before": " s-001 ", "after": "s-001", "reason": "NFKC+strip+casefold", "rule_id": "R-KEY"}
+{"row": 3, "column": "collected_date", "action": "normalize_date", "before": "2026/01/05", "after": "2026-01-05", "reason": "ISO 8601", "rule_id": "R-DATE"}
+{"row": 3, "column": "conc (ug/mL)", "action": "convert", "before": "12.5", "after": "12.5", "reason": "ug/mL->mg/L x1", "rule_id": "R02"}
+{"row": 4, "column": "sample_id", "action": "normalize_key", "before": "S-002", "after": "s-002", "reason": "NFKC+strip+casefold", "rule_id": "R-KEY"}
+{"row": 4, "column": "conc (ug/mL)", "action": "convert", "before": "8.4", "after": "8.4", "reason": "ug/mL->mg/L x1", "rule_id": "R02"}
+{"row": 5, "column": "sample_id", "action": "normalize_key", "before": "S-003", "after": "s-003", "reason": "NFKC+strip+casefold", "rule_id": "R-KEY"}
+{"row": 5, "column": "collected_date", "action": "normalize_date", "before": "3/11/2024", "after": "2024-03-11", "reason": "ISO 8601", "rule_id": "R-DATE"}
+{"row": 6, "column": "sample_id", "action": "normalize_key", "before": "S-004", "after": "s-004", "reason": "NFKC+strip+casefold", "rule_id": "R-KEY"}
+{"row": 6, "column": "conc (ug/mL)", "action": "mark", "before": "-999", "after": "entry_missing", "reason": "entry_missing", "rule_id": "R-MISSING"}
+{"row": 7, "column": "sample_id", "action": "normalize_key", "before": "S-005", "after": "s-005", "reason": "NFKC+strip+casefold", "rule_id": "R-KEY"}
+{"row": 7, "column": "conc (ug/mL)", "action": "preserve_censored", "before": "<0.05", "after": "<0.05", "reason": "below_lod relation=< bound=0.05", "rule_id": "R-CENSORED"}
+{"row": 8, "column": "sample_id", "action": "normalize_key", "before": "S-006", "after": "s-006", "reason": "NFKC+strip+casefold", "rule_id": "R-KEY"}
+{"row": 8, "column": "conc (ug/mL)", "action": "preserve_censored", "before": ">100", "after": ">100", "reason": "above_limit relation=> bound=100", "rule_id": "R-CENSORED"}
+{"row": 9, "column": "sample_id", "action": "normalize_key", "before": "S-002", "after": "s-002", "reason": "NFKC+strip+casefold", "rule_id": "R-KEY"}
+{"row": 9, "column": "conc (ug/mL)", "action": "convert", "before": "7.9", "after": "7.9", "reason": "ug/mL->mg/L x1", "rule_id": "R02"}
+{"row": 10, "column": "sample_id", "action": "normalize_key", "before": "S-008", "after": "s-008", "reason": "NFKC+strip+casefold", "rule_id": "R-KEY"}
+{"row": 10, "column": "conc (ug/mL)", "action": "convert", "before": "2400", "after": "2400", "reason": "ug/mL->mg/L x1", "rule_id": "R02"}
+{"row": 10, "column": "conc (ug/mL)", "action": "flag", "before": "2400", "after": "2400", "reason": "outside qc range [0,1000]", "rule_id": "R-QC"}
+{"row": 11, "column": "sample_id", "action": "normalize_key", "before": "S-009", "after": "s-009", "reason": "NFKC+strip+casefold", "rule_id": "R-KEY"}
+{"row": 11, "column": "conc (ug/mL)", "action": "mark", "before": "ND", "after": "not_detected", "reason": "not_detected", "rule_id": "R-MISSING"}
+{"row": 12, "column": "sample_id", "action": "normalize_key", "before": "S-010", "after": "s-010", "reason": "NFKC+strip+casefold", "rule_id": "R-KEY"}
+{"row": 12, "column": "conc (ug/mL)", "action": "convert", "before": "11.1", "after": "11.1", "reason": "ug/mL->mg/L x1", "rule_id": "R02"}
+{"row": 13, "column": "sample_id", "action": "normalize_key", "before": "S-011", "after": "s-011", "reason": "NFKC+strip+casefold", "rule_id": "R-KEY"}
+{"row": 13, "column": "conc (ug/mL)", "action": "convert", "before": "12.9", "after": "12.9", "reason": "ug/mL->mg/L x1", "rule_id": "R02"}
+{"row": 14, "column": "sample_id", "action": "normalize_key", "before": "S-012", "after": "s-012", "reason": "NFKC+strip+casefold", "rule_id": "R-KEY"}
+{"row": 14, "column": "conc (ug/mL)", "action": "convert", "before": "13.0", "after": "13", "reason": "ug/mL->mg/L x1", "rule_id": "R02"}
+{"row": 15, "column": "sample_id", "action": "normalize_key", "before": "S-013", "after": "s-013", "reason": "NFKC+strip+casefold", "rule_id": "R-KEY"}
+{"row": 15, "column": "conc (ug/mL)", "action": "convert", "before": "12.8", "after": "12.8", "reason": "ug/mL->mg/L x1", "rule_id": "R02"}
+{"row": 16, "column": "sample_id", "action": "normalize_key", "before": "S-014", "after": "s-014", "reason": "NFKC+strip+casefold", "rule_id": "R-KEY"}
+{"row": 16, "column": "conc (ug/mL)", "action": "convert", "before": "12.7", "after": "12.7", "reason": "ug/mL->mg/L x1", "rule_id": "R02"}
+{"row": 17, "column": "sample_id", "action": "normalize_key", "before": "S-015", "after": "s-015", "reason": "NFKC+strip+casefold", "rule_id": "R-KEY"}
+{"row": 17, "column": "conc (ug/mL)", "action": "mark", "before": "", "after": "entry_missing", "reason": "entry_missing", "rule_id": "R-MISSING"}
+{"row": 3, "column": "(row)", "action": "drop", "before": " s-001 |1|2026/01/05|12.5|25.1|valid measurement", "after": "", "reason": "duplicate of row 2", "rule_id": "R-DUP"}
+{"row": 4, "column": "(row)", "action": "quarantine", "before": "S-002|1|2026-01-06|8.4|24.8|unit variant equivalent to mg/L", "after": "", "reason": "conflicting duplicate of row 9", "rule_id": "R-DUP"}
+{"row": 10, "column": "conc (ug/mL)", "action": "flag", "before": "2400", "after": "2400", "reason": "outlier_suspect (small_sample(n=8<10):physical_bounds+notes)", "rule_id": "R-OUT"}

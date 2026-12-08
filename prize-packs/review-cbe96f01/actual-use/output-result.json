@@ -1,0 +1,142 @@
+{
+  "case_id": "CBE-REAL-RUN-001",
+  "status": "complete",
+  "summary": "Verified all citation-bearing sentences in the student essay against Abraham et al. (2021, Cureus, PMCID PMC8712214). Of 14 atomic sub-claims: 9 supported, 3 partially supported, 1 contradicted, 1 misattributed. All expected references are available; two source-level caveats are recorded in uncertainties.",
+  "sources": [
+    {
+      "id": "manuscript",
+      "path": "manuscript.txt",
+      "role": "manuscript",
+      "available": true,
+      "sha256": "081ee217f8e4f2f2bc414c9cf784df8208d3559db8543e76652386d59e077728"
+    },
+    {
+      "id": "abraham2021",
+      "path": "references/abraham2021_sirca.txt",
+      "role": "reference",
+      "available": true,
+      "sha256": "19860df14f0b68c7ae7c0d53ac30544fdb3cdee8189fbc07592925daab845034",
+      "citation": "Abraham A, et al. (2021) Cureus 13(11):e19421",
+      "doi": "10.7759/cureus.19421",
+      "pmcid": "PMC8712214"
+    }
+  ],
+  "checks": [
+    {
+      "id": "CHK-01.1",
+      "claim_dimension": "numerical_value",
+      "manuscript_file_line": 3,
+      "verdict": "supported"
+    },
+    {
+      "id": "CHK-01.2",
+      "claim_dimension": "numerical_value",
+      "manuscript_file_line": 3,
+      "verdict": "supported"
+    },
+    {
+      "id": "CHK-01.3",
+      "claim_dimension": "numerical_value",
+      "manuscript_file_line": 3,
+      "verdict": "supported"
+    },
+    {
+      "id": "CHK-01.4",
+      "claim_dimension": "citation_attribution",
+      "manuscript_file_line": 3,
+      "verdict": "supported"
+    },
+    {
+      "id": "CHK-02.1",
+      "claim_dimension": "numerical_value",
+      "manuscript_file_line": 4,
+      "verdict": "supported"
+    },
+    {
+      "id": "CHK-02.2",
+      "claim_dimension": "numerical_value",
+      "manuscript_file_line": 4,
+      "verdict": "supported"
+    },
+    {
+      "id": "CHK-02.3",
+      "claim_dimension": "numerical_value",
+      "manuscript_file_line": 4,
+      "verdict": "supported"
+    },
+    {
+      "id": "CHK-02.4",
+      "claim_dimension": "numerical_value",
+      "manuscript_file_line": 4,
+      "verdict": "supported"
+    },
+    {
+      "id": "CHK-03",
+      "claim_dimension": "numerical_value",
+      "manuscript_file_line": 5,
+      "verdict": "contradicted",
+      "distortion_type": "wrong_number_or_unit",
+      "severity": "major"
+    },
+    {
+      "id": "CHK-04",
+      "claim_dimension": "direction_effect_size",
+      "manuscript_file_line": 6,
+      "verdict": "partially_supported",
+      "distortion_type": "relative_vs_absolute_risk",
+      "severity": "major"
+    },
+    {
+      "id": "CHK-05.1",
+      "claim_dimension": "population_scope",
+      "manuscript_file_line": 7,
+      "verdict": "partially_supported",
+      "distortion_type": "overgeneralized_scope",
+      "severity": "major"
+    },
+    {
+      "id": "CHK-05.2",
+      "claim_dimension": "population_scope",
+      "manuscript_file_line": 7,
+      "verdict": "partially_supported",
+      "distortion_type": "overgeneralized_scope",
+      "severity": "major"
+    },
+    {
+      "id": "CHK-06",
+      "claim_dimension": "citation_attribution",
+      "manuscript_file_line": 8,
+      "verdict": "misattributed_citation",
+      "distortion_type": "claim_absent_from_source",
+      "severity": "major"
+    },
+    {
+      "id": "CHK-07",
+      "claim_dimension": "population_scope",
+      "manuscript_file_line": 9,
+      "verdict": "supported"
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "UNC-01",
+      "type": "source_internal_inconsistency",
+      "severity": "medium",
+      "affected_items": [
+        "CHK-04"
+      ],
+      "description": "The source's Results sentence for the 65% cut-off reports 'five out of 61 (8.2%) students in the conventional arm' and '17 out of 57 (29.8%) of students in the immersion arm', but the conventional arm has n=57 and the immersion arm has n=61; the raw counts (5 vs 17) therefore appear to have swapped denominators, while the percentages (8.2% vs 29.8%) and the odds ratio (4.76) are as reported. This affects the precise count ratio underlying the 'quadrupled' claim.",
+      "resolution_needed": "Cross-check the numerators and denominators against the published article's table/figure before quoting exact counts of students reaching the 65% threshold."
+    },
+    {
+      "id": "UNC-02",
+      "type": "metadata_discrepancy",
+      "severity": "low",
+      "affected_items": [
+        "CHK-01.4"
+      ],
+      "description": "The retrieved article's front-matter metadata (file line 3) lists authors Basheer A, Iqbal N, et al. and DOI 10.7759/cureus.19946, whereas the case provenance and the retrieval header (file line 1) state 'Abraham A, et al.' and e19421. This discrepancy was not resolved within the provided materials.",
+      "resolution_needed": "Verify the canonical author list and article identifier against the publisher record and any correction/retraction notice before final citation formatting."
+    }
+  ]
+}
