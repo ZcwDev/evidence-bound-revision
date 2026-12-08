@@ -6,8 +6,8 @@
  "generated": "2026-12-08T22:49:21",
  "submitted": false,
  "model_calls": 0,
- "github_url": null,
- "github_http": null,
+ "github_url": "https://github.com/ZcwDev/evidence-bound-revision/tree/45cb30616117884d2044f54e6f4d5832a858736d/prize-packs/analysis-9562cc8d",
+ "github_http": "200",
  "github_bonus_points": 5,
  "skill_sha256": "90702fef54c67ae879c388946e85989e975593440bbe72bc6a1f53f61642e584",
  "scripts": [
@@ -36,5 +36,20 @@
    "dimension": "生态贡献",
    "points": 10
   }
- ]
+ ],
+ "github_commit": "45cb30616117884d2044f54e6f4d5832a858736d",
+ "practical_use_demo": {
+  "script": "demo/run_demo.sh",
+  "source": "smoke",
+  "exit": 0,
+  "example_accepted": null,
+  "tamper": null,
+  "steps": [
+   {
+    "cmd": "sh /Users/zhangcw/workspace/dp-arena/product-challenge-202612/prize-packs/analysis-9562cc8d/demo/run_demo.sh",
+    "exit": 0,
+    "seconds": 0.085
+   }
+  ]
+ }
 }

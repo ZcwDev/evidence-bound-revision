@@ -6,8 +6,8 @@
  "generated": "2026-12-08T22:48:07",
  "submitted": false,
  "model_calls": 0,
- "github_url": null,
- "github_http": null,
+ "github_url": "https://github.com/ZcwDev/evidence-bound-revision/tree/45cb30616117884d2044f54e6f4d5832a858736d/prize-packs/writing-ai-e194e609",
+ "github_http": "200",
  "github_bonus_points": 5,
  "skill_sha256": "55349424c7d8d43377f36db4c24a062112520e5c11489b90372b7b529a2b40f7",
  "scripts": [
@@ -22,5 +22,33 @@
  },
  "scoring_dims": [],
  "rsi_status": "R4/R5/R6 独立盲审仅 +1.5~+2，冻结（ledger 第 2 节）；本题剩 2 次",
- "recommendation": "不建议提交：本地多轮 RSI 已证伪增益，且额度不足以试错；本包只为保证该题有奖金包与合规材料。"
+ "recommendation": "不建议提交：本地多轮 RSI 已证伪增益，且额度不足以试错；本包只为保证该题有奖金包与合规材料。",
+ "github_commit": "45cb30616117884d2044f54e6f4d5832a858736d",
+ "practical_use_demo": {
+  "script": "demo/run_demo.sh",
+  "source": "generated",
+  "exit": 1,
+  "example_accepted": true,
+  "tamper": {
+   "variant": "case_id",
+   "rejected": true
+  },
+  "steps": [
+   {
+    "cmd": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 prize-packs/writing-ai-e194e609/skills/scripts/rewrite_audit.py verify-package --package-dir prize-packs/writing-ai-e194e609/skills/example -",
+    "exit": 0,
+    "seconds": 0.06
+   },
+   {
+    "cmd": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 prize-packs/writing-ai-e194e609/skills/scripts/rewrite_audit.py verify-package --package-dir /var/folders/gw/w2m2nz4d53jckjp80v6284n00000gn/T",
+    "exit": 1,
+    "seconds": 0.096
+   },
+   {
+    "cmd": "sh /Users/zhangcw/workspace/dp-arena/product-challenge-202612/prize-packs/writing-ai-e194e609/demo/run_demo.sh",
+    "exit": 1,
+    "seconds": 0.081
+   }
+  ]
+ }
 }

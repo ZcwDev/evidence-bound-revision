@@ -1,5 +1,7 @@
 # search-0467f5db 奖金包
 
+> **GitHub 公开链接**：https://github.com/ZcwDev/evidence-bound-revision/tree/45cb30616117884d2044f54e6f4d5832a858736d/prize-packs/search-0467f5db（匿名 200，提交 45cb306，含 2026-12-08 晚全部修复）
+
 > 12 月 8 日 CR 后的冻结包见 [首批提交复核](../../SUBMIT_BATCH_20261208.md)。下文的 dry-run 数据描述历史本地演示包。
 
 对应赛题：专利与技术文献检索 `challenge-0467f5db`，release `r11-candidate`，官方最高 79。12 月已用 2 次（79、?），剩 3 次。
@@ -43,3 +45,21 @@ python3 -I skills/scripts/search_audit.py verify-result --result input/sample_re
 - 示例记录是合成数据，用于演示对账逻辑。
 - 只审已抓回记录与查询日志，不代替数据库检索。
 - 没有提交，等授权。
+
+## 实用性说明（2026-12-08 按官方作品模板整理）
+
+**解决什么问题**：Audit scientific literature retrieval coverage, cross-identifier deduplication, PRISMA screening flow, omission attribution with verbatim evidence, source tiering, targeted supplemental search gains, and final result int
+
+**怎么运行**（无模型、无网络，三条命令内）：
+```sh
+sh demo/run_demo.sh
+```
+本机结果：一键通过：示例被接受、篡改被拒绝；单次 0.048–0.164 秒。
+
+**示例与失败路径**：`demo/run_demo.sh` 先让技能自带的校验器接受公开示例，再对一份故意改坏的副本做校验，必须拒绝。
+
+**真实使用情况（如实）**：包内示例为合成公开样例；尚未收集课题组真实用户反馈。平台正式评测在隐藏案例上由 Agent 实际运行。
+
+**边界**：见 `SKILL.md`「Boundaries」与 `SUBMISSION.md` 3.3。
+
+**运行记录**：`run-record.json` → `practical_use_demo`（命令、退出码、耗时）；技能文件哈希在升级前后一致（`skill_files_untouched: true`），本次只增加了演示与说明文件。

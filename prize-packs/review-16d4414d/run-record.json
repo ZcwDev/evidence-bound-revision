@@ -114,5 +114,35 @@
   "trace_steps": 63,
   "exit": 0,
   "saved_bundle": "prize-packs/review-16d4414d/playground-arm.zip"
+ },
+ "github_url": "https://github.com/ZcwDev/evidence-bound-revision/tree/45cb30616117884d2044f54e6f4d5832a858736d/prize-packs/review-16d4414d",
+ "github_commit": "45cb30616117884d2044f54e6f4d5832a858736d",
+ "github_http": "200",
+ "practical_use_demo": {
+  "script": "demo/run_demo.sh",
+  "source": "generated",
+  "exit": 0,
+  "example_accepted": true,
+  "tamper": {
+   "variant": "case_id",
+   "rejected": true
+  },
+  "steps": [
+   {
+    "cmd": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 prize-packs/review-16d4414d/skills/scripts/logic_review_audit.py verify-result --result prize-packs/review-16d4414d/skills/example/result.jso",
+    "exit": 0,
+    "seconds": 0.055
+   },
+   {
+    "cmd": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 prize-packs/review-16d4414d/skills/scripts/logic_review_audit.py verify-result --result /var/folders/gw/w2m2nz4d53jckjp80v6284n00000gn/T/tamp",
+    "exit": 1,
+    "seconds": 0.069
+   },
+   {
+    "cmd": "sh /Users/zhangcw/workspace/dp-arena/product-challenge-202612/prize-packs/review-16d4414d/demo/run_demo.sh",
+    "exit": 0,
+    "seconds": 0.181
+   }
+  ]
  }
 }

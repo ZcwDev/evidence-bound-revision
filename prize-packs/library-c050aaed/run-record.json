@@ -6,8 +6,8 @@
  "generated": "2026-12-08T22:49:15",
  "submitted": false,
  "model_calls": 0,
- "github_url": null,
- "github_http": null,
+ "github_url": "https://github.com/ZcwDev/evidence-bound-revision/tree/45cb30616117884d2044f54e6f4d5832a858736d/prize-packs/library-c050aaed",
+ "github_http": "200",
  "github_bonus_points": 5,
  "skill_sha256": "9479223cf1d6ea930bd6acce4d2f1c6d968d4bc6f1048c75777d782333f9afac",
  "scripts": [
@@ -36,5 +36,33 @@
    "dimension": "生态贡献",
    "points": 10
   }
- ]
+ ],
+ "github_commit": "45cb30616117884d2044f54e6f4d5832a858736d",
+ "practical_use_demo": {
+  "script": "demo/run_demo.sh",
+  "source": "generated",
+  "exit": 0,
+  "example_accepted": true,
+  "tamper": {
+   "variant": "case_id",
+   "rejected": true
+  },
+  "steps": [
+   {
+    "cmd": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 prize-packs/library-c050aaed/skills/scripts/annotation_audit.py verify-result --result prize-packs/library-c050aaed/skills/example/sample_res",
+    "exit": 0,
+    "seconds": 0.048
+   },
+   {
+    "cmd": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 prize-packs/library-c050aaed/skills/scripts/annotation_audit.py verify-result --result /var/folders/gw/w2m2nz4d53jckjp80v6284n00000gn/T/tampe",
+    "exit": 1,
+    "seconds": 0.067
+   },
+   {
+    "cmd": "sh /Users/zhangcw/workspace/dp-arena/product-challenge-202612/prize-packs/library-c050aaed/demo/run_demo.sh",
+    "exit": 0,
+    "seconds": 0.204
+   }
+  ]
+ }
 }

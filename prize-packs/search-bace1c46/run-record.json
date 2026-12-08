@@ -87,5 +87,35 @@
  "environment": {
   "python": "3.9.6"
  },
- "unsubmitted": true
+ "unsubmitted": true,
+ "github_url": "https://github.com/ZcwDev/evidence-bound-revision/tree/45cb30616117884d2044f54e6f4d5832a858736d/prize-packs/search-bace1c46",
+ "github_commit": "45cb30616117884d2044f54e6f4d5832a858736d",
+ "github_http": "200",
+ "practical_use_demo": {
+  "script": "demo/run_demo.sh",
+  "source": "generated",
+  "exit": 0,
+  "example_accepted": true,
+  "tamper": {
+   "variant": "status",
+   "rejected": true
+  },
+  "steps": [
+   {
+    "cmd": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 prize-packs/search-bace1c46/skills/scripts/quality_audit.py audit prize-packs/search-bace1c46/output/result.json --strict",
+    "exit": 0,
+    "seconds": 0.087
+   },
+   {
+    "cmd": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 prize-packs/search-bace1c46/skills/scripts/quality_audit.py audit /var/folders/gw/w2m2nz4d53jckjp80v6284n00000gn/T/tamper-3kfxh05s/ex/result.",
+    "exit": 1,
+    "seconds": 0.075
+   },
+   {
+    "cmd": "sh /Users/zhangcw/workspace/dp-arena/product-challenge-202612/prize-packs/search-bace1c46/demo/run_demo.sh",
+    "exit": 0,
+    "seconds": 0.226
+   }
+  ]
+ }
 }

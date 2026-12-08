@@ -6,8 +6,8 @@
  "generated": "2026-12-08T22:47:17",
  "submitted": false,
  "model_calls": 0,
- "github_url": null,
- "github_http": null,
+ "github_url": "https://github.com/ZcwDev/evidence-bound-revision/tree/45cb30616117884d2044f54e6f4d5832a858736d/prize-packs/reading-da62e8d4",
+ "github_http": "200",
  "github_bonus_points": 5,
  "skill_sha256": "038eca6220f6c20b854eb0c7879f502cdac63a060a8408920ec5146864bf975b",
  "scripts": [
@@ -36,5 +36,20 @@
    "dimension": "生态贡献",
    "points": 10
   }
- ]
+ ],
+ "github_commit": "45cb30616117884d2044f54e6f4d5832a858736d",
+ "practical_use_demo": {
+  "script": "demo/run_demo.sh",
+  "source": "smoke",
+  "exit": 0,
+  "example_accepted": null,
+  "tamper": null,
+  "steps": [
+   {
+    "cmd": "sh /Users/zhangcw/workspace/dp-arena/product-challenge-202612/prize-packs/reading-da62e8d4/demo/run_demo.sh",
+    "exit": 0,
+    "seconds": 0.079
+   }
+  ]
+ }
 }

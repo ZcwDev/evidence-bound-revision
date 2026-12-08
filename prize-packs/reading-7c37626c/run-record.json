@@ -91,5 +91,35 @@
  "environment": {
   "python": "3.9.6"
  },
- "unsubmitted": true
+ "unsubmitted": true,
+ "github_url": "https://github.com/ZcwDev/evidence-bound-revision/tree/45cb30616117884d2044f54e6f4d5832a858736d/prize-packs/reading-7c37626c",
+ "github_commit": "45cb30616117884d2044f54e6f4d5832a858736d",
+ "github_http": "200",
+ "practical_use_demo": {
+  "script": "demo/run_demo.sh",
+  "source": "generated",
+  "exit": 0,
+  "example_accepted": true,
+  "tamper": {
+   "variant": "case_id",
+   "rejected": true
+  },
+  "steps": [
+   {
+    "cmd": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 prize-packs/reading-7c37626c/skills/scripts/formula_audit.py verify-output --result prize-packs/reading-7c37626c/output/result.json --strict",
+    "exit": 0,
+    "seconds": 0.067
+   },
+   {
+    "cmd": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 prize-packs/reading-7c37626c/skills/scripts/formula_audit.py verify-output --result /var/folders/gw/w2m2nz4d53jckjp80v6284n00000gn/T/tamper-m",
+    "exit": 1,
+    "seconds": 0.065
+   },
+   {
+    "cmd": "sh /Users/zhangcw/workspace/dp-arena/product-challenge-202612/prize-packs/reading-7c37626c/demo/run_demo.sh",
+    "exit": 0,
+    "seconds": 0.199
+   }
+  ]
+ }
 }

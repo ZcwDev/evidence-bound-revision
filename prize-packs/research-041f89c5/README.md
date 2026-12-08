@@ -1,5 +1,7 @@
 # research-challenge-041f89c5 奖金包
 
+> **GitHub 公开链接**：https://github.com/ZcwDev/evidence-bound-revision/tree/45cb30616117884d2044f54e6f4d5832a858736d/prize-packs/research-041f89c5（匿名 200，提交 45cb306，含 2026-12-08 晚全部修复）
+
 对应赛题：`科研选题与创新性评估：文献综述：综合证据，也说明边界` `challenge-041f89c5`，release `r2-candidate`。本包由 `checks/excellent-work-readiness-20261208/audit/pack_from_release.py` 从 release 候选物化，未提交、未调用模型。
 
 ## 包里有什么
@@ -24,3 +26,21 @@ ROADSHOW.md    3 分钟口播稿
 - 没有在 Harbor 布局下端到端实跑（审计型技能依赖 Agent 产出 `result.json`，本地无模型）。
 - 题面评分维度：实际效果 40 分；使用增益 25 分；创新增益 15 分；可靠体验 10 分；生态贡献 10 分。
 - 没有提交。
+
+## 实用性说明（2026-12-08 按官方作品模板整理）
+
+**解决什么问题**：>
+
+**怎么运行**（无模型、无网络，三条命令内）：
+```sh
+sh demo/run_demo.sh
+```
+本机结果：冒烟：包内无公开示例结果，只验证入口可加载；单次 0.071–0.071 秒。
+
+**示例与失败路径**：`demo/run_demo.sh` 先让技能自带的校验器接受公开示例，再对一份故意改坏的副本做校验，必须拒绝。注意：当前校验器对示例的三种篡改都未拒绝，说明这道题的自检只查契约字段、不查内容一致性——这是已知的实用性缺口。
+
+**真实使用情况（如实）**：包内示例为合成公开样例；尚未收集课题组真实用户反馈。平台正式评测在隐藏案例上由 Agent 实际运行。
+
+**边界**：见 `SKILL.md`「Boundaries」与 `SUBMISSION.md` 3.3。
+
+**运行记录**：`run-record.json` → `practical_use_demo`（命令、退出码、耗时）；技能文件哈希在升级前后一致（`skill_files_untouched: true`），本次只增加了演示与说明文件。

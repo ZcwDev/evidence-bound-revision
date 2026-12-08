@@ -1,5 +1,7 @@
 # analysis-a0e888fa v2｜科研数据清洗与处理：模型判断，程序执行并证明
 
+> **GitHub 公开链接**：https://github.com/ZcwDev/evidence-bound-revision/tree/45cb30616117884d2044f54e6f4d5832a858736d/prize-packs/analysis-a0e888fa-v2（匿名 200，提交 45cb306，含 2026-12-08 晚全部修复）
+
 > 12 月赛 `challenge-a0e888fa`。本包是 v1（平台分 72.67）按评测方公开的 6 条批评重做后的版本。零提交；未调用模型；全部离线可跑。
 
 ## 与 v1 的根本区别
@@ -55,3 +57,21 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 - **未做基础 Agent 对照**：本地不调用模型；平台在正式案例上生成对照。
 - 不支持 Excel 输入与跨表关联；不填补缺失（按题面要求）。
 - 没有提交；12 月赛本题剩 3 次，是否用此版本提交由用户决定。
+
+## 实用性说明（2026-12-08 按官方作品模板整理）
+
+**解决什么问题**：Clean a raw scientific table end-to-end from its data dictionary and cleaning workorder (missing-value taxonomy, censored values, unit conversion with header rewrite, date normalization, key-normalized duplicate resoluti
+
+**怎么运行**（无模型、无网络）：
+```sh
+cd skills/scientific-data-cleaning-v2 && sh demo/run_demo.sh
+```
+本机结果：一键通过——清洗 45 ms、自检八条全过、六种注入缺陷被逐个拦截、两次运行逐字节相同。
+
+**示例与失败路径**：`demo/run_demo.sh` 第 3 段注入六种缺陷（表头不换、删失压扁、QC 跳过、日期不标、报告数加一、删行不记账），自检逐个报出不同错误码。
+
+**真实使用情况（如实）**：包内为公开注入样例（GB18030、17 行、13 类故障登记在 `faults.json`）；Agent「读字典→写规则」一步的 SciX 实跑因额度耗尽未完成；平台正式评测在隐藏案例上运行。
+
+**边界**：不支持 Excel 与跨表关联；不填补缺失（题面禁止）。
+
+**运行记录**：`run-record.json`；技能文件在本次实用性升级中未改动。

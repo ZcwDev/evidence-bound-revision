@@ -6,8 +6,8 @@
  "generated": "2026-12-08T22:49:23",
  "submitted": false,
  "model_calls": 0,
- "github_url": null,
- "github_http": null,
+ "github_url": "https://github.com/ZcwDev/evidence-bound-revision/tree/45cb30616117884d2044f54e6f4d5832a858736d/prize-packs/search-1e85736f",
+ "github_http": "200",
  "github_bonus_points": 5,
  "skill_sha256": "3d31ac0c7a1d2ce5d3fc08867c4e5cc4bc3d33086b01ca1ca36cb3dfa07c28f5",
  "scripts": [
@@ -36,5 +36,33 @@
    "dimension": "生态贡献",
    "points": 10
   }
- ]
+ ],
+ "github_commit": "45cb30616117884d2044f54e6f4d5832a858736d",
+ "practical_use_demo": {
+  "script": "demo/run_demo.sh",
+  "source": "generated",
+  "exit": 0,
+  "example_accepted": true,
+  "tamper": {
+   "variant": "case_id",
+   "rejected": true
+  },
+  "steps": [
+   {
+    "cmd": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 prize-packs/search-1e85736f/skills/scripts/tracking_audit.py verify-result --result prize-packs/search-1e85736f/skills/example/sample_result.",
+    "exit": 0,
+    "seconds": 0.049
+   },
+   {
+    "cmd": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 prize-packs/search-1e85736f/skills/scripts/tracking_audit.py verify-result --result /var/folders/gw/w2m2nz4d53jckjp80v6284n00000gn/T/tamper-6",
+    "exit": 1,
+    "seconds": 0.05
+   },
+   {
+    "cmd": "sh /Users/zhangcw/workspace/dp-arena/product-challenge-202612/prize-packs/search-1e85736f/demo/run_demo.sh",
+    "exit": 0,
+    "seconds": 0.165
+   }
+  ]
+ }
 }

@@ -72,5 +72,12 @@
   "真实课题数据（当前为公开注入样例）",
   "Excel 输入"
  ],
- "submitted": false
+ "submitted": false,
+ "github_url": "https://github.com/ZcwDev/evidence-bound-revision/tree/45cb30616117884d2044f54e6f4d5832a858736d/prize-packs/analysis-a0e888fa-v2",
+ "github_commit": "45cb30616117884d2044f54e6f4d5832a858736d",
+ "github_http": "200",
+ "scix_agent_run": {
+  "status": "blocked",
+  "reason": "SciX run blocked: 402 insufficient_balance (2026-12-08 23:13)"
+ }
 }

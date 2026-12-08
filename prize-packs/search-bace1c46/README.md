@@ -1,5 +1,7 @@
 # search-bace1c46 奖金包
 
+> **GitHub 公开链接**：https://github.com/ZcwDev/evidence-bound-revision/tree/45cb30616117884d2044f54e6f4d5832a858736d/prize-packs/search-bace1c46（匿名 200，提交 45cb306，含 2026-12-08 晚全部修复）
+
 对应赛题：文献研究质量评价 `challenge-bace1c46`，release `r3-candidate`，官方最高 79。12 月已用 2 次（79、72.33），剩 3 次。
 
 ## 包里有什么
@@ -40,3 +42,21 @@ python3 -I skills/scripts/quality_audit.py audit input/result.json --input-case 
 - 五篇论文来自 holdout，用于演示逐篇隔离与框架路由，不是真实投稿。
 - 只做方法学评价，不做翻译或文献发现。
 - 没有提交，等授权。
+
+## 实用性说明（2026-12-08 按官方作品模板整理）
+
+**解决什么问题**：Evidence-anchored critical appraisal that routes each study to RoB 2, ROBINS-I, AMSTAR 2, QUADAS-2 dual RoB/applicability, or SYRCLE; enforces required domain coverage, per-paper source isolation, native output_contract 
+
+**怎么运行**（无模型、无网络，三条命令内）：
+```sh
+sh demo/run_demo.sh
+```
+本机结果：一键通过：示例被接受、篡改被拒绝；单次 0.075–0.226 秒。
+
+**示例与失败路径**：`demo/run_demo.sh` 先让技能自带的校验器接受公开示例，再对一份故意改坏的副本做校验，必须拒绝。
+
+**真实使用情况（如实）**：包内示例为合成公开样例；尚未收集课题组真实用户反馈。平台正式评测在隐藏案例上由 Agent 实际运行。
+
+**边界**：见 `SKILL.md`「Boundaries」与 `SUBMISSION.md` 3.3。
+
+**运行记录**：`run-record.json` → `practical_use_demo`（命令、退出码、耗时）；技能文件哈希在升级前后一致（`skill_files_untouched: true`），本次只增加了演示与说明文件。

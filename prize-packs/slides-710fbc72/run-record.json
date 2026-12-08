@@ -112,5 +112,35 @@
   "exit": 0,
   "saved_bundle": "prize-packs/slides-710fbc72/playground-arm.zip"
  },
- "note": "提交副本把 renderer_log 里的本机 pdftoppm 前缀替换为 pdftoppm；其余内容不变。"
+ "note": "提交副本把 renderer_log 里的本机 pdftoppm 前缀替换为 pdftoppm；其余内容不变。",
+ "github_url": "https://github.com/ZcwDev/evidence-bound-revision/tree/45cb30616117884d2044f54e6f4d5832a858736d/prize-packs/slides-710fbc72",
+ "github_commit": "45cb30616117884d2044f54e6f4d5832a858736d",
+ "github_http": "200",
+ "practical_use_demo": {
+  "script": "demo/run_demo.sh",
+  "source": "generated",
+  "exit": 0,
+  "example_accepted": true,
+  "tamper": {
+   "variant": "case_id",
+   "rejected": true
+  },
+  "steps": [
+   {
+    "cmd": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 prize-packs/slides-710fbc72/skills/scripts/slides_audit.py verify-result --result prize-packs/slides-710fbc72/skills/example/result.json --st",
+    "exit": 0,
+    "seconds": 0.057
+   },
+   {
+    "cmd": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 prize-packs/slides-710fbc72/skills/scripts/slides_audit.py verify-result --result /var/folders/gw/w2m2nz4d53jckjp80v6284n00000gn/T/tamper-fuz",
+    "exit": 1,
+    "seconds": 0.062
+   },
+   {
+    "cmd": "sh /Users/zhangcw/workspace/dp-arena/product-challenge-202612/prize-packs/slides-710fbc72/demo/run_demo.sh",
+    "exit": 0,
+    "seconds": 0.184
+   }
+  ]
+ }
 }

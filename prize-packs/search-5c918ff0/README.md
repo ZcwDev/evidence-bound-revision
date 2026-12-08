@@ -1,5 +1,7 @@
 # search-5c918ff0 奖金包
 
+> **GitHub 公开链接**：https://github.com/ZcwDev/evidence-bound-revision/tree/45cb30616117884d2044f54e6f4d5832a858736d/prize-packs/search-5c918ff0（匿名 200，提交 45cb306，含 2026-12-08 晚全部修复）
+
 对应赛题：多数据库联合检索 `challenge-5c918ff0`，release `r3-candidate`，官方最高 78。12 月已用 2 次（75.33、?），剩 3 次。
 
 ## 包里有什么
@@ -40,3 +42,21 @@ python3 -I skills/scripts/multidb_audit.py verify-result --result input/sample_r
 - 示例记录是合成数据；查询计划覆盖 5 库，原始记录里另出现 crossref/openalex，属样例设计。
 - 只审查询式与已抓回记录，不代替数据库执行。
 - 没有提交，等授权。
+
+## 实用性说明（2026-12-08 按官方作品模板整理）
+
+**解决什么问题**：Facet-by-facet 1:1 concept-parity cross-database query translation (PubMed, WoS, Scopus, IEEE Xplore, arXiv, Crossref, OpenAlex, Semantic Scholar, EuropePMC), recall-safe plural/wildcard discipline, canonical deduplicati
+
+**怎么运行**（无模型、无网络，三条命令内）：
+```sh
+sh demo/run_demo.sh
+```
+本机结果：一键通过：示例被接受、篡改被拒绝；单次 0.056–0.203 秒。
+
+**示例与失败路径**：`demo/run_demo.sh` 先让技能自带的校验器接受公开示例，再对一份故意改坏的副本做校验，必须拒绝。
+
+**真实使用情况（如实）**：包内示例为合成公开样例；尚未收集课题组真实用户反馈。平台正式评测在隐藏案例上由 Agent 实际运行。
+
+**边界**：见 `SKILL.md`「Boundaries」与 `SUBMISSION.md` 3.3。
+
+**运行记录**：`run-record.json` → `practical_use_demo`（命令、退出码、耗时）；技能文件哈希在升级前后一致（`skill_files_untouched: true`），本次只增加了演示与说明文件。
