@@ -1,0 +1,35 @@
+{
+  "command": "inventory",
+  "file_count": 1,
+  "files": [
+    {
+      "path": "/tmp/scix-real/real-review-16d/app/work/materials/manuscript.txt",
+      "size_bytes": 31034,
+      "sha256": "2ecdef52ea27d3c4823581c6a3ccfb4b0c7ebefe7ef042c17645ac7534fa94fb",
+      "line_count": 63,
+      "char_count": 30953,
+      "non_whitespace_chars": 26571,
+      "page_count": 1,
+      "headings": [
+        {
+          "line": 10,
+          "heading": "1. Introduction"
+        },
+        {
+          "line": 50,
+          "heading": "9. Conclusions"
+        },
+        {
+          "line": 63,
+          "heading": "References"
+        }
+      ],
+      "truncation_marker_lines": [],
+      "low_density_pages": [],
+      "possible_empty_or_scan": false
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "ok": true
+}

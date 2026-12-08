@@ -1,0 +1,58 @@
+{
+  "statistical_checks": {
+    "correlations": [],
+    "sample_sizes": [
+      {
+        "id": "SS-01",
+        "check_type": "sample_size",
+        "declared_total": 5583,
+        "arm_counts": {"FFR": 2804, "Angiography": 2779},
+        "attrition_explained": false,
+        "note": "Line 26: '10 RCTs ... including 5583 patients (2804 in the FFR arms and 2779 in the angiography arms)'. 2804 + 2779 = 5583."
+      },
+      {
+        "id": "SS-02",
+        "check_type": "sample_size",
+        "declared_total": 2804,
+        "arm_counts": [176, 160, 114, 509, 110, 49, 88, 586, 460, 552],
+        "attrition_explained": false,
+        "note": "Table 1 FFR-arm counts (FAMOUS, DK-CRUSH VI, DEFER-DES, FAME, Zhang, Thuesen, GRAFFITI, FLOWER-MI, FUTURE, RIPCORD 2) sum to 2804."
+      },
+      {
+        "id": "SS-03",
+        "check_type": "sample_size",
+        "declared_total": 2779,
+        "arm_counts": [174, 160, 115, 496, 110, 48, 84, 577, 467, 548],
+        "attrition_explained": false,
+        "note": "Table 1 angiography-arm counts sum to 2779."
+      },
+      {
+        "id": "SS-04",
+        "check_type": "sample_size",
+        "declared_total": 1005,
+        "arm_counts": {"FFR": 509, "Angiography": 496},
+        "attrition_explained": false,
+        "note": "FAME trial (line 26 and Table 1): 509 + 496 = 1005."
+      },
+      {
+        "id": "SS-05",
+        "check_type": "sample_size",
+        "declared_total": 229,
+        "arm_counts": {"FFR": 114, "Angiography": 115},
+        "attrition_explained": false,
+        "note": "DEFER-DES trial (line 26 and Table 1): 114 + 115 = 229."
+      },
+      {
+        "id": "SS-06",
+        "check_type": "sample_size",
+        "declared_total": 1163,
+        "arm_counts": {"FFR": 586, "Angiography": 577},
+        "attrition_explained": false,
+        "note": "FLOWER-MI trial (line 26 and Table 1): 586 + 577 = 1163."
+      }
+    ],
+    "multiplicity": [],
+    "effect_calibrations": []
+  },
+  "notes": "Correlation-vs-n p-value recomputation is not applicable: the manuscript reports no correlation coefficient r. Multiplicity correction (Bonferroni/BH-FDR) is not applicable: the p-values summarized in Sections 3, 5, and 9 are primary endpoints of independent trials, not multiple tests within a single study. Proportion-based p-values (e.g., DEFER, FAME, FLOWER-MI, FUTURE, RIPCORD 2) cannot be independently recomputed because raw event counts and denominators are not given; only arm-size conservation (SS-01..SS-06) is arithmetically verifiable from the text. Null-result interpretation is flagged separately as F-03."
+}

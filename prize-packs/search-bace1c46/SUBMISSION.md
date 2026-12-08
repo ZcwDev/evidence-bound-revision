@@ -70,3 +70,4 @@ python3 /skills/weekly-skill/scripts/quality_audit.py route
 ## 六、真实用户反馈
 
 暂无。
+**真实材料 Agent 实跑（2026-12-09，SciX run `35847b2b`，scix/dspro-high）**：输入为10 条真实 Europe PMC 题录（FFR 主题）。9/10 路由到设计专属评价工具，1 条 unknown；仅题录无法评 GRADE → 诚实 grade=null、not_pooled。证据与产物：`actual-use/scix-run-35847b2b.json`。

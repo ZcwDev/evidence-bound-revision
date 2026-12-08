@@ -145,6 +145,35 @@ WIN_DRIVE_RE = re.compile(r"^[A-Za-z]:")
 # ---------------------------------------------------------------------------
 
 
+
+def _xlsx_to_csv_text(path) -> str:
+    """Read the first worksheet of a real .xlsx into CSV text with the stdlib only (shared strings
+    resolved, inline numbers kept as written). Only used for .xlsx inputs; CSV/TSV paths are untouched."""
+    import csv as _csv, io as _io, zipfile as _zipfile
+    import xml.etree.ElementTree as _ET
+    NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    with _zipfile.ZipFile(path) as zf:
+        shared = []
+        if "xl/sharedStrings.xml" in zf.namelist():
+            root = _ET.fromstring(zf.read("xl/sharedStrings.xml"))
+            for si in root.iter(NS + "si"):
+                shared.append("".join(t.text or "" for t in si.iter(NS + "t")))
+        sheet = next((n for n in sorted(zf.namelist()) if re.match(r"xl/worksheets/sheet1\.xml$", n)), None) or next(n for n in sorted(zf.namelist()) if n.startswith("xl/worksheets/sheet"))
+        root = _ET.fromstring(zf.read(sheet))
+    buf = _io.StringIO(); w = _csv.writer(buf, lineterminator="\n")
+    for row in root.iter(NS + "row"):
+        cells = []
+        for c in row.iter(NS + "c"):
+            t = c.get("t"); v = c.find(NS + "v")
+            if t == "s" and v is not None:
+                cells.append(shared[int(v.text)])
+            elif t == "inlineStr":
+                cells.append("".join(x.text or "" for x in c.iter(NS + "t")))
+            else:
+                cells.append(v.text if v is not None and v.text is not None else "")
+        w.writerow(cells)
+    return buf.getvalue()
+
 def _sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -639,6 +668,8 @@ def _load_csv_safe(csv_path: Path, delimiter: str = ",") -> Dict[str, Any]:
     raw_bytes = csv_path.read_bytes()
     sha256 = _sha256_bytes(raw_bytes)
     size_bytes = len(raw_bytes)
+    if str(csv_path).lower().endswith(".xlsx"):
+        raw_bytes = _xlsx_to_csv_text(csv_path).encode("utf-8")
 
     work_bytes = raw_bytes[3:] if raw_bytes.startswith(b"\xef\xbb\xbf") else raw_bytes
     raw_lines = work_bytes.splitlines(keepends=True)

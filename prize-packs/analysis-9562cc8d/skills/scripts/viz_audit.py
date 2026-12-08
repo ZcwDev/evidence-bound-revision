@@ -246,6 +246,35 @@ DATA_ABS_PATH_RE = re.compile(
 )
 
 
+
+def _xlsx_to_csv_text(path) -> str:
+    """Read the first worksheet of a real .xlsx into CSV text with the stdlib only (shared strings
+    resolved, inline numbers kept as written). Only used for .xlsx inputs; CSV/TSV paths are untouched."""
+    import csv as _csv, io as _io, zipfile as _zipfile
+    import xml.etree.ElementTree as _ET
+    NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    with _zipfile.ZipFile(path) as zf:
+        shared = []
+        if "xl/sharedStrings.xml" in zf.namelist():
+            root = _ET.fromstring(zf.read("xl/sharedStrings.xml"))
+            for si in root.iter(NS + "si"):
+                shared.append("".join(t.text or "" for t in si.iter(NS + "t")))
+        sheet = next((n for n in sorted(zf.namelist()) if re.match(r"xl/worksheets/sheet1\.xml$", n)), None) or next(n for n in sorted(zf.namelist()) if n.startswith("xl/worksheets/sheet"))
+        root = _ET.fromstring(zf.read(sheet))
+    buf = _io.StringIO(); w = _csv.writer(buf, lineterminator="\n")
+    for row in root.iter(NS + "row"):
+        cells = []
+        for c in row.iter(NS + "c"):
+            t = c.get("t"); v = c.find(NS + "v")
+            if t == "s" and v is not None:
+                cells.append(shared[int(v.text)])
+            elif t == "inlineStr":
+                cells.append("".join(x.text or "" for x in c.iter(NS + "t")))
+            else:
+                cells.append(v.text if v is not None and v.text is not None else "")
+        w.writerow(cells)
+    return buf.getvalue()
+
 def _norm_marker(m: Any) -> str:
     s = str(m).strip()
     if s in MARKER_ALIASES:
@@ -320,7 +349,9 @@ def load_tabular_data(
         if not p.exists():
             raise FileNotFoundError(f"CSV file not found: {csv_path}")
         raw_bytes = p.read_bytes()
-        meta["source_type"] = "csv"
+        meta["source_type"] = "xlsx" if p.suffix.lower() == ".xlsx" else "csv"
+        if p.suffix.lower() == ".xlsx":
+            raw_bytes = _xlsx_to_csv_text(p).encode("utf-8")
         meta["path"] = str(p)
         meta["sha256"] = hashlib.sha256(raw_bytes).hexdigest()
         meta["has_bom"] = raw_bytes.startswith(b"\xef\xbb\xbf")

@@ -113,5 +113,28 @@
   "docx_text_extraction": false,
   "method": "monotone additive: UTF-8/CSV/old inputs behave byte-identically; new paths only trigger where the old code failed",
   "regression": "demo exit unchanged vs pre-patch record; harbor matrix 9/9 for graphics"
- }
+ },
+ "scix_agent_runs": [
+  {
+   "material": "real",
+   "run_id": "c5083836-b985-4681-9d13-eb3a9dd0a736",
+   "elapsed_s": 625,
+   "evidence": "actual-use/scix-run-c5083836.json",
+   "my_re_audit": {
+    "agent_audit": "3 audits run",
+    "my_verify_result": "exit 2 (see note)",
+    "status": "partial"
+   }
+  },
+  {
+   "material": "real",
+   "run_id": "77eca2f2-beef-4fc3-8529-7cc6068d4ebf",
+   "elapsed_s": 152,
+   "evidence": "actual-use/scix-run-77eca2f2.json",
+   "my_re_audit": {
+    "verify_result": "passed=true; status partial (honest)",
+    "extraction": "14 records with line locators and verbatim quotes from a real HIV-ML paper"
+   }
+  }
+ ]
 }

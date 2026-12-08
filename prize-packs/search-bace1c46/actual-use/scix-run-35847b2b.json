@@ -1,0 +1,190 @@
+{
+ "kind": "scix-agent-run-real-material",
+ "run_id": "35847b2b-866c-4d85-9e84-47ae907d73b0",
+ "state": "completed",
+ "started": "2026-12-09T00:51:56",
+ "elapsed_s": 343,
+ "model": "scix/dspro-high",
+ "driver": "SciX local brain API (/api/v1/chat); same engine as desktop; UI black after 0.11.7",
+ "real_material": {
+  "type": "open-access paper full text (Europe PMC) or real bibliographic records",
+  "paper": "ffr",
+  "pmcid": "PMC9689124",
+  "title": "Fractional Flow Reserve-Guided Coronary Revascularization: Evidence from Randomized and Non-Randomized Studies",
+  "journal": "Diagnostics",
+  "year": "2022",
+  "doi": "10.3390/diagnostics12112659",
+  "chars": 30625,
+  "sha256": "2ecdef52ea27d3c4823581c6a3ccfb4b0c7ebefe7ef042c17645ac7534fa94fb"
+ },
+ "workspace": "/tmp/scix-real/real-search-bace",
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-search-bace/skills/weekly-skill/SKILL.md\"}"
+  },
+  {
+   "step": 2,
+   "name": "bash",
+   "args": "{\"command\":\"find /tmp/scix-real/real-search-bace -maxdepth 4 -type d | sort\",\"description\":\"List directory tree\"}"
+  },
+  {
+   "step": 2,
+   "name": "bash",
+   "args": "{\"command\":\"find /tmp/scix-real/real-search-bace -maxdepth 4 -type f | sort\",\"description\":\"List files in tree\"}"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-search-bace/input/case.json\"}"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-search-bace/input/input_sample.json\"}"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-search-bace/prompt.txt\"}"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-search-bace/run.json\"}"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-search-bace/run-meta.json\"}"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-search-bace/run.err\"}"
+  },
+  {
+   "step": 4,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-search-bace/skills/weekly-skill/README.md\"}"
+  },
+  {
+   "step": 4,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-search-bace/skills/weekly-skill/references/appraisal_frameworks.md\"}"
+  },
+  {
+   "step": 4,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-search-bace/skills/weekly-skill/scripts/quality_audit.py\"}"
+  },
+  {
+   "step": 5,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-search-bace/skills/weekly-skill/scripts/quality_audit.py\",\"offset\":1382}"
+  },
+  {
+   "step": 6,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-search-bace/skills/weekly-skill/scripts/quality_audit.py\",\"offset\":2679}"
+  },
+  {
+   "step": 7,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-search-bace/skills/weekly-skill/GITHUB_URL.txt\"}"
+  },
+  {
+   "step": 7,
+   "name": "bash",
+   "args": "{\"command\":\"find /tmp/scix-real/real-search-bace/skills/weekly-skill -type f | sort\",\"description\":\"List all skill files\"}"
+  },
+  {
+   "step": 8,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-search-bace && sed -n '541,580p' skills/weekly-skill/scripts/quality_audit.py\",\"description\":\"Show DESIGN_REQUIRED_CANONICAL block\"}"
+  },
+  {
+   "step": 8,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-search-bace && sed -n '91,100p' skills/weekly-skill/scripts/quality_audit.py\",\"description\":\"Show observational required domains in FRAMEWORK_SPECS\"}"
+  },
+  {
+   "step": 9,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-search-bace && mkdir -p tmp/scix-real/real-search-bace/app/output tmp/scix-real/real-search-bace/app/work && ls -la tmp/scix-real/real-search-bace/app/\",\"description\":\"Create nested output and work directories\"}"
+  },
+  {
+   "step": 10,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-search-bace && python3 skills/weekly-skill/scripts/quality_audit.py route --design observational\",\"description\":\"Route observational design\"}"
+  },
+  {
+   "step": 10,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-search-bace && python3 skills/weekly-skill/scripts/quality_audit.py route --design systematic_review\",\"description\":\"Route systematic review design\"}"
+  },
+  {
+   "step": 10,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-search-bace && python3 skills/weekly-skill/scripts/quality_audit.py route --design diagnostic\",\"description\":\"Route diagnostic accuracy design\"}"
+  },
+  {
+   "step": 10,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-search-bace && python3 skills/weekly-skill/scripts/quality_audit.py route --design computational\",\"description\":\"Route computational design\"}"
+  },
+  {
+   "step": 10,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-search-bace && python3 skills/weekly-skill/scripts/quality_audit.py route --design case_report\",\"description\":\"Route case report design\"}"
+  },
+  {
+   "step": 11,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-search-bace && python3 skills/weekly-skill/scripts/quality_audit.py grade --design observational --framework ROBINS-I --downgrades 2 --upgrades 0\",\"description\":\"Grade observational ROBINS-I example\"}"
+  },
+  {
+   "step": 11,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-search-bace && python3 skills/weekly-skill/scripts/quality_audit.py grade --design diagnostic --downgrades 0 --upgrades 0\",\"description\":\"Grade diagnostic accuracy example\"}"
+  },
+  {
+   "step": 11,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-search-bace && python3 skills/weekly-skill/scripts/quality_audit.py grade --design case_report --downgrades 0 --upgrades 0\",\"description\":\"Grade case report example\"}"
+  },
+  {
+   "step": 11,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-search-bace && python3 skills/weekly-skill/scripts/quality_audit.py grade --design computational --downgrades 0 --upgrades 0\",\"description\":\"Grade computational example\"}"
+  },
+  {
+   "step": 12,
+   "name": "write",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-search-bace/tmp/scix-real/real-search-bace/app/output/result.json\",\"content\":\"{\\n  \\\"case_id\\\": \\\"REAL-appraise-bace\\\",\\n  \\\"title\\\": \\\"文献研究质量评价（真实检索记录）\\\",\\n  \\\"status\\\": \\\"partial\\\",\\n  \\\"pooling_decision\\\": {\\n    \\\"decision\\\": \\\"not_pooled\\\",\\n    \\\"rationale\\\": "
+  },
+  {
+   "step": 13,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-search-bace && python3 -m json.tool tmp/scix-real/real-search-bace/app/output/result.json > /dev/null && echo \\\"JSON valid\\\"\",\"description\":\"Validate result.json syntax\"}"
+  },
+  {
+   "step": 14,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-search-bace && python3 skills/weekly-skill/scripts/quality_audit.py audit tmp/scix-real/real-search-bace/app/output/result.json --input-case input/case.json --strict; echo \\\"EXIT_CODE=$?\\\"\",\"description\":\"Run strict audit on result.json\"}"
+  },
+  {
+   "step": 15,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-search-bace && python3 -c \\\"\\nimport json\\nd = json.load(open('tmp/scix-real/real-search-bace/app/output/result.json'))\\nprint('status:', d['status'])\\nprint('appraisals:', len(d['appraisals']))\\nfrom collections import Counter\\nc = Counter(a['study_design'] for a "
+  }
+ ],
+ "final_answer": "已完成。按 `weekly-skill`（`literature-research-quality-appraisal`）流程逐条处理了 10 条真实检索记录，`route`/`grade`/`audit` 三个子命令均已运行，`audit --strict` 退出码为 0。\n\n## 设计类型数量（10 条，逐条路由）\n\n| 研究设计 | 数量 | 对应记录 |\n|---|---|---|\n| 观察性/队列（ROBINS-I + STROBE） | 3 | FAST residual、ACS 中 FFR 依从性、全国性队列预后 |\n| 诊断准确性（QUADAS-2 + STARD） | 2 | AI 血管造影 FFR 验证、OCT-FFR 前瞻性多中心 |\n| 系统综述/Meta 分析（AMSTAR 2 + PRISMA） | 1 | FFR in ACS 贝叶斯 Meta 分析 |\n| 计算/AI 模型（PROBAST + TRIPOD+AI） | 1 | 血管造影视频+血液参数融合预测 FFR |\n| 病例报告（JBI + CARE） | 1 | 腺苷致致命性支气管痉挛 |\n| 述评/社论（不适用 RoB 工具） | 1 | CT-FFR \"hype justified?\" 评论 |\n| 设计不明（unknown） | 1 | FFR 引导颅内次最大球囊成形术 |\n\n合计 10 条，其中 9 条可从标题推断设计并完成工具/清单路由；1 条（`pmid:42232525`）因标题仅描述介入技术、无\"研究/试验/病例/队列\"信号，标记 `unknown`。\n\n## 质量评价\n\n输入仅含题录（标题/作者/年份/期刊/DOI/PMID），无摘要、全文、方案或注册信息，因此：\n\n- 所有方法学域均判为 `insufficient_information`，并在 `locator` 说明需要全文 Methods/Results 或注册方案；\n- 逐条 `overall_risk` 为 `insufficient_information`，`grade` 为 `null`（GRADE 确定性在获得全文前不可评估）；\n- 顶层 `status` 为 `partial`，`pooling_decision` 为 `not_pooled`（异质设计不合并）。\n\n## 审计结果（`--strict`）\n\n- `ok: true`，`error_count: 0`，退出码 0；\n- `warning_count: 1`——仅对 `unknown` 设计的记录报 `missing_framework_declaration`，这是诚实的结果（设计未定，尚无法指定 RoB 工具）；\n- `records_checked: 10`，`contract_checked: true`。\n\n`route`/`grade` 子命令的确定性输出与脚本框架矩阵一致（观察性+ROBINS-I 起点 High 并降级、诊断起点 High、病例报告起点 Very Low、计算模型起点 Low）。\n\n交付文件：[result.json](/tmp/scix-real/real-search-bace/tmp/scix-real/real-search-bace/app/output/result.json)，中间目录 `/tmp/scix-real/real-search-bace/tmp/scix-real/real-search-bace/app/work` 已建（本次无中间产物）。",
+ "independent_re_audit": {
+  "agent_audit": "route/grade/audit run; audit --strict exit 0, 1 warning (agent-reported; audit JSON not persisted to output)",
+  "routing": "9/10 real records routed to design-specific tools, 1 unknown"
+ },
+ "note": "",
+ "outputs": {}
+}

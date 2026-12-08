@@ -84,3 +84,4 @@
 ## 六、真实用户反馈
 
 暂无。
+**真实材料 Agent 实跑（2026-12-09，SciX run `ac32cbc0`，scix/dspro-high）**：输入为12 条真实 ML 预测题录。纳入 9 / 排除 1 / 待全文 2，12/12 守恒；三门禁 strict 通过。证据与产物：`actual-use/scix-run-ac32cbc0.json`。

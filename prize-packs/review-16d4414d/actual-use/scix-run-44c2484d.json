@@ -1,0 +1,146 @@
+{
+ "kind": "scix-agent-run-real-material",
+ "run_id": "44c2484d-e0a5-4bfc-8b99-2467b6b48980",
+ "state": "completed",
+ "started": "2026-12-09T00:41:21",
+ "elapsed_s": 544,
+ "model": "scix/dspro-high",
+ "driver": "SciX local brain API (/api/v1/chat); same engine as desktop; UI black after 0.11.7",
+ "real_material": {
+  "type": "open-access paper full text (Europe PMC) or real bibliographic records",
+  "paper": "ffr",
+  "pmcid": "PMC9689124",
+  "title": "Fractional Flow Reserve-Guided Coronary Revascularization: Evidence from Randomized and Non-Randomized Studies",
+  "journal": "Diagnostics",
+  "year": "2022",
+  "doi": "10.3390/diagnostics12112659",
+  "chars": 30625,
+  "sha256": "2ecdef52ea27d3c4823581c6a3ccfb4b0c7ebefe7ef042c17645ac7534fa94fb"
+ },
+ "workspace": "/tmp/scix-real/real-review-16d",
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "bash",
+   "args": "{\"command\":\"ls -la /tmp/scix-real/real-review-16d/ && echo \\\"---SKILLS---\\\" && ls -la /tmp/scix-real/real-review-16d/skills/weekly-skill/ && echo \\\"---INPUT---\\\" && ls -la /tmp/scix-real/real-review-16d/input/ && echo \\\"---APP---\\\" && ls -la /tmp/scix-real/real-review-16d/app/ 2>/dev/null\",\"descript"
+  },
+  {
+   "step": 2,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-review-16d/skills/weekly-skill/SKILL.md\"}"
+  },
+  {
+   "step": 2,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-review-16d/input/case.json\"}"
+  },
+  {
+   "step": 2,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-review-16d/skills/weekly-skill/README.md\"}"
+  },
+  {
+   "step": 3,
+   "name": "bash",
+   "args": "{\"command\":\"find /tmp/scix-real/real-review-16d/skills/weekly-skill -type f | sort\",\"description\":\"List all skill files\"}"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-review-16d/input/manuscript.txt\"}"
+  },
+  {
+   "step": 4,
+   "name": "bash",
+   "args": "{\"command\":\"awk '{printf \\\"%d\\\\t%d\\\\n\\\", NR, length($0)}' /tmp/scix-real/real-review-16d/input/manuscript.txt\",\"description\":\"Check line lengths of manuscript\"}"
+  },
+  {
+   "step": 5,
+   "name": "bash",
+   "args": "{\"command\":\"for n in 5 11 14 16 19 20 23; do echo \\\"=====LINE $n=====\\\"; awk -v n=$n 'NR==n{print $0}' /tmp/scix-real/real-review-16d/input/manuscript.txt; done\",\"description\":\"Print full text of long lines 5-23\"}"
+  },
+  {
+   "step": 6,
+   "name": "bash",
+   "args": "{\"command\":\"for n in 26 42 45 48 51 52; do echo \\\"=====LINE $n=====\\\"; awk -v n=$n 'NR==n{print $0}' /tmp/scix-real/real-review-16d/input/manuscript.txt; done\",\"description\":\"Print full text of long lines 26-52\"}"
+  },
+  {
+   "step": 7,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-review-16d/skills/weekly-skill/references/rubric_and_taxonomy.md\"}"
+  },
+  {
+   "step": 7,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-review-16d/skills/weekly-skill/scripts/logic_review_audit.py\"}"
+  },
+  {
+   "step": 8,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-review-16d/skills/weekly-skill/scripts/logic_review_audit.py\",\"offset\":1372}"
+  },
+  {
+   "step": 9,
+   "name": "bash",
+   "args": "{\"command\":\"set -e\\nROOT=/tmp/scix-real/real-review-16d\\nmkdir -p \\\"$ROOT/app/work/materials\\\"\\ncp \\\"$ROOT/input/manuscript.txt\\\" \\\"$ROOT/app/work/materials/manuscript.txt\\\"\\necho \\\"--- sha256 of manuscript ---\\\"\\nshasum -a 256 \\\"$ROOT/input/manuscript.txt\\\"\\necho \\\"--- work/output dirs ---\\\"\\nls -l"
+  },
+  {
+   "step": 10,
+   "name": "write",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-review-16d/app/work/statistical_checks.json\",\"content\":\"{\\n  \\\"statistical_checks\\\": {\\n    \\\"correlations\\\": [],\\n    \\\"sample_sizes\\\": [\\n      {\\n        \\\"id\\\": \\\"SS-01\\\",\\n        \\\"check_type\\\": \\\"sample_size\\\",\\n        \\\"declared_total\\\": 5583,\\n        \\\"ar"
+  },
+  {
+   "step": 11,
+   "name": "write",
+   "args": "{\"content\":\"{\\n  \\\"case_id\\\": \\\"REAL-ffr-16d\\\",\\n  \\\"case_id_source\\\": \\\"input/case.json:case_id\\\",\\n  \\\"status\\\": \\\"partial\\\",\\n  \\\"title\\\": \\\"Logic & Argument Review: Fractional Flow Reserve-Guided Coronary Revascularization (Diagnostics 2022)\\\",\\n  \\\"sources\\\": [\\n    {\\n      \\\"path\\\": \\\"/tmp/sc"
+  },
+  {
+   "step": 12,
+   "name": "bash",
+   "args": "{\"command\":\"set +e\\nROOT=/tmp/scix-real/real-review-16d\\nSK=$ROOT/skills/weekly-skill/scripts/logic_review_audit.py\\necho \\\"===== 1. inventory =====\\\"\\npython3 \\\"$SK\\\" inventory --root \\\"$ROOT/app/work/materials\\\" --output \\\"$ROOT/app/output/inventory.json\\\" --strict\\necho \\\"exit=$?\\\"\\necho \\\"===== "
+  },
+  {
+   "step": 13,
+   "name": "bash",
+   "args": "{\"command\":\"ROOT=/tmp/scix-real/real-review-16d\\npython3 - <<'PY'\\nimport json\\nfor f in [\\\"inventory.json\\\",\\\"stats-audit.json\\\",\\\"review-audit.json\\\"]:\\n    p=f\\\"{'/tmp/scix-real/real-review-16d/app/output'}/{f}\\\"\\n    d=json.load(open(p))\\n    print(\\\"=\\\"*20, f, \\\"=\\\"*20)\\n    print(\\\"ok:\\\", d.ge"
+  },
+  {
+   "step": 14,
+   "name": "bash",
+   "args": "{\"command\":\"set -e\\nROOT=/tmp/scix-real/real-review-16d\\npython3 - <<'PY'\\nimport json, shutil\\nroot=\\\"/tmp/scix-real/real-review-16d\\\"\\nam=json.load(open(root+\\\"/app/work/argument_map.json\\\", encoding=\\\"utf-8\\\"))\\n\\n# Required output_contract fields: case_id, status, sources, checks, uncertainties\\"
+  },
+  {
+   "step": 15,
+   "name": "bash",
+   "args": "{\"command\":\"set +e\\nROOT=/tmp/scix-real/real-review-16d\\nSK=$ROOT/skills/weekly-skill/scripts/logic_review_audit.py\\necho \\\"===== 4. verify-result =====\\\"\\npython3 \\\"$SK\\\" verify-result \\\\\\n  --result \\\"$ROOT/app/output/result.json\\\" \\\\\\n  --manuscript \\\"$ROOT/app/work/materials/manuscript.txt\\\" \\\\\\"
+  },
+  {
+   "step": 16,
+   "name": "bash",
+   "args": "{\"command\":\"ROOT=/tmp/scix-real/real-review-16d\\npython3 - <<'PY'\\nimport json\\nd=json.load(open(\\\"/tmp/scix-real/real-review-16d/app/output/result-audit.json\\\", encoding=\\\"utf-8\\\"))\\nprint(\\\"ok:\\\", d.get(\\\"ok\\\"))\\nprint(\\\"errors:\\\", json.dumps(d.get(\\\"errors\\\",[]), ensure_ascii=False)[:2000])\\nprin"
+  },
+  {
+   "step": 17,
+   "name": "bash",
+   "args": "{\"command\":\"ROOT=/tmp/scix-real/real-review-16d\\necho \\\"=== output dir ===\\\"\\nls -la \\\"$ROOT/app/output\\\"\\necho \\\"=== required_files check ===\\\"\\nfor f in result.json argument_map.json statistical-checks.json inventory.json; do\\n  test -f \\\"$ROOT/app/output/$f\\\" && echo \\\"OK  $f\\\" || echo \\\"MISSING "
+  }
+ ],
+ "final_answer": "审查已完成，四条审计命令均以 `--strict` 通过。以下是中文汇报。\n\n## 一、审查对象与范围说明\n\n论文为真实开放获取综述 *Fractional Flow Reserve-Guided Coronary Revascularization: Evidence from Randomized and Non-Randomized Studies*（Diagnostics 2022, doi:10.3390/diagnostics12112659, PMC9689124）。输入为纯文本版（正文完整，**参考文献列表已删除**），因此 `citation_support` 只能核查归属、措辞、限定语与范围，无法逐条核对引文原文；最终 `status` 记为 `partial`，并在 `uncertainties` 中写明此边界（未断言任何 `unsupported_citation`）。\n\n## 二、Finding 数量与严重度分布\n\n共 6 条 finding，分布如下（`result.json` 内 `overall_verdict.severity_summary` 与此严格一致）：\n\n| 严重度 | 数量 | Finding |\n|---|---|---|\n| fatal | 0 | — |\n| critical | 0 | — |\n| major | 1 | F-01 |\n| minor | 3 | F-02、F-03、F-04 |\n| suggestion | 2 | F-05、F-06 |\n\n类别分布：`internal_contradiction` ×2、`statistical_error` ×1、`reporting_norm` ×3。总体结论：`minor_revision`（置信度 `medium`），决定性 finding 为 F-01。\n\n## 三、最严重的 2 条（附行号）\n\n**1. F-01（major，internal_contradiction / cross_section_contradiction，第 42 行 vs 第 45 行）**\n- 第 42 行：\"Most of the RCTs investigating FFR-guided revascularization consistently excluded patients with left main coronary disease, chronic total occlusions, **STEMI**, previous CABG, recent MI, or severely calcified coronary disease\"\n- 第 45 行：\"Other limitations could be associated with those studies **recruiting a high proportion of patients with STEMI** and multivessel disease\"\n- 两处引用同一批文献 [15,16]（FLOWER-MI、FUTURE），却一处称其\"排除 STEMI\"、一处称其\"纳入大量 STEMI\"，直接矛盾；该细节是\"entry bias 解释 RCT 与观察性研究差异\"这一论证链的关键支撑。\n\n**2. F-02（minor，internal_contradiction / cross_section_contradiction，第 45 行）**\n- \"**three** were early interrupted due to safety concerns or slow recruitment\"\n- 同段后文：\"**two** RCTs were underpowered to detect clinical events, with those studies prematurely interrupted during the recruitment phase\"\n- 前句称 3 项 [9,14,16] 提前终止，后句又称另有 2 项 [12,17] 也提前终止，字面合计至少 4–5 项，与\"three\"计数冲突。\n\n其余四条为：F-03（minor，`p_gt_005_as_no_effect`，第 26 行\"no benefit was evident\"把无统计学差异表述为无获益）；F-04（minor，reporting_norm，第 51 行结论引用未发表的 FRAME-AMI 会议数据）；F-05/F-06（suggestion，分别为第 23 行\"Most of these studies…\"缺乏可复现的检索/纳入标准、第 19 行 DEFER 死亡率百分比未标注分组方向）。每条均含逐字引文、Section+Paragraph+Line 定位及可直接替换的改写句。\n\n## 四、四条审计结果（`--strict`，退出码均为 0）\n\n| 命令 | 输出 | errors | warnings | 结论 |\n|---|---|---|---|---|\n| 1. inventory | inventory.json | 0 | 0 | ok |\n| 2. verify-stats | stats-audit.json | 0 | 0 | ok（样本量守恒全部通过：5583=2804+2779、FAME 1005、DEFER-DES 229、FLOWER-MI 1163 及 Table 1 各臂加和） |\n| 3. verify-review | review-audit.json | 0 | 0 | ok（6 条 finding 引文与行号全部命中原文） |\n| 4. verify-result | result-audit.json | 0 | 0 | ok（output_contract 的 required_fields 与 required_files 全部满足） |\n\n统计复核说明：手稿未报告相关系数 r，故 `t = r·√((n-2)/(1-r²))` 复核不适用；所引 p 值为各独立试验的主要终点，多重检验校正不适用；比例型 p 值因原文未给原始事件数与分母，无法独立重算，已在 `uncertainties` 中如实说明。\n\n## 五、交付物\n\n`result.json`（最终交付）、`argument_map.json`、`statistical-checks.json`、`inventory.json` 及四份审计报告均已写入 `/tmp/scix-real/real-review-16d/app/output/`。\n\n```widget\nfile path=\"/tmp/scix-real/real-review-16d/app/output/result.json\" title=\"最终审查结果 result.json\" desc=\"6 条 finding、6 条论证链、总体结论与统计复核，满足 output_contract\"\nfile path=\"/tmp/scix-real/real-review-16d/app/output/argument_map.json\" title=\"论证图 argument_map.json\" desc=\"逐条 finding（逐字引文+行号）、argument chains、excluded_non_flaws、facet_coverage\"\nfile path=\"/tmp/scix-real/real-review-16d/app/output/statistical-checks.json\" title=\"统计复核 statistical-checks.json\" desc=\"样本量守恒与相关系数/多重检验/效应量适用性说明\"\nfile path=\"/tmp/scix-real/real-review-16d/app/output/inventory.json\" title=\"材料清点 inventory.json\" desc=\"原稿 SHA-256、章节行号与截断检测\"\n```",
+ "independent_re_audit": {
+  "verify_stats": "exit 0",
+  "verify_review": "exit 0",
+  "verify_result": "exit 0, 0 errors",
+  "findings": "6 (1 major, 3 minor, 2 suggestion)",
+  "status": "partial (honest: reference list removed so citation support not asserted)"
+ },
+ "note": "",
+ "outputs": {
+  "review-audit.json": "ae90b92aa2e12f25",
+  "result.json": "cb51f5a78a7418bf",
+  "argument_map.json": "974705739c0fe72c",
+  "inventory.json": "33fac3406d6d58b2",
+  "stats-audit.json": "391d6d2ed8faf871",
+  "result-audit.json": "147eb7bf970af649",
+  "statistical-checks.json": "e5072a3e605c0006"
+ }
+}

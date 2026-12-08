@@ -1,0 +1,1764 @@
+{
+  "case_id": "REAL-dedup-5c91",
+  "status": "complete",
+  "database_status": [
+    {
+      "database": "europepmc",
+      "status": "ok",
+      "retrieved": 12,
+      "http_status": null
+    }
+  ],
+  "queries": [
+    {
+      "database": "europepmc",
+      "query": "(TITLE:\"lithium\" OR ABSTRACT:\"lithium\") AND (TITLE:\"battery\" OR TITLE:\"batteries\" OR ABSTRACT:\"battery\" OR ABSTRACT:\"batteries\")",
+      "status": "ok"
+    }
+  ],
+  "prisma_flow": {
+    "per_db_retrieved": {
+      "europepmc": 12
+    },
+    "total_retrieved": 12,
+    "duplicates_removed": 0,
+    "unique_records": 12,
+    "conserved": true
+  },
+  "coverage": {
+    "unique_contribution_by_db": {
+      "europepmc": 12
+    },
+    "unique_contribution_in_window_by_db": {
+      "europepmc": 12
+    },
+    "overlap_matrix": {
+      "europepmc": {
+        "europepmc": 12
+      }
+    },
+    "systematic_field_gaps": {
+      "europepmc": {
+        "doi": 0.0833,
+        "pmid": 0.0833,
+        "year": 0.0833,
+        "journal": 0.0,
+        "authors": 0.0,
+        "abstract": 1.0,
+        "citations": 1.0
+      }
+    }
+  },
+  "merged": {
+    "ok": true,
+    "command": "dedup",
+    "prisma_flow": {
+      "per_db_retrieved": {
+        "europepmc": 12
+      },
+      "total_retrieved": 12,
+      "duplicates_removed": 0,
+      "unique_records": 12,
+      "conserved": true
+    },
+    "coverage": {
+      "unique_contribution_by_db": {
+        "europepmc": 12
+      },
+      "unique_contribution_in_window_by_db": {
+        "europepmc": 12
+      },
+      "overlap_matrix": {
+        "europepmc": {
+          "europepmc": 12
+        }
+      },
+      "systematic_field_gaps": {
+        "europepmc": {
+          "doi": 0.0833,
+          "pmid": 0.0833,
+          "year": 0.0833,
+          "journal": 0.0,
+          "authors": 0.0,
+          "abstract": 1.0,
+          "citations": 1.0
+        }
+      }
+    },
+    "conflicts_count": 0,
+    "arbitration_queue_count": 0,
+    "post_cutoff_ids": [],
+    "records": [
+      {
+        "canonical_id": "CAN-0001",
+        "title": "Structure-performance relationships of redox mediators in the lithium-sulfur battery.",
+        "authors": [
+          "Vailaya G",
+          "Townsend WJV",
+          "Kibler AJ",
+          "Holc C",
+          "Searle JS",
+          "Black MR",
+          "Newton GN",
+          "Walsh DA",
+          "Johnson LR."
+        ],
+        "year": 2026,
+        "pub_date": null,
+        "journal": "Energy Environ Sci",
+        "doi": "10.1039/d6ee01899h",
+        "pmid": "43005830",
+        "pmcid": null,
+        "arxiv_id": null,
+        "abstract": null,
+        "doc_type": "unknown",
+        "retracted": false,
+        "preprint_superseded": false,
+        "post_cutoff": false,
+        "needs_arbitration": false,
+        "source_dbs": [
+          "europepmc"
+        ],
+        "source_records": [
+          {
+            "db": "europepmc",
+            "raw_id": "43005830",
+            "raw_ref": "europepmc:43005830",
+            "title": "Structure-performance relationships of redox mediators in the lithium-sulfur battery.",
+            "authors": [
+              "Vailaya G",
+              "Townsend WJV",
+              "Kibler AJ",
+              "Holc C",
+              "Searle JS",
+              "Black MR",
+              "Newton GN",
+              "Walsh DA",
+              "Johnson LR."
+            ],
+            "journal": "Energy Environ Sci",
+            "venue": "Energy Environ Sci",
+            "doc_type": "unknown",
+            "year": 2026,
+            "pub_date": null,
+            "doi": "10.1039/d6ee01899h",
+            "pmid": "43005830",
+            "arxiv_id": null,
+            "abstract": null,
+            "citations": null,
+            "retracted": false
+          }
+        ],
+        "field_provenance": {
+          "title": "europepmc",
+          "year": "europepmc",
+          "doi": "europepmc",
+          "pmid": "europepmc",
+          "doc_type": "europepmc",
+          "journal": "europepmc",
+          "authors": "europepmc"
+        },
+        "normalization_notes": [],
+        "dedup_match_rules": [],
+        "conflicts": []
+      },
+      {
+        "canonical_id": "CAN-0002",
+        "title": "Lithium battery supply chain and waste, and lithium and per- and polyfluoroalkyl substances in drinking water in the United States.",
+        "authors": [
+          "Li S, Uemori E."
+        ],
+        "year": 2026,
+        "pub_date": null,
+        "journal": "Ecotoxicol Environ Saf",
+        "doi": "10.1016/j.ecoenv.2026.120991",
+        "pmid": "42956636",
+        "pmcid": null,
+        "arxiv_id": null,
+        "abstract": null,
+        "doc_type": "unknown",
+        "retracted": false,
+        "preprint_superseded": false,
+        "post_cutoff": false,
+        "needs_arbitration": false,
+        "source_dbs": [
+          "europepmc"
+        ],
+        "source_records": [
+          {
+            "db": "europepmc",
+            "raw_id": "42956636",
+            "raw_ref": "europepmc:42956636",
+            "title": "Lithium battery supply chain and waste, and lithium and per- and polyfluoroalkyl substances in drinking water in the United States.",
+            "authors": [
+              "Li S, Uemori E."
+            ],
+            "journal": "Ecotoxicol Environ Saf",
+            "venue": "Ecotoxicol Environ Saf",
+            "doc_type": "unknown",
+            "year": 2026,
+            "pub_date": null,
+            "doi": "10.1016/j.ecoenv.2026.120991",
+            "pmid": "42956636",
+            "arxiv_id": null,
+            "abstract": null,
+            "citations": null,
+            "retracted": false
+          }
+        ],
+        "field_provenance": {
+          "title": "europepmc",
+          "year": "europepmc",
+          "doi": "europepmc",
+          "pmid": "europepmc",
+          "doc_type": "europepmc",
+          "journal": "europepmc",
+          "authors": "europepmc"
+        },
+        "normalization_notes": [],
+        "dedup_match_rules": [],
+        "conflicts": []
+      },
+      {
+        "canonical_id": "CAN-0003",
+        "title": "Lithium-Ion Battery Safety Evaluation by Quantifying Lithium Plating Degree Based on Pressure Signals.",
+        "authors": [
+          "Liu H",
+          "Zhu J",
+          "Weng W",
+          "Shen B",
+          "Fan W",
+          "Wang Y",
+          "Lu H",
+          "He W",
+          "Lin C",
+          "Wei X",
+          "Dai H."
+        ],
+        "year": 2026,
+        "pub_date": null,
+        "journal": "Adv Sci (Weinh)",
+        "doi": "10.1002/advs.77129",
+        "pmid": "42579373",
+        "pmcid": null,
+        "arxiv_id": null,
+        "abstract": null,
+        "doc_type": "unknown",
+        "retracted": false,
+        "preprint_superseded": false,
+        "post_cutoff": false,
+        "needs_arbitration": false,
+        "source_dbs": [
+          "europepmc"
+        ],
+        "source_records": [
+          {
+            "db": "europepmc",
+            "raw_id": "42579373",
+            "raw_ref": "europepmc:42579373",
+            "title": "Lithium-Ion Battery Safety Evaluation by Quantifying Lithium Plating Degree Based on Pressure Signals.",
+            "authors": [
+              "Liu H",
+              "Zhu J",
+              "Weng W",
+              "Shen B",
+              "Fan W",
+              "Wang Y",
+              "Lu H",
+              "He W",
+              "Lin C",
+              "Wei X",
+              "Dai H."
+            ],
+            "journal": "Adv Sci (Weinh)",
+            "venue": "Adv Sci (Weinh)",
+            "doc_type": "unknown",
+            "year": 2026,
+            "pub_date": null,
+            "doi": "10.1002/advs.77129",
+            "pmid": "42579373",
+            "arxiv_id": null,
+            "abstract": null,
+            "citations": null,
+            "retracted": false
+          }
+        ],
+        "field_provenance": {
+          "title": "europepmc",
+          "year": "europepmc",
+          "doi": "europepmc",
+          "pmid": "europepmc",
+          "doc_type": "europepmc",
+          "journal": "europepmc",
+          "authors": "europepmc"
+        },
+        "normalization_notes": [],
+        "dedup_match_rules": [],
+        "conflicts": []
+      },
+      {
+        "canonical_id": "CAN-0004",
+        "title": "Evidence for multi-Li&lt;sup&gt;+&lt;/sup&gt; clustering in lithium-ion battery electrolytes.",
+        "authors": [
+          "Stevenson JM",
+          "Agarwal G",
+          "Debnath S",
+          "Goldsmith ZK",
+          "Mondal M",
+          "Svirinovsky-Arbeli A",
+          "Yeu IW",
+          "Metlay AS",
+          "Kwon Y",
+          "Bhai L",
+          "Guha RD",
+          "Keeler EG",
+          "Weber JL",
+          "Steingart DA",
+          "Marbella LE",
+          "Urban A",
+          "Jacobson LD",
+          "Halls MD",
+          "Friesner RA."
+        ],
+        "year": 2026,
+        "pub_date": null,
+        "journal": "Nature",
+        "doi": "10.1038/s41586-026-11138-7",
+        "pmid": "42875568",
+        "pmcid": null,
+        "arxiv_id": null,
+        "abstract": null,
+        "doc_type": "unknown",
+        "retracted": false,
+        "preprint_superseded": false,
+        "post_cutoff": false,
+        "needs_arbitration": false,
+        "source_dbs": [
+          "europepmc"
+        ],
+        "source_records": [
+          {
+            "db": "europepmc",
+            "raw_id": "42875568",
+            "raw_ref": "europepmc:42875568",
+            "title": "Evidence for multi-Li&lt;sup&gt;+&lt;/sup&gt; clustering in lithium-ion battery electrolytes.",
+            "authors": [
+              "Stevenson JM",
+              "Agarwal G",
+              "Debnath S",
+              "Goldsmith ZK",
+              "Mondal M",
+              "Svirinovsky-Arbeli A",
+              "Yeu IW",
+              "Metlay AS",
+              "Kwon Y",
+              "Bhai L",
+              "Guha RD",
+              "Keeler EG",
+              "Weber JL",
+              "Steingart DA",
+              "Marbella LE",
+              "Urban A",
+              "Jacobson LD",
+              "Halls MD",
+              "Friesner RA."
+            ],
+            "journal": "Nature",
+            "venue": "Nature",
+            "doc_type": "unknown",
+            "year": 2026,
+            "pub_date": null,
+            "doi": "10.1038/s41586-026-11138-7",
+            "pmid": "42875568",
+            "arxiv_id": null,
+            "abstract": null,
+            "citations": null,
+            "retracted": false
+          }
+        ],
+        "field_provenance": {
+          "title": "europepmc",
+          "year": "europepmc",
+          "doi": "europepmc",
+          "pmid": "europepmc",
+          "doc_type": "europepmc",
+          "journal": "europepmc",
+          "authors": "europepmc"
+        },
+        "normalization_notes": [],
+        "dedup_match_rules": [],
+        "conflicts": []
+      },
+      {
+        "canonical_id": "CAN-0005",
+        "title": "Performance Analysis and Optimization of a Membrane Capacitive Deionization Process for Lithium Enrichment from Lithium-Ion Battery Wastewater.",
+        "authors": [
+          "Je M",
+          "Lee S",
+          "Lee J",
+          "Choi Y",
+          "Lee S."
+        ],
+        "year": 2026,
+        "pub_date": null,
+        "journal": "Membranes (Basel)",
+        "doi": "10.3390/membranes16100324",
+        "pmid": "42931002",
+        "pmcid": null,
+        "arxiv_id": null,
+        "abstract": null,
+        "doc_type": "unknown",
+        "retracted": false,
+        "preprint_superseded": false,
+        "post_cutoff": false,
+        "needs_arbitration": false,
+        "source_dbs": [
+          "europepmc"
+        ],
+        "source_records": [
+          {
+            "db": "europepmc",
+            "raw_id": "42931002",
+            "raw_ref": "europepmc:42931002",
+            "title": "Performance Analysis and Optimization of a Membrane Capacitive Deionization Process for Lithium Enrichment from Lithium-Ion Battery Wastewater.",
+            "authors": [
+              "Je M",
+              "Lee S",
+              "Lee J",
+              "Choi Y",
+              "Lee S."
+            ],
+            "journal": "Membranes (Basel)",
+            "venue": "Membranes (Basel)",
+            "doc_type": "unknown",
+            "year": 2026,
+            "pub_date": null,
+            "doi": "10.3390/membranes16100324",
+            "pmid": "42931002",
+            "arxiv_id": null,
+            "abstract": null,
+            "citations": null,
+            "retracted": false
+          }
+        ],
+        "field_provenance": {
+          "title": "europepmc",
+          "year": "europepmc",
+          "doi": "europepmc",
+          "pmid": "europepmc",
+          "doc_type": "europepmc",
+          "journal": "europepmc",
+          "authors": "europepmc"
+        },
+        "normalization_notes": [],
+        "dedup_match_rules": [],
+        "conflicts": []
+      },
+      {
+        "canonical_id": "CAN-0006",
+        "title": "Hidden Costs of the Green Transition: A Bioethical Analysis of Occupational Hazards in Lithium-Ion Battery Supply Chains",
+        "authors": [
+          "Dias M, Almeida P."
+        ],
+        "year": null,
+        "pub_date": null,
+        "journal": "Cureus",
+        "doi": null,
+        "pmid": null,
+        "pmcid": null,
+        "arxiv_id": null,
+        "abstract": null,
+        "doc_type": "unknown",
+        "retracted": false,
+        "preprint_superseded": false,
+        "post_cutoff": false,
+        "needs_arbitration": false,
+        "source_dbs": [
+          "europepmc"
+        ],
+        "source_records": [
+          {
+            "db": "europepmc",
+            "raw_id": "europepmc-6",
+            "raw_ref": "europepmc:europepmc-6",
+            "title": "Hidden Costs of the Green Transition: A Bioethical Analysis of Occupational Hazards in Lithium-Ion Battery Supply Chains",
+            "authors": [
+              "Dias M, Almeida P."
+            ],
+            "journal": "Cureus",
+            "venue": "Cureus",
+            "doc_type": "unknown",
+            "year": null,
+            "pub_date": null,
+            "doi": null,
+            "pmid": null,
+            "arxiv_id": null,
+            "abstract": null,
+            "citations": null,
+            "retracted": false
+          }
+        ],
+        "field_provenance": {
+          "title": "europepmc",
+          "doc_type": "europepmc",
+          "journal": "europepmc",
+          "authors": "europepmc"
+        },
+        "normalization_notes": [],
+        "dedup_match_rules": [],
+        "conflicts": []
+      },
+      {
+        "canonical_id": "CAN-0007",
+        "title": "Dataset of internal temperature during lithium-ion battery ageing.",
+        "authors": [
+          "Gulsoy B",
+          "Vincent T",
+          "Ngo Q",
+          "Niri MF",
+          "Marco J."
+        ],
+        "year": 2026,
+        "pub_date": null,
+        "journal": "Data Brief",
+        "doi": "10.1016/j.dib.2026.113403",
+        "pmid": "43032127",
+        "pmcid": null,
+        "arxiv_id": null,
+        "abstract": null,
+        "doc_type": "unknown",
+        "retracted": false,
+        "preprint_superseded": false,
+        "post_cutoff": false,
+        "needs_arbitration": false,
+        "source_dbs": [
+          "europepmc"
+        ],
+        "source_records": [
+          {
+            "db": "europepmc",
+            "raw_id": "43032127",
+            "raw_ref": "europepmc:43032127",
+            "title": "Dataset of internal temperature during lithium-ion battery ageing.",
+            "authors": [
+              "Gulsoy B",
+              "Vincent T",
+              "Ngo Q",
+              "Niri MF",
+              "Marco J."
+            ],
+            "journal": "Data Brief",
+            "venue": "Data Brief",
+            "doc_type": "unknown",
+            "year": 2026,
+            "pub_date": null,
+            "doi": "10.1016/j.dib.2026.113403",
+            "pmid": "43032127",
+            "arxiv_id": null,
+            "abstract": null,
+            "citations": null,
+            "retracted": false
+          }
+        ],
+        "field_provenance": {
+          "title": "europepmc",
+          "year": "europepmc",
+          "doi": "europepmc",
+          "pmid": "europepmc",
+          "doc_type": "europepmc",
+          "journal": "europepmc",
+          "authors": "europepmc"
+        },
+        "normalization_notes": [],
+        "dedup_match_rules": [],
+        "conflicts": []
+      },
+      {
+        "canonical_id": "CAN-0008",
+        "title": "Layer-by-Layer Solvent-Free Additive Manufacturing Enabling Controllable Ultrathick Electrode Coating for Lithium-Ion Battery.",
+        "authors": [
+          "Zhang T",
+          "Javaregowda BH",
+          "Paul PM",
+          "Trivedi R",
+          "Dreier T",
+          "Hryha E",
+          "Nyborg L",
+          "Liu G",
+          "Sun J."
+        ],
+        "year": 2026,
+        "pub_date": null,
+        "journal": "Adv Sci (Weinh)",
+        "doi": "10.1002/advs.78763",
+        "pmid": "43036022",
+        "pmcid": null,
+        "arxiv_id": null,
+        "abstract": null,
+        "doc_type": "unknown",
+        "retracted": false,
+        "preprint_superseded": false,
+        "post_cutoff": false,
+        "needs_arbitration": false,
+        "source_dbs": [
+          "europepmc"
+        ],
+        "source_records": [
+          {
+            "db": "europepmc",
+            "raw_id": "43036022",
+            "raw_ref": "europepmc:43036022",
+            "title": "Layer-by-Layer Solvent-Free Additive Manufacturing Enabling Controllable Ultrathick Electrode Coating for Lithium-Ion Battery.",
+            "authors": [
+              "Zhang T",
+              "Javaregowda BH",
+              "Paul PM",
+              "Trivedi R",
+              "Dreier T",
+              "Hryha E",
+              "Nyborg L",
+              "Liu G",
+              "Sun J."
+            ],
+            "journal": "Adv Sci (Weinh)",
+            "venue": "Adv Sci (Weinh)",
+            "doc_type": "unknown",
+            "year": 2026,
+            "pub_date": null,
+            "doi": "10.1002/advs.78763",
+            "pmid": "43036022",
+            "arxiv_id": null,
+            "abstract": null,
+            "citations": null,
+            "retracted": false
+          }
+        ],
+        "field_provenance": {
+          "title": "europepmc",
+          "year": "europepmc",
+          "doi": "europepmc",
+          "pmid": "europepmc",
+          "doc_type": "europepmc",
+          "journal": "europepmc",
+          "authors": "europepmc"
+        },
+        "normalization_notes": [],
+        "dedup_match_rules": [],
+        "conflicts": []
+      },
+      {
+        "canonical_id": "CAN-0009",
+        "title": "Elastic Graphene-Shell Architectures Enable Stress Regulation in High-Capacity Lithium-Ion Battery Electrodes.",
+        "authors": [
+          "Li L",
+          "Shi Q",
+          "Wang Z",
+          "Zhang C",
+          "Wang J",
+          "Yang X",
+          "Bachmatiuk A",
+          "Lu C",
+          "Yang R",
+          "Shen Y",
+          "Rümmeli MH."
+        ],
+        "year": 2026,
+        "pub_date": null,
+        "journal": "Adv Sci (Weinh)",
+        "doi": "10.1002/advs.78085",
+        "pmid": "42902913",
+        "pmcid": null,
+        "arxiv_id": null,
+        "abstract": null,
+        "doc_type": "unknown",
+        "retracted": false,
+        "preprint_superseded": false,
+        "post_cutoff": false,
+        "needs_arbitration": false,
+        "source_dbs": [
+          "europepmc"
+        ],
+        "source_records": [
+          {
+            "db": "europepmc",
+            "raw_id": "42902913",
+            "raw_ref": "europepmc:42902913",
+            "title": "Elastic Graphene-Shell Architectures Enable Stress Regulation in High-Capacity Lithium-Ion Battery Electrodes.",
+            "authors": [
+              "Li L",
+              "Shi Q",
+              "Wang Z",
+              "Zhang C",
+              "Wang J",
+              "Yang X",
+              "Bachmatiuk A",
+              "Lu C",
+              "Yang R",
+              "Shen Y",
+              "Rümmeli MH."
+            ],
+            "journal": "Adv Sci (Weinh)",
+            "venue": "Adv Sci (Weinh)",
+            "doc_type": "unknown",
+            "year": 2026,
+            "pub_date": null,
+            "doi": "10.1002/advs.78085",
+            "pmid": "42902913",
+            "arxiv_id": null,
+            "abstract": null,
+            "citations": null,
+            "retracted": false
+          }
+        ],
+        "field_provenance": {
+          "title": "europepmc",
+          "year": "europepmc",
+          "doi": "europepmc",
+          "pmid": "europepmc",
+          "doc_type": "europepmc",
+          "journal": "europepmc",
+          "authors": "europepmc"
+        },
+        "normalization_notes": [],
+        "dedup_match_rules": [],
+        "conflicts": []
+      },
+      {
+        "canonical_id": "CAN-0010",
+        "title": "An Method of Assessing Lithium-Ion Battery State of Health Based on Interval Belief Rule Base.",
+        "authors": [
+          "Zheng H",
+          "Qu Y",
+          "Zhang G."
+        ],
+        "year": 2026,
+        "pub_date": null,
+        "journal": "Sensors (Basel)",
+        "doi": "10.3390/s26216950",
+        "pmid": "43029748",
+        "pmcid": null,
+        "arxiv_id": null,
+        "abstract": null,
+        "doc_type": "unknown",
+        "retracted": false,
+        "preprint_superseded": false,
+        "post_cutoff": false,
+        "needs_arbitration": false,
+        "source_dbs": [
+          "europepmc"
+        ],
+        "source_records": [
+          {
+            "db": "europepmc",
+            "raw_id": "43029748",
+            "raw_ref": "europepmc:43029748",
+            "title": "An Method of Assessing Lithium-Ion Battery State of Health Based on Interval Belief Rule Base.",
+            "authors": [
+              "Zheng H",
+              "Qu Y",
+              "Zhang G."
+            ],
+            "journal": "Sensors (Basel)",
+            "venue": "Sensors (Basel)",
+            "doc_type": "unknown",
+            "year": 2026,
+            "pub_date": null,
+            "doi": "10.3390/s26216950",
+            "pmid": "43029748",
+            "arxiv_id": null,
+            "abstract": null,
+            "citations": null,
+            "retracted": false
+          }
+        ],
+        "field_provenance": {
+          "title": "europepmc",
+          "year": "europepmc",
+          "doi": "europepmc",
+          "pmid": "europepmc",
+          "doc_type": "europepmc",
+          "journal": "europepmc",
+          "authors": "europepmc"
+        },
+        "normalization_notes": [],
+        "dedup_match_rules": [],
+        "conflicts": []
+      },
+      {
+        "canonical_id": "CAN-0011",
+        "title": "Utilization of the Firefly Optimization Algorithm in lithium-ion battery aging prediction: Accelerated testing and lifetime evaluation.",
+        "authors": [
+          "Chu Y",
+          "Shi Y",
+          "Wang L",
+          "Xie F."
+        ],
+        "year": 2026,
+        "pub_date": null,
+        "journal": "PLoS One",
+        "doi": "10.1371/journal.pone.0324867",
+        "pmid": "43071767",
+        "pmcid": null,
+        "arxiv_id": null,
+        "abstract": null,
+        "doc_type": "unknown",
+        "retracted": false,
+        "preprint_superseded": false,
+        "post_cutoff": false,
+        "needs_arbitration": false,
+        "source_dbs": [
+          "europepmc"
+        ],
+        "source_records": [
+          {
+            "db": "europepmc",
+            "raw_id": "43071767",
+            "raw_ref": "europepmc:43071767",
+            "title": "Utilization of the Firefly Optimization Algorithm in lithium-ion battery aging prediction: Accelerated testing and lifetime evaluation.",
+            "authors": [
+              "Chu Y",
+              "Shi Y",
+              "Wang L",
+              "Xie F."
+            ],
+            "journal": "PLoS One",
+            "venue": "PLoS One",
+            "doc_type": "unknown",
+            "year": 2026,
+            "pub_date": null,
+            "doi": "10.1371/journal.pone.0324867",
+            "pmid": "43071767",
+            "arxiv_id": null,
+            "abstract": null,
+            "citations": null,
+            "retracted": false
+          }
+        ],
+        "field_provenance": {
+          "title": "europepmc",
+          "year": "europepmc",
+          "doi": "europepmc",
+          "pmid": "europepmc",
+          "doc_type": "europepmc",
+          "journal": "europepmc",
+          "authors": "europepmc"
+        },
+        "normalization_notes": [],
+        "dedup_match_rules": [],
+        "conflicts": []
+      },
+      {
+        "canonical_id": "CAN-0012",
+        "title": "Characterization of Industrial Lithium Iron Phosphate-Based Battery Waste.",
+        "authors": [
+          "Vänskä J",
+          "Porkola TM",
+          "Klemettinen L",
+          "Partinen J",
+          "Lundström M."
+        ],
+        "year": 2026,
+        "pub_date": null,
+        "journal": "ACS Omega",
+        "doi": "10.1021/acsomega.6c00180",
+        "pmid": "42495402",
+        "pmcid": null,
+        "arxiv_id": null,
+        "abstract": null,
+        "doc_type": "unknown",
+        "retracted": false,
+        "preprint_superseded": false,
+        "post_cutoff": false,
+        "needs_arbitration": false,
+        "source_dbs": [
+          "europepmc"
+        ],
+        "source_records": [
+          {
+            "db": "europepmc",
+            "raw_id": "42495402",
+            "raw_ref": "europepmc:42495402",
+            "title": "Characterization of Industrial Lithium Iron Phosphate-Based Battery Waste.",
+            "authors": [
+              "Vänskä J",
+              "Porkola TM",
+              "Klemettinen L",
+              "Partinen J",
+              "Lundström M."
+            ],
+            "journal": "ACS Omega",
+            "venue": "ACS Omega",
+            "doc_type": "unknown",
+            "year": 2026,
+            "pub_date": null,
+            "doi": "10.1021/acsomega.6c00180",
+            "pmid": "42495402",
+            "arxiv_id": null,
+            "abstract": null,
+            "citations": null,
+            "retracted": false
+          }
+        ],
+        "field_provenance": {
+          "title": "europepmc",
+          "year": "europepmc",
+          "doi": "europepmc",
+          "pmid": "europepmc",
+          "doc_type": "europepmc",
+          "journal": "europepmc",
+          "authors": "europepmc"
+        },
+        "normalization_notes": [],
+        "dedup_match_rules": [],
+        "conflicts": []
+      }
+    ],
+    "conflicts": [],
+    "arbitration_queue": []
+  },
+  "records": [
+    {
+      "canonical_id": "CAN-0001",
+      "title": "Structure-performance relationships of redox mediators in the lithium-sulfur battery.",
+      "authors": [
+        "Vailaya G",
+        "Townsend WJV",
+        "Kibler AJ",
+        "Holc C",
+        "Searle JS",
+        "Black MR",
+        "Newton GN",
+        "Walsh DA",
+        "Johnson LR."
+      ],
+      "year": 2026,
+      "pub_date": null,
+      "journal": "Energy Environ Sci",
+      "doi": "10.1039/d6ee01899h",
+      "pmid": "43005830",
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "unknown",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "europepmc"
+      ],
+      "source_records": [
+        {
+          "db": "europepmc",
+          "raw_id": "43005830",
+          "raw_ref": "europepmc:43005830",
+          "title": "Structure-performance relationships of redox mediators in the lithium-sulfur battery.",
+          "authors": [
+            "Vailaya G",
+            "Townsend WJV",
+            "Kibler AJ",
+            "Holc C",
+            "Searle JS",
+            "Black MR",
+            "Newton GN",
+            "Walsh DA",
+            "Johnson LR."
+          ],
+          "journal": "Energy Environ Sci",
+          "venue": "Energy Environ Sci",
+          "doc_type": "unknown",
+          "year": 2026,
+          "pub_date": null,
+          "doi": "10.1039/d6ee01899h",
+          "pmid": "43005830",
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "europepmc",
+        "year": "europepmc",
+        "doi": "europepmc",
+        "pmid": "europepmc",
+        "doc_type": "europepmc",
+        "journal": "europepmc",
+        "authors": "europepmc"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0002",
+      "title": "Lithium battery supply chain and waste, and lithium and per- and polyfluoroalkyl substances in drinking water in the United States.",
+      "authors": [
+        "Li S, Uemori E."
+      ],
+      "year": 2026,
+      "pub_date": null,
+      "journal": "Ecotoxicol Environ Saf",
+      "doi": "10.1016/j.ecoenv.2026.120991",
+      "pmid": "42956636",
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "unknown",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "europepmc"
+      ],
+      "source_records": [
+        {
+          "db": "europepmc",
+          "raw_id": "42956636",
+          "raw_ref": "europepmc:42956636",
+          "title": "Lithium battery supply chain and waste, and lithium and per- and polyfluoroalkyl substances in drinking water in the United States.",
+          "authors": [
+            "Li S, Uemori E."
+          ],
+          "journal": "Ecotoxicol Environ Saf",
+          "venue": "Ecotoxicol Environ Saf",
+          "doc_type": "unknown",
+          "year": 2026,
+          "pub_date": null,
+          "doi": "10.1016/j.ecoenv.2026.120991",
+          "pmid": "42956636",
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "europepmc",
+        "year": "europepmc",
+        "doi": "europepmc",
+        "pmid": "europepmc",
+        "doc_type": "europepmc",
+        "journal": "europepmc",
+        "authors": "europepmc"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0003",
+      "title": "Lithium-Ion Battery Safety Evaluation by Quantifying Lithium Plating Degree Based on Pressure Signals.",
+      "authors": [
+        "Liu H",
+        "Zhu J",
+        "Weng W",
+        "Shen B",
+        "Fan W",
+        "Wang Y",
+        "Lu H",
+        "He W",
+        "Lin C",
+        "Wei X",
+        "Dai H."
+      ],
+      "year": 2026,
+      "pub_date": null,
+      "journal": "Adv Sci (Weinh)",
+      "doi": "10.1002/advs.77129",
+      "pmid": "42579373",
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "unknown",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "europepmc"
+      ],
+      "source_records": [
+        {
+          "db": "europepmc",
+          "raw_id": "42579373",
+          "raw_ref": "europepmc:42579373",
+          "title": "Lithium-Ion Battery Safety Evaluation by Quantifying Lithium Plating Degree Based on Pressure Signals.",
+          "authors": [
+            "Liu H",
+            "Zhu J",
+            "Weng W",
+            "Shen B",
+            "Fan W",
+            "Wang Y",
+            "Lu H",
+            "He W",
+            "Lin C",
+            "Wei X",
+            "Dai H."
+          ],
+          "journal": "Adv Sci (Weinh)",
+          "venue": "Adv Sci (Weinh)",
+          "doc_type": "unknown",
+          "year": 2026,
+          "pub_date": null,
+          "doi": "10.1002/advs.77129",
+          "pmid": "42579373",
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "europepmc",
+        "year": "europepmc",
+        "doi": "europepmc",
+        "pmid": "europepmc",
+        "doc_type": "europepmc",
+        "journal": "europepmc",
+        "authors": "europepmc"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0004",
+      "title": "Evidence for multi-Li&lt;sup&gt;+&lt;/sup&gt; clustering in lithium-ion battery electrolytes.",
+      "authors": [
+        "Stevenson JM",
+        "Agarwal G",
+        "Debnath S",
+        "Goldsmith ZK",
+        "Mondal M",
+        "Svirinovsky-Arbeli A",
+        "Yeu IW",
+        "Metlay AS",
+        "Kwon Y",
+        "Bhai L",
+        "Guha RD",
+        "Keeler EG",
+        "Weber JL",
+        "Steingart DA",
+        "Marbella LE",
+        "Urban A",
+        "Jacobson LD",
+        "Halls MD",
+        "Friesner RA."
+      ],
+      "year": 2026,
+      "pub_date": null,
+      "journal": "Nature",
+      "doi": "10.1038/s41586-026-11138-7",
+      "pmid": "42875568",
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "unknown",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "europepmc"
+      ],
+      "source_records": [
+        {
+          "db": "europepmc",
+          "raw_id": "42875568",
+          "raw_ref": "europepmc:42875568",
+          "title": "Evidence for multi-Li&lt;sup&gt;+&lt;/sup&gt; clustering in lithium-ion battery electrolytes.",
+          "authors": [
+            "Stevenson JM",
+            "Agarwal G",
+            "Debnath S",
+            "Goldsmith ZK",
+            "Mondal M",
+            "Svirinovsky-Arbeli A",
+            "Yeu IW",
+            "Metlay AS",
+            "Kwon Y",
+            "Bhai L",
+            "Guha RD",
+            "Keeler EG",
+            "Weber JL",
+            "Steingart DA",
+            "Marbella LE",
+            "Urban A",
+            "Jacobson LD",
+            "Halls MD",
+            "Friesner RA."
+          ],
+          "journal": "Nature",
+          "venue": "Nature",
+          "doc_type": "unknown",
+          "year": 2026,
+          "pub_date": null,
+          "doi": "10.1038/s41586-026-11138-7",
+          "pmid": "42875568",
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "europepmc",
+        "year": "europepmc",
+        "doi": "europepmc",
+        "pmid": "europepmc",
+        "doc_type": "europepmc",
+        "journal": "europepmc",
+        "authors": "europepmc"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0005",
+      "title": "Performance Analysis and Optimization of a Membrane Capacitive Deionization Process for Lithium Enrichment from Lithium-Ion Battery Wastewater.",
+      "authors": [
+        "Je M",
+        "Lee S",
+        "Lee J",
+        "Choi Y",
+        "Lee S."
+      ],
+      "year": 2026,
+      "pub_date": null,
+      "journal": "Membranes (Basel)",
+      "doi": "10.3390/membranes16100324",
+      "pmid": "42931002",
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "unknown",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "europepmc"
+      ],
+      "source_records": [
+        {
+          "db": "europepmc",
+          "raw_id": "42931002",
+          "raw_ref": "europepmc:42931002",
+          "title": "Performance Analysis and Optimization of a Membrane Capacitive Deionization Process for Lithium Enrichment from Lithium-Ion Battery Wastewater.",
+          "authors": [
+            "Je M",
+            "Lee S",
+            "Lee J",
+            "Choi Y",
+            "Lee S."
+          ],
+          "journal": "Membranes (Basel)",
+          "venue": "Membranes (Basel)",
+          "doc_type": "unknown",
+          "year": 2026,
+          "pub_date": null,
+          "doi": "10.3390/membranes16100324",
+          "pmid": "42931002",
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "europepmc",
+        "year": "europepmc",
+        "doi": "europepmc",
+        "pmid": "europepmc",
+        "doc_type": "europepmc",
+        "journal": "europepmc",
+        "authors": "europepmc"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0006",
+      "title": "Hidden Costs of the Green Transition: A Bioethical Analysis of Occupational Hazards in Lithium-Ion Battery Supply Chains",
+      "authors": [
+        "Dias M, Almeida P."
+      ],
+      "year": null,
+      "pub_date": null,
+      "journal": "Cureus",
+      "doi": null,
+      "pmid": null,
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "unknown",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "europepmc"
+      ],
+      "source_records": [
+        {
+          "db": "europepmc",
+          "raw_id": "europepmc-6",
+          "raw_ref": "europepmc:europepmc-6",
+          "title": "Hidden Costs of the Green Transition: A Bioethical Analysis of Occupational Hazards in Lithium-Ion Battery Supply Chains",
+          "authors": [
+            "Dias M, Almeida P."
+          ],
+          "journal": "Cureus",
+          "venue": "Cureus",
+          "doc_type": "unknown",
+          "year": null,
+          "pub_date": null,
+          "doi": null,
+          "pmid": null,
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "europepmc",
+        "doc_type": "europepmc",
+        "journal": "europepmc",
+        "authors": "europepmc"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0007",
+      "title": "Dataset of internal temperature during lithium-ion battery ageing.",
+      "authors": [
+        "Gulsoy B",
+        "Vincent T",
+        "Ngo Q",
+        "Niri MF",
+        "Marco J."
+      ],
+      "year": 2026,
+      "pub_date": null,
+      "journal": "Data Brief",
+      "doi": "10.1016/j.dib.2026.113403",
+      "pmid": "43032127",
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "unknown",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "europepmc"
+      ],
+      "source_records": [
+        {
+          "db": "europepmc",
+          "raw_id": "43032127",
+          "raw_ref": "europepmc:43032127",
+          "title": "Dataset of internal temperature during lithium-ion battery ageing.",
+          "authors": [
+            "Gulsoy B",
+            "Vincent T",
+            "Ngo Q",
+            "Niri MF",
+            "Marco J."
+          ],
+          "journal": "Data Brief",
+          "venue": "Data Brief",
+          "doc_type": "unknown",
+          "year": 2026,
+          "pub_date": null,
+          "doi": "10.1016/j.dib.2026.113403",
+          "pmid": "43032127",
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "europepmc",
+        "year": "europepmc",
+        "doi": "europepmc",
+        "pmid": "europepmc",
+        "doc_type": "europepmc",
+        "journal": "europepmc",
+        "authors": "europepmc"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0008",
+      "title": "Layer-by-Layer Solvent-Free Additive Manufacturing Enabling Controllable Ultrathick Electrode Coating for Lithium-Ion Battery.",
+      "authors": [
+        "Zhang T",
+        "Javaregowda BH",
+        "Paul PM",
+        "Trivedi R",
+        "Dreier T",
+        "Hryha E",
+        "Nyborg L",
+        "Liu G",
+        "Sun J."
+      ],
+      "year": 2026,
+      "pub_date": null,
+      "journal": "Adv Sci (Weinh)",
+      "doi": "10.1002/advs.78763",
+      "pmid": "43036022",
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "unknown",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "europepmc"
+      ],
+      "source_records": [
+        {
+          "db": "europepmc",
+          "raw_id": "43036022",
+          "raw_ref": "europepmc:43036022",
+          "title": "Layer-by-Layer Solvent-Free Additive Manufacturing Enabling Controllable Ultrathick Electrode Coating for Lithium-Ion Battery.",
+          "authors": [
+            "Zhang T",
+            "Javaregowda BH",
+            "Paul PM",
+            "Trivedi R",
+            "Dreier T",
+            "Hryha E",
+            "Nyborg L",
+            "Liu G",
+            "Sun J."
+          ],
+          "journal": "Adv Sci (Weinh)",
+          "venue": "Adv Sci (Weinh)",
+          "doc_type": "unknown",
+          "year": 2026,
+          "pub_date": null,
+          "doi": "10.1002/advs.78763",
+          "pmid": "43036022",
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "europepmc",
+        "year": "europepmc",
+        "doi": "europepmc",
+        "pmid": "europepmc",
+        "doc_type": "europepmc",
+        "journal": "europepmc",
+        "authors": "europepmc"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0009",
+      "title": "Elastic Graphene-Shell Architectures Enable Stress Regulation in High-Capacity Lithium-Ion Battery Electrodes.",
+      "authors": [
+        "Li L",
+        "Shi Q",
+        "Wang Z",
+        "Zhang C",
+        "Wang J",
+        "Yang X",
+        "Bachmatiuk A",
+        "Lu C",
+        "Yang R",
+        "Shen Y",
+        "Rümmeli MH."
+      ],
+      "year": 2026,
+      "pub_date": null,
+      "journal": "Adv Sci (Weinh)",
+      "doi": "10.1002/advs.78085",
+      "pmid": "42902913",
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "unknown",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "europepmc"
+      ],
+      "source_records": [
+        {
+          "db": "europepmc",
+          "raw_id": "42902913",
+          "raw_ref": "europepmc:42902913",
+          "title": "Elastic Graphene-Shell Architectures Enable Stress Regulation in High-Capacity Lithium-Ion Battery Electrodes.",
+          "authors": [
+            "Li L",
+            "Shi Q",
+            "Wang Z",
+            "Zhang C",
+            "Wang J",
+            "Yang X",
+            "Bachmatiuk A",
+            "Lu C",
+            "Yang R",
+            "Shen Y",
+            "Rümmeli MH."
+          ],
+          "journal": "Adv Sci (Weinh)",
+          "venue": "Adv Sci (Weinh)",
+          "doc_type": "unknown",
+          "year": 2026,
+          "pub_date": null,
+          "doi": "10.1002/advs.78085",
+          "pmid": "42902913",
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "europepmc",
+        "year": "europepmc",
+        "doi": "europepmc",
+        "pmid": "europepmc",
+        "doc_type": "europepmc",
+        "journal": "europepmc",
+        "authors": "europepmc"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0010",
+      "title": "An Method of Assessing Lithium-Ion Battery State of Health Based on Interval Belief Rule Base.",
+      "authors": [
+        "Zheng H",
+        "Qu Y",
+        "Zhang G."
+      ],
+      "year": 2026,
+      "pub_date": null,
+      "journal": "Sensors (Basel)",
+      "doi": "10.3390/s26216950",
+      "pmid": "43029748",
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "unknown",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "europepmc"
+      ],
+      "source_records": [
+        {
+          "db": "europepmc",
+          "raw_id": "43029748",
+          "raw_ref": "europepmc:43029748",
+          "title": "An Method of Assessing Lithium-Ion Battery State of Health Based on Interval Belief Rule Base.",
+          "authors": [
+            "Zheng H",
+            "Qu Y",
+            "Zhang G."
+          ],
+          "journal": "Sensors (Basel)",
+          "venue": "Sensors (Basel)",
+          "doc_type": "unknown",
+          "year": 2026,
+          "pub_date": null,
+          "doi": "10.3390/s26216950",
+          "pmid": "43029748",
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "europepmc",
+        "year": "europepmc",
+        "doi": "europepmc",
+        "pmid": "europepmc",
+        "doc_type": "europepmc",
+        "journal": "europepmc",
+        "authors": "europepmc"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0011",
+      "title": "Utilization of the Firefly Optimization Algorithm in lithium-ion battery aging prediction: Accelerated testing and lifetime evaluation.",
+      "authors": [
+        "Chu Y",
+        "Shi Y",
+        "Wang L",
+        "Xie F."
+      ],
+      "year": 2026,
+      "pub_date": null,
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0324867",
+      "pmid": "43071767",
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "unknown",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "europepmc"
+      ],
+      "source_records": [
+        {
+          "db": "europepmc",
+          "raw_id": "43071767",
+          "raw_ref": "europepmc:43071767",
+          "title": "Utilization of the Firefly Optimization Algorithm in lithium-ion battery aging prediction: Accelerated testing and lifetime evaluation.",
+          "authors": [
+            "Chu Y",
+            "Shi Y",
+            "Wang L",
+            "Xie F."
+          ],
+          "journal": "PLoS One",
+          "venue": "PLoS One",
+          "doc_type": "unknown",
+          "year": 2026,
+          "pub_date": null,
+          "doi": "10.1371/journal.pone.0324867",
+          "pmid": "43071767",
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "europepmc",
+        "year": "europepmc",
+        "doi": "europepmc",
+        "pmid": "europepmc",
+        "doc_type": "europepmc",
+        "journal": "europepmc",
+        "authors": "europepmc"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0012",
+      "title": "Characterization of Industrial Lithium Iron Phosphate-Based Battery Waste.",
+      "authors": [
+        "Vänskä J",
+        "Porkola TM",
+        "Klemettinen L",
+        "Partinen J",
+        "Lundström M."
+      ],
+      "year": 2026,
+      "pub_date": null,
+      "journal": "ACS Omega",
+      "doi": "10.1021/acsomega.6c00180",
+      "pmid": "42495402",
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "unknown",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "europepmc"
+      ],
+      "source_records": [
+        {
+          "db": "europepmc",
+          "raw_id": "42495402",
+          "raw_ref": "europepmc:42495402",
+          "title": "Characterization of Industrial Lithium Iron Phosphate-Based Battery Waste.",
+          "authors": [
+            "Vänskä J",
+            "Porkola TM",
+            "Klemettinen L",
+            "Partinen J",
+            "Lundström M."
+          ],
+          "journal": "ACS Omega",
+          "venue": "ACS Omega",
+          "doc_type": "unknown",
+          "year": 2026,
+          "pub_date": null,
+          "doi": "10.1021/acsomega.6c00180",
+          "pmid": "42495402",
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "europepmc",
+        "year": "europepmc",
+        "doi": "europepmc",
+        "pmid": "europepmc",
+        "doc_type": "europepmc",
+        "journal": "europepmc",
+        "authors": "europepmc"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    }
+  ],
+  "conflicts": [],
+  "arbitration_queue": [],
+  "sources": [
+    {
+      "path": "/input/case.json",
+      "role": "case_contract"
+    },
+    {
+      "path": "/input/sample_raw_records.json",
+      "role": "raw_records_snapshot",
+      "databases": [
+        "europepmc"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "The input snapshot declares a single source database (databases: ['europepmc']); no other database snapshots were provided, so cross-database overlap analysis and the 1:1 concept-parity gate are degenerate (one enabled database).",
+    "EuropePMC source records carry no 'abstract' or 'citations' fields, so coverage.systematic_field_gaps reports those fields as fully missing (1.0) for EuropePMC; one record (CAN-0006) also lacks DOI, PMID and year.",
+    "The original EuropePMC query string was not present in the input snapshot; app/work/queries.json reconstructs a native EuropePMC expression from the records' common 'lithium battery' theme for syntax/parity auditing only."
+  ]
+}

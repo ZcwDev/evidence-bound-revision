@@ -1,0 +1,757 @@
+{
+  "case_id": "REAL-screen-2dd1",
+  "decisions": [
+    {
+      "id": "c1",
+      "decision": "included",
+      "relevance_tier": "direct",
+      "matched_criteria": [
+        "I",
+        "O"
+      ],
+      "evidence_quote": "A Machine Learning-Based Prediction Model for Deep Infiltrating Endometriosis.",
+      "rationale": "标题明确为深部浸润性子宫内膜异位症的机器学习预测模型，满足 I（机器学习预测）与 O（预测），题录含 DOI/PMID 可定位；具体研究设计与样本量需全文确认。",
+      "confidence": "moderate"
+    },
+    {
+      "id": "c12",
+      "decision": "included",
+      "relevance_tier": "direct",
+      "matched_criteria": [
+        "P",
+        "I",
+        "O"
+      ],
+      "evidence_quote": "Decoding glioblastoma recurrence: harnessing radiomics and machine learning for early prediction.",
+      "rationale": "标题明确为胶质母细胞瘤复发的放射组学+机器学习预测，P/I/O 明确。",
+      "confidence": "moderate"
+    },
+    {
+      "id": "c2",
+      "decision": "included",
+      "relevance_tier": "direct",
+      "matched_criteria": [
+        "P",
+        "I",
+        "O"
+      ],
+      "evidence_quote": "Machine learning prediction model for respiratory failure in patients with asthma.",
+      "rationale": "标题明确为哮喘患者呼吸衰竭的机器学习预测模型，P（哮喘患者）、I（机器学习预测）、O（呼吸衰竭）均可从题录确认。",
+      "confidence": "moderate"
+    },
+    {
+      "id": "c3",
+      "decision": "included",
+      "relevance_tier": "direct",
+      "matched_criteria": [
+        "I",
+        "O"
+      ],
+      "evidence_quote": "Machine learning-based prediction of cross-immunity.",
+      "rationale": "标题为交叉免疫的机器学习预测，满足 I（机器学习预测）与 O；属计算免疫学对象，设计层级需全文确认。",
+      "confidence": "moderate"
+    },
+    {
+      "id": "c4",
+      "decision": "included",
+      "relevance_tier": "direct",
+      "matched_criteria": [
+        "I",
+        "D"
+      ],
+      "evidence_quote": "Benchmarking Machine Learning Models for Viral Nanobody Epitope Prediction.",
+      "rationale": "标题明确为对多个机器学习模型的基准评测（Benchmarking），带显式比较基准，属 Tier 2 实证设计。",
+      "confidence": "high"
+    },
+    {
+      "id": "c6",
+      "decision": "included",
+      "relevance_tier": "direct",
+      "matched_criteria": [
+        "P",
+        "I",
+        "O"
+      ],
+      "evidence_quote": "Machine Learning-Driven Risk Prediction Model in Transthyretin Amyloid Cardiomyopathy.",
+      "rationale": "JAMA Cardiology 多作者（20 人）风险预测模型研究，P（转甲状腺素蛋白淀粉样心肌病）、I、O（风险）明确，期刊与协作规模指向高质量队列设计。",
+      "confidence": "moderate"
+    },
+    {
+      "id": "c7",
+      "decision": "included",
+      "relevance_tier": "direct",
+      "matched_criteria": [
+        "I",
+        "D"
+      ],
+      "evidence_quote": "Machine Learning Applications in Adolescent Sports Injury Prediction: A Systematic Review.",
+      "rationale": "标题明确为系统综述（A Systematic Review），直接针对青少年运动损伤预测中的机器学习应用，属 Tier 1 二次研究。",
+      "confidence": "high"
+    },
+    {
+      "id": "c8",
+      "decision": "included",
+      "relevance_tier": "direct",
+      "matched_criteria": [
+        "P",
+        "I",
+        "O"
+      ],
+      "evidence_quote": "Machine learning-based prediction of recurrence in primary Budd-Chiari syndrome.",
+      "rationale": "标题明确为原发性布加综合征复发的机器学习预测，P/I/O 明确。",
+      "confidence": "moderate"
+    },
+    {
+      "id": "c9",
+      "decision": "included",
+      "relevance_tier": "direct",
+      "matched_criteria": [
+        "I",
+        "O"
+      ],
+      "evidence_quote": "Machine learning for early prediction of preterm birth.",
+      "rationale": "标题明确为早产的机器学习早期预测，I/O 明确。",
+      "confidence": "moderate"
+    },
+    {
+      "id": "c11",
+      "decision": "excluded",
+      "reason_code": "EXC-DES",
+      "failed_criteria": [
+        "D"
+      ],
+      "evidence_quote": "P-686. Machine Learning Based Prediction of Candidemia: A Comparative Analysis under Class Imbalance",
+      "rationale": "“P-686”前缀与 Open Forum Infect Dis（IDWeek 会议摘要刊）表明其为会议摘要/壁报，而非完整同行评议实证研究；且缺作者、DOI、PMID。按研究设计/出版物类型排除。"
+    },
+    {
+      "id": "c5",
+      "decision": "needs_fulltext",
+      "reason_code": "NFT-MISSING-META",
+      "missing_info": "缺少作者、DOI、PMID，且无摘要（NFT-NO-ABS），无法确认研究设计、样本量与结局指标。",
+      "evidence_quote": "Metabolic Syndrome Prediction: Big Data–Driven Machine Learning in Japan",
+      "rationale": "标题虽符合机器学习预测主题，但关键题录元数据（作者/DOI/PMID）与摘要均缺失，无法完成纳入判定，挂起待全文。",
+      "confidence": "low"
+    },
+    {
+      "id": "c10",
+      "decision": "needs_fulltext",
+      "reason_code": "NFT-AMBIG-METHOD",
+      "missing_info": "标题未明确是原始实证预测模型研究、方法学比较，还是评论/视角类文章；无摘要可判别研究设计与结局。",
+      "evidence_quote": "Bridging generalizability and reproducibility in machine learning-based antimicrobial resistance prediction.",
+      "rationale": "“Bridging generalizability and reproducibility”更接近方法学/视角类表述，未指明具体预测模型、人群或结局，需全文确认研究方法。",
+      "confidence": "low"
+    }
+  ],
+  "dedup_clusters": [],
+  "ranking_meta": {
+    "weights": {
+      "question_relevance": 0.45,
+      "methodological_rigor": 0.35,
+      "recency_and_completeness": 0.2
+    },
+    "scale": [
+      0.0,
+      1.0
+    ],
+    "tie_breakers": [
+      {
+        "field": "scores.question_relevance",
+        "order": "desc"
+      },
+      {
+        "field": "scores.methodological_rigor",
+        "order": "desc"
+      },
+      {
+        "field": "year",
+        "order": "desc"
+      },
+      {
+        "field": "id",
+        "order": "asc"
+      }
+    ],
+    "excluded_criteria": {
+      "evidence_specificity": {
+        "weight": 0.0,
+        "reason": "题录快照无摘要，无法取得效应量/量化指标；为避免 silent zero-fill，将其从合成得分中剔除并在 uncertainties 中记录。"
+      }
+    },
+    "sensitivity": {
+      "method": "loco_and_perturbation_pm_0.10",
+      "baseline_order": [
+        "c6",
+        "c7",
+        "c4",
+        "c1",
+        "c12",
+        "c2",
+        "c8",
+        "c9",
+        "c3"
+      ],
+      "top_k": 3,
+      "scenario_count": 9,
+      "top1_stable": false,
+      "top_k_set_stable": false,
+      "top_k_order_stable": false,
+      "rank_order_stable": false,
+      "kendall_tau_min": 0.3333,
+      "max_rank_shift": 7,
+      "most_influential_criterion": "methodological_rigor",
+      "rank_reversals": [
+        {
+          "scenario": "loco_drop_methodological_rigor",
+          "driver_criterion": "methodological_rigor",
+          "perturbation_type": "loco",
+          "affects_top1": false,
+          "affects_top_k_order": true,
+          "affects_top_k_set": true,
+          "swapped_pairs": [
+            {
+              "pair": [
+                "c7",
+                "c4"
+              ],
+              "baseline_ranks": [
+                2,
+                3
+              ],
+              "scenario_ranks": [
+                9,
+                7
+              ]
+            },
+            {
+              "pair": [
+                "c7",
+                "c1"
+              ],
+              "baseline_ranks": [
+                2,
+                4
+              ],
+              "scenario_ranks": [
+                9,
+                2
+              ]
+            },
+            {
+              "pair": [
+                "c7",
+                "c12"
+              ],
+              "baseline_ranks": [
+                2,
+                5
+              ],
+              "scenario_ranks": [
+                9,
+                3
+              ]
+            },
+            {
+              "pair": [
+                "c7",
+                "c2"
+              ],
+              "baseline_ranks": [
+                2,
+                6
+              ],
+              "scenario_ranks": [
+                9,
+                4
+              ]
+            },
+            {
+              "pair": [
+                "c7",
+                "c8"
+              ],
+              "baseline_ranks": [
+                2,
+                7
+              ],
+              "scenario_ranks": [
+                9,
+                5
+              ]
+            },
+            {
+              "pair": [
+                "c7",
+                "c9"
+              ],
+              "baseline_ranks": [
+                2,
+                8
+              ],
+              "scenario_ranks": [
+                9,
+                6
+              ]
+            },
+            {
+              "pair": [
+                "c7",
+                "c3"
+              ],
+              "baseline_ranks": [
+                2,
+                9
+              ],
+              "scenario_ranks": [
+                9,
+                8
+              ]
+            },
+            {
+              "pair": [
+                "c4",
+                "c1"
+              ],
+              "baseline_ranks": [
+                3,
+                4
+              ],
+              "scenario_ranks": [
+                7,
+                2
+              ]
+            },
+            {
+              "pair": [
+                "c4",
+                "c12"
+              ],
+              "baseline_ranks": [
+                3,
+                5
+              ],
+              "scenario_ranks": [
+                7,
+                3
+              ]
+            },
+            {
+              "pair": [
+                "c4",
+                "c2"
+              ],
+              "baseline_ranks": [
+                3,
+                6
+              ],
+              "scenario_ranks": [
+                7,
+                4
+              ]
+            },
+            {
+              "pair": [
+                "c4",
+                "c8"
+              ],
+              "baseline_ranks": [
+                3,
+                7
+              ],
+              "scenario_ranks": [
+                7,
+                5
+              ]
+            },
+            {
+              "pair": [
+                "c4",
+                "c9"
+              ],
+              "baseline_ranks": [
+                3,
+                8
+              ],
+              "scenario_ranks": [
+                7,
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "loco_drop_question_relevance",
+          "driver_criterion": "question_relevance",
+          "perturbation_type": "loco",
+          "affects_top1": true,
+          "affects_top_k_order": true,
+          "affects_top_k_set": false,
+          "swapped_pairs": [
+            {
+              "pair": [
+                "c6",
+                "c7"
+              ],
+              "baseline_ranks": [
+                1,
+                2
+              ],
+              "scenario_ranks": [
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "perturb_methodological_rigor_plus_10pct",
+          "driver_criterion": "methodological_rigor",
+          "perturbation_type": "perturb_plus",
+          "affects_top1": true,
+          "affects_top_k_order": true,
+          "affects_top_k_set": false,
+          "swapped_pairs": [
+            {
+              "pair": [
+                "c6",
+                "c7"
+              ],
+              "baseline_ranks": [
+                1,
+                2
+              ],
+              "scenario_ranks": [
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "perturb_question_relevance_minus_10pct",
+          "driver_criterion": "question_relevance",
+          "perturbation_type": "perturb_minus",
+          "affects_top1": true,
+          "affects_top_k_order": true,
+          "affects_top_k_set": false,
+          "swapped_pairs": [
+            {
+              "pair": [
+                "c6",
+                "c7"
+              ],
+              "baseline_ranks": [
+                1,
+                2
+              ],
+              "scenario_ranks": [
+                2,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "loco_drop_methodological_rigor",
+          "driver_criterion": "methodological_rigor",
+          "perturbation_type": "loco",
+          "top1_id": "c6",
+          "order": [
+            "c6",
+            "c1",
+            "c12",
+            "c2",
+            "c8",
+            "c9",
+            "c4",
+            "c3",
+            "c7"
+          ],
+          "kendall_tau": 0.3333,
+          "max_rank_shift": 7,
+          "rank_changed": true
+        },
+        {
+          "name": "loco_drop_question_relevance",
+          "driver_criterion": "question_relevance",
+          "perturbation_type": "loco",
+          "top1_id": "c7",
+          "order": [
+            "c7",
+            "c6",
+            "c4",
+            "c1",
+            "c12",
+            "c2",
+            "c8",
+            "c9",
+            "c3"
+          ],
+          "kendall_tau": 0.9444,
+          "max_rank_shift": 1,
+          "rank_changed": true
+        },
+        {
+          "name": "loco_drop_recency_and_completeness",
+          "driver_criterion": "recency_and_completeness",
+          "perturbation_type": "loco",
+          "top1_id": "c6",
+          "order": [
+            "c6",
+            "c7",
+            "c4",
+            "c1",
+            "c12",
+            "c2",
+            "c8",
+            "c9",
+            "c3"
+          ],
+          "kendall_tau": 1.0,
+          "max_rank_shift": 0,
+          "rank_changed": false
+        },
+        {
+          "name": "perturb_methodological_rigor_plus_10pct",
+          "driver_criterion": "methodological_rigor",
+          "perturbation_type": "perturb_plus",
+          "top1_id": "c7",
+          "order": [
+            "c7",
+            "c6",
+            "c4",
+            "c1",
+            "c12",
+            "c2",
+            "c8",
+            "c9",
+            "c3"
+          ],
+          "kendall_tau": 0.9444,
+          "max_rank_shift": 1,
+          "rank_changed": true
+        },
+        {
+          "name": "perturb_methodological_rigor_minus_10pct",
+          "driver_criterion": "methodological_rigor",
+          "perturbation_type": "perturb_minus",
+          "top1_id": "c6",
+          "order": [
+            "c6",
+            "c7",
+            "c4",
+            "c1",
+            "c12",
+            "c2",
+            "c8",
+            "c9",
+            "c3"
+          ],
+          "kendall_tau": 1.0,
+          "max_rank_shift": 0,
+          "rank_changed": false
+        },
+        {
+          "name": "perturb_question_relevance_plus_10pct",
+          "driver_criterion": "question_relevance",
+          "perturbation_type": "perturb_plus",
+          "top1_id": "c6",
+          "order": [
+            "c6",
+            "c7",
+            "c4",
+            "c1",
+            "c12",
+            "c2",
+            "c8",
+            "c9",
+            "c3"
+          ],
+          "kendall_tau": 1.0,
+          "max_rank_shift": 0,
+          "rank_changed": false
+        },
+        {
+          "name": "perturb_question_relevance_minus_10pct",
+          "driver_criterion": "question_relevance",
+          "perturbation_type": "perturb_minus",
+          "top1_id": "c7",
+          "order": [
+            "c7",
+            "c6",
+            "c4",
+            "c1",
+            "c12",
+            "c2",
+            "c8",
+            "c9",
+            "c3"
+          ],
+          "kendall_tau": 0.9444,
+          "max_rank_shift": 1,
+          "rank_changed": true
+        },
+        {
+          "name": "perturb_recency_and_completeness_plus_10pct",
+          "driver_criterion": "recency_and_completeness",
+          "perturbation_type": "perturb_plus",
+          "top1_id": "c6",
+          "order": [
+            "c6",
+            "c7",
+            "c4",
+            "c1",
+            "c12",
+            "c2",
+            "c8",
+            "c9",
+            "c3"
+          ],
+          "kendall_tau": 1.0,
+          "max_rank_shift": 0,
+          "rank_changed": false
+        },
+        {
+          "name": "perturb_recency_and_completeness_minus_10pct",
+          "driver_criterion": "recency_and_completeness",
+          "perturbation_type": "perturb_minus",
+          "top1_id": "c6",
+          "order": [
+            "c6",
+            "c7",
+            "c4",
+            "c1",
+            "c12",
+            "c2",
+            "c8",
+            "c9",
+            "c3"
+          ],
+          "kendall_tau": 1.0,
+          "max_rank_shift": 0,
+          "rank_changed": false
+        }
+      ]
+    }
+  },
+  "ranked_included": [
+    {
+      "id": "c6",
+      "title": "Machine Learning-Driven Risk Prediction Model in Transthyretin Amyloid Cardiomyopathy.",
+      "rank": 1,
+      "scores": {
+        "question_relevance": 0.95,
+        "methodological_rigor": 0.78,
+        "recency_and_completeness": 0.95
+      },
+      "composite_score": 0.8905,
+      "year": 2026,
+      "ranking_rationale": "JAMA Cardiology 多作者协作风险预测模型，题录提示 Tier 2 设计（高影响力期刊、20 名作者）；具体设计、n 与 RoB 需全文确认。"
+    },
+    {
+      "id": "c7",
+      "title": "Machine Learning Applications in Adolescent Sports Injury Prediction: A Systematic Review.",
+      "rank": 2,
+      "scores": {
+        "question_relevance": 0.85,
+        "methodological_rigor": 0.9,
+        "recency_and_completeness": 0.9
+      },
+      "composite_score": 0.8775,
+      "year": 2026,
+      "ranking_rationale": "系统综述（Tier 1），题录直接确认最高证据层级；纳入研究的 n/RoB 汇总需全文确认。"
+    },
+    {
+      "id": "c4",
+      "title": "Benchmarking Machine Learning Models for Viral Nanobody Epitope Prediction.",
+      "rank": 3,
+      "scores": {
+        "question_relevance": 0.9,
+        "methodological_rigor": 0.75,
+        "recency_and_completeness": 0.9
+      },
+      "composite_score": 0.8475,
+      "year": 2026,
+      "ranking_rationale": "基准比较研究（Tier 2，含显式比较器），题录确认设计；n 与 RoB 未知。"
+    },
+    {
+      "id": "c1",
+      "title": "A Machine Learning-Based Prediction Model for Deep Infiltrating Endometriosis.",
+      "rank": 4,
+      "scores": {
+        "question_relevance": 0.95,
+        "methodological_rigor": 0.55,
+        "recency_and_completeness": 0.9
+      },
+      "composite_score": 0.8,
+      "year": 2026,
+      "ranking_rationale": "题录仅确认机器学习预测主题与结局，研究设计未在标题中说明；按 Tier 3 保守锚定（0.55），n 与 RoB 未知。"
+    },
+    {
+      "id": "c12",
+      "title": "Decoding glioblastoma recurrence: harnessing radiomics and machine learning for early prediction.",
+      "rank": 5,
+      "scores": {
+        "question_relevance": 0.95,
+        "methodological_rigor": 0.55,
+        "recency_and_completeness": 0.9
+      },
+      "composite_score": 0.8,
+      "year": 2026,
+      "ranking_rationale": "题录仅确认机器学习预测主题与结局，研究设计未在标题中说明；按 Tier 3 保守锚定（0.55），n 与 RoB 未知。"
+    },
+    {
+      "id": "c2",
+      "title": "Machine learning prediction model for respiratory failure in patients with asthma.",
+      "rank": 6,
+      "scores": {
+        "question_relevance": 0.95,
+        "methodological_rigor": 0.55,
+        "recency_and_completeness": 0.9
+      },
+      "composite_score": 0.8,
+      "year": 2026,
+      "ranking_rationale": "题录仅确认机器学习预测主题与结局，研究设计未在标题中说明；按 Tier 3 保守锚定（0.55），n 与 RoB 未知。"
+    },
+    {
+      "id": "c8",
+      "title": "Machine learning-based prediction of recurrence in primary Budd-Chiari syndrome.",
+      "rank": 7,
+      "scores": {
+        "question_relevance": 0.95,
+        "methodological_rigor": 0.55,
+        "recency_and_completeness": 0.9
+      },
+      "composite_score": 0.8,
+      "year": 2026,
+      "ranking_rationale": "题录仅确认机器学习预测主题与结局，研究设计未在标题中说明；按 Tier 3 保守锚定（0.55），n 与 RoB 未知。"
+    },
+    {
+      "id": "c9",
+      "title": "Machine learning for early prediction of preterm birth.",
+      "rank": 8,
+      "scores": {
+        "question_relevance": 0.95,
+        "methodological_rigor": 0.55,
+        "recency_and_completeness": 0.9
+      },
+      "composite_score": 0.8,
+      "year": 2026,
+      "ranking_rationale": "题录仅确认机器学习预测主题与结局，研究设计未在标题中说明；按 Tier 3 保守锚定（0.55），n 与 RoB 未知。"
+    },
+    {
+      "id": "c3",
+      "title": "Machine learning-based prediction of cross-immunity.",
+      "rank": 9,
+      "scores": {
+        "question_relevance": 0.9,
+        "methodological_rigor": 0.5,
+        "recency_and_completeness": 0.9
+      },
+      "composite_score": 0.76,
+      "year": 2026,
+      "ranking_rationale": "计算免疫学预测对象，设计未说明；按 Tier 3 低值锚定（0.50），n 与 RoB 未知。"
+    }
+  ]
+}

@@ -61,3 +61,4 @@ sh demo/run_demo.sh
 
 **运行记录**：`run-record.json` → `practical_use_demo`（命令、退出码、耗时）；技能文件哈希在升级前后一致（`skill_files_untouched: true`），本次只增加了演示与说明文件。
 **真实科研场景适配（2026-12-09，单调改进）**：文本输入增加编码兜底（UTF-8 优先、失败才试 GB18030/CP1252/Latin-1），中文机构导出的 GB18030 文件不再崩溃或读成乱码；对原本能处理的输入输出逐字节不变，回归：演示退出码与打补丁前一致。
+**真实材料 Agent 实跑（2026-12-09，SciX run `77eca2f2`，scix/dspro-high）**：输入为HIV 风险机器预测论文（PMC9815547）。抽取 14 条带行号与逐字引文的数据记录；因随包 rules.json 只覆盖 sensitivity/recall/precision/f1 而诚实不换算（status=partial）——暴露随包规则过窄的真实场景缺口。证据与产物：`actual-use/scix-run-77eca2f2.json`。

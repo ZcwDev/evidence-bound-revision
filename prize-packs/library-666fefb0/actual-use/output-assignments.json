@@ -1,0 +1,194 @@
+{
+  "case_id": "REAL-classify-666f",
+  "taxonomy_version": "synthetic-2.0",
+  "schema_version": "1.0",
+  "assignments": [
+    {
+      "id": "a1",
+      "path": "note.txt",
+      "source_path": "input/corpus/note.txt",
+      "sha256": "68baa4f1eb83880f10e91c84e6361bde011a6abfb679b9142da475e49099f977",
+      "extension": ".txt",
+      "file_type": "UTF-8 文本（实验记录）",
+      "mode": "0o644",
+      "status": "classified",
+      "primary_label": "materials-synthesis",
+      "secondary_labels": [],
+      "confidence": 0.9,
+      "rationale": "正文为单行实验记录，明确记载反应温度(25 °C)、时长(2 h)与产物收率(61%)，核心交付物是一次化学合成实验的结果记录；taxonomy 三个主类中与‘合成’最贴近的是 materials-synthesis，且无次级交叉，故单一主类归类、副标签为空。置信度 0.90：目标/方法/结果与单一主类无歧义。",
+      "evidence": [
+        {
+          "quote": "实验记录：样品 A 在 25 °C 下反应 2 h，收率 61%。",
+          "locator": "L1",
+          "line_start": 1,
+          "line_end": 1
+        }
+      ],
+      "verified_metadata": {
+        "file_type": "lab_note",
+        "title": null,
+        "author": null,
+        "year": null,
+        "doi": null,
+        "language": "zh-CN"
+      },
+      "duplicate_of": null,
+      "version_role": null,
+      "candidate_labels": [],
+      "directory_level": "organized/materials-synthesis/"
+    },
+    {
+      "id": "a2",
+      "path": "raman_preprint_v1.md",
+      "source_path": "input/corpus/raman_preprint_v1.md",
+      "sha256": "5088adc440b9e96dc31454f5c56768c6388b23061fde3e0af94a1dd7f7bcab79",
+      "extension": ".md",
+      "file_type": "UTF-8 Markdown（Europe PMC 全文转文本）",
+      "mode": "0o644",
+      "status": "needs_review",
+      "primary_label": "needs_review",
+      "secondary_labels": [
+        "published"
+      ],
+      "confidence": 0.2,
+      "rationale": "正文 L1 标题与 L6 摘要显示这是一篇植物基因组学论文，研究大豆细胞质雄性不育(CMS)中 miRNA 及其靶基因（RNA-seq、小 RNA 测序与 degradome 分析），核心科研贡献是生物学发现，不属于 taxonomy 三个主类(spectroscopy/machine-learning/materials-synthesis)任何一类。文件名 'raman_preprint_v1' 暗示 Raman 谱学与预印本，但正文无任何 Raman 内容，且 SOURCE 元数据(PMC8153375、CC BY、pmc-status-live)表明其为已发表期刊文章而非预印本；故副标签记 published 并路由至 needs_review。置信度 0.20 表示该文件映射到现有主类的置信度很低，需人工复核/扩展词表。",
+      "candidate_labels": [
+        "genomics",
+        "molecular-biology"
+      ],
+      "evidence": [
+        {
+          "quote": "MicroRNAs Involved in Regulatory Cytoplasmic Male Sterility by Analysis RNA-seq and Small RNA-seq in Soybean",
+          "locator": "L1",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "quote": "we performed high-throughput sequencing and degradome analyses to identify microRNAs (miRNAs) and their targets in a soybean CMS line (JLCMS9A) and its maintainer line (JLCMS9B)",
+          "locator": "L6",
+          "line_start": 6,
+          "line_end": 6
+        }
+      ],
+      "verified_metadata": {
+        "title": "MicroRNAs Involved in Regulatory Cytoplasmic Male Sterility by Analysis RNA-seq and Small RNA-seq in Soybean",
+        "title_source": {
+          "quote": "MicroRNAs Involved in Regulatory Cytoplasmic Male Sterility by Analysis RNA-seq and Small RNA-seq in Soybean",
+          "locator": "L1",
+          "line_start": 1,
+          "line_end": 1
+        },
+        "journal": "Frontiers in Genetics",
+        "year": 2021,
+        "doi": "10.3389/fgene.2021.654146",
+        "pmc": "PMC8153375",
+        "document_type": "published journal article"
+      },
+      "duplicate_of": null,
+      "version_role": "independent_article_mislabeled_as_preprint",
+      "uncertainties": [
+        "正文主题（大豆 CMS 的 miRNA 基因组学）超出 taxonomy 主类词表；文件名与正文主题不符"
+      ],
+      "directory_level": "organized/needs_review/"
+    },
+    {
+      "id": "a3",
+      "path": "raman_published_v2.md",
+      "source_path": "input/corpus/raman_published_v2.md",
+      "sha256": "36636ec367244232171f08709587631b1906d554dea5ce5b7232fdbef93d6fdc",
+      "extension": ".md",
+      "file_type": "UTF-8 Markdown（Europe PMC 全文转文本）",
+      "mode": "0o644",
+      "status": "needs_review",
+      "primary_label": "needs_review",
+      "secondary_labels": [
+        "published"
+      ],
+      "confidence": 0.25,
+      "rationale": "正文 L1 标题与 L6 摘要显示这是 NASA GeneLab 的短读长 RNA-seq 标准化共识分析流程（FastQC/MultiQC/TrimGalore/STAR/RSEM/DESeq2）的方法学论文，核心贡献是生物信息学数据处理管道与可复现性模板，不属于 taxonomy 三个主类中任何一类（非谱学、非机器学习、非材料合成）。文件名 'raman_published_v2' 中的 'raman' 与正文无关。路由至 needs_review，候选标签为 bioinformatics/genomics-pipeline。置信度 0.25 表示映射到现有主类的置信度很低。",
+      "candidate_labels": [
+        "bioinformatics",
+        "genomics-pipeline"
+      ],
+      "evidence": [
+        {
+          "quote": "NASA GeneLab RNA-seq consensus pipeline: standardized processing of short-read RNA-seq data",
+          "locator": "L1",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "quote": "Members of NASA GeneLab and GeneLab-associated analysis working groups (AWGs) have developed a consensus pipeline for analyzing short-read RNA-sequencing data from spaceflight-associated experiments.",
+          "locator": "L6",
+          "line_start": 6,
+          "line_end": 6
+        }
+      ],
+      "verified_metadata": {
+        "title": "NASA GeneLab RNA-seq consensus pipeline: standardized processing of short-read RNA-seq data",
+        "title_source": {
+          "quote": "NASA GeneLab RNA-seq consensus pipeline: standardized processing of short-read RNA-seq data",
+          "locator": "L1",
+          "line_start": 1,
+          "line_end": 1
+        },
+        "journal": "iScience",
+        "year": 2021,
+        "doi": "10.1016/j.isci.2021.102361",
+        "pmc": "PMC8044432",
+        "document_type": "published journal article"
+      },
+      "duplicate_of": null,
+      "version_role": "independent_article",
+      "uncertainties": [
+        "正文主题（NASA GeneLab RNA-seq 共识分析流程，生物信息学方法）超出 taxonomy 主类词表；文件名含 'raman' 与正文不符"
+      ],
+      "directory_level": "organized/needs_review/"
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "unc-1",
+      "category": "unclassified",
+      "path": "raman_preprint_v1.md",
+      "affected_ids": [
+        "a2"
+      ],
+      "description": "该文件正文为植物基因组学（大豆 CMS 的 miRNA 及其靶基因，RNA-seq/degradome/小 RNA 测序），不属于 taxonomy 三个主类中的任何一个；依据核心科研贡献（生物学发现）无法在现有词表内归类。",
+      "candidate_labels": [
+        "genomics",
+        "molecular-biology"
+      ],
+      "locator": "L1",
+      "quote": "MicroRNAs Involved in Regulatory Cytoplasmic Male Sterility by Analysis RNA-seq and Small RNA-seq in Soybean"
+    },
+    {
+      "id": "unc-2",
+      "category": "unclassified",
+      "path": "raman_published_v2.md",
+      "affected_ids": [
+        "a3"
+      ],
+      "description": "该文件正文为 NASA GeneLab 短读长 RNA-seq 标准化共识分析流程（QC/trimming/STAR/RSEM/DESeq2）的方法学论文，属于生物信息学，不属于 taxonomy 三个主类；核心贡献为数据处理管道与可复现性模板。",
+      "candidate_labels": [
+        "bioinformatics",
+        "genomics-pipeline"
+      ],
+      "locator": "L1",
+      "quote": "NASA GeneLab RNA-seq consensus pipeline: standardized processing of short-read RNA-seq data"
+    },
+    {
+      "id": "unc-3",
+      "category": "version_conflict",
+      "path": "raman_preprint_v1.md",
+      "affected_ids": [
+        "a2",
+        "a3"
+      ],
+      "description": "文件名 'raman_preprint_v1' 与 'raman_published_v2' 暗示同一 Raman 主题的预印本→正式版版本链，但两份正文是两篇互不相关的已发表论文（大豆 miRNA 基因组学 vs. NASA RNA-seq 流程），SHA-256 也不同；filename 启发式版本族 'raman' 为误报，二者不是版本关系，已独立保留并分别标注 version_role。",
+      "candidate_labels": [],
+      "locator": null,
+      "quote": null
+    }
+  ]
+}

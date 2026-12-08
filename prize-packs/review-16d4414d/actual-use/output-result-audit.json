@@ -1,0 +1,72 @@
+{
+  "command": "verify-result",
+  "result_path": "/tmp/scix-real/real-review-16d/app/output/result.json",
+  "summary": {
+    "finding_count": 6,
+    "severity_counts": {
+      "major": 1,
+      "minor": 3,
+      "suggestion": 2
+    },
+    "category_counts": {
+      "internal_contradiction": 2,
+      "statistical_error": 1,
+      "reporting_norm": 3
+    },
+    "major_or_fatal_count": 1,
+    "verdict_decision": "minor_revision",
+    "facets_covered": [],
+    "statistical_checks": {
+      "correlations": [],
+      "sample_sizes": [
+        {
+          "id": "SS-01",
+          "declared_total": 5583,
+          "arm_sum": 5583,
+          "section_totals": null,
+          "ok": true
+        },
+        {
+          "id": "SS-02",
+          "declared_total": 2804,
+          "arm_sum": 2804,
+          "section_totals": null,
+          "ok": true
+        },
+        {
+          "id": "SS-03",
+          "declared_total": 2779,
+          "arm_sum": 2779,
+          "section_totals": null,
+          "ok": true
+        },
+        {
+          "id": "SS-04",
+          "declared_total": 1005,
+          "arm_sum": 1005,
+          "section_totals": null,
+          "ok": true
+        },
+        {
+          "id": "SS-05",
+          "declared_total": 229,
+          "arm_sum": 229,
+          "section_totals": null,
+          "ok": true
+        },
+        {
+          "id": "SS-06",
+          "declared_total": 1163,
+          "arm_sum": 1163,
+          "section_totals": null,
+          "ok": true
+        }
+      ],
+      "multiplicity": [],
+      "effect_calibrations": []
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "ok": true
+}

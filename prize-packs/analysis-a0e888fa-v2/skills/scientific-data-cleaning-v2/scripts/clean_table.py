@@ -43,6 +43,35 @@ UNIT_ALIASES = {"µg/mL": "ug/mL", "μg/mL": "ug/mL", "µg/ml": "ug/mL", "ug/ml"
                 "µS/cm": "uS/cm", "μS/cm": "uS/cm", "°C": "C"}
 
 
+
+def _xlsx_to_csv_text(path) -> str:
+    """Read the first worksheet of a real .xlsx into CSV text with the stdlib only (shared strings
+    resolved, inline numbers kept as written). Only used for .xlsx inputs; CSV/TSV paths are untouched."""
+    import csv as _csv, io as _io, zipfile as _zipfile
+    import xml.etree.ElementTree as _ET
+    NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    with _zipfile.ZipFile(path) as zf:
+        shared = []
+        if "xl/sharedStrings.xml" in zf.namelist():
+            root = _ET.fromstring(zf.read("xl/sharedStrings.xml"))
+            for si in root.iter(NS + "si"):
+                shared.append("".join(t.text or "" for t in si.iter(NS + "t")))
+        sheet = next((n for n in sorted(zf.namelist()) if re.match(r"xl/worksheets/sheet1\.xml$", n)), None) or next(n for n in sorted(zf.namelist()) if n.startswith("xl/worksheets/sheet"))
+        root = _ET.fromstring(zf.read(sheet))
+    buf = _io.StringIO(); w = _csv.writer(buf, lineterminator="\n")
+    for row in root.iter(NS + "row"):
+        cells = []
+        for c in row.iter(NS + "c"):
+            t = c.get("t"); v = c.find(NS + "v")
+            if t == "s" and v is not None:
+                cells.append(shared[int(v.text)])
+            elif t == "inlineStr":
+                cells.append("".join(x.text or "" for x in c.iter(NS + "t")))
+            else:
+                cells.append(v.text if v is not None and v.text is not None else "")
+        w.writerow(cells)
+    return buf.getvalue()
+
 def canon_unit(u: str) -> str:
     return UNIT_ALIASES.get(u.strip(), u.strip())
 TRUE_ZERO = {"0", "0.0", "0.00", "+0", "-0", "0e0"}
@@ -221,7 +250,10 @@ def _case_id_from_case_json(raw_path: str) -> str | None:
 def run_pipeline(raw_path: str, dictionary_path: str, workorder_path: str, out_dir: str,
                  rules_path: str | None = None, strict: bool = False) -> dict:
     os.makedirs(out_dir, exist_ok=True)
-    text, enc, raw_info = read_text(raw_path)
+    if raw_path.lower().endswith(".xlsx"):
+        text, enc, raw_info = _xlsx_to_csv_text(raw_path), "xlsx-xml-extracted", {"bytes": os.path.getsize(raw_path), "sha256": sha256_file(raw_path)}
+    else:
+        text, enc, raw_info = read_text(raw_path)
     dictionary = load_dictionary(dictionary_path)
     # Agent judgment layer: an optional rules file overrides the dictionary's open decisions.
     rules_doc = {}
@@ -523,7 +555,7 @@ def selfcheck(raw_path: str, dictionary_path: str, out_dir: str) -> dict:
     res = json.load(_open_any(os.path.join(out_dir, "result.json")))
     cleaned = list(csv.reader(_open_any(os.path.join(out_dir, "cleaned.csv"))))
     hdr, body = cleaned[0], cleaned[1:]
-    raw_text, _, _ = read_text(raw_path)
+    raw_text = _xlsx_to_csv_text(raw_path) if raw_path.lower().endswith(".xlsx") else read_text(raw_path)[0]
     raw_rows = [r for r in csv.DictReader(io.StringIO(raw_text)) if any(v.strip() for v in r.values())]
     quar = list(csv.DictReader(_open_any(os.path.join(out_dir, "quarantined.csv"))))
     log = [json.loads(l) for l in _open_any(os.path.join(out_dir, "change_log.jsonl")) if l.strip()]

@@ -70,3 +70,4 @@ python3 /skills/weekly-skill/scripts/multidb_audit.py verify-result
 ## 六、真实用户反馈
 
 暂无。
+**真实材料 Agent 实跑（2026-12-09，SciX run `14a0e5cd`，scix/dspro-high）**：输入为12 条真实锂电题录。单库快照如实声明 roster；0 重复，PRISMA 12−0=12；三审计 strict 通过。证据与产物：`actual-use/scix-run-14a0e5cd.json`。

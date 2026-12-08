@@ -123,5 +123,17 @@
   "docx_text_extraction": false,
   "method": "monotone additive: UTF-8/CSV/old inputs behave byte-identically; new paths only trigger where the old code failed",
   "regression": "demo exit unchanged vs pre-patch record; harbor matrix 9/9 for graphics"
- }
+ },
+ "scix_agent_runs": [
+  {
+   "material": "real",
+   "run_id": "35847b2b-866c-4d85-9e84-47ae907d73b0",
+   "elapsed_s": 343,
+   "evidence": "actual-use/scix-run-35847b2b.json",
+   "my_re_audit": {
+    "agent_audit": "route/grade/audit run; audit --strict exit 0, 1 warning (agent-reported; audit JSON not persisted to output)",
+    "routing": "9/10 real records routed to design-specific tools, 1 unknown"
+   }
+  }
+ ]
 }

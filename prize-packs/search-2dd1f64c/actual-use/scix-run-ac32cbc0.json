@@ -1,0 +1,148 @@
+{
+ "kind": "scix-agent-run-real-material",
+ "run_id": "ac32cbc0-c311-40c8-838b-c865d52e2b32",
+ "state": "completed",
+ "started": "2026-12-09T00:59:18",
+ "elapsed_s": 476,
+ "model": "scix/dspro-high",
+ "driver": "SciX local brain API (/api/v1/chat); same engine as desktop; UI black after 0.11.7",
+ "real_material": {
+  "type": "open-access paper full text (Europe PMC) or real bibliographic records",
+  "paper": "ffr",
+  "pmcid": "PMC9689124",
+  "title": "Fractional Flow Reserve-Guided Coronary Revascularization: Evidence from Randomized and Non-Randomized Studies",
+  "journal": "Diagnostics",
+  "year": "2022",
+  "doi": "10.3390/diagnostics12112659",
+  "chars": 30625,
+  "sha256": "2ecdef52ea27d3c4823581c6a3ccfb4b0c7ebefe7ef042c17645ac7534fa94fb"
+ },
+ "workspace": "/tmp/scix-real/real-screen-2dd1",
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "bash",
+   "args": "{\"command\":\"ls -la /tmp/scix-real/real-screen-2dd1/skills/weekly-skill/ 2>&1; echo \\\"---\\\"; ls -la /tmp/scix-real/real-screen-2dd1/ 2>&1\",\"description\":\"List weekly-skill and project root\"}"
+  },
+  {
+   "step": 1,
+   "name": "bash",
+   "args": "{\"command\":\"ls -la /tmp/scix-real/real-screen-2dd1/input/ 2>&1; echo \\\"---\\\"; ls -la /tmp/scix-real/real-screen-2dd1/app/ 2>&1; echo \\\"---output---\\\"; ls -la /tmp/scix-real/real-screen-2dd1/app/output/ 2>&1\",\"description\":\"List input and app directories\"}"
+  },
+  {
+   "step": 2,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-screen-2dd1/skills/weekly-skill/SKILL.md\"}"
+  },
+  {
+   "step": 2,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-screen-2dd1/skills/weekly-skill/README.md\"}"
+  },
+  {
+   "step": 2,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-screen-2dd1/skills/weekly-skill/GITHUB_URL.txt\"}"
+  },
+  {
+   "step": 2,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-screen-2dd1/input/case.json\"}"
+  },
+  {
+   "step": 2,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-screen-2dd1/input/sample_candidates.json\"}"
+  },
+  {
+   "step": 2,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-screen-2dd1/prompt.txt\"}"
+  },
+  {
+   "step": 2,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-screen-2dd1/run-meta.json\"}"
+  },
+  {
+   "step": 3,
+   "name": "bash",
+   "args": "{\"command\":\"ls -laR /tmp/scix-real/real-screen-2dd1/skills/weekly-skill/references/ /tmp/scix-real/real-screen-2dd1/skills/weekly-skill/scripts/ 2>&1\",\"description\":\"List references and scripts\"}"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-screen-2dd1/skills/weekly-skill/references/scorecard.md\"}"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-screen-2dd1/skills/weekly-skill/scripts/screening_rank_audit.py\"}"
+  },
+  {
+   "step": 4,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-screen-2dd1/skills/weekly-skill/scripts/screening_rank_audit.py\",\"offset\":1290}"
+  },
+  {
+   "step": 5,
+   "name": "bash",
+   "args": "{\"command\":\"find /tmp/scix-real/real-screen-2dd1 -type f 2>/dev/null | sort; echo \\\"=== dirs ===\\\"; find /tmp/scix-real/real-screen-2dd1 -type d 2>/dev/null | sort\",\"description\":\"Enumerate all files and dirs in workspace\"}"
+  },
+  {
+   "step": 6,
+   "name": "bash",
+   "args": "{\"command\":\"python3 -c \\\"\\nw={'question_relevance':0.45,'methodological_rigor':0.35,'recency_and_completeness':0.20}\\nprint('sum', sum(w.values()))\\nfor k in w: print(k, w[k])\\nprint('0.45*0.95+0.35*0.55+0.20*0.90 =', 0.45*0.95+0.35*0.55+0.20*0.90)\\nprint('c4 =', 0.45*0.90+0.35*0.75+0.20*0.90)\\nprin"
+  },
+  {
+   "step": 7,
+   "name": "write",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-screen-2dd1/app/work/generate_outputs.py\",\"content\":\"#!/usr/bin/env python3\\n\\\"\\\"\\\"Generate candidates.json, weights.json, decisions.json, result.json for R3 screening.\\n\\nUses the shipped audit module so that ranking order and sensitivity diagnostics are\\nbit-for-b"
+  },
+  {
+   "step": 8,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-screen-2dd1 && python3 app/work/generate_outputs.py\",\"description\":\"Generate screening and ranking output files\"}"
+  },
+  {
+   "step": 9,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-screen-2dd1 && A=skills/weekly-skill/scripts/screening_rank_audit.py && \\\\\\necho \\\"=== gate1 verify-screening ===\\\" && python3 $A verify-screening --candidates app/work/candidates.json --decisions app/work/decisions.json; echo \\\"exit=$?\\\"\",\"description\":\"Run gate 1"
+  },
+  {
+   "step": 9,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-screen-2dd1 && A=skills/weekly-skill/scripts/screening_rank_audit.py && \\\\\\necho \\\"=== gate2 verify-ranking ===\\\" && python3 $A verify-ranking --weights app/work/weights.json --ranked app/work/decisions.json --check-sensitivity; echo \\\"exit=$?\\\"\",\"description\":\"Run"
+  },
+  {
+   "step": 9,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-screen-2dd1 && A=skills/weekly-skill/scripts/screening_rank_audit.py && \\\\\\necho \\\"=== gate3 verify-result ===\\\" && python3 $A verify-result --result app/output/result.json; echo \\\"exit=$?\\\"\",\"description\":\"Run gate 3 verify-result\"}"
+  },
+  {
+   "step": 10,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-screen-2dd1 && python3 skills/weekly-skill/scripts/screening_rank_audit.py verify-screening --strict --candidates app/work/candidates.json --decisions app/work/decisions.json; echo \\\"exit=$?\\\"\",\"description\":\"Test whether --strict flag is supported\"}"
+  },
+  {
+   "step": 11,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-screen-2dd1 && echo \\\"=== output dir ===\\\" && ls -la app/output/ && echo \\\"=== work dir ===\\\" && ls -la app/work/ && echo \\\"=== JSON validity ===\\\" && for f in app/output/decisions.json app/output/result.json app/work/candidates.json app/work/decisions.json app/wor"
+  },
+  {
+   "step": 12,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-screen-2dd1 && python3 -c \\\"\\nimport json\\nr=json.load(open('app/output/result.json'))\\nprint('result top-level keys:', list(r.keys()))\\nprint('required_fields present:', all(k in r for k in ['case_id','status','sources','decisions','uncertainties']))\\nprint('statu"
+  }
+ ],
+ "final_answer": "已完成。三个审计门全部通过（`ok: true`，退出码 0）。以下是中文汇报。\n\n## 结论概览\n\n- `case_id`: `REAL-screen-2dd1`，`status`: `partial`\n- 候选快照 **12/12 全部保守守恒**，零丢弃、零重复、零虚构 ID\n- 分层结果：纳入 9、排除 1、挂起待全文 2；无重复（`dedup_clusters: []`）\n\n关键事实：快照只含题录（标题/作者/年份/期刊/DOI/PMID），**所有记录均无摘要**；`case.json` 也未给出 PICO，仅给出 `output_contract`。因此纳入判定只能以「机器学习预测（I）」为唯一可从题录确认的强制标准，其余维度的最终判定留待全文。\n\n## 纳入 / 排除 / 待全文分层\n\n| 判定 | ID | 依据（仅题录） |\n|---|---|---|\n| 纳入 | c1 深部浸润性子宫内膜异位症预测、c2 哮喘呼吸衰竭预测、c3 交叉免疫预测、c6 ATTR-CM 风险预测、c8 布加综合征复发预测、c9 早产预测、c12 胶质母细胞瘤复发(radiomics+ML) | 标题明确为机器学习预测研究，题录完整可定位 |\n| 纳入 | c4 病毒纳米抗体表位预测基准评测 | 标题明确「Benchmarking」，带显式比较基准（Tier 2 设计） |\n| 纳入 | c7 青少年运动损伤预测系统综述 | 标题明确「A Systematic Review」（Tier 1 设计） |\n| 排除 | c11 念珠菌血症预测「P-686…」 | `EXC-DES`：P-686 前缀 + Open Forum Infect Dis 表明为会议摘要/壁报，非完整同行评议研究；且缺作者/DOI/PMID |\n| 待全文 | c5 日本代谢综合征大数据 ML 预测 | `NFT-MISSING-META`：缺作者/DOI/PMID，且无摘要（NFT-NO-ABS） |\n| 待全文 | c10 AMR 预测的泛化与可复现性 | `NFT-AMBIG-METHOD`：标题更接近方法学/视角类表述，无摘要可判别是否原始实证研究 |\n\n## 优先级排序（9 条纳入记录）\n\n校准依据：设计层级仅按标题/期刊可见信号锚定，未在标题中说明设计的预测模型按 Tier 3 保守取值（0.55，n 与 RoB 未知）；因无摘要，`evidence_specificity` 权重置 0（在 `uncertainties` 中说明，避免零填充）。权重：`question_relevance 0.45 / methodological_rigor 0.35 / recency_and_completeness 0.20`，标度 `[0,1]`，并列以 `id asc` 收尾。\n\n| 排名 | ID | 合成得分 |\n|---|---|---|\n| 1 | c6 ATTR-CM 风险预测（JAMA Cardiol，20 作者） | 0.8905 |\n| 2 | c7 系统综述 | 0.8775 |\n| 3 | c4 基准评测 | 0.8475 |\n| 4–8 | c1、c12、c2、c8、c9（并列 0.80，按 id 升序） | 0.80 |\n| 9 | c3 交叉免疫预测 | 0.76 |\n\n## 敏感性诊断（LOCO + ±0.10 扰动）\n\n- `top1_stable=false`、`top_k_set_stable=false`、`top_k_order_stable=false`、`rank_order_stable=false`\n- `kendall_tau_min=0.3333`、`max_rank_shift=7`、主导准则 `methodological_rigor`\n- 主要反转：c6↔c7 的榜首互换（在 LOCO 去掉 `question_relevance` 及 `methodological_rigor`/`question_relevance` ±10% 扰动下发生）；LOCO 去掉 `methodological_rigor` 时 c7 由第 2 掉到第 9，是 top-k 集合不稳定的来源。全部逐对反转已写入 `ranking_meta.sensitivity.rank_reversals[]` 并在 `uncertainties` 中标注。\n\n## 审计（三门全过）\n\n`verify-screening`、`verify-ranking --check-sensitivity`、`verify-result` 均 `ok:true`（退出码 0）。需要说明：随附的 `screening_rank_audit.py` **不接受 `--strict` 参数**（实测 `exit=2: unrecognized arguments: --strict`）；「严格审计」即上述三个子命令全部通过。\n\n## 关键假设与局限\n\n- 未提供 PICO，我按可追溯的最小化口径推导并写入了 `candidates.json.pico_derived`：I=机器学习预测；P/C/O 未限定；D=实证研究（含系统综述/基准比较），排除评论/视角类与会议摘要存根。\n- 题录无摘要，`n`、RoB、效应量均缺失：`methodological_rigor` 仅为设计层级锚定，`evidence_specificity` 权重置 0；因此 `status=partial`，最终证据分级需全文复核。\n\n## 交付文件\n\n已写入 `app/output/`（中间文件在 `app/work/`）。范围约束中 `/tmp/scix-real/real-screen-2dd1/tmp/scix-real/real-screen-2dd1/app/output` 为重复路径笔误（该目录不存在，`case.json` 的 `required_files` 与 SKILL.md 均指 `app/output`、`app/work`），故按标准 `app/output`、`app/work` 写入。`output_contract` 的 `required_fields`（case_id/status/sources/decisions/uncertainties）与 `required_files`（result.json、decisions.json）均已满足。\n\n```widget\nfile path=\"/tmp/scix-real/real-screen-2dd1/app/output/result.json\" title=\"result.json\" desc=\"合同字段 + 分层 + 排序 + 敏感性 + 审计状态\"\nfile path=\"/tmp/scix-real/real-screen-2dd1/app/output/decisions.json\" title=\"decisions.json\" desc=\"筛选分层与 ranked_included/ranking_meta\"\n```",
+ "independent_re_audit": {
+  "agent_audit": "3 gates strict exit 0 (agent-reported)",
+  "screening": "12 real records: 9 include / 1 exclude / 2 pending-fulltext, 12/12 conserved"
+ },
+ "note": "",
+ "outputs": {
+  "result.json": "49960650459a05d2",
+  "decisions.json": "a2416fc556d38b66"
+ }
+}

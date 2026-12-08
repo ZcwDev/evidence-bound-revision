@@ -117,5 +117,16 @@
   "docx_text_extraction": false,
   "method": "monotone additive: UTF-8/CSV/old inputs behave byte-identically; new paths only trigger where the old code failed",
   "regression": "demo exit unchanged vs pre-patch record; harbor matrix 9/9 for graphics"
- }
+ },
+ "scix_agent_runs": [
+  {
+   "material": "real",
+   "run_id": "5dd11ada-83a6-469f-8145-066db7448ff1",
+   "elapsed_s": 437,
+   "evidence": "actual-use/scix-run-5dd11ada.json",
+   "my_re_audit": {
+    "verify_result": "see exit above"
+   }
+  }
+ ]
 }

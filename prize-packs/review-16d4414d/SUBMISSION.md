@@ -71,3 +71,4 @@ python3 /skills/weekly-skill/scripts/logic_review_audit.py verify-stats
 ## 六、真实用户反馈
 
 暂无。
+**真实材料 Agent 实跑（2026-12-09，SciX run `44c2484d`，scix/dspro-high）**：输入为FFR 血运重建综述（PMC9689124）。6 条 finding（1 major / 3 minor / 2 suggestion），四条审计 strict 通过；因参考文献列表已删除而如实不判 citation_support（status=partial）。证据与产物：`actual-use/scix-run-44c2484d.json`。

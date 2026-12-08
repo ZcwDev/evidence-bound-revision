@@ -132,5 +132,17 @@
   "docx_text_extraction": false,
   "method": "monotone additive: UTF-8/CSV/old inputs behave byte-identically; new paths only trigger where the old code failed",
   "regression": "demo exit unchanged vs pre-patch record; harbor matrix 9/9 for graphics"
- }
+ },
+ "scix_agent_runs": [
+  {
+   "material": "real",
+   "run_id": "14a0e5cd-2e5b-4334-a1b3-6d4430501a42",
+   "elapsed_s": 306,
+   "evidence": "actual-use/scix-run-14a0e5cd.json",
+   "my_re_audit": {
+    "agent_audit": "audit-queries/dedup/verify-result strict exit 0 (agent-reported)",
+    "merge": "12 real records, 0 duplicates, PRISMA 12-0=12"
+   }
+  }
+ ]
 }

@@ -71,3 +71,4 @@ python3 /skills/weekly-skill/scripts/classify_audit.py verify-result
 ## 六、真实用户反馈
 
 暂无。
+**真实材料 Agent 实跑（2026-12-09，SciX run `5dd11ada`，scix/dspro-high）**：输入为两篇真实 OA 论文 + 一条实验记录。按 taxonomy 分类；识别出文件名启发式的"版本族"是误报并拒绝合并；verify-result strict 通过。证据与产物：`actual-use/scix-run-5dd11ada.json`。

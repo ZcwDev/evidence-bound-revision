@@ -1,0 +1,350 @@
+{
+  "case_id": "REAL-ffr-16d",
+  "case_id_source": "input/case.json:case_id",
+  "status": "partial",
+  "title": "Logic & Argument Review: Fractional Flow Reserve-Guided Coronary Revascularization (Diagnostics 2022)",
+  "sources": [
+    {
+      "path": "/tmp/scix-real/real-review-16d/input/manuscript.txt",
+      "source_file": "manuscript.txt",
+      "sha256": "2ecdef52ea27d3c4823581c6a3ccfb4b0c7ebefe7ef042c17645ac7534fa94fb",
+      "note": "Plain-text conversion of PMC9689124 (Diagnostics 2022; doi:10.3390/diagnostics12112659); wording unchanged, reference list removed."
+    }
+  ],
+  "coverage": {
+    "truncated": true,
+    "unchecked_sections": [
+      "citation_support: the reference list was removed from the input, so cited full texts are unavailable for verification"
+    ],
+    "claimed_full_review": false,
+    "note": "Full body text (Abstract through Conclusions) was reviewed. Citation-support verification is limited to attribution, quotation wording, hedges, and scope because the reference list and cited full texts were not provided."
+  },
+  "excluded_non_flaws": [
+    {
+      "id": "FP-01",
+      "claim_attribution": "cited_prior_work",
+      "locator": "Section 3, Paragraph 1, Line 19",
+      "verbatim_quote": "no significant difference in death rate was evident between the two groups (33.0% vs. 31.1%, p = 0.79)",
+      "reason": "DEFER 15-year results are reported as cited prior work [45]; not flagged as an author overclaim. A separate reporting ambiguity about unlabeled arms is logged as F-06."
+    },
+    {
+      "id": "FP-02",
+      "claim_attribution": "cited_prior_work",
+      "locator": "Section 3, Paragraph 1, Line 19",
+      "verbatim_quote": "major adverse cardiovascular events (MACE) are linearly associated with FFR values, with a progressive increase in the number of events for progressively lower values of FFR",
+      "reason": "The linear-association statement is attributed to the Johnson et al. meta-analysis [46], not an author causal inference; the word 'associated' is non-causal."
+    },
+    {
+      "id": "FP-03",
+      "claim_attribution": "hypothetical_or_limitation",
+      "locator": "Section 8, Paragraph 1, Line 48",
+      "verbatim_quote": "If FFR leads to reduced revascularized lesions, a lower rate of stent/graft failure-related complications can be expected",
+      "reason": "Conditional/suppositional explanation explicitly framed as hypothesis, not a factual causal claim."
+    },
+    {
+      "id": "FP-04",
+      "claim_attribution": "hypothetical_or_limitation",
+      "locator": "Section 5, Paragraph 1, Line 26",
+      "verbatim_quote": "As the authors reported, the reduction of the sample size caused by loss of patients during follow-up could have potentially underpowered their five-year analysis",
+      "reason": "The FAME five-year null (31% vs. 28%, p = 0.31) is immediately followed by an underpowering caveat, so it is not flagged as p_gt_005_as_no_effect."
+    },
+    {
+      "id": "FP-05",
+      "claim_attribution": "cited_prior_work",
+      "locator": "Section 9, Paragraph 2, Line 52",
+      "verbatim_quote": "coronary revascularization was associated with an increased risk of peri-procedural MI and reduced rates of spontaneous MI during follow-up",
+      "reason": "ISCHEMIA finding uses non-causal hedging ('associated with'); not flagged as correlation_as_causation."
+    }
+  ],
+  "argument_chains": [
+    {
+      "id": "AC-01",
+      "claim_attribution": "author_claim",
+      "premise": "Visual estimation of coronary angiography is limited by inter/intra-observer variability, oculo-stenotic reflex, spasm, foreshortening and overlap (Line 11).",
+      "evidence": "FFR is a pressure-derived physiological ratio (Pd/Pa under maximal hyperemia) with a validated ischemic threshold FFR < 0.80 (Lines 14-16).",
+      "warrant": "A hyperemia-standardized physiological pressure ratio is a more objective and reproducible index of myocardial ischemia than visual stenosis estimation.",
+      "conclusion": "FFR is an objective and reproducible estimation of myocardial ischemia (Line 11)."
+    },
+    {
+      "id": "AC-02",
+      "claim_attribution": "author_claim",
+      "premise": "Deferring revascularization of non-ischemic (FFR-negative) lesions is safe (Line 19).",
+      "evidence": "DEFER 15-year follow-up: no death difference (33.0% vs. 31.1%, p = 0.79) and lower MI in the deferral arm (2.2% vs. 10.0%, p = 0.03) (Line 19).",
+      "warrant": "Absence of excess death and lower MI over 15 years supports the safety of deferring FFR-negative lesions.",
+      "conclusion": "FFR-negative lesions do not necessitate revascularization (Line 19)."
+    },
+    {
+      "id": "AC-03",
+      "claim_attribution": "author_claim",
+      "premise": "FFR-positive lesions are linked to adverse outcomes (Line 19).",
+      "evidence": "Johnson et al. meta-analysis (continuous inverse FFR-event association); Barbato et al. 0.68 vs. 0.80 (p < 0.001); Piròth et al. STEMI substudy (Line 19).",
+      "warrant": "Consistent dose-response across independent studies supports a continuous, inverse association between FFR and events rather than a binary cut-off.",
+      "conclusion": "FFR should be considered a continuous variable inversely associated with clinical events (Line 19)."
+    },
+    {
+      "id": "AC-04",
+      "claim_attribution": "author_claim",
+      "premise": "Observational registries compare FFR-guided vs. angiography-guided revascularization (Line 23).",
+      "evidence": "SCAAR 23,860 patients (FFR n = 3367); French and US national registries; Omran et al. 304,548 ACS patients (FFR n = 7832) (Line 23).",
+      "warrant": "Large, confounder-adjusted registries provide real-world estimates, but selection bias from non-random allocation persists.",
+      "conclusion": "Non-randomized studies strongly support an FFR-guided benefit, subject to selection bias (Lines 23, 42)."
+    },
+    {
+      "id": "AC-05",
+      "claim_attribution": "author_claim",
+      "premise": "Ten RCTs compare FFR-guided vs. angiography-guided revascularization (Line 26).",
+      "evidence": "FAME 1-year composite 18.3% vs. 13.1% (p = 0.02) but null at 5 years (31% vs. 28%, p = 0.31); DEFER-DES, DK-CRUSH VI, NSTEMI, CABG, FLOWER-MI (5.5% vs. 4.2%, p = 0.31), FUTURE (14.6% vs. 14.4%, p = 0.85), RIPCORD 2 (9.5% vs. 8.7%, p = 0.64) all null (Line 26).",
+      "warrant": "A mixture of one positive early result and several later null results constitutes conflicting RCT evidence.",
+      "conclusion": "RCTs comparing FFR and angiography led to conflicting results (Line 51)."
+    },
+    {
+      "id": "AC-06",
+      "claim_attribution": "author_claim",
+      "premise": "Observational and RCT results are discrepant (Line 42).",
+      "evidence": "Selection bias in observational studies; 'entry bias' from restrictive RCT inclusion (Line 42); small/underpowered and early-interrupted RCTs (Line 45); defer rates 30-50% (observational) vs. 70-100% (RCT) (Line 48).",
+      "warrant": "These design and case-mix differences can account for why observational studies favor FFR while RCTs are null.",
+      "conclusion": "No definitive conclusions can currently be drawn; larger RCTs and patient-level meta-analyses are needed (Lines 51-52)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "major",
+      "category": "internal_contradiction",
+      "flaw_type": "cross_section_contradiction",
+      "claim_attribution": "author_claim",
+      "verbatim_quote": "Most of the RCTs investigating FFR-guided revascularization consistently excluded patients with left main coronary disease, chronic total occlusions, STEMI, previous CABG, recent MI, or severely calcified coronary disease",
+      "locator": "Section 6 (Entry Bias across the RCTs), Paragraph 1, Line 42",
+      "conflicting_quote": "Other limitations could be associated with those studies recruiting a high proportion of patients with STEMI and multivessel disease",
+      "conflicting_locator": "Section 7 (Sample Sizes, Clinical Events Rates and Heterogeneity across the RCTs), Paragraph 1, Line 45",
+      "summary": "Line 42 cites refs [15,16] among RCTs that excluded STEMI patients, whereas line 45 cites the same refs as trials recruiting a high proportion of STEMI patients. The two passages contradict each other about whether these trials enrolled STEMI patients, which is a load-bearing detail in the review's entry-bias explanation for the observational-RCT discrepancy.",
+      "severity_rationale": {
+        "affects_main_conclusion": true,
+        "fixability": "high",
+        "affects_reproducibility": false
+      },
+      "revision_guidance": "Correct the citation list so refs [15,16] (FLOWER-MI and FUTURE) are not listed as STEMI-excluding trials. Drop-in replacement for line 42: 'Most of the RCTs investigating FFR-guided revascularization consistently excluded patients with left main coronary disease, chronic total occlusions, previous CABG, recent MI, or severely calcified coronary disease [7,12,17]; two of the largest trials instead recruited a high proportion of patients with STEMI and multivessel disease [15,16].'"
+    },
+    {
+      "id": "F-02",
+      "severity": "minor",
+      "category": "internal_contradiction",
+      "flaw_type": "cross_section_contradiction",
+      "claim_attribution": "author_claim",
+      "verbatim_quote": "three were early interrupted due to safety concerns or slow recruitment",
+      "locator": "Section 7, Paragraph 1, Line 45",
+      "conflicting_quote": "two RCTs were underpowered to detect clinical events, with those studies prematurely interrupted during the recruitment phase",
+      "conflicting_locator": "Section 7, Paragraph 1, Line 45",
+      "summary": "Section 7 first states that three RCTs were early interrupted [9,14,16], then states that two further RCTs [12,17] were also prematurely interrupted during recruitment. Taken literally this implies at least four (five if the citation sets are disjoint) interrupted trials, without reconciling the count.",
+      "severity_rationale": {
+        "affects_main_conclusion": false,
+        "fixability": "high",
+        "affects_reproducibility": false
+      },
+      "revision_guidance": "Make the interrupted-trial count explicit and consistent. Drop-in replacement for the second sentence: 'Moreover, two RCTs were underpowered to detect clinical events; together with the three trials interrupted early for safety or slow recruitment, several studies did not reach their planned sample size [9,12,14,16,17].'"
+    },
+    {
+      "id": "F-03",
+      "severity": "minor",
+      "category": "statistical_error",
+      "flaw_type": "p_gt_005_as_no_effect",
+      "claim_attribution": "author_claim",
+      "verbatim_quote": "Despite FFR leading to a significant reduction in the number of patients undergoing a PCI, no benefit was evident over isolated angiography at a five-year follow-up",
+      "locator": "Section 5 (Evidence from RCTs), Paragraph 1, Line 26",
+      "summary": "A non-significant five-year result is reported as 'no benefit was evident', asserting absence of effect rather than absence of a detected statistically significant difference. The review elsewhere acknowledges the null trials were small and underpowered (line 26 FAME five-year caveat; line 45), which is inconsistent with treating the null as proof of no benefit.",
+      "severity_rationale": {
+        "affects_main_conclusion": false,
+        "fixability": "high",
+        "affects_reproducibility": false
+      },
+      "revision_guidance": "Downgrade to a null-detection statement and add the power caveat. Drop-in replacement: 'Despite FFR leading to a significant reduction in the number of patients undergoing a PCI, no statistically significant difference in clinical outcomes was detected at the five-year follow-up; this comparison was limited by early interruption and the use of an FFR < 0.75 threshold.'"
+    },
+    {
+      "id": "F-04",
+      "severity": "minor",
+      "category": "reporting_norm",
+      "flaw_type": "other_verified_flaw",
+      "claim_attribution": "author_claim",
+      "verbatim_quote": "According to the authors' presentation, FFR-guided revascularization was associated with improved clinical outcomes (including hard endpoint as death and MI) when compared to angiography in patients with ACS and multivessel disease undergoing complete revascularization of non-culprit lesions",
+      "locator": "Section 9 (Conclusions), Paragraph 1, Line 51",
+      "summary": "The Conclusion introduces an unpublished, non-peer-reviewed congress presentation (FRAME-AMI, NCT02715518) as support for improved outcomes. This sits uneasily with the immediately preceding sentence that 'no definitive conclusions can currently be drawn' and gives peer-review-equivalent weight to provisional data.",
+      "severity_rationale": {
+        "affects_main_conclusion": false,
+        "fixability": "high",
+        "affects_reproducibility": false
+      },
+      "revision_guidance": "Flag the FRAME-AMI congress data as provisional and outside the peer-reviewed evidence base. Drop-in replacement: 'Recently, the results of the FRAME-AMI trial (NCT02715518) have been presented at the annual ESC congress; the authors reported improved outcomes with FFR guidance, but these provisional, unpublished results await peer-reviewed publication and do not yet alter the evidence base.'"
+    },
+    {
+      "id": "F-05",
+      "severity": "suggestion",
+      "category": "reporting_norm",
+      "flaw_type": "other_verified_flaw",
+      "claim_attribution": "author_claim",
+      "verbatim_quote": "Most of these studies demonstrated that FFR was associated with significantly improved clinical outcomes",
+      "locator": "Section 4 (Evidence from Non-Randomized Studies), Paragraph 1, Line 23",
+      "summary": "Quantitative generalizations such as 'Most of these studies demonstrated...' are made without a stated search strategy, study-selection criteria, or risk-of-bias assessment, so the claim is not reproducible and cannot be independently checked from the manuscript alone.",
+      "severity_rationale": {
+        "affects_main_conclusion": false,
+        "fixability": "high",
+        "affects_reproducibility": false
+      },
+      "revision_guidance": "Either state the search and selection criteria, or soften the quantitative generalization. Drop-in replacement: 'The included observational studies, which were selected narratively rather than by a systematic protocol, generally reported that FFR was associated with significantly improved clinical outcomes [19,22,25,60].'"
+    },
+    {
+      "id": "F-06",
+      "severity": "suggestion",
+      "category": "reporting_norm",
+      "flaw_type": "other_verified_flaw",
+      "claim_attribution": "author_claim",
+      "verbatim_quote": "no significant difference in death rate was evident between the two groups (33.0% vs. 31.1%, p = 0.79)",
+      "locator": "Section 3 (The Relationship between FFR and Clinical Outcomes), Paragraph 1, Line 19",
+      "summary": "The DEFER death-rate comparison reports two percentages without labeling which percentage corresponds to the deferral arm and which to the PCI arm, unlike the adjacent MI sentence which does label the deferral group. The reader cannot recover the direction of the comparison.",
+      "severity_rationale": {
+        "affects_main_conclusion": false,
+        "fixability": "high",
+        "affects_reproducibility": false
+      },
+      "revision_guidance": "Label the arms in the death-rate comparison. Drop-in replacement: 'At a 15-year follow-up, death rates were similar in the deferral and PCI groups (33.0% vs. 31.1%, p = 0.79), with no significant difference.' (Insert the correct arm labels from the DEFER source after verification.)"
+    }
+  ],
+  "facet_coverage": {
+    "factual_verification": "checked: arm-size conservation verified (5583 = 2804 + 2779; FAME 1005 = 509 + 496; DEFER-DES 229 = 114 + 115; FLOWER-MI 1163 = 586 + 577; Table 1 arms sum to 2804/2779); RCT count (10) matches Table 1 rows.",
+    "citation_support": "needs_review: reference list removed from input; cited full texts unavailable, so only attribution, quotation wording, hedges, and scope were checked.",
+    "methodology_design": "checked: narrative review; no systematic search, selection, or risk-of-bias protocol stated (logged as F-05).",
+    "statistical_reporting": "checked: no correlation coefficient r reported (correlation check N/A); proportion p-values not independently recomputable without raw counts; null-as-no-benefit phrasing logged as F-03.",
+    "argument_chain": "AC-01 through AC-06 mapped (6 chains) covering FFR physiology, deferral safety, FFR-positive risk, observational evidence, RCT evidence, and the discrepancy explanation.",
+    "academic_norms": "checked: hedging and limitations generally appropriate; unpublished FRAME-AMI congress data in the Conclusion logged as F-04."
+  },
+  "statistical_checks": {
+    "correlations": [],
+    "sample_sizes": [
+      {
+        "id": "SS-01",
+        "check_type": "sample_size",
+        "declared_total": 5583,
+        "arm_counts": {
+          "FFR": 2804,
+          "Angiography": 2779
+        },
+        "attrition_explained": false,
+        "note": "Line 26: 2804 + 2779 = 5583."
+      },
+      {
+        "id": "SS-02",
+        "check_type": "sample_size",
+        "declared_total": 2804,
+        "arm_counts": [
+          176,
+          160,
+          114,
+          509,
+          110,
+          49,
+          88,
+          586,
+          460,
+          552
+        ],
+        "attrition_explained": false,
+        "note": "Table 1 FFR-arm counts sum to 2804."
+      },
+      {
+        "id": "SS-03",
+        "check_type": "sample_size",
+        "declared_total": 2779,
+        "arm_counts": [
+          174,
+          160,
+          115,
+          496,
+          110,
+          48,
+          84,
+          577,
+          467,
+          548
+        ],
+        "attrition_explained": false,
+        "note": "Table 1 angiography-arm counts sum to 2779."
+      },
+      {
+        "id": "SS-04",
+        "check_type": "sample_size",
+        "declared_total": 1005,
+        "arm_counts": {
+          "FFR": 509,
+          "Angiography": 496
+        },
+        "attrition_explained": false,
+        "note": "FAME: 509 + 496 = 1005."
+      },
+      {
+        "id": "SS-05",
+        "check_type": "sample_size",
+        "declared_total": 229,
+        "arm_counts": {
+          "FFR": 114,
+          "Angiography": 115
+        },
+        "attrition_explained": false,
+        "note": "DEFER-DES: 114 + 115 = 229."
+      },
+      {
+        "id": "SS-06",
+        "check_type": "sample_size",
+        "declared_total": 1163,
+        "arm_counts": {
+          "FFR": 586,
+          "Angiography": 577
+        },
+        "attrition_explained": false,
+        "note": "FLOWER-MI: 586 + 577 = 1163."
+      }
+    ],
+    "multiplicity": [],
+    "effect_calibrations": []
+  },
+  "overall_verdict": {
+    "decision": "minor_revision",
+    "confidence": "medium",
+    "rationale": "The review's core conclusion (FFR-guided strategy is safe for lesion selection; RCT evidence is conflicting and no definitive conclusion can yet be drawn) is appropriately hedged and supported by the summarized literature. One major internal contradiction (refs [15,16] cited both as excluding STEMI patients and as recruiting a high proportion of STEMI patients) undermines the entry-bias explanation and must be corrected; three minor issues (interrupted-RCT count inconsistency, null-result phrasing that treats non-significance as absence of benefit, and reliance on unpublished FRAME-AMI congress data) plus two suggestions should be addressed. Confidence is medium because the reference list was removed from the input, leaving citation-support verification incomplete (status: partial).",
+    "severity_summary": {
+      "fatal": 0,
+      "critical": 0,
+      "major": 1,
+      "minor": 3,
+      "suggestion": 2
+    },
+    "decisive_findings": [
+      "F-01"
+    ],
+    "conditions_for_reconsideration": [
+      "Correct line 42 so refs [15,16] (FLOWER-MI and FUTURE) are not listed among RCTs that excluded STEMI patients, or explicitly reconcile this with line 45's statement that these trials recruited a high proportion of STEMI patients.",
+      "Reconcile the interrupted-RCT counts in Section 7 (line 45): state the total number of prematurely interrupted trials or clarify that refs [12,17] overlap with [9,14,16].",
+      "Revise null-result phrasing in Section 5 (line 26) to 'no statistically significant difference was detected' rather than 'no benefit was evident', with the power caveat.",
+      "Label the DEFER death-rate percentages (33.0% vs. 31.1%) to their respective arms, and clearly mark the FRAME-AMI congress data as provisional and unpublished."
+    ]
+  },
+  "checks": {
+    "sample_size_conservation": {
+      "5583_ffr_plus_angio": "passed",
+      "table1_ffr_arms": "passed",
+      "table1_angio_arms": "passed",
+      "fame": "passed",
+      "defer_des": "passed",
+      "flower_mi": "passed"
+    },
+    "correlation_pvalue_recomputation": "not_applicable_no_r_reported",
+    "multiplicity_correction": "not_applicable_independent_trial_endpoints",
+    "effect_size_p_calibration": "reviewed_null_trials_not_framed_as_equivalence",
+    "verbatim_quote_grounding": "all_6_findings_validated_against_manuscript_text",
+    "cross_section_coherence": "two_internal_contradictions_found_F01_F02"
+  },
+  "uncertainties": [
+    "citation_support: the reference list was removed from the input, so cited full texts are unavailable; citation checks were limited to attribution, quotation wording, hedges, and scope (boundary rule, not unsupported_citation).",
+    "statistical_reporting: proportion-based p-values (e.g., FAME 18.3% vs 13.1%; FLOWER-MI 5.5% vs 4.2%; FUTURE 14.6% vs 14.4%; RIPCORD 2 9.5% vs 8.7%) were accepted as reported and not independently recomputed because raw event counts and denominators are absent from the manuscript; only arm-size conservation is arithmetically verifiable.",
+    "internal_contradiction_F-02: the interrupted-RCT count interpretation assumes refs [9,14,16] and [12,17] denote distinct trials; exact reference-to-trial mapping cannot be confirmed because the reference list was removed.",
+    "factual_verification: no correlation coefficient r or effect-size metric is reported, so the correlation-vs-n p-value recomputation (t = r*sqrt((n-2)/(1-r^2))) is not applicable to this manuscript."
+  ]
+}

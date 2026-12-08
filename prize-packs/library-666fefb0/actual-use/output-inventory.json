@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "root": "input/corpus",
+  "summary": {
+    "total_files": 3,
+    "readable_text_files": 3,
+    "unreadable_files": 0,
+    "duplicate_group_count": 0,
+    "version_candidate_count": 1,
+    "issue_count": 0
+  },
+  "files": [
+    {
+      "path": "note.txt",
+      "extension": ".txt",
+      "size_bytes": 65,
+      "sha256": "68baa4f1eb83880f10e91c84e6361bde011a6abfb679b9142da475e49099f977",
+      "mode": "0o644",
+      "readable_text": true,
+      "is_container_document": false,
+      "line_count": 1,
+      "unreadable_reason": null
+    },
+    {
+      "path": "raman_preprint_v1.md",
+      "extension": ".md",
+      "size_bytes": 41283,
+      "sha256": "5088adc440b9e96dc31454f5c56768c6388b23061fde3e0af94a1dd7f7bcab79",
+      "mode": "0o644",
+      "readable_text": true,
+      "is_container_document": false,
+      "line_count": 169,
+      "unreadable_reason": null
+    },
+    {
+      "path": "raman_published_v2.md",
+      "extension": ".md",
+      "size_bytes": 52123,
+      "sha256": "36636ec367244232171f08709587631b1906d554dea5ce5b7232fdbef93d6fdc",
+      "mode": "0o644",
+      "readable_text": true,
+      "is_container_document": false,
+      "line_count": 143,
+      "unreadable_reason": null
+    }
+  ],
+  "duplicate_groups": [],
+  "version_candidates": [
+    {
+      "family_stem": "raman",
+      "distinct_hashes": 2,
+      "paths": [
+        "raman_preprint_v1.md",
+        "raman_published_v2.md"
+      ]
+    }
+  ],
+  "unreadable_files": [],
+  "issues": [],
+  "strict": true,
+  "exit_code": 0,
+  "generated_at": "2026-12-08T16:58:37Z",
+  "command_argv": [
+    "python3",
+    "/skills/weekly-skill/scripts/classify_audit.py",
+    "inventory",
+    "--root",
+    "input/corpus",
+    "--output",
+    "app/work/inventory.json",
+    "--strict"
+  ],
+  "command": "python3 /skills/weekly-skill/scripts/classify_audit.py inventory --root input/corpus --output app/work/inventory.json --strict",
+  "script_sha256": "1ca5d0b1b7581d6428ee07aa5988355cbea956003db47a1b08001c8a168dc912"
+}

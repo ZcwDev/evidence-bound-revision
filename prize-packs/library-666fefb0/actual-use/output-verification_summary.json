@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-08T16:58:26Z",
+  "artifact": "verification_summary.json",
+  "purpose": "Machine-checkable record of the two local audits. This file is a deliverable, not a work log.",
+  "path_notation": {
+    "tokens": [],
+    "note": "Commands and roots use these tokens; hashes are computed on the actual delivered bytes."
+  },
+  "evidence_policy": {
+    "minimum_evidence_per_assignment": 2,
+    "required_lines": [
+      "L1 title line, verbatim",
+      "body line, verbatim"
+    ],
+    "title_source_requires": [
+      "locator",
+      "verbatim quote"
+    ],
+    "note": "Applied to every assignment; missing pieces surface as warnings, a false title quote is an error."
+  },
+  "script": {
+    "path": "/private/tmp/scix-real/real-lib-666f/skills/weekly-skill/scripts/classify_audit.py",
+    "sha256": "1ca5d0b1b7581d6428ee07aa5988355cbea956003db47a1b08001c8a168dc912"
+  },
+  "audits": [
+    {
+      "name": "classification",
+      "command": "python3 /skills/weekly-skill/scripts/classify_audit.py verify-classification --taxonomy app/work/taxonomy.json --assignments app/work/assignments.json --root input/corpus --output app/work/classification_audit.json --strict",
+      "command_argv": [
+        "python3",
+        "/skills/weekly-skill/scripts/classify_audit.py",
+        "verify-classification",
+        "--taxonomy",
+        "app/work/taxonomy.json",
+        "--assignments",
+        "app/work/assignments.json",
+        "--root",
+        "input/corpus",
+        "--output",
+        "app/work/classification_audit.json",
+        "--strict"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "error_count": 0,
+      "warning_count": 0,
+      "error_codes": [],
+      "warning_codes": [],
+      "summary": {
+        "inventory_file_count": 3,
+        "assigned_file_count": 3,
+        "missing_file_count": 0,
+        "needs_review_count": 2,
+        "unclassified_count": 0,
+        "unreadable_count": 0,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "audit_output": {
+        "sha256": "8c94cfb4261a492d6f2b95927f4845d3c5ed8747adee6e12f26a6230b74bc28e",
+        "note": "Intermediate audit JSON; regenerate with the command above. It is not part of the delivered set."
+      },
+      "script_sha256": "1ca5d0b1b7581d6428ee07aa5988355cbea956003db47a1b08001c8a168dc912"
+    },
+    {
+      "name": "result",
+      "command": "python3 /skills/weekly-skill/scripts/classify_audit.py verify-result --result app/output/result.json --root input/corpus --output app/work/result_audit.json --strict",
+      "command_argv": [
+        "python3",
+        "/skills/weekly-skill/scripts/classify_audit.py",
+        "verify-result",
+        "--result",
+        "app/output/result.json",
+        "--root",
+        "input/corpus",
+        "--output",
+        "app/work/result_audit.json",
+        "--strict"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "error_count": 0,
+      "warning_count": 0,
+      "error_codes": [],
+      "warning_codes": [],
+      "summary": {
+        "case_id": "REAL-classify-666f",
+        "status": "partial",
+        "source_count": 3,
+        "uncertainty_count": 3,
+        "partial_trigger_count": 5,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "audit_output": {
+        "sha256": "7ab6d1612760d49fba2d17d440dfd3bf301e6a7df885caaef19a64e5fd503750",
+        "note": "Intermediate audit JSON; regenerate with the command above. It is not part of the delivered set."
+      },
+      "script_sha256": "1ca5d0b1b7581d6428ee07aa5988355cbea956003db47a1b08001c8a168dc912"
+    }
+  ],
+  "totals": {
+    "error_count": 0,
+    "warning_count": 0,
+    "all_exit_zero": true,
+    "all_ok": true
+  },
+  "inputs": [
+    {
+      "root": "input/corpus",
+      "files": [
+        {
+          "path": "note.txt",
+          "sha256": "68baa4f1eb83880f10e91c84e6361bde011a6abfb679b9142da475e49099f977",
+          "bytes": 65
+        },
+        {
+          "path": "raman_preprint_v1.md",
+          "sha256": "5088adc440b9e96dc31454f5c56768c6388b23061fde3e0af94a1dd7f7bcab79",
+          "bytes": 41283
+        },
+        {
+          "path": "raman_published_v2.md",
+          "sha256": "36636ec367244232171f08709587631b1906d554dea5ce5b7232fdbef93d6fdc",
+          "bytes": 52123
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "path": "organized/materials-synthesis/note.txt",
+      "sha256": "68baa4f1eb83880f10e91c84e6361bde011a6abfb679b9142da475e49099f977",
+      "bytes": 65
+    },
+    {
+      "path": "organized/needs_review/raman_preprint_v1.md",
+      "sha256": "5088adc440b9e96dc31454f5c56768c6388b23061fde3e0af94a1dd7f7bcab79",
+      "bytes": 41283
+    },
+    {
+      "path": "organized/needs_review/raman_published_v2.md",
+      "sha256": "36636ec367244232171f08709587631b1906d554dea5ce5b7232fdbef93d6fdc",
+      "bytes": 52123
+    },
+    {
+      "path": "report.md",
+      "sha256": "7072af5a5558624f618b66ccd42055b554557582a97c03b8a915e9894fcafa6a",
+      "bytes": 2882
+    },
+    {
+      "path": "result.json",
+      "sha256": "2a3dad72250de6fcd2f0989bec5e3c78e6b6da6490b7acf22f998225211a01b1",
+      "bytes": 12246
+    }
+  ],
+  "outputs_note": "verification_summary.json is excluded from its own digest manifest (self-reference is impossible).",
+  "reproduce": [
+    "python3 /skills/weekly-skill/scripts/classify_audit.py verify-classification --taxonomy app/work/taxonomy.json --assignments app/work/assignments.json --root input/corpus --output app/work/classification_audit.json --strict",
+    "python3 /skills/weekly-skill/scripts/classify_audit.py verify-result --result app/output/result.json --root input/corpus --output app/work/result_audit.json --strict"
+  ],
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "strict": true,
+  "exit_code": 0,
+  "command_argv": [
+    "python3",
+    "/skills/weekly-skill/scripts/classify_audit.py",
+    "verification-summary",
+    "--classification-audit",
+    "app/work/classification_audit.json",
+    "--result-audit",
+    "app/work/result_audit.json",
+    "--inputs-root",
+    "input/corpus",
+    "--output-root",
+    "app/output",
+    "--output-artifact",
+    "app/output/result.json",
+    "--output-artifact",
+    "app/output/report.md",
+    "--output-artifact",
+    "app/output/organized",
+    "--output",
+    "app/output/verification_summary.json",
+    "--strict"
+  ],
+  "command": "python3 /skills/weekly-skill/scripts/classify_audit.py verification-summary --classification-audit app/work/classification_audit.json --result-audit app/work/result_audit.json --inputs-root input/corpus --output-root app/output --output-artifact app/output/result.json --output-artifact app/output/report.md --output-artifact app/output/organized --output app/output/verification_summary.json --strict",
+  "script_sha256": "1ca5d0b1b7581d6428ee07aa5988355cbea956003db47a1b08001c8a168dc912"
+}

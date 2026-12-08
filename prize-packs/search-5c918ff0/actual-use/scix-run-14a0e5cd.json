@@ -1,0 +1,168 @@
+{
+ "kind": "scix-agent-run-real-material",
+ "run_id": "14a0e5cd-2e5b-4334-a1b3-6d4430501a42",
+ "state": "completed",
+ "started": "2026-12-09T00:59:18",
+ "elapsed_s": 306,
+ "model": "scix/dspro-high",
+ "driver": "SciX local brain API (/api/v1/chat); same engine as desktop; UI black after 0.11.7",
+ "real_material": {
+  "type": "open-access paper full text (Europe PMC) or real bibliographic records",
+  "paper": "ffr",
+  "pmcid": "PMC9689124",
+  "title": "Fractional Flow Reserve-Guided Coronary Revascularization: Evidence from Randomized and Non-Randomized Studies",
+  "journal": "Diagnostics",
+  "year": "2022",
+  "doi": "10.3390/diagnostics12112659",
+  "chars": 30625,
+  "sha256": "2ecdef52ea27d3c4823581c6a3ccfb4b0c7ebefe7ef042c17645ac7534fa94fb"
+ },
+ "workspace": "/tmp/scix-real/real-dedup-5c91",
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "bash",
+   "args": "{\"command\":\"ls -la /tmp/scix-real/real-dedup-5c91/skills/weekly-skill/ 2>&1; echo \\\"---\\\"; find /tmp/scix-real/real-dedup-5c91 -maxdepth 3 -type f 2>&1 | head -100\",\"description\":\"List skill directory and project files\"}"
+  },
+  {
+   "step": 1,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-dedup-5c91/skills/weekly-skill/SKILL.md\"}"
+  },
+  {
+   "step": 2,
+   "name": "bash",
+   "args": "{\"command\":\"find /tmp/scix-real/real-dedup-5c91 -type f 2>&1 | sort; echo \\\"=== DIRS ===\\\"; find /tmp/scix-real/real-dedup-5c91 -type d 2>&1 | sort\",\"description\":\"Full file and directory listing\"}"
+  },
+  {
+   "step": 2,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-dedup-5c91/skills/weekly-skill/README.md\"}"
+  },
+  {
+   "step": 2,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-dedup-5c91/skills/weekly-skill/GITHUB_URL.txt\"}"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-dedup-5c91/skills/weekly-skill/references/db_syntax_and_mapping.md\"}"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-dedup-5c91/skills/weekly-skill/scripts/multidb_audit.py\"}"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-dedup-5c91/input/case.json\"}"
+  },
+  {
+   "step": 4,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-dedup-5c91/skills/weekly-skill/scripts/multidb_audit.py\",\"offset\":1329}"
+  },
+  {
+   "step": 4,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-dedup-5c91/input/sample_raw_records.json\"}"
+  },
+  {
+   "step": 5,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-dedup-5c91/skills/weekly-skill/scripts/multidb_audit.py\",\"offset\":2416}"
+  },
+  {
+   "step": 5,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-dedup-5c91/run-meta.json\"}"
+  },
+  {
+   "step": 5,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-dedup-5c91/run.json\"}"
+  },
+  {
+   "step": 5,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-dedup-5c91/prompt.txt\"}"
+  },
+  {
+   "step": 5,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-dedup-5c91/run.err\"}"
+  },
+  {
+   "step": 6,
+   "name": "bash",
+   "args": "{\"command\":\"mkdir -p /tmp/scix-real/real-dedup-5c91/app/work /tmp/scix-real/real-dedup-5c91/app/output\\nls -la /tmp/scix-real/real-dedup-5c91/app/work /tmp/scix-real/real-dedup-5c91/app/output\",\"description\":\"Create work and output directories\"}"
+  },
+  {
+   "step": 7,
+   "name": "write",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-dedup-5c91/app/work/queries.json\",\"content\":\"{\\n  \\\"case_id\\\": \\\"REAL-dedup-5c91\\\",\\n  \\\"note\\\": \\\"Snapshot contains only EuropePMC records (databases: ['europepmc']), so cross-database 1:1 concept-parity is degenerate (a single enabled database). The original Europ"
+  },
+  {
+   "step": 8,
+   "name": "write",
+   "args": "{\"content\":\"#!/usr/bin/env python3\\n\\\"\\\"\\\"Prepare /app/work/raw_records.json from the source snapshot.\\n\\nThe input snapshot declares its only source database in `databases` but the\\nper-record dicts carry no `source_db`; the dedup auditor resolves provenance\\nfrom `source_db`/`database`/... and wou"
+  },
+  {
+   "step": 9,
+   "name": "bash",
+   "args": "{\"command\":\"python3 /tmp/scix-real/real-dedup-5c91/app/work/prep_raw.py && python3 -c \\\"import json; d=json.load(open('/tmp/scix-real/real-dedup-5c91/app/work/raw_records.json')); print('count', len(d)); print('source_dbs', sorted({r['source_db'] for r in d})); print('first keys', sorted(d[0].keys()"
+  },
+  {
+   "step": 10,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-dedup-5c91 && python3 skills/weekly-skill/scripts/multidb_audit.py dedup \\\\\\n  --input app/work/raw_records.json \\\\\\n  --output app/work/merged.json \\\\\\n  --strict; echo \\\"EXIT=$?\\\"\",\"description\":\"Run dedup subcommand (strict)\"}"
+  },
+  {
+   "step": 11,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-dedup-5c91/app/work/merged.json\",\"limit\":120}"
+  },
+  {
+   "step": 12,
+   "name": "write",
+   "args": "{\"content\":\"#!/usr/bin/env python3\\n\\\"\\\"\\\"Assemble /app/output/result.json honoring case.json output_contract verbatim.\\n\\n`merged` carries the canonical dedup report (identical to merged.json); the\\ncontract-required fields (case_id, status, sources, merged, uncertainties) and\\nthe skill-required f"
+  },
+  {
+   "step": 13,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-dedup-5c91 && python3 app/work/assemble_result.py && cp app/work/merged.json app/output/merged.json && ls -la app/output\",\"description\":\"Assemble result.json and copy merged.json to output\"}"
+  },
+  {
+   "step": 14,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-dedup-5c91 && echo \\\"=== audit-queries ===\\\" && python3 skills/weekly-skill/scripts/multidb_audit.py audit-queries --queries app/work/queries.json --strict; echo \\\"EXIT=$?\\\"\",\"description\":\"Run audit-queries subcommand (strict)\"}"
+  },
+  {
+   "step": 14,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-dedup-5c91 && echo \\\"=== verify-result ===\\\" && python3 skills/weekly-skill/scripts/multidb_audit.py verify-result --result app/output/result.json --queries app/work/queries.json --strict; echo \\\"EXIT=$?\\\"\",\"description\":\"Run verify-result subcommand (strict)\"}"
+  },
+  {
+   "step": 15,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-dedup-5c91\\nNESTED_OUT=\\\"tmp/scix-real/real-dedup-5c91/app/output\\\"\\nNESTED_WORK=\\\"tmp/scix-real/real-dedup-5c91/app/work\\\"\\nmkdir -p \\\"$NESTED_OUT\\\" \\\"$NESTED_WORK\\\"\\ncp app/output/result.json \\\"$NESTED_OUT/result.json\\\"\\ncp app/output/merged.json \\\"$NESTED_OUT/me"
+  },
+  {
+   "step": 16,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-dedup-5c91 && python3 -c \\\"\\nimport json\\nr = json.load(open('app/output/result.json'))\\nm = json.load(open('app/output/merged.json'))\\nprint('result top-level keys:', sorted(r.keys()))\\nprint('status:', r['status'], '| case_id:', r['case_id'])\\nprint('merged.recor"
+  }
+ ],
+ "final_answer": "任务完成。三项 SKILL.md 审计子命令（`--strict`）全部 `exit 0`、`ok: true`、0 errors / 0 warnings。\n\n## 合并前后条数\n\n| 指标 | 值 |\n|---|---|\n| 合并前（EuropePMC 检索到） | **12 条** |\n| 去重删除 | **0 条** |\n| 合并后（唯一规范记录） | **12 条** |\n| PRISMA 守恒 | 12 − 0 = 12 ✅ |\n\n## 关键判断\n\n- **单库快照**：输入 `sample_raw_records.json` 声明的唯一来源库是 `databases: [\"europepmc\"]`，`case.json` 未给出 cutoff_date 或多库 roster，因此按输入推导出 roster 仅含 EuropePMC。跨库 1:1 概念对齐退化为平凡情况（单一启用库），已在 `queries.json` 与 `uncertainties` 中如实说明，未虚构其他数据库的命中数或状态。\n- **去重依据**：12 条记录 DOI/PMID 均唯一（仅 `CAN-0006`「Hidden Costs of the Green Transition…」缺 DOI/PMID/年份，其标题与其余记录无 ≥0.78 相似度，不触发 Stage-2/3）。Stage-1 精确标识符匹配未发现重复，故 0 条合并。每条规范记录均保留 `source_dbs`、完整 `source_records` 快照（title/authors/journal/year/pub_date/doi/pmid/citations/retracted）、`field_provenance`、`normalization_notes` 与 `dedup_match_rules`；因无跨库冲突、无 DOI-less 模糊合并，`conflicts` 与 `arbitration_queue` 为空。\n- **查询审计**：EuropePMC 原生语法 `(TITLE:\"lithium\" OR ABSTRACT:\"lithium\") AND (TITLE:\"battery\" OR TITLE:\"batteries\" OR ABSTRACT:\"battery\" OR ABSTRACT:\"batteries\")` 通过 `audit-queries`，无跨库语法泄漏、括号/布尔错误；单库下概念对齐门（`concepts_checked: 0`）不适用。\n\n## 审计结果\n\n- `audit-queries --strict`：`ok: true`，checked_queries=1，errors=0，warnings=0，exit 0\n- `dedup --strict`：`ok: true`，12→12，duplicates_removed=0，conserved=true，exit 0\n- `verify-result --strict`：`ok: true`，checked_records=12，errors=0，warnings=0，exit 0\n\n`result.json` 满足 `output_contract.required_fields`（case_id、status、sources、merged、uncertainties）与 `required_files`（result.json、merged.json）；`merged` 字段内嵌与 `merged.json` 一致的规范去重报告，顶层同时暴露 `records`、`prisma_flow`、`coverage`、`database_status`、`queries`、`conflicts`、`arbitration_queue`。\n\n交付文件已写入 `/tmp/scix-real/real-dedup-5c91/app/output/`（并按任务字面路径镜像到 `tmp/scix-real/real-dedup-5c91/app/output/`）；中间文件在 `app/work/`。\n\n```widget\nfile path=\"/tmp/scix-real/real-dedup-5c91/app/output/result.json\" title=\"result.json\" desc=\"规范合并结果，含全部 output_contract 字段与审计字段\"\nfile path=\"/tmp/scix-real/real-dedup-5c91/app/output/merged.json\" title=\"merged.json\" desc=\"确定性去重合并报告（12 条唯一记录）\"\n```",
+ "independent_re_audit": {
+  "agent_audit": "audit-queries/dedup/verify-result strict exit 0 (agent-reported)",
+  "merge": "12 real records, 0 duplicates, PRISMA 12-0=12"
+ },
+ "note": "",
+ "outputs": {
+  "merged.json": "c3a220b1453b39a2",
+  "result.json": "39f6ce30f8ec30c6"
+ }
+}

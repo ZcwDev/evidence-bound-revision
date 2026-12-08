@@ -150,5 +150,20 @@
   "docx_text_extraction": false,
   "method": "monotone additive: UTF-8/CSV/old inputs behave byte-identically; new paths only trigger where the old code failed",
   "regression": "demo exit unchanged vs pre-patch record; harbor matrix 9/9 for graphics"
- }
+ },
+ "scix_agent_runs": [
+  {
+   "material": "real",
+   "run_id": "44c2484d-e0a5-4bfc-8b99-2467b6b48980",
+   "elapsed_s": 544,
+   "evidence": "actual-use/scix-run-44c2484d.json",
+   "my_re_audit": {
+    "verify_stats": "exit 0",
+    "verify_review": "exit 0",
+    "verify_result": "exit 0, 0 errors",
+    "findings": "6 (1 major, 3 minor, 2 suggestion)",
+    "status": "partial (honest: reference list removed so citation support not asserted)"
+   }
+  }
+ ]
 }
