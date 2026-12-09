@@ -1,0 +1,154 @@
+{
+ "kind": "scix-agent-run-real-material",
+ "run_id": "11acc95b-c04f-4ed4-9593-5010e0ec847c",
+ "state": "completed",
+ "started": "2026-12-09T09:35:08",
+ "elapsed_s": 369,
+ "model": "scix/dspro-high",
+ "driver": "SciX local brain API (/api/v1/chat); same engine as desktop; UI black after 0.11.7",
+ "real_material": {
+  "type": "open-access paper full text (Europe PMC) or real bibliographic records",
+  "paper": "ffr",
+  "pmcid": "PMC9689124",
+  "title": "Fractional Flow Reserve-Guided Coronary Revascularization: Evidence from Randomized and Non-Randomized Studies",
+  "journal": "Diagnostics",
+  "year": "2022",
+  "doi": "10.3390/diagnostics12112659",
+  "chars": 30625,
+  "sha256": "2ecdef52ea27d3c4823581c6a3ccfb4b0c7ebefe7ef042c17645ac7534fa94fb"
+ },
+ "workspace": "/tmp/scix-real/real-multidb-5c91",
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91/skills/weekly-skill/SKILL.md\"}"
+  },
+  {
+   "step": 2,
+   "name": "bash",
+   "args": "{\"command\":\"find /tmp/scix-real/real-multidb-5c91 -maxdepth 4 -type f | sort\",\"description\":\"List files in workspace\"}"
+  },
+  {
+   "step": 2,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91/skills/weekly-skill/references/db_syntax_and_mapping.md\"}"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91/input/case.json\"}"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91/input/sample_raw_records.json\"}"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91/skills/weekly-skill/scripts/multidb_audit.py\"}"
+  },
+  {
+   "step": 4,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91/skills/weekly-skill/scripts/multidb_audit.py\",\"offset\":1329}"
+  },
+  {
+   "step": 5,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91/skills/weekly-skill/scripts/multidb_audit.py\",\"offset\":2416}"
+  },
+  {
+   "step": 6,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91/prompt.txt\"}"
+  },
+  {
+   "step": 6,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91/run-meta.json\"}"
+  },
+  {
+   "step": 6,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91/run.json\"}"
+  },
+  {
+   "step": 6,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91/run.err\"}"
+  },
+  {
+   "step": 6,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91/skills/weekly-skill/README.md\"}"
+  },
+  {
+   "step": 6,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91/skills/weekly-skill/GITHUB_URL.txt\"}"
+  },
+  {
+   "step": 7,
+   "name": "bash",
+   "args": "{\"command\":\"mkdir -p /tmp/scix-real/real-multidb-5c91/app/work /tmp/scix-real/real-multidb-5c91/app/output\\ncp /tmp/scix-real/real-multidb-5c91/input/sample_raw_records.json /tmp/scix-real/real-multidb-5c91/app/work/raw_records.json\\nls -la /tmp/scix-real/real-multidb-5c91/app/work /tmp/scix-real/re"
+  },
+  {
+   "step": 8,
+   "name": "write",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91/app/work/queries.json\",\"content\":\"{\\n  \\\"case_id\\\": \\\"REAL-multidb-5c91\\\",\\n  \\\"cutoff_date\\\": \\\"2026-12-09\\\",\\n  \\\"unified_query\\\": \\\"fractional flow reserve guided revascularization\\\",\\n  \\\"conceptual_facets\\\": {\\n    \\\"measure\\\": [\\\"fractional flow r"
+  },
+  {
+   "step": 9,
+   "name": "bash",
+   "args": "{\"command\":\"python3 /tmp/scix-real/real-multidb-5c91/skills/weekly-skill/scripts/multidb_audit.py audit-queries --queries /tmp/scix-real/real-multidb-5c91/app/work/queries.json --strict; echo \\\"EXIT=$?\\\"\",\"description\":\"Run audit-queries strict\"}"
+  },
+  {
+   "step": 10,
+   "name": "bash",
+   "args": "{\"command\":\"python3 /tmp/scix-real/real-multidb-5c91/skills/weekly-skill/scripts/multidb_audit.py dedup --input /tmp/scix-real/real-multidb-5c91/app/work/raw_records.json --output /tmp/scix-real/real-multidb-5c91/app/work/merged.json --cutoff 2026-12-09 --strict; echo \\\"EXIT=$?\\\"\",\"description\":\"Run"
+  },
+  {
+   "step": 11,
+   "name": "bash",
+   "args": "{\"command\":\"python3 - <<'EOF'\\nimport json, difflib, re, unicodedata\\nfrom pathlib import Path\\nd = json.loads(Path('/tmp/scix-real/real-multidb-5c91/input/sample_raw_records.json').read_text())\\nrecs = d['records']\\ndef norm(s):\\n    s = unicodedata.normalize('NFKC', str(s or ''))\\n    s = re.sub(r"
+  },
+  {
+   "step": 12,
+   "name": "bash",
+   "args": "{\"command\":\"python3 - <<'EOF'\\nimport json\\nfrom pathlib import Path\\nm = json.loads(Path('/tmp/scix-real/real-multidb-5c91/app/work/merged.json').read_text())\\nprint(\\\"top-level keys:\\\", list(m.keys()))\\nprint(\\\"records:\\\", len(m.get('records',[])))\\nprint(\\\"conflicts:\\\", m.get('conflicts_count'), "
+  },
+  {
+   "step": 13,
+   "name": "bash",
+   "args": "{\"command\":\"python3 - <<'EOF'\\nimport json, hashlib\\nfrom pathlib import Path\\n\\nWS = Path('/tmp/scix-real/real-multidb-5c91')\\ninp = WS / 'input'\\nout = WS / 'app/output'\\nwork = WS / 'app/work'\\n\\n# Load dedup output (canonical records + prisma + coverage + conflicts + arbitration)\\ndedup = json.l"
+  },
+  {
+   "step": 14,
+   "name": "bash",
+   "args": "{\"command\":\"python3 /tmp/scix-real/real-multidb-5c91/skills/weekly-skill/scripts/multidb_audit.py verify-result --result /tmp/scix-real/real-multidb-5c91/app/output/result.json --queries /tmp/scix-real/real-multidb-5c91/app/work/queries.json --strict; echo \\\"EXIT=$?\\\"\",\"description\":\"Run verify-resu"
+  },
+  {
+   "step": 15,
+   "name": "bash",
+   "args": "{\"command\":\"python3 - <<'EOF'\\nimport json\\nfrom pathlib import Path\\nout = Path('/tmp/scix-real/real-multidb-5c91/app/output')\\nr = json.loads((out/'result.json').read_text())\\nm = json.loads((out/'merged.json').read_text())\\ncontract = json.loads(Path('/tmp/scix-real/real-multidb-5c91/input/case.j"
+  },
+  {
+   "step": 16,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-multidb-5c91\\nS=skills/weekly-skill/scripts/multidb_audit.py\\necho \\\"=== audit-queries ===\\\"\\npython3 \\\"$S\\\" audit-queries --queries app/work/queries.json --strict >/dev/null; echo \\\"exit=$?\\\"\\necho \\\"=== dedup ===\\\"\\npython3 \\\"$S\\\" dedup --input app/work/raw_recor"
+  }
+ ],
+ "final_answer": "已完成全部流程。三个子命令均以 `--strict` 运行并通过（退出码 0，`errors` 与 `warnings` 均为空）。以下是核实结果。\n\n## 核心结论（诚实汇报）\n\n**合并前后条数**：25 → 25。\n\n| 来源库 | 状态 | HTTP | 检索条数 |\n|---|---|---|---|\n| europepmc | ok | 200 | 10 |\n| crossref | ok | 200 | 10 |\n| arxiv | ok | 200 | 5 |\n| openalex | rate_limited | 429 | `null` |\n| scopus | unauthorized | 403 | `null` |\n\n**跨库重复对数：0**。逐条核验：25 条记录的 DOI/PMID/arXiv 基础号均无跨库重合，跨库标题相似度最高仅 0.701（远低于 Stage-2 阈值 0.90/0.95），因此没有任何两条记录进入同一簇。快照 `note` 声称「预期存在跨库重复」，但确定性 Stage-1（精确标识符）+ Stage-2（模糊标题±1 年+首作者）匹配在真实数据中确实没有找到跨库重复——按 SKILL.md「零编造」硬约束，我如实记录为 0，未人为制造合并。\n\n**PRISMA 守恒**：`sum(ok per_db_retrieved) = 10 + 10 + 5 = 25 = total_retrieved`；`total_retrieved(25) - duplicates_removed(0) = 25 = unique_records`；`conserved = true`。失败的 openalex 与 scopus 均以 `null` 计入 `per_db_retrieved`，未以整数 0 或「0 命中」污染求和。\n\n**审计结果**（`--strict`，全部 exit 0）：\n\n| 子命令 | 结果 |\n|---|---|\n| `audit-queries` | 5 个库、4 个启用库概念对齐 3/3，0 errors / 0 warnings |\n| `dedup` | 25 条归并，0 重复移除，0 errors |\n| `verify-result` | 25 条记录，0 errors / 0 warnings，PRISMA 守恒通过 |\n\n## 需注意的两点\n\n1. **scopus 403 如实记录**：`database_status` 中 scopus 为 `unauthorized`（http_status 403，`retrieved: null`，reason 注明「未尝试」），openalex 为 429 限流（`retrieved: null`）。顶层 `status` 相应设为 `partial`，两个覆盖盲区写入 `uncertainties[]`，未编造命中数。\n2. **1 条仲裁（非跨库重复）**：Crossref 内部两条「Fractional flow reserve-guided myocardial revascularization」(2011) 与「Fractional Flow Reserve–Guided Revascularization」(2013) 标题相似度 0.8972、DOI 不同，按「distinct-DOI 护栏」路由进 `arbitration_queue`（`high_title_similarity_with_distinct_dois`），未自动合并。另外 arXiv 的 5 条为关键词误命中（分数阶系统、分数扩散、光流、圆柱绕流、风电），与 FFR 主题无关，已作为独立记录保留并在 `uncertainties` 中说明。\n\n每条 canonical 记录均保留 `source_dbs[]`、`source_records[]`（含 title/authors/journal/year/pub_date/doi/pmid/abstract/citations/retracted）、`field_provenance` 与 `dedup_match_rules`；本快照无跨库冲突，故 `conflicts[]` 为空。\n\n交付物：\n\n```widget\nfile path=\"/tmp/scix-real/real-multidb-5c91/app/output/result.json\" title=\"result.json\" desc=\"满足 output_contract，含 PRISMA/覆盖/记录/仲裁/来源/不确定项\"\nfile path=\"/tmp/scix-real/real-multidb-5c91/app/output/merged.json\" title=\"merged.json\" desc=\"25 条 canonical 记录及归并依据、来源库与冲突/仲裁\"\n```",
+ "independent_re_audit": {
+  "agent_audit": "audit-queries/dedup/verify-result strict exit 0",
+  "merge": "25->25, 0 cross-DB duplicates (snapshot had no DOI overlap; agent verified and reported 0 honestly)",
+  "db_status": "europepmc/crossref/arxiv ok; openalex 429, scopus 403 recorded as null, not 0"
+ },
+ "note": "",
+ "outputs": {
+  "merged.json": "ae652aa4dd3bcf14",
+  "result.json": "955ce5fcef179856"
+ }
+}

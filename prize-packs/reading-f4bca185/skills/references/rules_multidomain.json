@@ -1,0 +1,498 @@
+{
+ "note": "Multi-domain normalization rules for normalize.py (--rules). Conservative by design: every rule only (a) canonicalizes unit spellings, or (b) applies an exact decimal linear factor. Percent measures outside the ML-metric family keep '%' as canonical (chemistry/epidemiology convention); only ML metrics (sensitivity/recall/...) canonicalize to fraction as before. Conversions that need an offset (K<->°C) or molecular weight (mg/mL<->mM) are intentionally absent so they surface as unsupported_unit instead of being guessed.",
+ "aliases": {
+  "sensitivity": "sensitivity",
+  "recall": "recall",
+  "tpr": "sensitivity",
+  "tp rate": "sensitivity",
+  "precision": "precision",
+  "ppv": "precision",
+  "f1": "f1",
+  "f1 score": "f1",
+  "specificity": "specificity",
+  "tnr": "specificity",
+  "npv": "npv",
+  "accuracy": "accuracy",
+  "auroc": "auroc",
+  "auc": "auroc",
+  "area under the curve": "auroc",
+  "area under the roc curve": "auroc",
+  "yield": "yield",
+  "conversion": "conversion",
+  "ee": "ee",
+  "enantiomeric excess": "ee",
+  "de": "de",
+  "diastereomeric excess": "de",
+  "purity": "purity",
+  "selectivity": "selectivity",
+  "recovery": "recovery",
+  "inhibition": "inhibition",
+  "inhibition rate": "inhibition",
+  "drug loading": "drug_loading",
+  "loading": "drug_loading",
+  "cross-linking degree": "crosslinking",
+  "prevalence": "prevalence",
+  "incidence": "incidence",
+  "mortality": "mortality",
+  "case fatality": "mortality",
+  "coverage": "coverage",
+  "efficacy": "efficacy",
+  "effectiveness": "effectiveness",
+  "reduction": "reduction",
+  "response rate": "response_rate",
+  "survival": "survival",
+  "dr": "ratio",
+  "diastereomeric ratio": "ratio",
+  "hr": "ratio",
+  "hazard ratio": "ratio",
+  "or": "ratio",
+  "odds ratio": "ratio",
+  "rr": "ratio",
+  "risk ratio": "ratio",
+  "sr": "ratio",
+  "selectivity ratio": "ratio",
+  "n": "count",
+  "sample size": "count",
+  "patients": "count",
+  "participants": "count",
+  "subjects": "count",
+  "samples": "count",
+  "cases": "count",
+  "deaths": "count",
+  "controls": "count",
+  "count": "count",
+  "people": "count",
+  "cells": "count",
+  "reads": "count",
+  "studies": "count",
+  "trials": "count",
+  "temperature": "temperature",
+  "reaction temperature": "temperature",
+  "annealing temperature": "temperature",
+  "storage temperature": "temperature",
+  "t": "temperature",
+  "time": "time",
+  "reaction time": "time",
+  "duration": "time",
+  "incubation time": "time",
+  "retention time": "time",
+  "mass": "mass",
+  "amount": "amount",
+  "catalyst loading": "catalyst_loading",
+  "mol percent": "catalyst_loading",
+  "concentration": "concentration",
+  "dose": "concentration",
+  "volume": "volume",
+  "length": "length",
+  "particle size": "length",
+  "diameter": "length",
+  "thickness": "length",
+  "steps": "steps",
+  "synthetic steps": "steps",
+  "stereocenters": "count",
+  "infections": "count",
+  "infection": "count",
+  "suppression": "coverage",
+  "viral suppression": "coverage",
+  "share": "reduction",
+  "proportion": "reduction",
+  "fraction of": "reduction",
+  "improvement": "reduction",
+  "increase": "reduction",
+  "change": "reduction",
+  "difference": "reduction",
+  "target": "coverage",
+  "goal": "coverage"
+ },
+ "metrics": {
+  "sensitivity": {
+   "unit": "fraction",
+   "min": "0",
+   "max": "1",
+   "convert": {
+    "fraction": "1",
+    "%": "0.01",
+    "percent": "0.01"
+   }
+  },
+  "recall": {
+   "unit": "fraction",
+   "min": "0",
+   "max": "1",
+   "convert": {
+    "fraction": "1",
+    "%": "0.01",
+    "percent": "0.01"
+   }
+  },
+  "precision": {
+   "unit": "fraction",
+   "min": "0",
+   "max": "1",
+   "convert": {
+    "fraction": "1",
+    "%": "0.01",
+    "percent": "0.01"
+   }
+  },
+  "f1": {
+   "unit": "fraction",
+   "min": "0",
+   "max": "1",
+   "convert": {
+    "fraction": "1",
+    "%": "0.01",
+    "percent": "0.01"
+   }
+  },
+  "specificity": {
+   "unit": "fraction",
+   "min": "0",
+   "max": "1",
+   "convert": {
+    "fraction": "1",
+    "%": "0.01",
+    "percent": "0.01"
+   }
+  },
+  "npv": {
+   "unit": "fraction",
+   "min": "0",
+   "max": "1",
+   "convert": {
+    "fraction": "1",
+    "%": "0.01",
+    "percent": "0.01"
+   }
+  },
+  "accuracy": {
+   "unit": "fraction",
+   "min": "0",
+   "max": "1",
+   "convert": {
+    "fraction": "1",
+    "%": "0.01",
+    "percent": "0.01"
+   }
+  },
+  "auroc": {
+   "unit": "fraction",
+   "min": "0",
+   "max": "1",
+   "convert": {
+    "fraction": "1"
+   }
+  },
+  "yield": {
+   "unit": "%",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1",
+    "% (w/w)": "1"
+   }
+  },
+  "conversion": {
+   "unit": "%",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1"
+   }
+  },
+  "ee": {
+   "unit": "%",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1"
+   }
+  },
+  "de": {
+   "unit": "%",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1"
+   }
+  },
+  "purity": {
+   "unit": "%",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1"
+   }
+  },
+  "selectivity": {
+   "unit": "%",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1"
+   }
+  },
+  "recovery": {
+   "unit": "%",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1"
+   }
+  },
+  "inhibition": {
+   "unit": "%",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1"
+   }
+  },
+  "drug_loading": {
+   "unit": "%",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1",
+    "wt%": "1",
+    "wt. %": "1"
+   }
+  },
+  "crosslinking": {
+   "unit": "%",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1"
+   }
+  },
+  "prevalence": {
+   "unit": "%",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1"
+   }
+  },
+  "incidence": {
+   "unit": "%",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1"
+   }
+  },
+  "mortality": {
+   "unit": "%",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1"
+   }
+  },
+  "coverage": {
+   "unit": "%",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1"
+   }
+  },
+  "efficacy": {
+   "unit": "%",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1"
+   }
+  },
+  "effectiveness": {
+   "unit": "%",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1"
+   }
+  },
+  "reduction": {
+   "unit": "%",
+   "min": "-100",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1"
+   }
+  },
+  "response_rate": {
+   "unit": "%",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1"
+   }
+  },
+  "survival": {
+   "unit": "%",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "%": "1",
+    "percent": "1"
+   }
+  },
+  "ratio": {
+   "unit": "ratio",
+   "convert": {
+    "ratio": "1",
+    ":1": "1",
+    "x": "1"
+   }
+  },
+  "count": {
+   "unit": "count",
+   "min": "0",
+   "convert": {
+    "count": "1",
+    "patients": "1",
+    "participants": "1",
+    "subjects": "1",
+    "samples": "1",
+    "cases": "1",
+    "deaths": "1",
+    "controls": "1",
+    "people": "1",
+    "cells": "1",
+    "reads": "1",
+    "studies": "1",
+    "trials": "1",
+    "million people": "1000000",
+    "millions": "1000000",
+    "thousand": "1000"
+   }
+  },
+  "steps": {
+   "unit": "steps",
+   "min": "0",
+   "convert": {
+    "steps": "1",
+    "step": "1"
+   }
+  },
+  "temperature": {
+   "unit": "°C",
+   "convert": {
+    "°C": "1",
+    "℃": "1",
+    "C": "1",
+    "degC": "1",
+    "degrees Celsius": "1"
+   }
+  },
+  "time": {
+   "unit": "min",
+   "min": "0",
+   "convert": {
+    "min": "1",
+    "minutes": "1",
+    "minute": "1",
+    "h": "60",
+    "hr": "60",
+    "hours": "60",
+    "hour": "60",
+    "d": "1440",
+    "days": "1440",
+    "day": "1440"
+   }
+  },
+  "mass": {
+   "unit": "mg",
+   "convert": {
+    "mg": "1",
+    "g": "1000",
+    "µg": "0.001",
+    "ug": "0.001",
+    "kg": "1000000"
+   }
+  },
+  "amount": {
+   "unit": "mmol",
+   "convert": {
+    "mmol": "1",
+    "mol": "1000",
+    "µmol": "0.001",
+    "umol": "0.001",
+    "nmol": "0.000001"
+   }
+  },
+  "catalyst_loading": {
+   "unit": "mol %",
+   "min": "0",
+   "max": "100",
+   "convert": {
+    "mol %": "1",
+    "mol%": "1",
+    "mol percent": "1"
+   }
+  },
+  "concentration": {
+   "unit": "mM",
+   "convert": {
+    "mM": "1",
+    "µM": "0.001",
+    "uM": "0.001",
+    "nM": "0.000001",
+    "M": "1000"
+   }
+  },
+  "volume": {
+   "unit": "mL",
+   "convert": {
+    "mL": "1",
+    "ml": "1",
+    "L": "1000",
+    "l": "1000",
+    "µL": "0.001",
+    "uL": "0.001"
+   }
+  },
+  "length": {
+   "unit": "nm",
+   "convert": {
+    "nm": "1",
+    "µm": "1000",
+    "um": "1000",
+    "mm": "1000000",
+    "cm": "10000000"
+   }
+  }
+ },
+ "missing_markers": {
+  "nr": "Not reported",
+  "n.r.": "Not reported",
+  "not reported": "Not reported",
+  "nd": "Not detected (no numeric value)",
+  "n.d.": "Not determined",
+  "na": "Not applicable",
+  "n/a": "Not applicable",
+  "—": "No value given in source",
+  "-": "No value given in source",
+  "?": "Unknown in source"
+ }
+}

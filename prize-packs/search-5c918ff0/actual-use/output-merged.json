@@ -3,30 +3,68 @@
   "command": "dedup",
   "prisma_flow": {
     "per_db_retrieved": {
-      "europepmc": 12
+      "arxiv": 5,
+      "crossref": 16,
+      "europepmc": 10,
+      "openalex": null,
+      "scopus": null
     },
-    "total_retrieved": 12,
-    "duplicates_removed": 0,
-    "unique_records": 12,
+    "total_retrieved": 31,
+    "duplicates_removed": 6,
+    "unique_records": 25,
     "conserved": true
   },
   "coverage": {
     "unique_contribution_by_db": {
-      "europepmc": 12
+      "arxiv": 5,
+      "crossref": 10,
+      "europepmc": 4
     },
     "unique_contribution_in_window_by_db": {
-      "europepmc": 12
+      "arxiv": 5,
+      "crossref": 10,
+      "europepmc": 4
     },
     "overlap_matrix": {
+      "arxiv": {
+        "arxiv": 5,
+        "crossref": 0,
+        "europepmc": 0
+      },
+      "crossref": {
+        "arxiv": 0,
+        "crossref": 16,
+        "europepmc": 6
+      },
       "europepmc": {
-        "europepmc": 12
+        "arxiv": 0,
+        "crossref": 6,
+        "europepmc": 10
       }
     },
     "systematic_field_gaps": {
+      "arxiv": {
+        "doi": 1.0,
+        "pmid": 1.0,
+        "year": 0.0,
+        "journal": 0.0,
+        "authors": 0.0,
+        "abstract": 1.0,
+        "citations": 1.0
+      },
+      "crossref": {
+        "doi": 0.0,
+        "pmid": 1.0,
+        "year": 0.0,
+        "journal": 0.0,
+        "authors": 0.0625,
+        "abstract": 1.0,
+        "citations": 1.0
+      },
       "europepmc": {
-        "doi": 0.0833,
-        "pmid": 0.0833,
-        "year": 0.0833,
+        "doi": 0.0,
+        "pmid": 0.0,
+        "year": 0.0,
         "journal": 0.0,
         "authors": 0.0,
         "abstract": 1.0,
@@ -34,448 +72,1205 @@
       }
     }
   },
-  "conflicts_count": 0,
-  "arbitration_queue_count": 0,
+  "conflicts_count": 12,
+  "arbitration_queue_count": 1,
   "post_cutoff_ids": [],
   "records": [
     {
       "canonical_id": "CAN-0001",
-      "title": "Structure-performance relationships of redox mediators in the lithium-sulfur battery.",
+      "title": "Clinical outcomes following fractional flow reserve-guided revascularization using nicorandil versus conventional hyperemic agents: insights from the J-PRIDE Registry",
       "authors": [
-        "Vailaya G",
-        "Townsend WJV",
-        "Kibler AJ",
-        "Holc C",
-        "Searle JS",
-        "Black MR",
-        "Newton GN",
-        "Walsh DA",
-        "Johnson LR."
+        "Nogi, Kazutaka",
+        "Kuramitsu, Shoichi",
+        "Hashimoto, Yukihiro",
+        "Kawase, Yoshiaki",
+        "Shinozaki, Tomohiro",
+        "Domei, Takenori"
       ],
       "year": 2026,
       "pub_date": null,
-      "journal": "Energy Environ Sci",
-      "doi": "10.1039/d6ee01899h",
-      "pmid": "43005830",
+      "journal": "Cardiovascular Intervention and Therapeutics",
+      "doi": "10.1007/s12928-026-01300-3",
+      "pmid": "42250054",
       "pmcid": null,
       "arxiv_id": null,
       "abstract": null,
-      "doc_type": "unknown",
+      "doc_type": "journal-article",
       "retracted": false,
       "preprint_superseded": false,
       "post_cutoff": false,
       "needs_arbitration": false,
       "source_dbs": [
+        "crossref",
         "europepmc"
       ],
       "source_records": [
         {
-          "db": "europepmc",
-          "raw_id": "43005830",
-          "raw_ref": "europepmc:43005830",
-          "title": "Structure-performance relationships of redox mediators in the lithium-sulfur battery.",
+          "db": "crossref",
+          "raw_id": "10.1007/s12928-026-01300-3",
+          "raw_ref": "crossref:10.1007/s12928-026-01300-3",
+          "title": "Clinical outcomes following fractional flow reserve-guided revascularization using nicorandil versus conventional hyperemic agents: insights from the J-PRIDE Registry",
           "authors": [
-            "Vailaya G",
-            "Townsend WJV",
-            "Kibler AJ",
-            "Holc C",
-            "Searle JS",
-            "Black MR",
-            "Newton GN",
-            "Walsh DA",
-            "Johnson LR."
+            "Nogi, Kazutaka",
+            "Kuramitsu, Shoichi",
+            "Hashimoto, Yukihiro",
+            "Kawase, Yoshiaki",
+            "Shinozaki, Tomohiro",
+            "Domei, Takenori"
           ],
-          "journal": "Energy Environ Sci",
-          "venue": "Energy Environ Sci",
-          "doc_type": "unknown",
+          "journal": "Cardiovascular Intervention and Therapeutics",
+          "venue": "Cardiovascular Intervention and Therapeutics",
+          "doc_type": "journal-article",
           "year": 2026,
           "pub_date": null,
-          "doi": "10.1039/d6ee01899h",
-          "pmid": "43005830",
-          "arxiv_id": null,
-          "abstract": null,
-          "citations": null,
-          "retracted": false
-        }
-      ],
-      "field_provenance": {
-        "title": "europepmc",
-        "year": "europepmc",
-        "doi": "europepmc",
-        "pmid": "europepmc",
-        "doc_type": "europepmc",
-        "journal": "europepmc",
-        "authors": "europepmc"
-      },
-      "normalization_notes": [],
-      "dedup_match_rules": [],
-      "conflicts": []
-    },
-    {
-      "canonical_id": "CAN-0002",
-      "title": "Lithium battery supply chain and waste, and lithium and per- and polyfluoroalkyl substances in drinking water in the United States.",
-      "authors": [
-        "Li S, Uemori E."
-      ],
-      "year": 2026,
-      "pub_date": null,
-      "journal": "Ecotoxicol Environ Saf",
-      "doi": "10.1016/j.ecoenv.2026.120991",
-      "pmid": "42956636",
-      "pmcid": null,
-      "arxiv_id": null,
-      "abstract": null,
-      "doc_type": "unknown",
-      "retracted": false,
-      "preprint_superseded": false,
-      "post_cutoff": false,
-      "needs_arbitration": false,
-      "source_dbs": [
-        "europepmc"
-      ],
-      "source_records": [
-        {
-          "db": "europepmc",
-          "raw_id": "42956636",
-          "raw_ref": "europepmc:42956636",
-          "title": "Lithium battery supply chain and waste, and lithium and per- and polyfluoroalkyl substances in drinking water in the United States.",
-          "authors": [
-            "Li S, Uemori E."
-          ],
-          "journal": "Ecotoxicol Environ Saf",
-          "venue": "Ecotoxicol Environ Saf",
-          "doc_type": "unknown",
-          "year": 2026,
-          "pub_date": null,
-          "doi": "10.1016/j.ecoenv.2026.120991",
-          "pmid": "42956636",
-          "arxiv_id": null,
-          "abstract": null,
-          "citations": null,
-          "retracted": false
-        }
-      ],
-      "field_provenance": {
-        "title": "europepmc",
-        "year": "europepmc",
-        "doi": "europepmc",
-        "pmid": "europepmc",
-        "doc_type": "europepmc",
-        "journal": "europepmc",
-        "authors": "europepmc"
-      },
-      "normalization_notes": [],
-      "dedup_match_rules": [],
-      "conflicts": []
-    },
-    {
-      "canonical_id": "CAN-0003",
-      "title": "Lithium-Ion Battery Safety Evaluation by Quantifying Lithium Plating Degree Based on Pressure Signals.",
-      "authors": [
-        "Liu H",
-        "Zhu J",
-        "Weng W",
-        "Shen B",
-        "Fan W",
-        "Wang Y",
-        "Lu H",
-        "He W",
-        "Lin C",
-        "Wei X",
-        "Dai H."
-      ],
-      "year": 2026,
-      "pub_date": null,
-      "journal": "Adv Sci (Weinh)",
-      "doi": "10.1002/advs.77129",
-      "pmid": "42579373",
-      "pmcid": null,
-      "arxiv_id": null,
-      "abstract": null,
-      "doc_type": "unknown",
-      "retracted": false,
-      "preprint_superseded": false,
-      "post_cutoff": false,
-      "needs_arbitration": false,
-      "source_dbs": [
-        "europepmc"
-      ],
-      "source_records": [
-        {
-          "db": "europepmc",
-          "raw_id": "42579373",
-          "raw_ref": "europepmc:42579373",
-          "title": "Lithium-Ion Battery Safety Evaluation by Quantifying Lithium Plating Degree Based on Pressure Signals.",
-          "authors": [
-            "Liu H",
-            "Zhu J",
-            "Weng W",
-            "Shen B",
-            "Fan W",
-            "Wang Y",
-            "Lu H",
-            "He W",
-            "Lin C",
-            "Wei X",
-            "Dai H."
-          ],
-          "journal": "Adv Sci (Weinh)",
-          "venue": "Adv Sci (Weinh)",
-          "doc_type": "unknown",
-          "year": 2026,
-          "pub_date": null,
-          "doi": "10.1002/advs.77129",
-          "pmid": "42579373",
-          "arxiv_id": null,
-          "abstract": null,
-          "citations": null,
-          "retracted": false
-        }
-      ],
-      "field_provenance": {
-        "title": "europepmc",
-        "year": "europepmc",
-        "doi": "europepmc",
-        "pmid": "europepmc",
-        "doc_type": "europepmc",
-        "journal": "europepmc",
-        "authors": "europepmc"
-      },
-      "normalization_notes": [],
-      "dedup_match_rules": [],
-      "conflicts": []
-    },
-    {
-      "canonical_id": "CAN-0004",
-      "title": "Evidence for multi-Li&lt;sup&gt;+&lt;/sup&gt; clustering in lithium-ion battery electrolytes.",
-      "authors": [
-        "Stevenson JM",
-        "Agarwal G",
-        "Debnath S",
-        "Goldsmith ZK",
-        "Mondal M",
-        "Svirinovsky-Arbeli A",
-        "Yeu IW",
-        "Metlay AS",
-        "Kwon Y",
-        "Bhai L",
-        "Guha RD",
-        "Keeler EG",
-        "Weber JL",
-        "Steingart DA",
-        "Marbella LE",
-        "Urban A",
-        "Jacobson LD",
-        "Halls MD",
-        "Friesner RA."
-      ],
-      "year": 2026,
-      "pub_date": null,
-      "journal": "Nature",
-      "doi": "10.1038/s41586-026-11138-7",
-      "pmid": "42875568",
-      "pmcid": null,
-      "arxiv_id": null,
-      "abstract": null,
-      "doc_type": "unknown",
-      "retracted": false,
-      "preprint_superseded": false,
-      "post_cutoff": false,
-      "needs_arbitration": false,
-      "source_dbs": [
-        "europepmc"
-      ],
-      "source_records": [
-        {
-          "db": "europepmc",
-          "raw_id": "42875568",
-          "raw_ref": "europepmc:42875568",
-          "title": "Evidence for multi-Li&lt;sup&gt;+&lt;/sup&gt; clustering in lithium-ion battery electrolytes.",
-          "authors": [
-            "Stevenson JM",
-            "Agarwal G",
-            "Debnath S",
-            "Goldsmith ZK",
-            "Mondal M",
-            "Svirinovsky-Arbeli A",
-            "Yeu IW",
-            "Metlay AS",
-            "Kwon Y",
-            "Bhai L",
-            "Guha RD",
-            "Keeler EG",
-            "Weber JL",
-            "Steingart DA",
-            "Marbella LE",
-            "Urban A",
-            "Jacobson LD",
-            "Halls MD",
-            "Friesner RA."
-          ],
-          "journal": "Nature",
-          "venue": "Nature",
-          "doc_type": "unknown",
-          "year": 2026,
-          "pub_date": null,
-          "doi": "10.1038/s41586-026-11138-7",
-          "pmid": "42875568",
-          "arxiv_id": null,
-          "abstract": null,
-          "citations": null,
-          "retracted": false
-        }
-      ],
-      "field_provenance": {
-        "title": "europepmc",
-        "year": "europepmc",
-        "doi": "europepmc",
-        "pmid": "europepmc",
-        "doc_type": "europepmc",
-        "journal": "europepmc",
-        "authors": "europepmc"
-      },
-      "normalization_notes": [],
-      "dedup_match_rules": [],
-      "conflicts": []
-    },
-    {
-      "canonical_id": "CAN-0005",
-      "title": "Performance Analysis and Optimization of a Membrane Capacitive Deionization Process for Lithium Enrichment from Lithium-Ion Battery Wastewater.",
-      "authors": [
-        "Je M",
-        "Lee S",
-        "Lee J",
-        "Choi Y",
-        "Lee S."
-      ],
-      "year": 2026,
-      "pub_date": null,
-      "journal": "Membranes (Basel)",
-      "doi": "10.3390/membranes16100324",
-      "pmid": "42931002",
-      "pmcid": null,
-      "arxiv_id": null,
-      "abstract": null,
-      "doc_type": "unknown",
-      "retracted": false,
-      "preprint_superseded": false,
-      "post_cutoff": false,
-      "needs_arbitration": false,
-      "source_dbs": [
-        "europepmc"
-      ],
-      "source_records": [
-        {
-          "db": "europepmc",
-          "raw_id": "42931002",
-          "raw_ref": "europepmc:42931002",
-          "title": "Performance Analysis and Optimization of a Membrane Capacitive Deionization Process for Lithium Enrichment from Lithium-Ion Battery Wastewater.",
-          "authors": [
-            "Je M",
-            "Lee S",
-            "Lee J",
-            "Choi Y",
-            "Lee S."
-          ],
-          "journal": "Membranes (Basel)",
-          "venue": "Membranes (Basel)",
-          "doc_type": "unknown",
-          "year": 2026,
-          "pub_date": null,
-          "doi": "10.3390/membranes16100324",
-          "pmid": "42931002",
-          "arxiv_id": null,
-          "abstract": null,
-          "citations": null,
-          "retracted": false
-        }
-      ],
-      "field_provenance": {
-        "title": "europepmc",
-        "year": "europepmc",
-        "doi": "europepmc",
-        "pmid": "europepmc",
-        "doc_type": "europepmc",
-        "journal": "europepmc",
-        "authors": "europepmc"
-      },
-      "normalization_notes": [],
-      "dedup_match_rules": [],
-      "conflicts": []
-    },
-    {
-      "canonical_id": "CAN-0006",
-      "title": "Hidden Costs of the Green Transition: A Bioethical Analysis of Occupational Hazards in Lithium-Ion Battery Supply Chains",
-      "authors": [
-        "Dias M, Almeida P."
-      ],
-      "year": null,
-      "pub_date": null,
-      "journal": "Cureus",
-      "doi": null,
-      "pmid": null,
-      "pmcid": null,
-      "arxiv_id": null,
-      "abstract": null,
-      "doc_type": "unknown",
-      "retracted": false,
-      "preprint_superseded": false,
-      "post_cutoff": false,
-      "needs_arbitration": false,
-      "source_dbs": [
-        "europepmc"
-      ],
-      "source_records": [
-        {
-          "db": "europepmc",
-          "raw_id": "europepmc-6",
-          "raw_ref": "europepmc:europepmc-6",
-          "title": "Hidden Costs of the Green Transition: A Bioethical Analysis of Occupational Hazards in Lithium-Ion Battery Supply Chains",
-          "authors": [
-            "Dias M, Almeida P."
-          ],
-          "journal": "Cureus",
-          "venue": "Cureus",
-          "doc_type": "unknown",
-          "year": null,
-          "pub_date": null,
-          "doi": null,
+          "doi": "10.1007/s12928-026-01300-3",
           "pmid": null,
           "arxiv_id": null,
           "abstract": null,
           "citations": null,
           "retracted": false
+        },
+        {
+          "db": "europepmc",
+          "raw_id": "42250054",
+          "raw_ref": "europepmc:42250054",
+          "title": "Clinical outcomes following fractional flow reserve-guided revascularization using nicorandil versus conventional hyperemic agents: insights from the J-PRIDE Registry.",
+          "authors": [
+            "Nogi K",
+            "Kuramitsu S",
+            "Hashimoto Y",
+            "Kawase Y",
+            "Shinozaki T",
+            "Domei T",
+            "Yamanaka F",
+            "Kaneko U",
+            "Kakuta T",
+            "Horie K",
+            "Terai H",
+            "Ando H",
+            "Shiono Y",
+            "Tagashira T",
+            "Kubo T",
+            "Asano T",
+            "Shiraishi J",
+            "Otake H",
+            "Sugano A",
+            "Okabe H",
+            "Iwai A",
+            "Kikuta Y",
+            "Nishina H",
+            "Hikoso S",
+            "Amano T",
+            "Iwabuchi M",
+            "Yokoi H",
+            "Akasaka T",
+            "Matsuo H",
+            "Tanaka N",
+            "J-PRIDE investigators."
+          ],
+          "journal": "Cardiovasc Interv Ther",
+          "venue": "Cardiovasc Interv Ther",
+          "doc_type": "journal-article",
+          "year": 2026,
+          "pub_date": null,
+          "doi": "10.1007/s12928-026-01300-3",
+          "pmid": "42250054",
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
         }
       ],
       "field_provenance": {
-        "title": "europepmc",
-        "doc_type": "europepmc",
-        "journal": "europepmc",
-        "authors": "europepmc"
+        "title": "crossref",
+        "year": "crossref",
+        "doi": "crossref",
+        "pmid": "europepmc",
+        "doc_type": "crossref",
+        "journal": "crossref",
+        "authors": "crossref"
       },
-      "normalization_notes": [],
-      "dedup_match_rules": [],
-      "conflicts": []
+      "normalization_notes": [
+        "Preferred full author given names from 'crossref' over initials-only representation."
+      ],
+      "dedup_match_rules": [
+        {
+          "pair": [
+            "europepmc:42250054",
+            "crossref:10.1007/s12928-026-01300-3"
+          ],
+          "rule": "exact_doi",
+          "score": 1.0
+        }
+      ],
+      "conflicts": [
+        {
+          "canonical_id": "CAN-0001",
+          "field": "journal",
+          "values_by_db": {
+            "crossref": "Cardiovascular Intervention and Therapeutics",
+            "europepmc": "Cardiovasc Interv Ther"
+          },
+          "source_ids_by_db": {
+            "crossref": "10.1007/s12928-026-01300-3",
+            "europepmc": "42250054"
+          },
+          "chosen_value": "Cardiovascular Intervention and Therapeutics",
+          "chosen_db": "crossref",
+          "resolution_rule": "db_precedence"
+        },
+        {
+          "canonical_id": "CAN-0001",
+          "field": "authors",
+          "values_by_db": {
+            "crossref": [
+              "Nogi, Kazutaka",
+              "Kuramitsu, Shoichi",
+              "Hashimoto, Yukihiro",
+              "Kawase, Yoshiaki",
+              "Shinozaki, Tomohiro",
+              "Domei, Takenori"
+            ],
+            "europepmc": [
+              "Nogi K",
+              "Kuramitsu S",
+              "Hashimoto Y",
+              "Kawase Y",
+              "Shinozaki T",
+              "Domei T",
+              "Yamanaka F",
+              "Kaneko U",
+              "Kakuta T",
+              "Horie K",
+              "Terai H",
+              "Ando H",
+              "Shiono Y",
+              "Tagashira T",
+              "Kubo T",
+              "Asano T",
+              "Shiraishi J",
+              "Otake H",
+              "Sugano A",
+              "Okabe H",
+              "Iwai A",
+              "Kikuta Y",
+              "Nishina H",
+              "Hikoso S",
+              "Amano T",
+              "Iwabuchi M",
+              "Yokoi H",
+              "Akasaka T",
+              "Matsuo H",
+              "Tanaka N",
+              "J-PRIDE investigators."
+            ]
+          },
+          "source_ids_by_db": {
+            "crossref": "10.1007/s12928-026-01300-3",
+            "europepmc": "42250054"
+          },
+          "chosen_value": [
+            "Nogi, Kazutaka",
+            "Kuramitsu, Shoichi",
+            "Hashimoto, Yukihiro",
+            "Kawase, Yoshiaki",
+            "Shinozaki, Tomohiro",
+            "Domei, Takenori"
+          ],
+          "chosen_db": "crossref",
+          "resolution_rule": "prefer_full_author_given_names"
+        }
+      ]
     },
     {
-      "canonical_id": "CAN-0007",
-      "title": "Dataset of internal temperature during lithium-ion battery ageing.",
+      "canonical_id": "CAN-0002",
+      "title": "Physiological Insight Into the Discordance Between Non‐Hyperemic Pressure Ratio‐Guided and Fractional Flow Reserve‐Guided Revascularization",
       "authors": [
-        "Gulsoy B",
-        "Vincent T",
-        "Ngo Q",
-        "Niri MF",
-        "Marco J."
+        "Hada, Masahiro",
+        "Hoshino, Masahiro",
+        "Usui, Eisuke",
+        "Kanaji, Yoshihisa",
+        "Nagamine, Tatsuhiro",
+        "Nogami, Kai"
       ],
-      "year": 2026,
+      "year": 2025,
       "pub_date": null,
-      "journal": "Data Brief",
-      "doi": "10.1016/j.dib.2026.113403",
-      "pmid": "43032127",
+      "journal": "Catheterization and Cardiovascular Interventions",
+      "doi": "10.1002/ccd.31517",
+      "pmid": "40165383",
       "pmcid": null,
       "arxiv_id": null,
       "abstract": null,
-      "doc_type": "unknown",
+      "doc_type": "journal-article",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "crossref",
+        "europepmc"
+      ],
+      "source_records": [
+        {
+          "db": "crossref",
+          "raw_id": "10.1002/ccd.31517",
+          "raw_ref": "crossref:10.1002/ccd.31517",
+          "title": "Physiological Insight Into the Discordance Between Non‐Hyperemic Pressure Ratio‐Guided and Fractional Flow Reserve‐Guided Revascularization",
+          "authors": [
+            "Hada, Masahiro",
+            "Hoshino, Masahiro",
+            "Usui, Eisuke",
+            "Kanaji, Yoshihisa",
+            "Nagamine, Tatsuhiro",
+            "Nogami, Kai"
+          ],
+          "journal": "Catheterization and Cardiovascular Interventions",
+          "venue": "Catheterization and Cardiovascular Interventions",
+          "doc_type": "journal-article",
+          "year": 2025,
+          "pub_date": null,
+          "doi": "10.1002/ccd.31517",
+          "pmid": null,
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        },
+        {
+          "db": "europepmc",
+          "raw_id": "40165383",
+          "raw_ref": "europepmc:40165383",
+          "title": "Physiological Insight Into the Discordance Between Non-Hyperemic Pressure Ratio-Guided and Fractional Flow Reserve-Guided Revascularization.",
+          "authors": [
+            "Hada M",
+            "Hoshino M",
+            "Usui E",
+            "Kanaji Y",
+            "Nagamine T",
+            "Nogami K",
+            "Ueno H",
+            "Setoguchi M",
+            "Sayama K",
+            "Watanabe T",
+            "Shimosato H",
+            "Mineo T",
+            "Hanyu Y",
+            "Misawa T",
+            "Yamaguchi M",
+            "Sugiyama T",
+            "Murai T",
+            "Yonetsu T",
+            "Sasano T",
+            "Kakuta T."
+          ],
+          "journal": "Catheter Cardiovasc Interv",
+          "venue": "Catheter Cardiovasc Interv",
+          "doc_type": "journal-article",
+          "year": 2025,
+          "pub_date": null,
+          "doi": "10.1002/ccd.31517",
+          "pmid": "40165383",
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "crossref",
+        "year": "crossref",
+        "doi": "crossref",
+        "pmid": "europepmc",
+        "doc_type": "crossref",
+        "journal": "crossref",
+        "authors": "crossref"
+      },
+      "normalization_notes": [
+        "Preferred full author given names from 'crossref' over initials-only representation."
+      ],
+      "dedup_match_rules": [
+        {
+          "pair": [
+            "europepmc:40165383",
+            "crossref:10.1002/ccd.31517"
+          ],
+          "rule": "exact_doi",
+          "score": 1.0
+        }
+      ],
+      "conflicts": [
+        {
+          "canonical_id": "CAN-0002",
+          "field": "journal",
+          "values_by_db": {
+            "crossref": "Catheterization and Cardiovascular Interventions",
+            "europepmc": "Catheter Cardiovasc Interv"
+          },
+          "source_ids_by_db": {
+            "crossref": "10.1002/ccd.31517",
+            "europepmc": "40165383"
+          },
+          "chosen_value": "Catheterization and Cardiovascular Interventions",
+          "chosen_db": "crossref",
+          "resolution_rule": "db_precedence"
+        },
+        {
+          "canonical_id": "CAN-0002",
+          "field": "authors",
+          "values_by_db": {
+            "crossref": [
+              "Hada, Masahiro",
+              "Hoshino, Masahiro",
+              "Usui, Eisuke",
+              "Kanaji, Yoshihisa",
+              "Nagamine, Tatsuhiro",
+              "Nogami, Kai"
+            ],
+            "europepmc": [
+              "Hada M",
+              "Hoshino M",
+              "Usui E",
+              "Kanaji Y",
+              "Nagamine T",
+              "Nogami K",
+              "Ueno H",
+              "Setoguchi M",
+              "Sayama K",
+              "Watanabe T",
+              "Shimosato H",
+              "Mineo T",
+              "Hanyu Y",
+              "Misawa T",
+              "Yamaguchi M",
+              "Sugiyama T",
+              "Murai T",
+              "Yonetsu T",
+              "Sasano T",
+              "Kakuta T."
+            ]
+          },
+          "source_ids_by_db": {
+            "crossref": "10.1002/ccd.31517",
+            "europepmc": "40165383"
+          },
+          "chosen_value": [
+            "Hada, Masahiro",
+            "Hoshino, Masahiro",
+            "Usui, Eisuke",
+            "Kanaji, Yoshihisa",
+            "Nagamine, Tatsuhiro",
+            "Nogami, Kai"
+          ],
+          "chosen_db": "crossref",
+          "resolution_rule": "prefer_full_author_given_names"
+        }
+      ]
+    },
+    {
+      "canonical_id": "CAN-0003",
+      "title": "Systematic review and meta-analysis of randomized and nonrandomized studies on fractional flow reserve-guided revascularization",
+      "authors": [
+        "Mangiacapra, Fabio",
+        "Paolucci, Luca",
+        "Johnson, Nils P.",
+        "Viscusi, Michele Mattia",
+        "Ussia, Gian Paolo",
+        "Grigioni, Francesco"
+      ],
+      "year": 2024,
+      "pub_date": null,
+      "journal": "Revista Española de Cardiología (English Edition)",
+      "doi": "10.1016/j.rec.2024.02.010",
+      "pmid": "38432325",
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "journal-article",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "crossref",
+        "europepmc"
+      ],
+      "source_records": [
+        {
+          "db": "crossref",
+          "raw_id": "10.1016/j.rec.2024.02.010",
+          "raw_ref": "crossref:10.1016/j.rec.2024.02.010",
+          "title": "Systematic review and meta-analysis of randomized and nonrandomized studies on fractional flow reserve-guided revascularization",
+          "authors": [
+            "Mangiacapra, Fabio",
+            "Paolucci, Luca",
+            "Johnson, Nils P.",
+            "Viscusi, Michele Mattia",
+            "Ussia, Gian Paolo",
+            "Grigioni, Francesco"
+          ],
+          "journal": "Revista Española de Cardiología (English Edition)",
+          "venue": "Revista Española de Cardiología (English Edition)",
+          "doc_type": "journal-article",
+          "year": 2024,
+          "pub_date": null,
+          "doi": "10.1016/j.rec.2024.02.010",
+          "pmid": null,
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        },
+        {
+          "db": "europepmc",
+          "raw_id": "38432325",
+          "raw_ref": "europepmc:38432325",
+          "title": "Systematic review and meta-analysis of randomized and nonrandomized studies on fractional flow reserve-guided revascularization.",
+          "authors": [
+            "Mangiacapra F",
+            "Paolucci L",
+            "Johnson NP",
+            "Viscusi MM",
+            "Ussia GP",
+            "Grigioni F",
+            "De Bruyne B",
+            "Barbato E."
+          ],
+          "journal": "Rev Esp Cardiol (Engl Ed)",
+          "venue": "Rev Esp Cardiol (Engl Ed)",
+          "doc_type": "journal-article",
+          "year": 2024,
+          "pub_date": null,
+          "doi": "10.1016/j.rec.2024.02.010",
+          "pmid": "38432325",
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "crossref",
+        "year": "crossref",
+        "doi": "crossref",
+        "pmid": "europepmc",
+        "doc_type": "crossref",
+        "journal": "crossref",
+        "authors": "crossref"
+      },
+      "normalization_notes": [
+        "Preferred full unabbreviated journal 'Revista Española de Cardiología (English Edition)' (crossref) over 'Rev Esp Cardiol (Engl Ed)' (europepmc).",
+        "Preferred full author given names from 'crossref' over initials-only representation."
+      ],
+      "dedup_match_rules": [
+        {
+          "pair": [
+            "europepmc:38432325",
+            "crossref:10.1016/j.rec.2024.02.010"
+          ],
+          "rule": "exact_doi",
+          "score": 1.0
+        }
+      ],
+      "conflicts": [
+        {
+          "canonical_id": "CAN-0003",
+          "field": "journal",
+          "values_by_db": {
+            "crossref": "Revista Española de Cardiología (English Edition)",
+            "europepmc": "Rev Esp Cardiol (Engl Ed)"
+          },
+          "source_ids_by_db": {
+            "crossref": "10.1016/j.rec.2024.02.010",
+            "europepmc": "38432325"
+          },
+          "chosen_value": "Revista Española de Cardiología (English Edition)",
+          "chosen_db": "crossref",
+          "resolution_rule": "prefer_full_unabbreviated_journal"
+        },
+        {
+          "canonical_id": "CAN-0003",
+          "field": "authors",
+          "values_by_db": {
+            "crossref": [
+              "Mangiacapra, Fabio",
+              "Paolucci, Luca",
+              "Johnson, Nils P.",
+              "Viscusi, Michele Mattia",
+              "Ussia, Gian Paolo",
+              "Grigioni, Francesco"
+            ],
+            "europepmc": [
+              "Mangiacapra F",
+              "Paolucci L",
+              "Johnson NP",
+              "Viscusi MM",
+              "Ussia GP",
+              "Grigioni F",
+              "De Bruyne B",
+              "Barbato E."
+            ]
+          },
+          "source_ids_by_db": {
+            "crossref": "10.1016/j.rec.2024.02.010",
+            "europepmc": "38432325"
+          },
+          "chosen_value": [
+            "Mangiacapra, Fabio",
+            "Paolucci, Luca",
+            "Johnson, Nils P.",
+            "Viscusi, Michele Mattia",
+            "Ussia, Gian Paolo",
+            "Grigioni, Francesco"
+          ],
+          "chosen_db": "crossref",
+          "resolution_rule": "prefer_full_author_given_names"
+        }
+      ]
+    },
+    {
+      "canonical_id": "CAN-0004",
+      "title": "Sex Differences in Instantaneous Wave-Free Ratio or Fractional Flow Reserve–Guided Revascularization Strategy",
+      "authors": [
+        "Kim, Chee Hae",
+        "Koo, Bon-Kwon",
+        "Dehbi, Hakim-Moulay",
+        "Lee, Joo Myung",
+        "Doh, Joon-Hyung",
+        "Nam, Chang-Wook"
+      ],
+      "year": 2019,
+      "pub_date": null,
+      "journal": "JACC: Cardiovascular Interventions",
+      "doi": "10.1016/j.jcin.2019.06.035",
+      "pmid": "31648764",
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "journal-article",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "crossref",
+        "europepmc"
+      ],
+      "source_records": [
+        {
+          "db": "crossref",
+          "raw_id": "10.1016/j.jcin.2019.06.035",
+          "raw_ref": "crossref:10.1016/j.jcin.2019.06.035",
+          "title": "Sex Differences in Instantaneous Wave-Free Ratio or Fractional Flow Reserve–Guided Revascularization Strategy",
+          "authors": [
+            "Kim, Chee Hae",
+            "Koo, Bon-Kwon",
+            "Dehbi, Hakim-Moulay",
+            "Lee, Joo Myung",
+            "Doh, Joon-Hyung",
+            "Nam, Chang-Wook"
+          ],
+          "journal": "JACC: Cardiovascular Interventions",
+          "venue": "JACC: Cardiovascular Interventions",
+          "doc_type": "journal-article",
+          "year": 2019,
+          "pub_date": null,
+          "doi": "10.1016/j.jcin.2019.06.035",
+          "pmid": null,
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        },
+        {
+          "db": "europepmc",
+          "raw_id": "31648764",
+          "raw_ref": "europepmc:31648764",
+          "title": "Sex Differences in Instantaneous Wave-Free Ratio or Fractional Flow Reserve-Guided Revascularization Strategy.",
+          "authors": [
+            "Kim CH",
+            "Koo BK",
+            "Dehbi HM",
+            "Lee JM",
+            "Doh JH",
+            "Nam CW",
+            "Shin ES",
+            "Cook CM",
+            "Al-Lamee R",
+            "Petraco R",
+            "Sen S",
+            "Malik IS",
+            "Nijjer SS",
+            "Mejía-Rentería H",
+            "Alegria-Barrero E",
+            "Alghamdi A",
+            "Altman J",
+            "Baptista SB",
+            "Bhindi R",
+            "Bojara W",
+            "Brugaletta S",
+            "Silva PC",
+            "Di Mario C",
+            "Erglis A",
+            "Gerber RT",
+            "Going O",
+            "Härle T",
+            "Hellig F",
+            "Indolfi C",
+            "Janssens L",
+            "Jeremias A",
+            "Kharbanda RK",
+            "Khashaba A",
+            "Kikuta Y",
+            "Krackhardt F",
+            "Laine M",
+            "Lehman SJ",
+            "Matsuo H",
+            "Meuwissen M",
+            "Niccoli G",
+            "Piek JJ",
+            "Ribichini F",
+            "Samady H",
+            "Sapontis J",
+            "Seto AH",
+            "Sezer M",
+            "Sharp ASP",
+            "Singh J",
+            "Takashima H",
+            "Talwar S",
+            "Tanaka N",
+            "Tang K",
+            "Van Belle E",
+            "van Royen N",
+            "Vinhas H",
+            "Vrints CJ",
+            "Walters D",
+            "Yokoi H",
+            "Samuels B",
+            "Buller C",
+            "Patel MR",
+            "Serruys PW",
+            "Escaned J",
+            "Davies JE."
+          ],
+          "journal": "JACC Cardiovasc Interv",
+          "venue": "JACC Cardiovasc Interv",
+          "doc_type": "journal-article",
+          "year": 2019,
+          "pub_date": null,
+          "doi": "10.1016/j.jcin.2019.06.035",
+          "pmid": "31648764",
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "crossref",
+        "year": "crossref",
+        "doi": "crossref",
+        "pmid": "europepmc",
+        "doc_type": "crossref",
+        "journal": "crossref",
+        "authors": "crossref"
+      },
+      "normalization_notes": [
+        "Preferred full author given names from 'crossref' over initials-only representation."
+      ],
+      "dedup_match_rules": [
+        {
+          "pair": [
+            "europepmc:31648764",
+            "crossref:10.1016/j.jcin.2019.06.035"
+          ],
+          "rule": "exact_doi",
+          "score": 1.0
+        }
+      ],
+      "conflicts": [
+        {
+          "canonical_id": "CAN-0004",
+          "field": "journal",
+          "values_by_db": {
+            "crossref": "JACC: Cardiovascular Interventions",
+            "europepmc": "JACC Cardiovasc Interv"
+          },
+          "source_ids_by_db": {
+            "crossref": "10.1016/j.jcin.2019.06.035",
+            "europepmc": "31648764"
+          },
+          "chosen_value": "JACC: Cardiovascular Interventions",
+          "chosen_db": "crossref",
+          "resolution_rule": "db_precedence"
+        },
+        {
+          "canonical_id": "CAN-0004",
+          "field": "authors",
+          "values_by_db": {
+            "crossref": [
+              "Kim, Chee Hae",
+              "Koo, Bon-Kwon",
+              "Dehbi, Hakim-Moulay",
+              "Lee, Joo Myung",
+              "Doh, Joon-Hyung",
+              "Nam, Chang-Wook"
+            ],
+            "europepmc": [
+              "Kim CH",
+              "Koo BK",
+              "Dehbi HM",
+              "Lee JM",
+              "Doh JH",
+              "Nam CW",
+              "Shin ES",
+              "Cook CM",
+              "Al-Lamee R",
+              "Petraco R",
+              "Sen S",
+              "Malik IS",
+              "Nijjer SS",
+              "Mejía-Rentería H",
+              "Alegria-Barrero E",
+              "Alghamdi A",
+              "Altman J",
+              "Baptista SB",
+              "Bhindi R",
+              "Bojara W",
+              "Brugaletta S",
+              "Silva PC",
+              "Di Mario C",
+              "Erglis A",
+              "Gerber RT",
+              "Going O",
+              "Härle T",
+              "Hellig F",
+              "Indolfi C",
+              "Janssens L",
+              "Jeremias A",
+              "Kharbanda RK",
+              "Khashaba A",
+              "Kikuta Y",
+              "Krackhardt F",
+              "Laine M",
+              "Lehman SJ",
+              "Matsuo H",
+              "Meuwissen M",
+              "Niccoli G",
+              "Piek JJ",
+              "Ribichini F",
+              "Samady H",
+              "Sapontis J",
+              "Seto AH",
+              "Sezer M",
+              "Sharp ASP",
+              "Singh J",
+              "Takashima H",
+              "Talwar S",
+              "Tanaka N",
+              "Tang K",
+              "Van Belle E",
+              "van Royen N",
+              "Vinhas H",
+              "Vrints CJ",
+              "Walters D",
+              "Yokoi H",
+              "Samuels B",
+              "Buller C",
+              "Patel MR",
+              "Serruys PW",
+              "Escaned J",
+              "Davies JE."
+            ]
+          },
+          "source_ids_by_db": {
+            "crossref": "10.1016/j.jcin.2019.06.035",
+            "europepmc": "31648764"
+          },
+          "chosen_value": [
+            "Kim, Chee Hae",
+            "Koo, Bon-Kwon",
+            "Dehbi, Hakim-Moulay",
+            "Lee, Joo Myung",
+            "Doh, Joon-Hyung",
+            "Nam, Chang-Wook"
+          ],
+          "chosen_db": "crossref",
+          "resolution_rule": "prefer_full_author_given_names"
+        }
+      ]
+    },
+    {
+      "canonical_id": "CAN-0005",
+      "title": "Prognostic impact of diabetes mellitus and index of microcirculatory resistance in patients undergoing fractional flow reserve-guided revascularization",
+      "authors": [
+        "Hu, Xinyang",
+        "Zhang, Jinlong",
+        "Lee, Joo Myung",
+        "Chen, Zexin",
+        "Hwang, Doyeon",
+        "Park, Jonghanne"
+      ],
+      "year": 2020,
+      "pub_date": null,
+      "journal": "International Journal of Cardiology",
+      "doi": "10.1016/j.ijcard.2019.10.040",
+      "pmid": "31813680",
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "journal-article",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "crossref",
+        "europepmc"
+      ],
+      "source_records": [
+        {
+          "db": "crossref",
+          "raw_id": "10.1016/j.ijcard.2019.10.040",
+          "raw_ref": "crossref:10.1016/j.ijcard.2019.10.040",
+          "title": "Prognostic impact of diabetes mellitus and index of microcirculatory resistance in patients undergoing fractional flow reserve-guided revascularization",
+          "authors": [
+            "Hu, Xinyang",
+            "Zhang, Jinlong",
+            "Lee, Joo Myung",
+            "Chen, Zexin",
+            "Hwang, Doyeon",
+            "Park, Jonghanne"
+          ],
+          "journal": "International Journal of Cardiology",
+          "venue": "International Journal of Cardiology",
+          "doc_type": "journal-article",
+          "year": 2020,
+          "pub_date": null,
+          "doi": "10.1016/j.ijcard.2019.10.040",
+          "pmid": null,
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        },
+        {
+          "db": "europepmc",
+          "raw_id": "31813680",
+          "raw_ref": "europepmc:31813680",
+          "title": "Prognostic impact of diabetes mellitus and index of microcirculatory resistance in patients undergoing fractional flow reserve-guided revascularization.",
+          "authors": [
+            "Hu X",
+            "Zhang J",
+            "Lee JM",
+            "Chen Z",
+            "Hwang D",
+            "Park J",
+            "Shin ES",
+            "Nam CW",
+            "Doh JH",
+            "Chen S",
+            "Yang J",
+            "Tanaka N",
+            "Kuramitsu S",
+            "Matsuo H",
+            "Takashima H",
+            "Akasaka T",
+            "Koo BK",
+            "Wang J."
+          ],
+          "journal": "Int J Cardiol",
+          "venue": "Int J Cardiol",
+          "doc_type": "journal-article",
+          "year": 2020,
+          "pub_date": null,
+          "doi": "10.1016/j.ijcard.2019.10.040",
+          "pmid": "31813680",
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "crossref",
+        "year": "crossref",
+        "doi": "crossref",
+        "pmid": "europepmc",
+        "doc_type": "crossref",
+        "journal": "crossref",
+        "authors": "crossref"
+      },
+      "normalization_notes": [
+        "Preferred full unabbreviated journal 'International Journal of Cardiology' (crossref) over 'Int J Cardiol' (europepmc).",
+        "Preferred full author given names from 'crossref' over initials-only representation."
+      ],
+      "dedup_match_rules": [
+        {
+          "pair": [
+            "europepmc:31813680",
+            "crossref:10.1016/j.ijcard.2019.10.040"
+          ],
+          "rule": "exact_doi",
+          "score": 1.0
+        }
+      ],
+      "conflicts": [
+        {
+          "canonical_id": "CAN-0005",
+          "field": "journal",
+          "values_by_db": {
+            "crossref": "International Journal of Cardiology",
+            "europepmc": "Int J Cardiol"
+          },
+          "source_ids_by_db": {
+            "crossref": "10.1016/j.ijcard.2019.10.040",
+            "europepmc": "31813680"
+          },
+          "chosen_value": "International Journal of Cardiology",
+          "chosen_db": "crossref",
+          "resolution_rule": "prefer_full_unabbreviated_journal"
+        },
+        {
+          "canonical_id": "CAN-0005",
+          "field": "authors",
+          "values_by_db": {
+            "crossref": [
+              "Hu, Xinyang",
+              "Zhang, Jinlong",
+              "Lee, Joo Myung",
+              "Chen, Zexin",
+              "Hwang, Doyeon",
+              "Park, Jonghanne"
+            ],
+            "europepmc": [
+              "Hu X",
+              "Zhang J",
+              "Lee JM",
+              "Chen Z",
+              "Hwang D",
+              "Park J",
+              "Shin ES",
+              "Nam CW",
+              "Doh JH",
+              "Chen S",
+              "Yang J",
+              "Tanaka N",
+              "Kuramitsu S",
+              "Matsuo H",
+              "Takashima H",
+              "Akasaka T",
+              "Koo BK",
+              "Wang J."
+            ]
+          },
+          "source_ids_by_db": {
+            "crossref": "10.1016/j.ijcard.2019.10.040",
+            "europepmc": "31813680"
+          },
+          "chosen_value": [
+            "Hu, Xinyang",
+            "Zhang, Jinlong",
+            "Lee, Joo Myung",
+            "Chen, Zexin",
+            "Hwang, Doyeon",
+            "Park, Jonghanne"
+          ],
+          "chosen_db": "crossref",
+          "resolution_rule": "prefer_full_author_given_names"
+        }
+      ]
+    },
+    {
+      "canonical_id": "CAN-0006",
+      "title": "Angiography-derived versus wire-based fractional flow reserve-guided coronary revascularization: A patient-level meta-analysis of randomized controlled trials",
+      "authors": [
+        "Sun, Calvin",
+        "Elsherbini, Adham",
+        "Rezaee, Arad",
+        "Wilson, Emma",
+        "Roifman, Idan",
+        "Redfors, Björn"
+      ],
+      "year": 2026,
+      "pub_date": null,
+      "journal": "The American Journal of Cardiology",
+      "doi": "10.1016/j.amjcard.2026.11.025",
+      "pmid": "43085707",
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "journal-article",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "crossref",
+        "europepmc"
+      ],
+      "source_records": [
+        {
+          "db": "crossref",
+          "raw_id": "10.1016/j.amjcard.2026.11.025",
+          "raw_ref": "crossref:10.1016/j.amjcard.2026.11.025",
+          "title": "Angiography-derived versus wire-based fractional flow reserve-guided coronary revascularization: A patient-level meta-analysis of randomized controlled trials",
+          "authors": [
+            "Sun, Calvin",
+            "Elsherbini, Adham",
+            "Rezaee, Arad",
+            "Wilson, Emma",
+            "Roifman, Idan",
+            "Redfors, Björn"
+          ],
+          "journal": "The American Journal of Cardiology",
+          "venue": "The American Journal of Cardiology",
+          "doc_type": "journal-article",
+          "year": 2026,
+          "pub_date": null,
+          "doi": "10.1016/j.amjcard.2026.11.025",
+          "pmid": null,
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        },
+        {
+          "db": "europepmc",
+          "raw_id": "43085707",
+          "raw_ref": "europepmc:43085707",
+          "title": "Angiography-Derived Versus Wire-Based Fractional Flow Reserve-Guided Coronary Revascularization: A Patient-Level Meta-Analysis of Randomized Controlled Trials.",
+          "authors": [
+            "Sun C",
+            "Elsherbini A",
+            "Rezaee A",
+            "Wilson E",
+            "Roifman I",
+            "Redfors B",
+            "Fremes SE",
+            "Tam DY."
+          ],
+          "journal": "Am J Cardiol",
+          "venue": "Am J Cardiol",
+          "doc_type": "journal-article",
+          "year": 2026,
+          "pub_date": null,
+          "doi": "10.1016/j.amjcard.2026.11.025",
+          "pmid": "43085707",
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "crossref",
+        "year": "crossref",
+        "doi": "crossref",
+        "pmid": "europepmc",
+        "doc_type": "crossref",
+        "journal": "crossref",
+        "authors": "crossref"
+      },
+      "normalization_notes": [
+        "Preferred full unabbreviated journal 'The American Journal of Cardiology' (crossref) over 'Am J Cardiol' (europepmc).",
+        "Preferred full author given names from 'crossref' over initials-only representation."
+      ],
+      "dedup_match_rules": [
+        {
+          "pair": [
+            "europepmc:43085707",
+            "crossref:10.1016/j.amjcard.2026.11.025"
+          ],
+          "rule": "exact_doi",
+          "score": 1.0
+        }
+      ],
+      "conflicts": [
+        {
+          "canonical_id": "CAN-0006",
+          "field": "journal",
+          "values_by_db": {
+            "crossref": "The American Journal of Cardiology",
+            "europepmc": "Am J Cardiol"
+          },
+          "source_ids_by_db": {
+            "crossref": "10.1016/j.amjcard.2026.11.025",
+            "europepmc": "43085707"
+          },
+          "chosen_value": "The American Journal of Cardiology",
+          "chosen_db": "crossref",
+          "resolution_rule": "prefer_full_unabbreviated_journal"
+        },
+        {
+          "canonical_id": "CAN-0006",
+          "field": "authors",
+          "values_by_db": {
+            "crossref": [
+              "Sun, Calvin",
+              "Elsherbini, Adham",
+              "Rezaee, Arad",
+              "Wilson, Emma",
+              "Roifman, Idan",
+              "Redfors, Björn"
+            ],
+            "europepmc": [
+              "Sun C",
+              "Elsherbini A",
+              "Rezaee A",
+              "Wilson E",
+              "Roifman I",
+              "Redfors B",
+              "Fremes SE",
+              "Tam DY."
+            ]
+          },
+          "source_ids_by_db": {
+            "crossref": "10.1016/j.amjcard.2026.11.025",
+            "europepmc": "43085707"
+          },
+          "chosen_value": [
+            "Sun, Calvin",
+            "Elsherbini, Adham",
+            "Rezaee, Arad",
+            "Wilson, Emma",
+            "Roifman, Idan",
+            "Redfors, Björn"
+          ],
+          "chosen_db": "crossref",
+          "resolution_rule": "prefer_full_author_given_names"
+        }
+      ]
+    },
+    {
+      "canonical_id": "CAN-0007",
+      "title": "Long-Term Clinical Outcomes After Physiology-Guided vs Angiography-Guided Coronary Artery Bypass Grafting: From the FARGO Trial.",
+      "authors": [
+        "Trøan J",
+        "Thuesen AL",
+        "Christiansen EH",
+        "Eftekhari A",
+        "Havndrup O",
+        "Modrau IS",
+        "Riber LP",
+        "Andreasen JJ",
+        "Jensen SE",
+        "Steensbjerre JD",
+        "Siig JJ",
+        "Isse YA",
+        "Junker A",
+        "Mortensen PE",
+        "Fearon WF",
+        "Jensen LO."
+      ],
+      "year": 2026,
+      "pub_date": null,
+      "journal": "JACC Adv",
+      "doi": "10.1016/j.jacadv.2026.103332",
+      "pmid": "42868963",
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "journal-article",
       "retracted": false,
       "preprint_superseded": false,
       "post_cutoff": false,
@@ -486,23 +1281,34 @@
       "source_records": [
         {
           "db": "europepmc",
-          "raw_id": "43032127",
-          "raw_ref": "europepmc:43032127",
-          "title": "Dataset of internal temperature during lithium-ion battery ageing.",
+          "raw_id": "42868963",
+          "raw_ref": "europepmc:42868963",
+          "title": "Long-Term Clinical Outcomes After Physiology-Guided vs Angiography-Guided Coronary Artery Bypass Grafting: From the FARGO Trial.",
           "authors": [
-            "Gulsoy B",
-            "Vincent T",
-            "Ngo Q",
-            "Niri MF",
-            "Marco J."
+            "Trøan J",
+            "Thuesen AL",
+            "Christiansen EH",
+            "Eftekhari A",
+            "Havndrup O",
+            "Modrau IS",
+            "Riber LP",
+            "Andreasen JJ",
+            "Jensen SE",
+            "Steensbjerre JD",
+            "Siig JJ",
+            "Isse YA",
+            "Junker A",
+            "Mortensen PE",
+            "Fearon WF",
+            "Jensen LO."
           ],
-          "journal": "Data Brief",
-          "venue": "Data Brief",
-          "doc_type": "unknown",
+          "journal": "JACC Adv",
+          "venue": "JACC Adv",
+          "doc_type": "journal-article",
           "year": 2026,
           "pub_date": null,
-          "doi": "10.1016/j.dib.2026.113403",
-          "pmid": "43032127",
+          "doi": "10.1016/j.jacadv.2026.103332",
+          "pmid": "42868963",
           "arxiv_id": null,
           "abstract": null,
           "citations": null,
@@ -524,27 +1330,27 @@
     },
     {
       "canonical_id": "CAN-0008",
-      "title": "Layer-by-Layer Solvent-Free Additive Manufacturing Enabling Controllable Ultrathick Electrode Coating for Lithium-Ion Battery.",
+      "title": "Fractional Flow Reserve in Acute Coronary Syndrome: An Updated Systematic Review and Bayesian Meta-Analysis.",
       "authors": [
-        "Zhang T",
-        "Javaregowda BH",
-        "Paul PM",
-        "Trivedi R",
-        "Dreier T",
-        "Hryha E",
-        "Nyborg L",
-        "Liu G",
-        "Sun J."
+        "Ha ET",
+        "Shah H",
+        "Zhang C",
+        "Phichaphop A",
+        "Waksman O",
+        "Verma B",
+        "Kobayashi Y",
+        "Waksman R",
+        "García-García HM."
       ],
       "year": 2026,
       "pub_date": null,
-      "journal": "Adv Sci (Weinh)",
-      "doi": "10.1002/advs.78763",
-      "pmid": "43036022",
+      "journal": "J Am Heart Assoc",
+      "doi": "10.1161/jaha.126.050265",
+      "pmid": "42714407",
       "pmcid": null,
       "arxiv_id": null,
       "abstract": null,
-      "doc_type": "unknown",
+      "doc_type": "journal-article",
       "retracted": false,
       "preprint_superseded": false,
       "post_cutoff": false,
@@ -555,27 +1361,27 @@
       "source_records": [
         {
           "db": "europepmc",
-          "raw_id": "43036022",
-          "raw_ref": "europepmc:43036022",
-          "title": "Layer-by-Layer Solvent-Free Additive Manufacturing Enabling Controllable Ultrathick Electrode Coating for Lithium-Ion Battery.",
+          "raw_id": "42714407",
+          "raw_ref": "europepmc:42714407",
+          "title": "Fractional Flow Reserve in Acute Coronary Syndrome: An Updated Systematic Review and Bayesian Meta-Analysis.",
           "authors": [
-            "Zhang T",
-            "Javaregowda BH",
-            "Paul PM",
-            "Trivedi R",
-            "Dreier T",
-            "Hryha E",
-            "Nyborg L",
-            "Liu G",
-            "Sun J."
+            "Ha ET",
+            "Shah H",
+            "Zhang C",
+            "Phichaphop A",
+            "Waksman O",
+            "Verma B",
+            "Kobayashi Y",
+            "Waksman R",
+            "García-García HM."
           ],
-          "journal": "Adv Sci (Weinh)",
-          "venue": "Adv Sci (Weinh)",
-          "doc_type": "unknown",
+          "journal": "J Am Heart Assoc",
+          "venue": "J Am Heart Assoc",
+          "doc_type": "journal-article",
           "year": 2026,
           "pub_date": null,
-          "doi": "10.1002/advs.78763",
-          "pmid": "43036022",
+          "doi": "10.1161/jaha.126.050265",
+          "pmid": "42714407",
           "arxiv_id": null,
           "abstract": null,
           "citations": null,
@@ -597,29 +1403,45 @@
     },
     {
       "canonical_id": "CAN-0009",
-      "title": "Elastic Graphene-Shell Architectures Enable Stress Regulation in High-Capacity Lithium-Ion Battery Electrodes.",
+      "title": "Angiography-Derived vs Wire-Based Fractional Flow Reserve to Guide Revascularization: The Randomized LIPSIA-STRATEGY Trial.",
       "authors": [
-        "Li L",
-        "Shi Q",
-        "Wang Z",
-        "Zhang C",
-        "Wang J",
-        "Yang X",
-        "Bachmatiuk A",
-        "Lu C",
-        "Yang R",
-        "Shen Y",
-        "Rümmeli MH."
+        "Majunke N",
+        "Desch S",
+        "Kister T",
+        "Buske M",
+        "Pöss J",
+        "Feistritzer HJ",
+        "Erbs S",
+        "Hösler N",
+        "Wolff J",
+        "Schneider S",
+        "Zeymer U",
+        "Woitek F",
+        "Crusius L",
+        "Lenk K",
+        "Antoniadis M",
+        "Nef H",
+        "Dörr O",
+        "Sossalla S",
+        "Achenbach S",
+        "Marwan M",
+        "Barlagiannis D",
+        "Haude M",
+        "Thevathasan T",
+        "Mahabadi AA",
+        "Rassaf T",
+        "Ouarrak T",
+        "Thiele H."
       ],
       "year": 2026,
       "pub_date": null,
-      "journal": "Adv Sci (Weinh)",
-      "doi": "10.1002/advs.78085",
-      "pmid": "42902913",
+      "journal": "J Am Coll Cardiol",
+      "doi": "10.1016/j.jacc.2026.10.064",
+      "pmid": "43033171",
       "pmcid": null,
       "arxiv_id": null,
       "abstract": null,
-      "doc_type": "unknown",
+      "doc_type": "journal-article",
       "retracted": false,
       "preprint_superseded": false,
       "post_cutoff": false,
@@ -630,29 +1452,45 @@
       "source_records": [
         {
           "db": "europepmc",
-          "raw_id": "42902913",
-          "raw_ref": "europepmc:42902913",
-          "title": "Elastic Graphene-Shell Architectures Enable Stress Regulation in High-Capacity Lithium-Ion Battery Electrodes.",
+          "raw_id": "43033171",
+          "raw_ref": "europepmc:43033171",
+          "title": "Angiography-Derived vs Wire-Based Fractional Flow Reserve to Guide Revascularization: The Randomized LIPSIA-STRATEGY Trial.",
           "authors": [
-            "Li L",
-            "Shi Q",
-            "Wang Z",
-            "Zhang C",
-            "Wang J",
-            "Yang X",
-            "Bachmatiuk A",
-            "Lu C",
-            "Yang R",
-            "Shen Y",
-            "Rümmeli MH."
+            "Majunke N",
+            "Desch S",
+            "Kister T",
+            "Buske M",
+            "Pöss J",
+            "Feistritzer HJ",
+            "Erbs S",
+            "Hösler N",
+            "Wolff J",
+            "Schneider S",
+            "Zeymer U",
+            "Woitek F",
+            "Crusius L",
+            "Lenk K",
+            "Antoniadis M",
+            "Nef H",
+            "Dörr O",
+            "Sossalla S",
+            "Achenbach S",
+            "Marwan M",
+            "Barlagiannis D",
+            "Haude M",
+            "Thevathasan T",
+            "Mahabadi AA",
+            "Rassaf T",
+            "Ouarrak T",
+            "Thiele H."
           ],
-          "journal": "Adv Sci (Weinh)",
-          "venue": "Adv Sci (Weinh)",
-          "doc_type": "unknown",
+          "journal": "J Am Coll Cardiol",
+          "venue": "J Am Coll Cardiol",
+          "doc_type": "journal-article",
           "year": 2026,
           "pub_date": null,
-          "doi": "10.1002/advs.78085",
-          "pmid": "42902913",
+          "doi": "10.1016/j.jacc.2026.10.064",
+          "pmid": "43033171",
           "arxiv_id": null,
           "abstract": null,
           "citations": null,
@@ -674,21 +1512,27 @@
     },
     {
       "canonical_id": "CAN-0010",
-      "title": "An Method of Assessing Lithium-Ion Battery State of Health Based on Interval Belief Rule Base.",
+      "title": "Sex Differences in Fractional Flow Reserve-Guided Revascularization: A Nationwide Analysis.",
       "authors": [
-        "Zheng H",
-        "Qu Y",
-        "Zhang G."
+        "Lakhter V",
+        "Alkhouli M",
+        "Zack CJ",
+        "Zhao H",
+        "Cohen HA",
+        "O'Neill BP",
+        "O'Murchu B",
+        "Bove AA",
+        "Bashir R."
       ],
-      "year": 2026,
+      "year": 2017,
       "pub_date": null,
-      "journal": "Sensors (Basel)",
-      "doi": "10.3390/s26216950",
-      "pmid": "43029748",
+      "journal": "J Womens Health (Larchmt)",
+      "doi": "10.1089/jwh.2016.5806",
+      "pmid": "27754754",
       "pmcid": null,
       "arxiv_id": null,
       "abstract": null,
-      "doc_type": "unknown",
+      "doc_type": "journal-article",
       "retracted": false,
       "preprint_superseded": false,
       "post_cutoff": false,
@@ -699,21 +1543,27 @@
       "source_records": [
         {
           "db": "europepmc",
-          "raw_id": "43029748",
-          "raw_ref": "europepmc:43029748",
-          "title": "An Method of Assessing Lithium-Ion Battery State of Health Based on Interval Belief Rule Base.",
+          "raw_id": "27754754",
+          "raw_ref": "europepmc:27754754",
+          "title": "Sex Differences in Fractional Flow Reserve-Guided Revascularization: A Nationwide Analysis.",
           "authors": [
-            "Zheng H",
-            "Qu Y",
-            "Zhang G."
+            "Lakhter V",
+            "Alkhouli M",
+            "Zack CJ",
+            "Zhao H",
+            "Cohen HA",
+            "O'Neill BP",
+            "O'Murchu B",
+            "Bove AA",
+            "Bashir R."
           ],
-          "journal": "Sensors (Basel)",
-          "venue": "Sensors (Basel)",
-          "doc_type": "unknown",
-          "year": 2026,
+          "journal": "J Womens Health (Larchmt)",
+          "venue": "J Womens Health (Larchmt)",
+          "doc_type": "journal-article",
+          "year": 2017,
           "pub_date": null,
-          "doi": "10.3390/s26216950",
-          "pmid": "43029748",
+          "doi": "10.1089/jwh.2016.5806",
+          "pmid": "27754754",
           "arxiv_id": null,
           "abstract": null,
           "citations": null,
@@ -735,48 +1585,48 @@
     },
     {
       "canonical_id": "CAN-0011",
-      "title": "Utilization of the Firefly Optimization Algorithm in lithium-ion battery aging prediction: Accelerated testing and lifetime evaluation.",
+      "title": "Bayesian insights into fractional flow reserve-guided complete revascularization versus culprit-only percutaneous coronary intervention: The authors reply",
       "authors": [
-        "Chu Y",
-        "Shi Y",
-        "Wang L",
-        "Xie F."
+        "Ezenna, Chidubem",
+        "Krishna, Mrinal Murali",
+        "Joseph, Meghna",
+        "Goldsweig, Andrew M."
       ],
       "year": 2026,
       "pub_date": null,
-      "journal": "PLoS One",
-      "doi": "10.1371/journal.pone.0324867",
-      "pmid": "43071767",
+      "journal": "Cardiovascular Revascularization Medicine",
+      "doi": "10.1016/j.carrev.2026.04.006",
+      "pmid": null,
       "pmcid": null,
       "arxiv_id": null,
       "abstract": null,
-      "doc_type": "unknown",
+      "doc_type": "journal-article",
       "retracted": false,
       "preprint_superseded": false,
       "post_cutoff": false,
       "needs_arbitration": false,
       "source_dbs": [
-        "europepmc"
+        "crossref"
       ],
       "source_records": [
         {
-          "db": "europepmc",
-          "raw_id": "43071767",
-          "raw_ref": "europepmc:43071767",
-          "title": "Utilization of the Firefly Optimization Algorithm in lithium-ion battery aging prediction: Accelerated testing and lifetime evaluation.",
+          "db": "crossref",
+          "raw_id": "10.1016/j.carrev.2026.04.006",
+          "raw_ref": "crossref:10.1016/j.carrev.2026.04.006",
+          "title": "Bayesian insights into fractional flow reserve-guided complete revascularization versus culprit-only percutaneous coronary intervention: The authors reply",
           "authors": [
-            "Chu Y",
-            "Shi Y",
-            "Wang L",
-            "Xie F."
+            "Ezenna, Chidubem",
+            "Krishna, Mrinal Murali",
+            "Joseph, Meghna",
+            "Goldsweig, Andrew M."
           ],
-          "journal": "PLoS One",
-          "venue": "PLoS One",
-          "doc_type": "unknown",
+          "journal": "Cardiovascular Revascularization Medicine",
+          "venue": "Cardiovascular Revascularization Medicine",
+          "doc_type": "journal-article",
           "year": 2026,
           "pub_date": null,
-          "doi": "10.1371/journal.pone.0324867",
-          "pmid": "43071767",
+          "doi": "10.1016/j.carrev.2026.04.006",
+          "pmid": null,
           "arxiv_id": null,
           "abstract": null,
           "citations": null,
@@ -784,13 +1634,12 @@
         }
       ],
       "field_provenance": {
-        "title": "europepmc",
-        "year": "europepmc",
-        "doi": "europepmc",
-        "pmid": "europepmc",
-        "doc_type": "europepmc",
-        "journal": "europepmc",
-        "authors": "europepmc"
+        "title": "crossref",
+        "year": "crossref",
+        "doi": "crossref",
+        "doc_type": "crossref",
+        "journal": "crossref",
+        "authors": "crossref"
       },
       "normalization_notes": [],
       "dedup_match_rules": [],
@@ -798,50 +1647,46 @@
     },
     {
       "canonical_id": "CAN-0012",
-      "title": "Characterization of Industrial Lithium Iron Phosphate-Based Battery Waste.",
+      "title": "Fractional flow reserve",
       "authors": [
-        "Vänskä J",
-        "Porkola TM",
-        "Klemettinen L",
-        "Partinen J",
-        "Lundström M."
+        "Ciccarelli, Giovanni",
+        "Barbato, Emanuele",
+        "Bruyne, Bernard De"
       ],
-      "year": 2026,
+      "year": 2021,
       "pub_date": null,
-      "journal": "ACS Omega",
-      "doi": "10.1021/acsomega.6c00180",
-      "pmid": "42495402",
+      "journal": "State of the Art Surgical Coronary Revascularization",
+      "doi": "10.1093/med/9780198758785.003.0017",
+      "pmid": null,
       "pmcid": null,
       "arxiv_id": null,
       "abstract": null,
-      "doc_type": "unknown",
+      "doc_type": "book-chapter",
       "retracted": false,
       "preprint_superseded": false,
       "post_cutoff": false,
       "needs_arbitration": false,
       "source_dbs": [
-        "europepmc"
+        "crossref"
       ],
       "source_records": [
         {
-          "db": "europepmc",
-          "raw_id": "42495402",
-          "raw_ref": "europepmc:42495402",
-          "title": "Characterization of Industrial Lithium Iron Phosphate-Based Battery Waste.",
+          "db": "crossref",
+          "raw_id": "10.1093/med/9780198758785.003.0017",
+          "raw_ref": "crossref:10.1093/med/9780198758785.003.0017",
+          "title": "Fractional flow reserve",
           "authors": [
-            "Vänskä J",
-            "Porkola TM",
-            "Klemettinen L",
-            "Partinen J",
-            "Lundström M."
+            "Ciccarelli, Giovanni",
+            "Barbato, Emanuele",
+            "Bruyne, Bernard De"
           ],
-          "journal": "ACS Omega",
-          "venue": "ACS Omega",
-          "doc_type": "unknown",
-          "year": 2026,
+          "journal": "State of the Art Surgical Coronary Revascularization",
+          "venue": "State of the Art Surgical Coronary Revascularization",
+          "doc_type": "book-chapter",
+          "year": 2021,
           "pub_date": null,
-          "doi": "10.1021/acsomega.6c00180",
-          "pmid": "42495402",
+          "doi": "10.1093/med/9780198758785.003.0017",
+          "pmid": null,
           "arxiv_id": null,
           "abstract": null,
           "citations": null,
@@ -849,19 +1694,1243 @@
         }
       ],
       "field_provenance": {
-        "title": "europepmc",
-        "year": "europepmc",
-        "doi": "europepmc",
-        "pmid": "europepmc",
-        "doc_type": "europepmc",
-        "journal": "europepmc",
-        "authors": "europepmc"
+        "title": "crossref",
+        "year": "crossref",
+        "doi": "crossref",
+        "doc_type": "crossref",
+        "journal": "crossref",
+        "authors": "crossref"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0013",
+      "title": "Outcomes of Fractional Flow Reserve-guided Deferred Coronary Revascularization",
+      "authors": [
+        "Beyranvand, Mohammad Reza",
+        "Sheibani, Mehdi",
+        "Mirzabeigi, Hana",
+        "Manhoobi, Hootan"
+      ],
+      "year": 2024,
+      "pub_date": null,
+      "journal": "Heart Views",
+      "doi": "10.4103/heartviews.heartviews_76_24",
+      "pmid": null,
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "journal-article",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "crossref"
+      ],
+      "source_records": [
+        {
+          "db": "crossref",
+          "raw_id": "10.4103/heartviews.heartviews_76_24",
+          "raw_ref": "crossref:10.4103/heartviews.heartviews_76_24",
+          "title": "Outcomes of Fractional Flow Reserve-guided Deferred Coronary Revascularization",
+          "authors": [
+            "Beyranvand, Mohammad Reza",
+            "Sheibani, Mehdi",
+            "Mirzabeigi, Hana",
+            "Manhoobi, Hootan"
+          ],
+          "journal": "Heart Views",
+          "venue": "Heart Views",
+          "doc_type": "journal-article",
+          "year": 2024,
+          "pub_date": null,
+          "doi": "10.4103/heartviews.heartviews_76_24",
+          "pmid": null,
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "crossref",
+        "year": "crossref",
+        "doi": "crossref",
+        "doc_type": "crossref",
+        "journal": "crossref",
+        "authors": "crossref"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0014",
+      "title": "Fractional Flow Reserve-Guided Stenting of Epicardial Collateral Channel in Chronic Left Main Total Occlusion",
+      "authors": [
+        "Kolozsvári, Rudolf",
+        "Bakk, Sándor",
+        "Tar, Balázs",
+        "Rácz, Ágnes",
+        "Szabó, Gábor Tamás",
+        "Kőszegi, Zsolt"
+      ],
+      "year": 2021,
+      "pub_date": null,
+      "journal": "Cardiovascular Revascularization Medicine",
+      "doi": "10.1016/j.carrev.2021.08.013",
+      "pmid": null,
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "journal-article",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "crossref"
+      ],
+      "source_records": [
+        {
+          "db": "crossref",
+          "raw_id": "10.1016/j.carrev.2021.08.013",
+          "raw_ref": "crossref:10.1016/j.carrev.2021.08.013",
+          "title": "Fractional Flow Reserve-Guided Stenting of Epicardial Collateral Channel in Chronic Left Main Total Occlusion",
+          "authors": [
+            "Kolozsvári, Rudolf",
+            "Bakk, Sándor",
+            "Tar, Balázs",
+            "Rácz, Ágnes",
+            "Szabó, Gábor Tamás",
+            "Kőszegi, Zsolt"
+          ],
+          "journal": "Cardiovascular Revascularization Medicine",
+          "venue": "Cardiovascular Revascularization Medicine",
+          "doc_type": "journal-article",
+          "year": 2021,
+          "pub_date": null,
+          "doi": "10.1016/j.carrev.2021.08.013",
+          "pmid": null,
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "crossref",
+        "year": "crossref",
+        "doi": "crossref",
+        "doc_type": "crossref",
+        "journal": "crossref",
+        "authors": "crossref"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0015",
+      "title": "Bayesian insights into fractional flow reserve-guided complete revascularization versus culprit-only percutaneous coronary intervention in patients with myocardial infarction",
+      "authors": [
+        "Barbosa, Lucas M.",
+        "Oliveira, Vinícius Martins Rodrigues",
+        "Guedes, Lara",
+        "Costa, Jhonattan Rodrigues Garcia",
+        "Alcântara, Robert"
+      ],
+      "year": 2026,
+      "pub_date": null,
+      "journal": "Cardiovascular Revascularization Medicine",
+      "doi": "10.1016/j.carrev.2025.08.020",
+      "pmid": null,
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "journal-article",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "crossref"
+      ],
+      "source_records": [
+        {
+          "db": "crossref",
+          "raw_id": "10.1016/j.carrev.2025.08.020",
+          "raw_ref": "crossref:10.1016/j.carrev.2025.08.020",
+          "title": "Bayesian insights into fractional flow reserve-guided complete revascularization versus culprit-only percutaneous coronary intervention in patients with myocardial infarction",
+          "authors": [
+            "Barbosa, Lucas M.",
+            "Oliveira, Vinícius Martins Rodrigues",
+            "Guedes, Lara",
+            "Costa, Jhonattan Rodrigues Garcia",
+            "Alcântara, Robert"
+          ],
+          "journal": "Cardiovascular Revascularization Medicine",
+          "venue": "Cardiovascular Revascularization Medicine",
+          "doc_type": "journal-article",
+          "year": 2026,
+          "pub_date": null,
+          "doi": "10.1016/j.carrev.2025.08.020",
+          "pmid": null,
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "crossref",
+        "year": "crossref",
+        "doi": "crossref",
+        "doc_type": "crossref",
+        "journal": "crossref",
+        "authors": "crossref"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0016",
+      "title": "Fractional flow reserve–guided PCI reduced urgent revascularization at 7 months in coronary artery disease",
+      "authors": [
+        "Cohn, Jay N."
+      ],
+      "year": 2012,
+      "pub_date": null,
+      "journal": "Annals of Internal Medicine",
+      "doi": "10.7326/0003-4819-157-10-201211200-02009",
+      "pmid": null,
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "journal-article",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "crossref"
+      ],
+      "source_records": [
+        {
+          "db": "crossref",
+          "raw_id": "10.7326/0003-4819-157-10-201211200-02009",
+          "raw_ref": "crossref:10.7326/0003-4819-157-10-201211200-02009",
+          "title": "Fractional flow reserve–guided PCI reduced urgent revascularization at 7 months in coronary artery disease",
+          "authors": [
+            "Cohn, Jay N."
+          ],
+          "journal": "Annals of Internal Medicine",
+          "venue": "Annals of Internal Medicine",
+          "doc_type": "journal-article",
+          "year": 2012,
+          "pub_date": null,
+          "doi": "10.7326/0003-4819-157-10-201211200-02009",
+          "pmid": null,
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "crossref",
+        "year": "crossref",
+        "doi": "crossref",
+        "doc_type": "crossref",
+        "journal": "crossref",
+        "authors": "crossref"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0017",
+      "title": "Fractional flow reserve-guided myocardial revascularization",
+      "authors": [
+        "Legutko, Jacek",
+        "Jąkała, Jacek",
+        "Mrevlje, Blaz",
+        "Bartuś, Stanisław",
+        "Dudek, Dariusz"
+      ],
+      "year": 2011,
+      "pub_date": null,
+      "journal": "Advances in Interventional Cardiology",
+      "doi": "10.5114/pwki.2011.24741",
+      "pmid": null,
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "journal-article",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "crossref"
+      ],
+      "source_records": [
+        {
+          "db": "crossref",
+          "raw_id": "10.5114/pwki.2011.24741",
+          "raw_ref": "crossref:10.5114/pwki.2011.24741",
+          "title": "Fractional flow reserve-guided myocardial revascularization",
+          "authors": [
+            "Legutko, Jacek",
+            "Jąkała, Jacek",
+            "Mrevlje, Blaz",
+            "Bartuś, Stanisław",
+            "Dudek, Dariusz"
+          ],
+          "journal": "Advances in Interventional Cardiology",
+          "venue": "Advances in Interventional Cardiology",
+          "doc_type": "journal-article",
+          "year": 2011,
+          "pub_date": null,
+          "doi": "10.5114/pwki.2011.24741",
+          "pmid": null,
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "crossref",
+        "year": "crossref",
+        "doi": "crossref",
+        "doc_type": "crossref",
+        "journal": "crossref",
+        "authors": "crossref"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0018",
+      "title": "TCT-420: Very Long-term Clinical Follow-up After Fractional Flow Reserve-Guided Coronary Revascularization",
+      "authors": [],
+      "year": 2010,
+      "pub_date": null,
+      "journal": "Journal of the American College of Cardiology",
+      "doi": "10.1016/j.jacc.2010.08.490",
+      "pmid": null,
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "journal-article",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "crossref"
+      ],
+      "source_records": [
+        {
+          "db": "crossref",
+          "raw_id": "10.1016/j.jacc.2010.08.490",
+          "raw_ref": "crossref:10.1016/j.jacc.2010.08.490",
+          "title": "TCT-420: Very Long-term Clinical Follow-up After Fractional Flow Reserve-Guided Coronary Revascularization",
+          "authors": [],
+          "journal": "Journal of the American College of Cardiology",
+          "venue": "Journal of the American College of Cardiology",
+          "doc_type": "journal-article",
+          "year": 2010,
+          "pub_date": null,
+          "doi": "10.1016/j.jacc.2010.08.490",
+          "pmid": null,
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "crossref",
+        "year": "crossref",
+        "doi": "crossref",
+        "doc_type": "crossref",
+        "journal": "crossref"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0019",
+      "title": "Fractional Flow Reserve–Guided Revascularization",
+      "authors": [
+        "Petraco, Ricardo",
+        "Sen, Sayan",
+        "Nijjer, Sukhjinder",
+        "Echavarria-Pinto, Mauro",
+        "Escaned, Javier",
+        "Francis, Darrel P."
+      ],
+      "year": 2013,
+      "pub_date": null,
+      "journal": "JACC: Cardiovascular Interventions",
+      "doi": "10.1016/j.jcin.2012.10.014",
+      "pmid": null,
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "journal-article",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "crossref"
+      ],
+      "source_records": [
+        {
+          "db": "crossref",
+          "raw_id": "10.1016/j.jcin.2012.10.014",
+          "raw_ref": "crossref:10.1016/j.jcin.2012.10.014",
+          "title": "Fractional Flow Reserve–Guided Revascularization",
+          "authors": [
+            "Petraco, Ricardo",
+            "Sen, Sayan",
+            "Nijjer, Sukhjinder",
+            "Echavarria-Pinto, Mauro",
+            "Escaned, Javier",
+            "Francis, Darrel P."
+          ],
+          "journal": "JACC: Cardiovascular Interventions",
+          "venue": "JACC: Cardiovascular Interventions",
+          "doc_type": "journal-article",
+          "year": 2013,
+          "pub_date": null,
+          "doi": "10.1016/j.jcin.2012.10.014",
+          "pmid": null,
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "crossref",
+        "year": "crossref",
+        "doi": "crossref",
+        "doc_type": "crossref",
+        "journal": "crossref",
+        "authors": "crossref"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0020",
+      "title": "Fractional flow reserve in consecutive “real-world” patients",
+      "authors": [
+        "Puri, Aniket",
+        "Liang, Micheal",
+        "Kelly, Damian",
+        "Devlin, Gerard"
+      ],
+      "year": 2011,
+      "pub_date": null,
+      "journal": "Cardiovascular Revascularization Medicine",
+      "doi": "10.1016/j.carrev.2011.04.346",
+      "pmid": null,
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "doc_type": "journal-article",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "crossref"
+      ],
+      "source_records": [
+        {
+          "db": "crossref",
+          "raw_id": "10.1016/j.carrev.2011.04.346",
+          "raw_ref": "crossref:10.1016/j.carrev.2011.04.346",
+          "title": "Fractional flow reserve in consecutive “real-world” patients",
+          "authors": [
+            "Puri, Aniket",
+            "Liang, Micheal",
+            "Kelly, Damian",
+            "Devlin, Gerard"
+          ],
+          "journal": "Cardiovascular Revascularization Medicine",
+          "venue": "Cardiovascular Revascularization Medicine",
+          "doc_type": "journal-article",
+          "year": 2011,
+          "pub_date": null,
+          "doi": "10.1016/j.carrev.2011.04.346",
+          "pmid": null,
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "crossref",
+        "year": "crossref",
+        "doi": "crossref",
+        "doc_type": "crossref",
+        "journal": "crossref",
+        "authors": "crossref"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0021",
+      "title": "Approximation of Fractional Order Conflict-Controlled Systems",
+      "authors": [
+        "Mikhail Gomoyunov"
+      ],
+      "year": 2018,
+      "pub_date": null,
+      "journal": "arXiv",
+      "doi": null,
+      "pmid": null,
+      "pmcid": null,
+      "arxiv_id": "1805.10838v1",
+      "abstract": null,
+      "doc_type": "preprint",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "arxiv"
+      ],
+      "source_records": [
+        {
+          "db": "arxiv",
+          "raw_id": "1805.10838v1",
+          "raw_ref": "arxiv:1805.10838v1",
+          "title": "Approximation of Fractional Order Conflict-Controlled Systems",
+          "authors": [
+            "Mikhail Gomoyunov"
+          ],
+          "journal": "arXiv",
+          "venue": "arXiv",
+          "doc_type": "preprint",
+          "year": 2018,
+          "pub_date": null,
+          "doi": null,
+          "pmid": null,
+          "arxiv_id": "1805.10838v1",
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "arxiv",
+        "year": "arxiv",
+        "arxiv_id": "arxiv",
+        "doc_type": "arxiv",
+        "journal": "arxiv",
+        "authors": "arxiv"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0022",
+      "title": "Erdélyi-Kober Fractional Diffusion",
+      "authors": [
+        "Gianni Pagnini"
+      ],
+      "year": 2011,
+      "pub_date": null,
+      "journal": "arXiv",
+      "doi": null,
+      "pmid": null,
+      "pmcid": null,
+      "arxiv_id": "1112.0890v1",
+      "abstract": null,
+      "doc_type": "preprint",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "arxiv"
+      ],
+      "source_records": [
+        {
+          "db": "arxiv",
+          "raw_id": "1112.0890v1",
+          "raw_ref": "arxiv:1112.0890v1",
+          "title": "Erdélyi-Kober Fractional Diffusion",
+          "authors": [
+            "Gianni Pagnini"
+          ],
+          "journal": "arXiv",
+          "venue": "arXiv",
+          "doc_type": "preprint",
+          "year": 2011,
+          "pub_date": null,
+          "doi": null,
+          "pmid": null,
+          "arxiv_id": "1112.0890v1",
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "arxiv",
+        "year": "arxiv",
+        "arxiv_id": "arxiv",
+        "doc_type": "arxiv",
+        "journal": "arxiv",
+        "authors": "arxiv"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0023",
+      "title": "Optical Flow Guided Feature: A Fast and Robust Motion Representation for Video Action Recognition",
+      "authors": [
+        "Shuyang Sun",
+        "Zhanghui Kuang",
+        "Wanli Ouyang",
+        "Lu Sheng",
+        "Wei Zhang"
+      ],
+      "year": 2017,
+      "pub_date": null,
+      "journal": "arXiv",
+      "doi": null,
+      "pmid": null,
+      "pmcid": null,
+      "arxiv_id": "1711.11152v2",
+      "abstract": null,
+      "doc_type": "preprint",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "arxiv"
+      ],
+      "source_records": [
+        {
+          "db": "arxiv",
+          "raw_id": "1711.11152v2",
+          "raw_ref": "arxiv:1711.11152v2",
+          "title": "Optical Flow Guided Feature: A Fast and Robust Motion Representation for Video Action Recognition",
+          "authors": [
+            "Shuyang Sun",
+            "Zhanghui Kuang",
+            "Wanli Ouyang",
+            "Lu Sheng",
+            "Wei Zhang"
+          ],
+          "journal": "arXiv",
+          "venue": "arXiv",
+          "doc_type": "preprint",
+          "year": 2017,
+          "pub_date": null,
+          "doi": null,
+          "pmid": null,
+          "arxiv_id": "1711.11152v2",
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "arxiv",
+        "year": "arxiv",
+        "arxiv_id": "arxiv",
+        "doc_type": "arxiv",
+        "journal": "arxiv",
+        "authors": "arxiv"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0024",
+      "title": "Time-averaged velocity and scalar fields of the flow surrounding a group of cylinders",
+      "authors": [
+        "Dea Daniella Wangsawijaya",
+        "Claudia Nicolai",
+        "Bharathram Ganapathisubramani"
+      ],
+      "year": 2021,
+      "pub_date": null,
+      "journal": "arXiv",
+      "doi": null,
+      "pmid": null,
+      "pmcid": null,
+      "arxiv_id": "2110.02266v1",
+      "abstract": null,
+      "doc_type": "preprint",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "arxiv"
+      ],
+      "source_records": [
+        {
+          "db": "arxiv",
+          "raw_id": "2110.02266v1",
+          "raw_ref": "arxiv:2110.02266v1",
+          "title": "Time-averaged velocity and scalar fields of the flow surrounding a group of cylinders",
+          "authors": [
+            "Dea Daniella Wangsawijaya",
+            "Claudia Nicolai",
+            "Bharathram Ganapathisubramani"
+          ],
+          "journal": "arXiv",
+          "venue": "arXiv",
+          "doc_type": "preprint",
+          "year": 2021,
+          "pub_date": null,
+          "doi": null,
+          "pmid": null,
+          "arxiv_id": "2110.02266v1",
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "arxiv",
+        "year": "arxiv",
+        "arxiv_id": "arxiv",
+        "doc_type": "arxiv",
+        "journal": "arxiv",
+        "authors": "arxiv"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0025",
+      "title": "Co-optimization of Energy and Reserve with Incentives to Wind Generation: Case Study",
+      "authors": [
+        "Yves Smeers",
+        "Sebastian Martin",
+        "Jose A. Aguado"
+      ],
+      "year": 2021,
+      "pub_date": null,
+      "journal": "arXiv",
+      "doi": null,
+      "pmid": null,
+      "pmcid": null,
+      "arxiv_id": "2107.09636v1",
+      "abstract": null,
+      "doc_type": "preprint",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "arxiv"
+      ],
+      "source_records": [
+        {
+          "db": "arxiv",
+          "raw_id": "2107.09636v1",
+          "raw_ref": "arxiv:2107.09636v1",
+          "title": "Co-optimization of Energy and Reserve with Incentives to Wind Generation: Case Study",
+          "authors": [
+            "Yves Smeers",
+            "Sebastian Martin",
+            "Jose A. Aguado"
+          ],
+          "journal": "arXiv",
+          "venue": "arXiv",
+          "doc_type": "preprint",
+          "year": 2021,
+          "pub_date": null,
+          "doi": null,
+          "pmid": null,
+          "arxiv_id": "2107.09636v1",
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "arxiv",
+        "year": "arxiv",
+        "arxiv_id": "arxiv",
+        "doc_type": "arxiv",
+        "journal": "arxiv",
+        "authors": "arxiv"
       },
       "normalization_notes": [],
       "dedup_match_rules": [],
       "conflicts": []
     }
   ],
-  "conflicts": [],
-  "arbitration_queue": []
+  "conflicts": [
+    {
+      "canonical_id": "CAN-0001",
+      "field": "journal",
+      "values_by_db": {
+        "crossref": "Cardiovascular Intervention and Therapeutics",
+        "europepmc": "Cardiovasc Interv Ther"
+      },
+      "source_ids_by_db": {
+        "crossref": "10.1007/s12928-026-01300-3",
+        "europepmc": "42250054"
+      },
+      "chosen_value": "Cardiovascular Intervention and Therapeutics",
+      "chosen_db": "crossref",
+      "resolution_rule": "db_precedence"
+    },
+    {
+      "canonical_id": "CAN-0001",
+      "field": "authors",
+      "values_by_db": {
+        "crossref": [
+          "Nogi, Kazutaka",
+          "Kuramitsu, Shoichi",
+          "Hashimoto, Yukihiro",
+          "Kawase, Yoshiaki",
+          "Shinozaki, Tomohiro",
+          "Domei, Takenori"
+        ],
+        "europepmc": [
+          "Nogi K",
+          "Kuramitsu S",
+          "Hashimoto Y",
+          "Kawase Y",
+          "Shinozaki T",
+          "Domei T",
+          "Yamanaka F",
+          "Kaneko U",
+          "Kakuta T",
+          "Horie K",
+          "Terai H",
+          "Ando H",
+          "Shiono Y",
+          "Tagashira T",
+          "Kubo T",
+          "Asano T",
+          "Shiraishi J",
+          "Otake H",
+          "Sugano A",
+          "Okabe H",
+          "Iwai A",
+          "Kikuta Y",
+          "Nishina H",
+          "Hikoso S",
+          "Amano T",
+          "Iwabuchi M",
+          "Yokoi H",
+          "Akasaka T",
+          "Matsuo H",
+          "Tanaka N",
+          "J-PRIDE investigators."
+        ]
+      },
+      "source_ids_by_db": {
+        "crossref": "10.1007/s12928-026-01300-3",
+        "europepmc": "42250054"
+      },
+      "chosen_value": [
+        "Nogi, Kazutaka",
+        "Kuramitsu, Shoichi",
+        "Hashimoto, Yukihiro",
+        "Kawase, Yoshiaki",
+        "Shinozaki, Tomohiro",
+        "Domei, Takenori"
+      ],
+      "chosen_db": "crossref",
+      "resolution_rule": "prefer_full_author_given_names"
+    },
+    {
+      "canonical_id": "CAN-0002",
+      "field": "journal",
+      "values_by_db": {
+        "crossref": "Catheterization and Cardiovascular Interventions",
+        "europepmc": "Catheter Cardiovasc Interv"
+      },
+      "source_ids_by_db": {
+        "crossref": "10.1002/ccd.31517",
+        "europepmc": "40165383"
+      },
+      "chosen_value": "Catheterization and Cardiovascular Interventions",
+      "chosen_db": "crossref",
+      "resolution_rule": "db_precedence"
+    },
+    {
+      "canonical_id": "CAN-0002",
+      "field": "authors",
+      "values_by_db": {
+        "crossref": [
+          "Hada, Masahiro",
+          "Hoshino, Masahiro",
+          "Usui, Eisuke",
+          "Kanaji, Yoshihisa",
+          "Nagamine, Tatsuhiro",
+          "Nogami, Kai"
+        ],
+        "europepmc": [
+          "Hada M",
+          "Hoshino M",
+          "Usui E",
+          "Kanaji Y",
+          "Nagamine T",
+          "Nogami K",
+          "Ueno H",
+          "Setoguchi M",
+          "Sayama K",
+          "Watanabe T",
+          "Shimosato H",
+          "Mineo T",
+          "Hanyu Y",
+          "Misawa T",
+          "Yamaguchi M",
+          "Sugiyama T",
+          "Murai T",
+          "Yonetsu T",
+          "Sasano T",
+          "Kakuta T."
+        ]
+      },
+      "source_ids_by_db": {
+        "crossref": "10.1002/ccd.31517",
+        "europepmc": "40165383"
+      },
+      "chosen_value": [
+        "Hada, Masahiro",
+        "Hoshino, Masahiro",
+        "Usui, Eisuke",
+        "Kanaji, Yoshihisa",
+        "Nagamine, Tatsuhiro",
+        "Nogami, Kai"
+      ],
+      "chosen_db": "crossref",
+      "resolution_rule": "prefer_full_author_given_names"
+    },
+    {
+      "canonical_id": "CAN-0003",
+      "field": "journal",
+      "values_by_db": {
+        "crossref": "Revista Española de Cardiología (English Edition)",
+        "europepmc": "Rev Esp Cardiol (Engl Ed)"
+      },
+      "source_ids_by_db": {
+        "crossref": "10.1016/j.rec.2024.02.010",
+        "europepmc": "38432325"
+      },
+      "chosen_value": "Revista Española de Cardiología (English Edition)",
+      "chosen_db": "crossref",
+      "resolution_rule": "prefer_full_unabbreviated_journal"
+    },
+    {
+      "canonical_id": "CAN-0003",
+      "field": "authors",
+      "values_by_db": {
+        "crossref": [
+          "Mangiacapra, Fabio",
+          "Paolucci, Luca",
+          "Johnson, Nils P.",
+          "Viscusi, Michele Mattia",
+          "Ussia, Gian Paolo",
+          "Grigioni, Francesco"
+        ],
+        "europepmc": [
+          "Mangiacapra F",
+          "Paolucci L",
+          "Johnson NP",
+          "Viscusi MM",
+          "Ussia GP",
+          "Grigioni F",
+          "De Bruyne B",
+          "Barbato E."
+        ]
+      },
+      "source_ids_by_db": {
+        "crossref": "10.1016/j.rec.2024.02.010",
+        "europepmc": "38432325"
+      },
+      "chosen_value": [
+        "Mangiacapra, Fabio",
+        "Paolucci, Luca",
+        "Johnson, Nils P.",
+        "Viscusi, Michele Mattia",
+        "Ussia, Gian Paolo",
+        "Grigioni, Francesco"
+      ],
+      "chosen_db": "crossref",
+      "resolution_rule": "prefer_full_author_given_names"
+    },
+    {
+      "canonical_id": "CAN-0004",
+      "field": "journal",
+      "values_by_db": {
+        "crossref": "JACC: Cardiovascular Interventions",
+        "europepmc": "JACC Cardiovasc Interv"
+      },
+      "source_ids_by_db": {
+        "crossref": "10.1016/j.jcin.2019.06.035",
+        "europepmc": "31648764"
+      },
+      "chosen_value": "JACC: Cardiovascular Interventions",
+      "chosen_db": "crossref",
+      "resolution_rule": "db_precedence"
+    },
+    {
+      "canonical_id": "CAN-0004",
+      "field": "authors",
+      "values_by_db": {
+        "crossref": [
+          "Kim, Chee Hae",
+          "Koo, Bon-Kwon",
+          "Dehbi, Hakim-Moulay",
+          "Lee, Joo Myung",
+          "Doh, Joon-Hyung",
+          "Nam, Chang-Wook"
+        ],
+        "europepmc": [
+          "Kim CH",
+          "Koo BK",
+          "Dehbi HM",
+          "Lee JM",
+          "Doh JH",
+          "Nam CW",
+          "Shin ES",
+          "Cook CM",
+          "Al-Lamee R",
+          "Petraco R",
+          "Sen S",
+          "Malik IS",
+          "Nijjer SS",
+          "Mejía-Rentería H",
+          "Alegria-Barrero E",
+          "Alghamdi A",
+          "Altman J",
+          "Baptista SB",
+          "Bhindi R",
+          "Bojara W",
+          "Brugaletta S",
+          "Silva PC",
+          "Di Mario C",
+          "Erglis A",
+          "Gerber RT",
+          "Going O",
+          "Härle T",
+          "Hellig F",
+          "Indolfi C",
+          "Janssens L",
+          "Jeremias A",
+          "Kharbanda RK",
+          "Khashaba A",
+          "Kikuta Y",
+          "Krackhardt F",
+          "Laine M",
+          "Lehman SJ",
+          "Matsuo H",
+          "Meuwissen M",
+          "Niccoli G",
+          "Piek JJ",
+          "Ribichini F",
+          "Samady H",
+          "Sapontis J",
+          "Seto AH",
+          "Sezer M",
+          "Sharp ASP",
+          "Singh J",
+          "Takashima H",
+          "Talwar S",
+          "Tanaka N",
+          "Tang K",
+          "Van Belle E",
+          "van Royen N",
+          "Vinhas H",
+          "Vrints CJ",
+          "Walters D",
+          "Yokoi H",
+          "Samuels B",
+          "Buller C",
+          "Patel MR",
+          "Serruys PW",
+          "Escaned J",
+          "Davies JE."
+        ]
+      },
+      "source_ids_by_db": {
+        "crossref": "10.1016/j.jcin.2019.06.035",
+        "europepmc": "31648764"
+      },
+      "chosen_value": [
+        "Kim, Chee Hae",
+        "Koo, Bon-Kwon",
+        "Dehbi, Hakim-Moulay",
+        "Lee, Joo Myung",
+        "Doh, Joon-Hyung",
+        "Nam, Chang-Wook"
+      ],
+      "chosen_db": "crossref",
+      "resolution_rule": "prefer_full_author_given_names"
+    },
+    {
+      "canonical_id": "CAN-0005",
+      "field": "journal",
+      "values_by_db": {
+        "crossref": "International Journal of Cardiology",
+        "europepmc": "Int J Cardiol"
+      },
+      "source_ids_by_db": {
+        "crossref": "10.1016/j.ijcard.2019.10.040",
+        "europepmc": "31813680"
+      },
+      "chosen_value": "International Journal of Cardiology",
+      "chosen_db": "crossref",
+      "resolution_rule": "prefer_full_unabbreviated_journal"
+    },
+    {
+      "canonical_id": "CAN-0005",
+      "field": "authors",
+      "values_by_db": {
+        "crossref": [
+          "Hu, Xinyang",
+          "Zhang, Jinlong",
+          "Lee, Joo Myung",
+          "Chen, Zexin",
+          "Hwang, Doyeon",
+          "Park, Jonghanne"
+        ],
+        "europepmc": [
+          "Hu X",
+          "Zhang J",
+          "Lee JM",
+          "Chen Z",
+          "Hwang D",
+          "Park J",
+          "Shin ES",
+          "Nam CW",
+          "Doh JH",
+          "Chen S",
+          "Yang J",
+          "Tanaka N",
+          "Kuramitsu S",
+          "Matsuo H",
+          "Takashima H",
+          "Akasaka T",
+          "Koo BK",
+          "Wang J."
+        ]
+      },
+      "source_ids_by_db": {
+        "crossref": "10.1016/j.ijcard.2019.10.040",
+        "europepmc": "31813680"
+      },
+      "chosen_value": [
+        "Hu, Xinyang",
+        "Zhang, Jinlong",
+        "Lee, Joo Myung",
+        "Chen, Zexin",
+        "Hwang, Doyeon",
+        "Park, Jonghanne"
+      ],
+      "chosen_db": "crossref",
+      "resolution_rule": "prefer_full_author_given_names"
+    },
+    {
+      "canonical_id": "CAN-0006",
+      "field": "journal",
+      "values_by_db": {
+        "crossref": "The American Journal of Cardiology",
+        "europepmc": "Am J Cardiol"
+      },
+      "source_ids_by_db": {
+        "crossref": "10.1016/j.amjcard.2026.11.025",
+        "europepmc": "43085707"
+      },
+      "chosen_value": "The American Journal of Cardiology",
+      "chosen_db": "crossref",
+      "resolution_rule": "prefer_full_unabbreviated_journal"
+    },
+    {
+      "canonical_id": "CAN-0006",
+      "field": "authors",
+      "values_by_db": {
+        "crossref": [
+          "Sun, Calvin",
+          "Elsherbini, Adham",
+          "Rezaee, Arad",
+          "Wilson, Emma",
+          "Roifman, Idan",
+          "Redfors, Björn"
+        ],
+        "europepmc": [
+          "Sun C",
+          "Elsherbini A",
+          "Rezaee A",
+          "Wilson E",
+          "Roifman I",
+          "Redfors B",
+          "Fremes SE",
+          "Tam DY."
+        ]
+      },
+      "source_ids_by_db": {
+        "crossref": "10.1016/j.amjcard.2026.11.025",
+        "europepmc": "43085707"
+      },
+      "chosen_value": [
+        "Sun, Calvin",
+        "Elsherbini, Adham",
+        "Rezaee, Arad",
+        "Wilson, Emma",
+        "Roifman, Idan",
+        "Redfors, Björn"
+      ],
+      "chosen_db": "crossref",
+      "resolution_rule": "prefer_full_author_given_names"
+    }
+  ],
+  "arbitration_queue": [
+    {
+      "record_a": {
+        "db": "crossref",
+        "raw_id": "10.5114/pwki.2011.24741",
+        "doi": "10.5114/pwki.2011.24741",
+        "title": "Fractional flow reserve-guided myocardial revascularization"
+      },
+      "record_b": {
+        "db": "crossref",
+        "raw_id": "10.1016/j.jcin.2012.10.014",
+        "doi": "10.1016/j.jcin.2012.10.014",
+        "title": "Fractional Flow Reserve–Guided Revascularization"
+      },
+      "needs_arbitration": true,
+      "title_similarity": 0.8972,
+      "reason": "high_title_similarity_with_distinct_dois"
+    }
+  ]
 }

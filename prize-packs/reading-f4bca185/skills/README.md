@@ -64,3 +64,13 @@
 
 - `normalize.py` 专注精确十进制线性换算与保守归并；温标偏移、分子量依赖换算等非线性公式须在外部显式写明公式与原文出处。
 - `example/` 仅用于验证接口与命令可执行性，不冒充任何正式评测案例或预制答案。
+
+## 多领域标准化规则（2026-12-09，真实场景补充）
+
+`references/rules_multidomain.json` 是 `normalize.py --rules` 的扩展规则：在原有 4 个 ML 指标之外，覆盖化学/流行病学/临床常见度量（yield、conversion、ee、purity、prevalence、incidence、coverage、efficacy、ratio、count、temperature、time、mass、amount、concentration、volume、length 等）。设计原则：
+
+- 只做**单位拼写归一**（percent→%、℃→°C、µM→mM×0.001）与**精确十进制线性换算**；需要偏移量（K↔°C）或分子量（mg/mL↔mM）的换算故意不收，让它们以 `unsupported_unit` 浮出来而不是被猜。
+- ML 指标族仍按原约定归一到 fraction；其他百分比度量保持 % 为标准单位（化学/流行病学惯例），不强行换成 fraction。
+- `normalize.py` 新增**仅在没有精确别名时**才触发的词元匹配（`auroc_hiv`→auroc、`..._art_coverage`→coverage），精确匹配路径与原来逐字节一致（随包 sample 输出已验证不变）。
+
+真实材料验证：HIV-ML 论文 14 条记录从 0 条标准化到 11 条（3 条无值/句式值诚实进 issues）；化学论文 30 条从 0 到 27（dr 以 "95:5" 文本给出，诚实拒绝）。

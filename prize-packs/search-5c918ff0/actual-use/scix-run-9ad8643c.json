@@ -1,0 +1,183 @@
+{
+ "kind": "scix-agent-run-real-material",
+ "run_id": "9ad8643c-c783-4299-bc6e-b4cf8f1aba78",
+ "state": "completed",
+ "started": "2026-12-09T09:45:14",
+ "elapsed_s": 435,
+ "model": "scix/dspro-high",
+ "driver": "SciX local brain API (/api/v1/chat); same engine as desktop; UI black after 0.11.7",
+ "real_material": {
+  "type": "open-access paper full text (Europe PMC) or real bibliographic records",
+  "paper": "ffr",
+  "pmcid": "PMC9689124",
+  "title": "Fractional Flow Reserve-Guided Coronary Revascularization: Evidence from Randomized and Non-Randomized Studies",
+  "journal": "Diagnostics",
+  "year": "2022",
+  "doi": "10.3390/diagnostics12112659",
+  "chars": 30625,
+  "sha256": "2ecdef52ea27d3c4823581c6a3ccfb4b0c7ebefe7ef042c17645ac7534fa94fb"
+ },
+ "workspace": "/tmp/scix-real/real-multidb-5c91-dup",
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91-dup/skills/weekly-skill/SKILL.md\"}"
+  },
+  {
+   "step": 2,
+   "name": "bash",
+   "args": "{\"command\":\"find /tmp/scix-real/real-multidb-5c91-dup -type f | sort\",\"description\":\"List all files under the workspace\"}"
+  },
+  {
+   "step": 2,
+   "name": "bash",
+   "args": "{\"command\":\"ls -la /tmp/scix-real/real-multidb-5c91-dup/skills/weekly-skill/ && echo \\\"--- references ---\\\" && ls -la /tmp/scix-real/real-multidb-5c91-dup/skills/weekly-skill/references/ 2>/dev/null && echo \\\"--- scripts ---\\\" && ls -la /tmp/scix-real/real-multidb-5c91-dup/skills/weekly-skill/script"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91-dup/skills/weekly-skill/references/db_syntax_and_mapping.md\"}"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91-dup/skills/weekly-skill/README.md\"}"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91-dup/input/case.json\"}"
+  },
+  {
+   "step": 3,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91-dup/prompt.txt\"}"
+  },
+  {
+   "step": 4,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91-dup/input/sample_raw_records.json\"}"
+  },
+  {
+   "step": 4,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91-dup/run-meta.json\"}"
+  },
+  {
+   "step": 4,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91-dup/run.json\"}"
+  },
+  {
+   "step": 4,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91-dup/run.err\"}"
+  },
+  {
+   "step": 4,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91-dup/skills/weekly-skill/GITHUB_URL.txt\"}"
+  },
+  {
+   "step": 5,
+   "name": "bash",
+   "args": "{\"command\":\"wc -l /tmp/scix-real/real-multidb-5c91-dup/skills/weekly-skill/scripts/multidb_audit.py\",\"description\":\"Count lines in audit script\"}"
+  },
+  {
+   "step": 5,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-multidb-5c91-dup && python3 skills/weekly-skill/scripts/multidb_audit.py --help 2>&1 | head -60\",\"description\":\"Show audit script CLI help\"}"
+  },
+  {
+   "step": 6,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91-dup/skills/weekly-skill/scripts/multidb_audit.py\",\"limit\":700}"
+  },
+  {
+   "step": 7,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91-dup/skills/weekly-skill/scripts/multidb_audit.py\",\"offset\":701,\"limit\":700}"
+  },
+  {
+   "step": 8,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91-dup/skills/weekly-skill/scripts/multidb_audit.py\",\"limit\":700,\"offset\":1401}"
+  },
+  {
+   "step": 9,
+   "name": "read",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91-dup/skills/weekly-skill/scripts/multidb_audit.py\",\"offset\":2101}"
+  },
+  {
+   "step": 10,
+   "name": "bash",
+   "args": "{\"command\":\"mkdir -p /tmp/scix-real/real-multidb-5c91-dup/app/work /tmp/scix-real/real-multidb-5c91-dup/app/output && cp /tmp/scix-real/real-multidb-5c91-dup/input/sample_raw_records.json /tmp/scix-real/real-multidb-5c91-dup/app/work/raw_records.json && ls -la /tmp/scix-real/real-multidb-5c91-dup/ap"
+  },
+  {
+   "step": 11,
+   "name": "write",
+   "args": "{\"file_path\":\"/tmp/scix-real/real-multidb-5c91-dup/app/work/queries.json\",\"content\":\"{\\n  \\\"case_id\\\": \\\"REAL-multidb-5c91\\\",\\n  \\\"cutoff_date\\\": \\\"2026-12-09\\\",\\n  \\\"conceptual_facets\\\": {\\n    \\\"fractional_flow_reserve\\\": [\\\"fractional flow reserve\\\", \\\"FFR\\\"],\\n    \\\"revascularization\\\": [\\\"revas"
+  },
+  {
+   "step": 12,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-multidb-5c91-dup && python3 skills/weekly-skill/scripts/multidb_audit.py audit-queries --queries app/work/queries.json --strict; echo \\\"EXIT=$?\\\"\",\"description\":\"Run audit-queries strict on queries.json\"}"
+  },
+  {
+   "step": 13,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-multidb-5c91-dup && python3 skills/weekly-skill/scripts/multidb_audit.py dedup --input app/work/raw_records.json --output app/work/merged.json --cutoff 2026-12-09 --strict; echo \\\"EXIT=$?\\\"\",\"description\":\"Run dedup strict on raw records\"}"
+  },
+  {
+   "step": 14,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-multidb-5c91-dup && python3 - <<'PY'\\nimport json\\nd = json.load(open('app/work/merged.json'))\\nprint(\\\"top keys:\\\", list(d.keys()))\\nprint(\\\"records:\\\", len(d['records']))\\nprint(\\\"conflicts:\\\", len(d['conflicts']))\\nprint(\\\"arbitration_queue:\\\", len(d['arbitratio"
+  },
+  {
+   "step": 15,
+   "name": "write",
+   "args": "{\"content\":\"#!/usr/bin/env python3\\n\\\"\\\"\\\"Assemble final result.json for REAL-multidb-5c91 from the dedup output.\\\"\\\"\\\"\\nimport json\\nfrom pathlib import Path\\n\\nROOT = Path(\\\"/tmp/scix-real/real-multidb-5c91-dup\\\")\\nmerged = json.loads((ROOT / \\\"app/work/merged.json\\\").read_text(encoding=\\\"utf-8\\\")"
+  },
+  {
+   "step": 16,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-multidb-5c91-dup && python3 app/work/build_result.py\",\"description\":\"Build result.json from merged.json\"}"
+  },
+  {
+   "step": 17,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-multidb-5c91-dup && cp app/work/merged.json app/output/merged.json && ls -la app/output/\",\"description\":\"Copy merged.json to output directory\"}"
+  },
+  {
+   "step": 18,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-multidb-5c91-dup && python3 skills/weekly-skill/scripts/multidb_audit.py verify-result --result app/output/result.json --queries app/work/queries.json --strict; echo \\\"EXIT=$?\\\"\",\"description\":\"Run verify-result strict on result.json\"}"
+  },
+  {
+   "step": 19,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-multidb-5c91-dup && python3 - <<'PY'\\nimport json\\nr = json.load(open('app/output/result.json'))\\nreq = [\\\"case_id\\\",\\\"status\\\",\\\"sources\\\",\\\"merged\\\",\\\"uncertainties\\\"]\\nprint(\\\"required_fields present:\\\", {k: (k in r) for k in req})\\nprint(\\\"status:\\\", r[\\\"status"
+  },
+  {
+   "step": 20,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-multidb-5c91-dup && D=\\\"tmp/scix-real/real-multidb-5c91-dup\\\" && mkdir -p \\\"$D/app/output\\\" \\\"$D/app/work\\\" && cp app/output/result.json app/output/merged.json \\\"$D/app/output/\\\" && cp app/work/queries.json app/work/raw_records.json app/work/merged.json \\\"$D/app/wo"
+  },
+  {
+   "step": 21,
+   "name": "bash",
+   "args": "{\"command\":\"cd /tmp/scix-real/real-multidb-5c91-dup && \\\\\\npython3 skills/weekly-skill/scripts/multidb_audit.py audit-queries --queries app/work/queries.json --strict >/tmp/aq.json 2>&1; echo \\\"audit-queries EXIT=$?\\\"; \\\\\\npython3 skills/weekly-skill/scripts/multidb_audit.py dedup --input app/work/r"
+  }
+ ],
+ "final_answer": "全部完成，三个审计子命令均以 `--strict` 通过（退出码 0，`ok: true`，0 errors / 0 warnings）。\n\n## 合并结果\n\n- **合并前**：31 条原始记录（Europe PMC 10、Crossref 16、arXiv 5；OpenAlex 429 限流、Scopus 403 未授权均 0 条记录）\n- **合并后**：25 条唯一记录（20 条带 DOI + 5 条 arXiv 无 DOI）\n- **跨库重复对数**：6 对，均为 Crossref 与 Europe PMC 共享同一 DOI 的真实跨库重复（Stage-1 精确 DOI 匹配）\n\n## PRISMA 守恒\n\n`total_retrieved = 10 + 16 + 5 = 31`（只对 `ok` 库求和，忽略 `null` 失败库）；`31 − 6（duplicates_removed）= 25（unique_records）`，`conserved: true`，且 `len(records) == 25`。\n\n`per_db_retrieved`：`arxiv=5, crossref=16, europepmc=10, openalex=null, scopus=null`。\n\n## database_status 如实核对\n\n- **scopus**：`status=unauthorized, http_status=403, retrieved=null`（未编造命中，`null` 而非 0）\n- **openalex**：`status=rate_limited, http_status=429, retrieved=null`\n- 顶层 `status: \"partial\"`（3 库成功、2 库降级）\n\n## 冲突与仲裁保留\n\n- **12 条实质冲突**：6 对重复记录各自的 `journal`（缩写 vs 全称，如 `Cardiovasc Interv Ther` vs `Cardiovascular Intervention and Therapeutics`）与 `authors`（首字母缩写 vs 全名）均写入 `conflicts[]`，含 `values_by_db`、`source_ids_by_db` 与解析规则，未被静默丢弃。\n- **1 条仲裁队列**：两篇 Crossref 记录 `10.5114/pwki.2011.24741` 与 `10.1016/j.jcin.2012.10.014` 标题相似度 0.8972 但 DOI 不同，按 distinct-DOI 护栏进入 `arbitration_queue[]`（`reason: high_title_similarity_with_distinct_dois`），**未合并**，留待人工仲裁。\n- 无 DOI-less 模糊合并，故 `doi_less_fuzzy_merges: 0`。\n\n## output_contract 合规\n\n- `required_fields`（`case_id`、`status`、`sources`、`merged`、`uncertainties`）全部满足\n- `required_files`（`result.json`、`merged.json`）已交付\n\n交付文件：\n\n```widget\nfile path=\"/tmp/scix-real/real-multidb-5c91-dup/app/output/result.json\" title=\"result.json\" desc=\"最终结果：PRISMA、合并记录、冲突与仲裁、来源与不确定性\"\nfile path=\"/tmp/scix-real/real-multidb-5c91-dup/app/output/merged.json\" title=\"merged.json\" desc=\"去重合并产物：25 条规范记录与完整来源溯源\"\n```",
+ "independent_re_audit": {
+  "verify_result": "exit 0 (my re-run)",
+  "merge": "31 -> 25 via 6 genuine DOI matches (Crossref x Europe PMC); 12 metadata conflicts preserved; 1 title-similar/distinct-DOI pair sent to arbitration, not merged; PRISMA 31-6=25"
+ },
+ "note": "",
+ "outputs": {
+  "merged.json": "7c03b1a305191763",
+  "result.json": "e46952e6402a29df"
+ }
+}

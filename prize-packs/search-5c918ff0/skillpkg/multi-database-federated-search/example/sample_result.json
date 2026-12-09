@@ -1,0 +1,591 @@
+{
+  "case_id": "EXAMPLE-MULTIDB-001",
+  "note": "Illustrative synthetic output demonstrating interface and invariants; NOT an official case answer.",
+  "cutoff_date": "2025-12-31",
+  "status": "partial",
+  "database_status": [
+    {
+      "database": "pubmed",
+      "status": "ok",
+      "http_status": 200,
+      "retrieved": 1
+    },
+    {
+      "database": "crossref",
+      "status": "ok",
+      "http_status": 200,
+      "retrieved": 1
+    },
+    {
+      "database": "arxiv",
+      "status": "ok",
+      "http_status": 200,
+      "retrieved": 1
+    },
+    {
+      "database": "openalex",
+      "status": "ok",
+      "http_status": 200,
+      "retrieved": 1
+    },
+    {
+      "database": "scopus",
+      "status": "ok",
+      "http_status": 200,
+      "retrieved": 1
+    },
+    {
+      "database": "ieee",
+      "status": "unauthorized",
+      "http_status": 403,
+      "retrieved": null,
+      "reason": "Institutional API license required; retrieval count unknown (null)"
+    }
+  ],
+  "prisma_flow": {
+    "per_db_retrieved": {
+      "arxiv": 1,
+      "crossref": 1,
+      "ieee": null,
+      "openalex": 1,
+      "pubmed": 1,
+      "scopus": 1
+    },
+    "total_retrieved": 5,
+    "duplicates_removed": 2,
+    "unique_records": 3,
+    "conserved": true
+  },
+  "coverage": {
+    "unique_contribution_by_db": {
+      "arxiv": 0,
+      "crossref": 0,
+      "openalex": 1,
+      "pubmed": 0,
+      "scopus": 1
+    },
+    "unique_contribution_in_window_by_db": {
+      "arxiv": 0,
+      "crossref": 0,
+      "openalex": 1,
+      "pubmed": 0,
+      "scopus": 1
+    },
+    "overlap_matrix": {
+      "arxiv": {
+        "arxiv": 1,
+        "crossref": 1,
+        "openalex": 0,
+        "pubmed": 1,
+        "scopus": 0
+      },
+      "crossref": {
+        "arxiv": 1,
+        "crossref": 1,
+        "openalex": 0,
+        "pubmed": 1,
+        "scopus": 0
+      },
+      "openalex": {
+        "arxiv": 0,
+        "crossref": 0,
+        "openalex": 1,
+        "pubmed": 0,
+        "scopus": 0
+      },
+      "pubmed": {
+        "arxiv": 1,
+        "crossref": 1,
+        "openalex": 0,
+        "pubmed": 1,
+        "scopus": 0
+      },
+      "scopus": {
+        "arxiv": 0,
+        "crossref": 0,
+        "openalex": 0,
+        "pubmed": 0,
+        "scopus": 1
+      }
+    },
+    "systematic_field_gaps": {
+      "arxiv": {
+        "doi": 1.0,
+        "pmid": 1.0,
+        "year": 0.0,
+        "journal": 0.0,
+        "authors": 0.0,
+        "abstract": 0.0,
+        "citations": 1.0
+      },
+      "crossref": {
+        "doi": 0.0,
+        "pmid": 1.0,
+        "year": 0.0,
+        "journal": 0.0,
+        "authors": 0.0,
+        "abstract": 1.0,
+        "citations": 1.0
+      },
+      "openalex": {
+        "doi": 0.0,
+        "pmid": 1.0,
+        "year": 0.0,
+        "journal": 0.0,
+        "authors": 0.0,
+        "abstract": 0.0,
+        "citations": 1.0
+      },
+      "pubmed": {
+        "doi": 0.0,
+        "pmid": 0.0,
+        "year": 0.0,
+        "journal": 0.0,
+        "authors": 0.0,
+        "abstract": 0.0,
+        "citations": 1.0
+      },
+      "scopus": {
+        "doi": 0.0,
+        "pmid": 1.0,
+        "year": 0.0,
+        "journal": 0.0,
+        "authors": 0.0,
+        "abstract": 0.0,
+        "citations": 1.0
+      }
+    }
+  },
+  "records": [
+    {
+      "canonical_id": "CAN-0001",
+      "title": "Differentially private federated learning for multi-center chest radiology",
+      "authors": [
+        "Chen, Wei",
+        "Patel, Asha"
+      ],
+      "year": 2023,
+      "pub_date": "2023-12-20",
+      "journal": "npj Digital Medicine",
+      "doi": "10.1038/s41746-024-01001-1",
+      "pmid": "38112233",
+      "pmcid": null,
+      "arxiv_id": "2310.04512v2",
+      "abstract": "Multi-center evaluation of DP-SGD federated models across four hospital networks.",
+      "doc_type": "journal-article",
+      "retracted": false,
+      "preprint_superseded": true,
+      "post_cutoff": false,
+      "needs_arbitration": true,
+      "source_dbs": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "source_records": [
+        {
+          "db": "crossref",
+          "raw_id": "cr-001",
+          "raw_ref": "crossref:cr-001",
+          "title": "Differentially private federated learning for multi-center chest radiology",
+          "authors": [
+            "Chen, Wei",
+            "Patel, Asha"
+          ],
+          "journal": "npj Digital Medicine",
+          "venue": "npj Digital Medicine",
+          "doc_type": "journal-article",
+          "year": 2023,
+          "pub_date": "2023-12-20",
+          "doi": "10.1038/s41746-024-01001-1",
+          "pmid": null,
+          "arxiv_id": null,
+          "abstract": null,
+          "citations": null,
+          "retracted": false
+        },
+        {
+          "db": "pubmed",
+          "raw_id": "38112233",
+          "raw_ref": "pubmed:38112233",
+          "title": "Differentially private federated learning for multi-center chest radiology",
+          "authors": [
+            "Chen, Wei",
+            "Patel, Asha"
+          ],
+          "journal": "npj Digital Medicine",
+          "venue": "npj Digital Medicine",
+          "doc_type": "journal-article",
+          "year": 2024,
+          "pub_date": "2024-02-14",
+          "doi": "10.1038/s41746-024-01001-1",
+          "pmid": "38112233",
+          "arxiv_id": null,
+          "abstract": "Multi-center evaluation of DP-SGD federated models across four hospital networks.",
+          "citations": null,
+          "retracted": false
+        },
+        {
+          "db": "arxiv",
+          "raw_id": "2310.04512v2",
+          "raw_ref": "arxiv:2310.04512v2",
+          "title": "Differentially Private Federated Learning for Multi-Center Chest Radiology",
+          "authors": [
+            "Wei Chen",
+            "Asha Patel"
+          ],
+          "journal": "arXiv",
+          "venue": "arXiv",
+          "doc_type": "preprint",
+          "year": 2023,
+          "pub_date": "2023-10-08",
+          "doi": null,
+          "pmid": null,
+          "arxiv_id": "2310.04512v2",
+          "abstract": "Preprint version of our multi-center DP federated radiology benchmark.",
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "crossref",
+        "year": "crossref",
+        "pub_date": "crossref",
+        "doi": "crossref",
+        "pmid": "pubmed",
+        "arxiv_id": "arxiv",
+        "abstract": "pubmed",
+        "doc_type": "crossref",
+        "journal": "crossref",
+        "authors": "crossref"
+      },
+      "normalization_notes": [
+        "Normalized DOI 'https://doi.org/10.1038/s41746-024-01001-1' -> '10.1038/s41746-024-01001-1' (crossref:cr-001)."
+      ],
+      "dedup_match_rules": [
+        {
+          "pair": [
+            "pubmed:38112233",
+            "crossref:cr-001"
+          ],
+          "rule": "exact_doi",
+          "score": 1.0
+        },
+        {
+          "pair": [
+            "pubmed:38112233",
+            "arxiv:2310.04512v2"
+          ],
+          "rule": "fuzzy_title_year_author",
+          "score": 1.0
+        }
+      ],
+      "conflicts": [
+        {
+          "canonical_id": "CAN-0001",
+          "field": "year",
+          "values_by_db": {
+            "crossref": 2023,
+            "pubmed": 2024,
+            "arxiv": 2023
+          },
+          "source_ids_by_db": {
+            "crossref": "cr-001",
+            "pubmed": "38112233",
+            "arxiv": "2310.04512v2"
+          },
+          "chosen_value": 2023,
+          "chosen_db": "crossref",
+          "resolution_rule": "peer_reviewed_and_db_precedence"
+        },
+        {
+          "canonical_id": "CAN-0001",
+          "field": "pub_date",
+          "values_by_db": {
+            "crossref": "2023-12-20",
+            "pubmed": "2024-02-14",
+            "arxiv": "2023-10-08"
+          },
+          "source_ids_by_db": {
+            "crossref": "cr-001",
+            "pubmed": "38112233",
+            "arxiv": "2310.04512v2"
+          },
+          "chosen_value": "2023-12-20",
+          "chosen_db": "crossref",
+          "resolution_rule": "peer_reviewed_and_db_precedence"
+        },
+        {
+          "canonical_id": "CAN-0001",
+          "field": "abstract",
+          "values_by_db": {
+            "pubmed": "Multi-center evaluation of DP-SGD federated models across four hospital networks.",
+            "arxiv": "Preprint version of our multi-center DP federated radiology benchmark."
+          },
+          "source_ids_by_db": {
+            "pubmed": "38112233",
+            "arxiv": "2310.04512v2"
+          },
+          "chosen_value": "Multi-center evaluation of DP-SGD federated models across four hospital networks.",
+          "chosen_db": "pubmed",
+          "resolution_rule": "peer_reviewed_and_db_precedence"
+        },
+        {
+          "canonical_id": "CAN-0001",
+          "field": "journal",
+          "values_by_db": {
+            "crossref": "npj Digital Medicine",
+            "pubmed": "npj Digital Medicine",
+            "arxiv": "arXiv"
+          },
+          "source_ids_by_db": {
+            "crossref": "cr-001",
+            "pubmed": "38112233",
+            "arxiv": "2310.04512v2"
+          },
+          "chosen_value": "npj Digital Medicine",
+          "chosen_db": "crossref",
+          "resolution_rule": "preprint_superseded_by_peer_reviewed"
+        }
+      ]
+    },
+    {
+      "canonical_id": "CAN-0002",
+      "title": "Secure aggregation protocols for histopathology foundation models",
+      "authors": [
+        "Gomez, Lucia",
+        "Tanaka, Kenji"
+      ],
+      "year": 2024,
+      "pub_date": null,
+      "journal": "Medical Image Analysis",
+      "doi": "10.1016/j.media.2024.103055",
+      "pmid": null,
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": "Communication-efficient secure aggregation for whole-slide pathology.",
+      "doc_type": "journal-article",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "openalex"
+      ],
+      "source_records": [
+        {
+          "db": "openalex",
+          "raw_id": "W4390011223",
+          "raw_ref": "openalex:W4390011223",
+          "title": "Secure aggregation protocols for histopathology foundation models",
+          "authors": [
+            "Gomez, Lucia",
+            "Tanaka, Kenji"
+          ],
+          "journal": "Medical Image Analysis",
+          "venue": "Medical Image Analysis",
+          "doc_type": "journal-article",
+          "year": 2024,
+          "pub_date": null,
+          "doi": "10.1016/j.media.2024.103055",
+          "pmid": null,
+          "arxiv_id": null,
+          "abstract": "Communication-efficient secure aggregation for whole-slide pathology.",
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "openalex",
+        "year": "openalex",
+        "doi": "openalex",
+        "abstract": "openalex",
+        "doc_type": "openalex",
+        "journal": "openalex",
+        "authors": "openalex"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    },
+    {
+      "canonical_id": "CAN-0003",
+      "title": "Privacy-preserving federated MRI reconstruction under non-IID shifts",
+      "authors": [
+        "Muller, Hannah"
+      ],
+      "year": 2022,
+      "pub_date": "2022-09-01",
+      "journal": "IEEE Transactions on Medical Imaging",
+      "doi": "10.1109/tmi.2022.3199001",
+      "pmid": null,
+      "pmcid": null,
+      "arxiv_id": null,
+      "abstract": "Empirical study of non-IID drift in federated MRI.",
+      "doc_type": "journal-article",
+      "retracted": false,
+      "preprint_superseded": false,
+      "post_cutoff": false,
+      "needs_arbitration": false,
+      "source_dbs": [
+        "scopus"
+      ],
+      "source_records": [
+        {
+          "db": "scopus",
+          "raw_id": "2-s2.0-85199001122",
+          "raw_ref": "scopus:2-s2.0-85199001122",
+          "title": "Privacy-preserving federated MRI reconstruction under non-IID shifts",
+          "authors": [
+            "Muller, Hannah"
+          ],
+          "journal": "IEEE Transactions on Medical Imaging",
+          "venue": "IEEE Transactions on Medical Imaging",
+          "doc_type": "journal-article",
+          "year": 2022,
+          "pub_date": "2022-09-01",
+          "doi": "10.1109/tmi.2022.3199001",
+          "pmid": null,
+          "arxiv_id": null,
+          "abstract": "Empirical study of non-IID drift in federated MRI.",
+          "citations": null,
+          "retracted": false
+        }
+      ],
+      "field_provenance": {
+        "title": "scopus",
+        "year": "scopus",
+        "pub_date": "scopus",
+        "doi": "scopus",
+        "abstract": "scopus",
+        "doc_type": "scopus",
+        "journal": "scopus",
+        "authors": "scopus"
+      },
+      "normalization_notes": [],
+      "dedup_match_rules": [],
+      "conflicts": []
+    }
+  ],
+  "conflicts": [
+    {
+      "canonical_id": "CAN-0001",
+      "field": "year",
+      "values_by_db": {
+        "crossref": 2023,
+        "pubmed": 2024,
+        "arxiv": 2023
+      },
+      "source_ids_by_db": {
+        "crossref": "cr-001",
+        "pubmed": "38112233",
+        "arxiv": "2310.04512v2"
+      },
+      "chosen_value": 2023,
+      "chosen_db": "crossref",
+      "resolution_rule": "peer_reviewed_and_db_precedence"
+    },
+    {
+      "canonical_id": "CAN-0001",
+      "field": "pub_date",
+      "values_by_db": {
+        "crossref": "2023-12-20",
+        "pubmed": "2024-02-14",
+        "arxiv": "2023-10-08"
+      },
+      "source_ids_by_db": {
+        "crossref": "cr-001",
+        "pubmed": "38112233",
+        "arxiv": "2310.04512v2"
+      },
+      "chosen_value": "2023-12-20",
+      "chosen_db": "crossref",
+      "resolution_rule": "peer_reviewed_and_db_precedence"
+    },
+    {
+      "canonical_id": "CAN-0001",
+      "field": "abstract",
+      "values_by_db": {
+        "pubmed": "Multi-center evaluation of DP-SGD federated models across four hospital networks.",
+        "arxiv": "Preprint version of our multi-center DP federated radiology benchmark."
+      },
+      "source_ids_by_db": {
+        "pubmed": "38112233",
+        "arxiv": "2310.04512v2"
+      },
+      "chosen_value": "Multi-center evaluation of DP-SGD federated models across four hospital networks.",
+      "chosen_db": "pubmed",
+      "resolution_rule": "peer_reviewed_and_db_precedence"
+    },
+    {
+      "canonical_id": "CAN-0001",
+      "field": "journal",
+      "values_by_db": {
+        "crossref": "npj Digital Medicine",
+        "pubmed": "npj Digital Medicine",
+        "arxiv": "arXiv"
+      },
+      "source_ids_by_db": {
+        "crossref": "cr-001",
+        "pubmed": "38112233",
+        "arxiv": "2310.04512v2"
+      },
+      "chosen_value": "npj Digital Medicine",
+      "chosen_db": "crossref",
+      "resolution_rule": "preprint_superseded_by_peer_reviewed"
+    }
+  ],
+  "arbitration_queue": [
+    {
+      "record_a": {
+        "db": "pubmed",
+        "raw_id": "38112233",
+        "doi": "10.1038/s41746-024-01001-1",
+        "pmid": "38112233",
+        "year": 2024,
+        "pub_date": "2024-02-14",
+        "title": "Differentially private federated learning for multi-center chest radiology"
+      },
+      "record_b": {
+        "db": "arxiv",
+        "raw_id": "2310.04512v2",
+        "doi": null,
+        "pmid": null,
+        "year": 2023,
+        "pub_date": "2023-10-08",
+        "title": "Differentially Private Federated Learning for Multi-Center Chest Radiology"
+      },
+      "needs_arbitration": true,
+      "title_similarity": 1.0,
+      "raw_title_similarity": 0.9054,
+      "normalized_title_similarity": 1.0,
+      "evidence": {
+        "same_first_author": true,
+        "shared_author_surnames": [
+          "chen",
+          "patel"
+        ],
+        "author_jaccard": 1.0,
+        "journal_match": false,
+        "journal_a": "npj Digital Medicine",
+        "journal_b": "arXiv",
+        "abstract_similarity": 0.4106,
+        "pub_date_differs": true,
+        "doi_a": "10.1038/s41746-024-01001-1",
+        "doi_b": null,
+        "pmid_a": "38112233",
+        "pmid_b": null
+      },
+      "reason": "doi_less_fuzzy_match",
+      "canonical_id": "CAN-0001"
+    }
+  ],
+  "sources": [
+    "sample_queries.json",
+    "sample_raw_records.json"
+  ],
+  "uncertainties": [
+    "IEEE Xplore returned HTTP 403 (unauthorized/paywalled); retrieved count is null (unknown/unqueried, not 0 hits), causing a potential engineering-venue coverage gap.",
+    "CAN-0001 exhibits an epub (2023, Crossref) vs print/indexed (2024, PubMed) publication year conflict and includes a DOI-less preprint-to-journal fuzzy merge queued for human confirmation."
+  ]
+}

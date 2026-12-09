@@ -135,6 +135,17 @@
     "verify_result": "passed=true; status partial (honest)",
     "extraction": "14 records with line locators and verbatim quotes from a real HIV-ML paper"
    }
+  },
+  {
+   "material": "real",
+   "run_id": "b5d336c4-91f8-48a3-9025-61ff644aea5e",
+   "elapsed_s": 458,
+   "evidence": "actual-use/scix-run-b5d336c4.json",
+   "my_re_audit": {
+    "agent_audit": "verify-citations/check-conflicts/verify-result exit 0",
+    "normalize": "13 records -> 11 normalized with rules_multidomain.json (was 0), 2 honest rejections",
+    "status": "partial"
+   }
   }
  ]
 }

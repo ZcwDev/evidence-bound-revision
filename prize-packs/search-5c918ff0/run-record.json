@@ -143,6 +143,27 @@
     "agent_audit": "audit-queries/dedup/verify-result strict exit 0 (agent-reported)",
     "merge": "12 real records, 0 duplicates, PRISMA 12-0=12"
    }
+  },
+  {
+   "material": "real",
+   "run_id": "11acc95b-c04f-4ed4-9593-5010e0ec847c",
+   "elapsed_s": 369,
+   "evidence": "actual-use/scix-run-11acc95b.json",
+   "my_re_audit": {
+    "agent_audit": "audit-queries/dedup/verify-result strict exit 0",
+    "merge": "25->25, 0 cross-DB duplicates (snapshot had no DOI overlap; agent verified and reported 0 honestly)",
+    "db_status": "europepmc/crossref/arxiv ok; openalex 429, scopus 403 recorded as null, not 0"
+   }
+  },
+  {
+   "material": "real",
+   "run_id": "9ad8643c-c783-4299-bc6e-b4cf8f1aba78",
+   "elapsed_s": 435,
+   "evidence": "actual-use/scix-run-9ad8643c.json",
+   "my_re_audit": {
+    "verify_result": "exit 0 (my re-run)",
+    "merge": "31 -> 25 via 6 genuine DOI matches (Crossref x Europe PMC); 12 metadata conflicts preserved; 1 title-similar/distinct-DOI pair sent to arbitration, not merged; PRISMA 31-6=25"
+   }
   }
  ]
 }

@@ -1,543 +1,701 @@
 {
-  "case_id": "REAL-hiv_ml-f4bc",
+  "case_id": "REAL-hiv_ml-f4bc-rules",
   "status": "partial",
-  "title": "文献数据清洗与标准化（真实开放获取论文）",
   "sources": [
     {
-      "id": "paper-hiv-ml",
+      "id": "paper",
+      "label": "The role of machine learning in HIV risk prediction",
+      "type": "perspectives_article",
       "file": "paper.txt",
-      "kind": "full_text_plain",
-      "title": "The role of machine learning in HIV risk prediction",
-      "authors": [
-        "Joshua Fieggen",
-        "Eli Smith",
-        "Lovkesh Arora",
-        "Bradley Segal"
-      ],
+      "location": "lines 1-73",
       "journal": "Frontiers in Reproductive Health",
       "year": 2022,
       "doi": "10.3389/frph.2022.1062387",
       "pmc": "PMC9815547",
-      "license": "CC BY",
-      "note": "Full text retrieved from Europe PMC, converted to plain text; reference list removed."
+      "access": "Open access (CC BY); full text retrieved from Europe PMC on 2026-12-09, reference list removed"
     }
   ],
   "records": [
     {
       "id": "r01",
-      "measure": "hiv_cumulative_infections_global",
-      "value": 76,
-      "raw_value": "76 million people",
-      "unit": "million people",
-      "unit_inferred": false,
-      "locale": "dot",
+      "measure": "count",
+      "value": "76000000",
+      "unit": "count",
       "source": "paper.txt",
-      "source_id": "paper-hiv-ml",
-      "line": 14,
-      "section": "Introduction",
-      "context": "Worldwide cumulative HIV infections since the start of the epidemic (cited global epidemic statistic)",
-      "quote": "the virus has infect an estimated 76 million people worldwide",
-      "quote_is_contiguous": true
-    },
-    {
-      "id": "r02",
-      "measure": "hiv_cumulative_deaths_global",
-      "value": 33,
-      "raw_value": "33 million",
-      "unit": "million people",
+      "location": "line 14",
+      "context": "Estimated cumulative HIV infections worldwide since the start of the epidemic",
+      "matched_by": "token:infections",
+      "subject": "HIV infections worldwide",
+      "denominator": "global",
+      "quote": "infect an estimated 76 million people worldwide",
+      "raw_value": 76,
+      "raw_measure": "HIV infections",
+      "raw_unit": "million people",
       "unit_inferred": false,
-      "locale": "dot",
-      "source": "paper.txt",
-      "source_id": "paper-hiv-ml",
-      "line": 14,
-      "section": "Introduction",
-      "context": "Worldwide cumulative deaths among HIV-infected people since the start of the epidemic",
-      "quote": "roughly 33 million of whom have died",
-      "quote_is_contiguous": true
+      "unit_basis": "Unit appears verbatim in the cited source text."
     },
     {
       "id": "r03",
-      "measure": "aids_annual_deaths_reduction",
-      "value": 60,
-      "raw_value": "60%",
+      "measure": "reduction",
+      "value": "60",
       "unit": "%",
-      "unit_inferred": false,
-      "locale": "dot",
       "source": "paper.txt",
-      "source_id": "paper-hiv-ml",
-      "line": 14,
-      "section": "Introduction",
-      "context": "Estimated reduction in AIDS-related annual deaths (global)",
+      "location": "line 14",
+      "context": "Estimated reduction in AIDS-related annual deaths",
+      "subject": "AIDS-related annual deaths",
+      "denominator": null,
       "quote": "a roughly 60% reduction in estimated AIDS-related annual deaths",
-      "quote_is_contiguous": true
+      "raw_value": 60,
+      "raw_measure": "reduction",
+      "raw_unit": "%",
+      "unit_inferred": false,
+      "unit_basis": "Unit appears verbatim in the cited source text."
     },
     {
       "id": "r04",
-      "measure": "hiv_incidence_reduction",
-      "value": 17,
-      "raw_value": "17%",
+      "measure": "incidence",
+      "value": "17",
       "unit": "%",
-      "unit_inferred": false,
-      "locale": "dot",
       "source": "paper.txt",
-      "source_id": "paper-hiv-ml",
-      "line": 14,
-      "section": "Introduction",
-      "context": "Decrease in global HIV incidence over a similar period",
-      "quote": "only a 17% decrease in HIV incidence",
-      "quote_is_contiguous": true
+      "location": "line 14",
+      "context": "Decrease in HIV incidence across a similar period",
+      "matched_by": "token:incidence",
+      "subject": "HIV incidence",
+      "denominator": null,
+      "quote": "only a 17% decrease in HIV incidence across a similar period",
+      "raw_value": 17,
+      "raw_measure": "HIV incidence",
+      "raw_unit": "%",
+      "unit_inferred": false,
+      "unit_basis": "Unit appears verbatim in the cited source text."
     },
     {
       "id": "r05",
-      "measure": "unaids_95_target_diagnosis_coverage",
-      "value": 95,
-      "raw_value": "95%",
+      "measure": "coverage",
+      "value": "95",
       "unit": "%",
-      "unit_inferred": false,
-      "locale": "dot",
       "source": "paper.txt",
-      "source_id": "paper-hiv-ml",
-      "line": 14,
-      "section": "Introduction",
-      "context": "UNAIDS Fast-track 95-95-95 target: share of people living with HIV who know their status (diagnosis coverage), by 2030",
+      "location": "line 14",
+      "context": "UNAIDS 95-95-95 target: people living with HIV who know their status (diagnosis) by 2030",
+      "matched_by": "token:target",
+      "subject": "UNAIDS diagnosis target",
+      "denominator": "people living with HIV",
       "quote": "95% of people living with HIV know their status (diagnosis)",
-      "quote_is_contiguous": true
+      "raw_value": 95,
+      "raw_measure": "UNAIDS 95-95-95 diagnosis target",
+      "raw_unit": "%",
+      "unit_inferred": false,
+      "unit_basis": "Unit appears verbatim in the cited source text."
     },
     {
       "id": "r06",
-      "measure": "unaids_95_target_art_coverage",
-      "value": 95,
-      "raw_value": "95%",
+      "measure": "coverage",
+      "value": "95",
       "unit": "%",
-      "unit_inferred": false,
-      "locale": "dot",
       "source": "paper.txt",
-      "source_id": "paper-hiv-ml",
-      "line": 14,
-      "section": "Introduction",
-      "context": "UNAIDS 95-95-95 target: share of those diagnosed who are on antiretroviral therapy (ART), by 2030",
+      "location": "line 14",
+      "context": "UNAIDS 95-95-95 target: those diagnosed on antiretroviral therapy (ART) by 2030",
+      "matched_by": "token:target",
+      "subject": "UNAIDS ART target",
+      "denominator": "people diagnosed with HIV",
       "quote": "95% of those diagnosed on antiretroviral therapy (ART)",
-      "quote_is_contiguous": true
+      "raw_value": 95,
+      "raw_measure": "UNAIDS 95-95-95 ART target",
+      "raw_unit": "%",
+      "unit_inferred": false,
+      "unit_basis": "Unit appears verbatim in the cited source text."
     },
     {
       "id": "r07",
-      "measure": "unaids_95_target_viral_suppression",
-      "value": 95,
-      "raw_value": "95%",
+      "measure": "coverage",
+      "value": "95",
       "unit": "%",
-      "unit_inferred": false,
-      "locale": "dot",
       "source": "paper.txt",
-      "source_id": "paper-hiv-ml",
-      "line": 14,
-      "section": "Introduction",
-      "context": "UNAIDS 95-95-95 target: share of those on ART who are virally suppressed, by 2030",
-      "quote": "95% of those on ART virally suppressed by 2030",
-      "quote_is_contiguous": true
+      "location": "line 14",
+      "context": "UNAIDS 95-95-95 target: those on ART virally suppressed by 2030",
+      "matched_by": "token:viral suppression",
+      "subject": "UNAIDS viral suppression target",
+      "denominator": "people on antiretroviral therapy",
+      "quote": "95% of those on ART virally suppressed",
+      "raw_value": 95,
+      "raw_measure": "UNAIDS 95-95-95 viral suppression target",
+      "raw_unit": "%",
+      "unit_inferred": false,
+      "unit_basis": "Unit appears verbatim in the cited source text."
     },
     {
       "id": "r08",
-      "measure": "prep_art_hiv_transmission_prevention_effectiveness",
-      "value": 100,
-      "raw_value": "100%",
+      "measure": "effectiveness",
+      "value": "100",
       "unit": "%",
-      "unit_inferred": false,
-      "locale": "dot",
       "source": "paper.txt",
-      "source_id": "paper-hiv-ml",
-      "line": 15,
-      "section": "Introduction",
-      "context": "When taken correctly, upper bound of PrEP / ART-as-prevention effectiveness in preventing HIV transmission",
+      "location": "line 15",
+      "context": "Up-to ceiling of effectiveness in preventing HIV transmission when PrEP and ART as prevention are taken correctly",
+      "matched_by": "token:effectiveness",
+      "subject": "PrEP and ART as prevention",
+      "denominator": null,
       "quote": "has been shown to be up to 100% effective in preventing HIV transmission",
-      "quote_is_contiguous": true
+      "raw_value": 100,
+      "raw_measure": "PrEP and ART prevention effectiveness",
+      "raw_unit": "%",
+      "unit_inferred": false,
+      "unit_basis": "Unit appears verbatim in the cited source text."
     },
     {
       "id": "r09",
-      "measure": "auroc_hiv",
-      "value": 0.72,
-      "raw_value": "0.72",
-      "unit": null,
-      "unit_inferred": false,
-      "locale": "dot",
+      "measure": "auroc",
+      "value": "0.72",
+      "unit": "fraction",
       "source": "paper.txt",
-      "source_id": "paper-hiv-ml",
-      "line": 48,
-      "section": "Future uses of ML in HIV associated conditions",
-      "context": "Xu et al. 2022 integrated web tool: HIV risk prediction AUROC (dimensionless, 0-1)",
-      "quote": "delivered reasonable predictive performance for HIV (AUROC = 0.72)",
-      "quote_is_contiguous": true
+      "location": "line 48",
+      "context": "HIV prediction AUROC reported by Xu et al. (2022) integrated web-based STI/HIV risk tool",
+      "subject": "Integrated web tool HIV prediction",
+      "denominator": null,
+      "quote": "HIV (AUROC = 0.72)",
+      "raw_value": 0.72,
+      "raw_measure": "AUROC",
+      "raw_unit": "fraction",
+      "unit_inferred": true,
+      "unit_basis": "AUROC is conventionally a dimensionless area in [0,1]; rules define the canonical unit 'fraction' and the source prints the value without an explicit unit."
     },
     {
       "id": "r10",
-      "measure": "auroc_syphilis",
-      "value": 0.75,
-      "raw_value": "0.75",
-      "unit": null,
-      "unit_inferred": false,
-      "locale": "dot",
+      "measure": "auroc",
+      "value": "0.75",
+      "unit": "fraction",
       "source": "paper.txt",
-      "source_id": "paper-hiv-ml",
-      "line": 48,
-      "section": "Future uses of ML in HIV associated conditions",
-      "context": "Xu et al. 2022 integrated web tool: syphilis risk prediction AUROC (dimensionless, 0-1)",
+      "location": "line 48",
+      "context": "Syphilis prediction AUROC reported by Xu et al. (2022) integrated web-based STI/HIV risk tool",
+      "subject": "Integrated web tool syphilis prediction",
+      "denominator": null,
       "quote": "syphilis (AUROC = 0.75)",
-      "quote_is_contiguous": true
+      "raw_value": 0.75,
+      "raw_measure": "AUROC",
+      "raw_unit": "fraction",
+      "unit_inferred": true,
+      "unit_basis": "AUROC is conventionally a dimensionless area in [0,1]; rules define the canonical unit 'fraction' and the source prints the value without an explicit unit."
     },
     {
       "id": "r11",
-      "measure": "auroc_gonorrhoea",
-      "value": 0.73,
-      "raw_value": "0.73",
-      "unit": null,
-      "unit_inferred": false,
-      "locale": "dot",
+      "measure": "auroc",
+      "value": "0.73",
+      "unit": "fraction",
       "source": "paper.txt",
-      "source_id": "paper-hiv-ml",
-      "line": 48,
-      "section": "Future uses of ML in HIV associated conditions",
-      "context": "Xu et al. 2022 integrated web tool: gonorrhoea risk prediction AUROC (dimensionless, 0-1)",
+      "location": "line 48",
+      "context": "Gonorrhoea prediction AUROC reported by Xu et al. (2022) integrated web-based STI/HIV risk tool",
+      "subject": "Integrated web tool gonorrhoea prediction",
+      "denominator": null,
       "quote": "gonorrhoea (AUROC = 0.73)",
-      "quote_is_contiguous": true
+      "raw_value": 0.73,
+      "raw_measure": "AUROC",
+      "raw_unit": "fraction",
+      "unit_inferred": true,
+      "unit_basis": "AUROC is conventionally a dimensionless area in [0,1]; rules define the canonical unit 'fraction' and the source prints the value without an explicit unit."
     },
     {
       "id": "r12",
-      "measure": "auroc_chlamydia",
-      "value": 0.67,
-      "raw_value": "0.67",
-      "unit": null,
-      "unit_inferred": false,
-      "locale": "dot",
+      "measure": "auroc",
+      "value": "0.67",
+      "unit": "fraction",
       "source": "paper.txt",
-      "source_id": "paper-hiv-ml",
-      "line": 48,
-      "section": "Future uses of ML in HIV associated conditions",
-      "context": "Xu et al. 2022 integrated web tool: chlamydia risk prediction AUROC (dimensionless, 0-1)",
+      "location": "line 48",
+      "context": "Chlamydia prediction AUROC reported by Xu et al. (2022) integrated web-based STI/HIV risk tool",
+      "subject": "Integrated web tool chlamydia prediction",
+      "denominator": null,
       "quote": "chlamydia (AUROC = 0.67)",
-      "quote_is_contiguous": true
-    },
-    {
-      "id": "r13",
-      "measure": "tb_death_share_plhiv",
-      "value": null,
-      "raw_value": "a third",
-      "unit": null,
-      "unit_inferred": false,
-      "locale": "dot",
-      "source": "paper.txt",
-      "source_id": "paper-hiv-ml",
-      "line": 48,
-      "section": "Future uses of ML in HIV associated conditions",
-      "context": "Estimated share of deaths among people living with HIV attributable to tuberculosis (stated as 'around a third', approx. 33.3%)",
-      "quote": "it is estimated be responsible for around a third of deaths among people living with HIV",
-      "quote_is_contiguous": true
-    },
-    {
-      "id": "r14",
-      "measure": "ml_vs_regression_sensitivity_improvement",
-      "value": null,
-      "raw_value": null,
-      "unit": null,
-      "unit_inferred": false,
-      "locale": "dot",
-      "source": "paper.txt",
-      "source_id": "paper-hiv-ml",
-      "line": 19,
-      "section": "Machine learning for HIV risk prediction",
-      "context": "Balzer et al. comparison of ML (Super Learner) vs traditional risk factors vs logistic-regression risk score; only directional sensitivity/efficiency improvement reported, no numeric values in this article",
-      "quote": "ML significantly improved both the efficiency and sensitivity in identifying HIV seroconversions",
-      "quote_is_contiguous": true,
-      "reason": "not_reported"
+      "raw_value": 0.67,
+      "raw_measure": "AUROC",
+      "raw_unit": "fraction",
+      "unit_inferred": true,
+      "unit_basis": "AUROC is conventionally a dimensionless area in [0,1]; rules define the canonical unit 'fraction' and the source prints the value without an explicit unit."
     }
   ],
-  "normalized": [],
+  "uncertainties": [
+    {
+      "type": "unsupported_unit",
+      "severity": "low",
+      "id": "r02",
+      "location": "line 14",
+      "reason": "The source writes 'roughly 33 million of whom have died'; the rules have no 'million deaths' unit for the count metric, so the value was routed to issues as unsupported_unit instead of being silently down-converted to 33 deaths or guessed as 33,000,000."
+    },
+    {
+      "type": "unmapped_measure",
+      "severity": "low",
+      "id": "pimp_iterations",
+      "location": "line 36",
+      "reason": "The permutation-importance shuffling count is stated only as 'several thousand iterations'; there is no numeric value and no rule for the 'iterations' measure, so it was routed to issues as unmapped_measure rather than normalized."
+    },
+    {
+      "type": "non_numeric_statement",
+      "severity": "info",
+      "id": null,
+      "location": "line 31",
+      "reason": "The claim that large-scale deep neural networks 'may have several billion' parameters is a non-specific comparison, not a measured value; it was not extracted as a record."
+    },
+    {
+      "type": "non_numeric_statement",
+      "severity": "info",
+      "id": null,
+      "location": "line 48",
+      "reason": "The claim that tuberculosis is 'responsible for around a third of deaths among people living with HIV' is a rounded, non-exact fraction without a precise number; it was not extracted as a record."
+    },
+    {
+      "type": "source_type_limitation",
+      "severity": "info",
+      "id": null,
+      "location": "lines 1-73",
+      "reason": "The source is a perspectives article that reports cited statistics and referenced model results rather than new sample-level measurements; extracted values are the paper's own quantitative statements with their cited provenance noted in context."
+    }
+  ],
+  "input_count": 13,
+  "normalized": [
+    {
+      "id": "r01",
+      "measure": "count",
+      "value": "76000000",
+      "unit": "count",
+      "source": "paper.txt",
+      "location": "line 14",
+      "context": "Estimated cumulative HIV infections worldwide since the start of the epidemic",
+      "matched_by": "token:infections"
+    },
+    {
+      "id": "r03",
+      "measure": "reduction",
+      "value": "60",
+      "unit": "%",
+      "source": "paper.txt",
+      "location": "line 14",
+      "context": "Estimated reduction in AIDS-related annual deaths"
+    },
+    {
+      "id": "r04",
+      "measure": "incidence",
+      "value": "17",
+      "unit": "%",
+      "source": "paper.txt",
+      "location": "line 14",
+      "context": "Decrease in HIV incidence across a similar period",
+      "matched_by": "token:incidence"
+    },
+    {
+      "id": "r05",
+      "measure": "coverage",
+      "value": "95",
+      "unit": "%",
+      "source": "paper.txt",
+      "location": "line 14",
+      "context": "UNAIDS 95-95-95 target: people living with HIV who know their status (diagnosis) by 2030",
+      "matched_by": "token:target"
+    },
+    {
+      "id": "r06",
+      "measure": "coverage",
+      "value": "95",
+      "unit": "%",
+      "source": "paper.txt",
+      "location": "line 14",
+      "context": "UNAIDS 95-95-95 target: those diagnosed on antiretroviral therapy (ART) by 2030",
+      "matched_by": "token:target"
+    },
+    {
+      "id": "r07",
+      "measure": "coverage",
+      "value": "95",
+      "unit": "%",
+      "source": "paper.txt",
+      "location": "line 14",
+      "context": "UNAIDS 95-95-95 target: those on ART virally suppressed by 2030",
+      "matched_by": "token:viral suppression"
+    },
+    {
+      "id": "r08",
+      "measure": "effectiveness",
+      "value": "100",
+      "unit": "%",
+      "source": "paper.txt",
+      "location": "line 15",
+      "context": "Up-to ceiling of effectiveness in preventing HIV transmission when PrEP and ART as prevention are taken correctly",
+      "matched_by": "token:effectiveness"
+    },
+    {
+      "id": "r09",
+      "measure": "auroc",
+      "value": "0.72",
+      "unit": "fraction",
+      "source": "paper.txt",
+      "location": "line 48",
+      "context": "HIV prediction AUROC reported by Xu et al. (2022) integrated web-based STI/HIV risk tool"
+    },
+    {
+      "id": "r10",
+      "measure": "auroc",
+      "value": "0.75",
+      "unit": "fraction",
+      "source": "paper.txt",
+      "location": "line 48",
+      "context": "Syphilis prediction AUROC reported by Xu et al. (2022) integrated web-based STI/HIV risk tool"
+    },
+    {
+      "id": "r11",
+      "measure": "auroc",
+      "value": "0.73",
+      "unit": "fraction",
+      "source": "paper.txt",
+      "location": "line 48",
+      "context": "Gonorrhoea prediction AUROC reported by Xu et al. (2022) integrated web-based STI/HIV risk tool"
+    },
+    {
+      "id": "r12",
+      "measure": "auroc",
+      "value": "0.67",
+      "unit": "fraction",
+      "source": "paper.txt",
+      "location": "line 48",
+      "context": "Chlamydia prediction AUROC reported by Xu et al. (2022) integrated web-based STI/HIV risk tool"
+    }
+  ],
   "duplicates": [],
   "issues": [
     {
-      "id": "r01",
+      "id": "r02",
+      "reason": "unsupported_unit",
+      "raw": {
+        "id": "r02",
+        "measure": "deaths",
+        "subject": "AIDS-related deaths worldwide",
+        "value": 33,
+        "unit": "million deaths",
+        "locale": "dot",
+        "source": "paper.txt",
+        "location": "line 14",
+        "context": "Estimated cumulative deaths among the estimated HIV-infected population worldwide; the source writes '33 million' but the rules provide no 'million deaths' unit",
+        "denominator": "global",
+        "quote": "roughly 33 million of whom have died"
+      }
+    },
+    {
+      "id": "pimp_iterations",
       "reason": "unmapped_measure",
       "raw": {
+        "id": "pimp_iterations",
+        "measure": "iterations",
+        "subject": "Permutation importance shuffling",
+        "value": null,
+        "unit": null,
+        "locale": "dot",
+        "source": "paper.txt",
+        "location": "line 36",
+        "context": "Number of shuffling replications described for permutation importance (PIMP); source states 'several thousand' without an exact number",
+        "denominator": null,
+        "quote": "randomly shuffles one column of the dataset at a time for several thousand iterations"
+      }
+    }
+  ],
+  "conflicts": [],
+  "changes": [
+    {
+      "id": "r01",
+      "rule": "decimal-and-linear-scale:count:million people",
+      "factor": "1000000",
+      "raw": {
         "id": "r01",
-        "measure": "hiv_cumulative_infections_global",
+        "measure": "HIV infections",
+        "subject": "HIV infections worldwide",
         "value": 76,
         "unit": "million people",
         "locale": "dot",
         "source": "paper.txt",
         "location": "line 14",
-        "context": "Worldwide cumulative HIV infections since the start of the epidemic (cited global epidemic statistic)"
-      }
-    },
-    {
-      "id": "r02",
-      "reason": "unmapped_measure",
-      "raw": {
-        "id": "r02",
-        "measure": "hiv_cumulative_deaths_global",
-        "value": 33,
-        "unit": "million people",
-        "locale": "dot",
+        "context": "Estimated cumulative HIV infections worldwide since the start of the epidemic",
+        "denominator": "global",
+        "quote": "infect an estimated 76 million people worldwide"
+      },
+      "result": {
+        "id": "r01",
+        "measure": "count",
+        "value": "76000000",
+        "unit": "count",
         "source": "paper.txt",
         "location": "line 14",
-        "context": "Worldwide cumulative deaths among HIV-infected people since the start of the epidemic"
+        "context": "Estimated cumulative HIV infections worldwide since the start of the epidemic",
+        "matched_by": "token:infections"
       }
     },
     {
       "id": "r03",
-      "reason": "unmapped_measure",
+      "rule": "decimal-and-linear-scale:reduction:%",
+      "factor": "1",
       "raw": {
         "id": "r03",
-        "measure": "aids_annual_deaths_reduction",
+        "measure": "reduction",
+        "subject": "AIDS-related annual deaths",
         "value": 60,
         "unit": "%",
         "locale": "dot",
         "source": "paper.txt",
         "location": "line 14",
-        "context": "Estimated reduction in AIDS-related annual deaths (global)"
+        "context": "Estimated reduction in AIDS-related annual deaths",
+        "denominator": null,
+        "quote": "a roughly 60% reduction in estimated AIDS-related annual deaths"
+      },
+      "result": {
+        "id": "r03",
+        "measure": "reduction",
+        "value": "60",
+        "unit": "%",
+        "source": "paper.txt",
+        "location": "line 14",
+        "context": "Estimated reduction in AIDS-related annual deaths"
       }
     },
     {
       "id": "r04",
-      "reason": "unmapped_measure",
+      "rule": "decimal-and-linear-scale:incidence:%",
+      "factor": "1",
       "raw": {
         "id": "r04",
-        "measure": "hiv_incidence_reduction",
+        "measure": "HIV incidence",
+        "subject": "HIV incidence",
         "value": 17,
         "unit": "%",
         "locale": "dot",
         "source": "paper.txt",
         "location": "line 14",
-        "context": "Decrease in global HIV incidence over a similar period"
+        "context": "Decrease in HIV incidence across a similar period",
+        "denominator": null,
+        "quote": "only a 17% decrease in HIV incidence across a similar period"
+      },
+      "result": {
+        "id": "r04",
+        "measure": "incidence",
+        "value": "17",
+        "unit": "%",
+        "source": "paper.txt",
+        "location": "line 14",
+        "context": "Decrease in HIV incidence across a similar period",
+        "matched_by": "token:incidence"
       }
     },
     {
       "id": "r05",
-      "reason": "unmapped_measure",
+      "rule": "decimal-and-linear-scale:coverage:%",
+      "factor": "1",
       "raw": {
         "id": "r05",
-        "measure": "unaids_95_target_diagnosis_coverage",
+        "measure": "UNAIDS 95-95-95 diagnosis target",
+        "subject": "UNAIDS diagnosis target",
         "value": 95,
         "unit": "%",
         "locale": "dot",
         "source": "paper.txt",
         "location": "line 14",
-        "context": "UNAIDS Fast-track 95-95-95 target: share of people living with HIV who know their status (diagnosis coverage), by 2030"
+        "context": "UNAIDS 95-95-95 target: people living with HIV who know their status (diagnosis) by 2030",
+        "denominator": "people living with HIV",
+        "quote": "95% of people living with HIV know their status (diagnosis)"
+      },
+      "result": {
+        "id": "r05",
+        "measure": "coverage",
+        "value": "95",
+        "unit": "%",
+        "source": "paper.txt",
+        "location": "line 14",
+        "context": "UNAIDS 95-95-95 target: people living with HIV who know their status (diagnosis) by 2030",
+        "matched_by": "token:target"
       }
     },
     {
       "id": "r06",
-      "reason": "unmapped_measure",
+      "rule": "decimal-and-linear-scale:coverage:%",
+      "factor": "1",
       "raw": {
         "id": "r06",
-        "measure": "unaids_95_target_art_coverage",
+        "measure": "UNAIDS 95-95-95 ART target",
+        "subject": "UNAIDS ART target",
         "value": 95,
         "unit": "%",
         "locale": "dot",
         "source": "paper.txt",
         "location": "line 14",
-        "context": "UNAIDS 95-95-95 target: share of those diagnosed who are on antiretroviral therapy (ART), by 2030"
+        "context": "UNAIDS 95-95-95 target: those diagnosed on antiretroviral therapy (ART) by 2030",
+        "denominator": "people diagnosed with HIV",
+        "quote": "95% of those diagnosed on antiretroviral therapy (ART)"
+      },
+      "result": {
+        "id": "r06",
+        "measure": "coverage",
+        "value": "95",
+        "unit": "%",
+        "source": "paper.txt",
+        "location": "line 14",
+        "context": "UNAIDS 95-95-95 target: those diagnosed on antiretroviral therapy (ART) by 2030",
+        "matched_by": "token:target"
       }
     },
     {
       "id": "r07",
-      "reason": "unmapped_measure",
+      "rule": "decimal-and-linear-scale:coverage:%",
+      "factor": "1",
       "raw": {
         "id": "r07",
-        "measure": "unaids_95_target_viral_suppression",
+        "measure": "UNAIDS 95-95-95 viral suppression target",
+        "subject": "UNAIDS viral suppression target",
         "value": 95,
         "unit": "%",
         "locale": "dot",
         "source": "paper.txt",
         "location": "line 14",
-        "context": "UNAIDS 95-95-95 target: share of those on ART who are virally suppressed, by 2030"
+        "context": "UNAIDS 95-95-95 target: those on ART virally suppressed by 2030",
+        "denominator": "people on antiretroviral therapy",
+        "quote": "95% of those on ART virally suppressed"
+      },
+      "result": {
+        "id": "r07",
+        "measure": "coverage",
+        "value": "95",
+        "unit": "%",
+        "source": "paper.txt",
+        "location": "line 14",
+        "context": "UNAIDS 95-95-95 target: those on ART virally suppressed by 2030",
+        "matched_by": "token:viral suppression"
       }
     },
     {
       "id": "r08",
-      "reason": "unmapped_measure",
+      "rule": "decimal-and-linear-scale:effectiveness:%",
+      "factor": "1",
       "raw": {
         "id": "r08",
-        "measure": "prep_art_hiv_transmission_prevention_effectiveness",
+        "measure": "PrEP and ART prevention effectiveness",
+        "subject": "PrEP and ART as prevention",
         "value": 100,
         "unit": "%",
         "locale": "dot",
         "source": "paper.txt",
         "location": "line 15",
-        "context": "When taken correctly, upper bound of PrEP / ART-as-prevention effectiveness in preventing HIV transmission"
+        "context": "Up-to ceiling of effectiveness in preventing HIV transmission when PrEP and ART as prevention are taken correctly",
+        "denominator": null,
+        "quote": "has been shown to be up to 100% effective in preventing HIV transmission"
+      },
+      "result": {
+        "id": "r08",
+        "measure": "effectiveness",
+        "value": "100",
+        "unit": "%",
+        "source": "paper.txt",
+        "location": "line 15",
+        "context": "Up-to ceiling of effectiveness in preventing HIV transmission when PrEP and ART as prevention are taken correctly",
+        "matched_by": "token:effectiveness"
       }
     },
     {
       "id": "r09",
-      "reason": "unmapped_measure",
+      "rule": "decimal-and-linear-scale:auroc:fraction",
+      "factor": "1",
       "raw": {
         "id": "r09",
-        "measure": "auroc_hiv",
+        "measure": "AUROC",
+        "subject": "Integrated web tool HIV prediction",
         "value": 0.72,
-        "unit": null,
+        "unit": "fraction",
         "locale": "dot",
         "source": "paper.txt",
         "location": "line 48",
-        "context": "Xu et al. 2022 integrated web tool: HIV risk prediction AUROC (dimensionless, 0-1)"
+        "context": "HIV prediction AUROC reported by Xu et al. (2022) integrated web-based STI/HIV risk tool",
+        "denominator": null,
+        "quote": "HIV (AUROC = 0.72)"
+      },
+      "result": {
+        "id": "r09",
+        "measure": "auroc",
+        "value": "0.72",
+        "unit": "fraction",
+        "source": "paper.txt",
+        "location": "line 48",
+        "context": "HIV prediction AUROC reported by Xu et al. (2022) integrated web-based STI/HIV risk tool"
       }
     },
     {
       "id": "r10",
-      "reason": "unmapped_measure",
+      "rule": "decimal-and-linear-scale:auroc:fraction",
+      "factor": "1",
       "raw": {
         "id": "r10",
-        "measure": "auroc_syphilis",
+        "measure": "AUROC",
+        "subject": "Integrated web tool syphilis prediction",
         "value": 0.75,
-        "unit": null,
+        "unit": "fraction",
         "locale": "dot",
         "source": "paper.txt",
         "location": "line 48",
-        "context": "Xu et al. 2022 integrated web tool: syphilis risk prediction AUROC (dimensionless, 0-1)"
+        "context": "Syphilis prediction AUROC reported by Xu et al. (2022) integrated web-based STI/HIV risk tool",
+        "denominator": null,
+        "quote": "syphilis (AUROC = 0.75)"
+      },
+      "result": {
+        "id": "r10",
+        "measure": "auroc",
+        "value": "0.75",
+        "unit": "fraction",
+        "source": "paper.txt",
+        "location": "line 48",
+        "context": "Syphilis prediction AUROC reported by Xu et al. (2022) integrated web-based STI/HIV risk tool"
       }
     },
     {
       "id": "r11",
-      "reason": "unmapped_measure",
+      "rule": "decimal-and-linear-scale:auroc:fraction",
+      "factor": "1",
       "raw": {
         "id": "r11",
-        "measure": "auroc_gonorrhoea",
+        "measure": "AUROC",
+        "subject": "Integrated web tool gonorrhoea prediction",
         "value": 0.73,
-        "unit": null,
+        "unit": "fraction",
         "locale": "dot",
         "source": "paper.txt",
         "location": "line 48",
-        "context": "Xu et al. 2022 integrated web tool: gonorrhoea risk prediction AUROC (dimensionless, 0-1)"
+        "context": "Gonorrhoea prediction AUROC reported by Xu et al. (2022) integrated web-based STI/HIV risk tool",
+        "denominator": null,
+        "quote": "gonorrhoea (AUROC = 0.73)"
+      },
+      "result": {
+        "id": "r11",
+        "measure": "auroc",
+        "value": "0.73",
+        "unit": "fraction",
+        "source": "paper.txt",
+        "location": "line 48",
+        "context": "Gonorrhoea prediction AUROC reported by Xu et al. (2022) integrated web-based STI/HIV risk tool"
       }
     },
     {
       "id": "r12",
-      "reason": "unmapped_measure",
+      "rule": "decimal-and-linear-scale:auroc:fraction",
+      "factor": "1",
       "raw": {
         "id": "r12",
-        "measure": "auroc_chlamydia",
+        "measure": "AUROC",
+        "subject": "Integrated web tool chlamydia prediction",
         "value": 0.67,
-        "unit": null,
+        "unit": "fraction",
         "locale": "dot",
         "source": "paper.txt",
         "location": "line 48",
-        "context": "Xu et al. 2022 integrated web tool: chlamydia risk prediction AUROC (dimensionless, 0-1)"
-      }
-    },
-    {
-      "id": "r13",
-      "reason": "unmapped_measure",
-      "raw": {
-        "id": "r13",
-        "measure": "tb_death_share_plhiv",
-        "value": null,
-        "unit": null,
-        "locale": "dot",
+        "context": "Chlamydia prediction AUROC reported by Xu et al. (2022) integrated web-based STI/HIV risk tool",
+        "denominator": null,
+        "quote": "chlamydia (AUROC = 0.67)"
+      },
+      "result": {
+        "id": "r12",
+        "measure": "auroc",
+        "value": "0.67",
+        "unit": "fraction",
         "source": "paper.txt",
         "location": "line 48",
-        "context": "Estimated share of deaths among people living with HIV attributable to tuberculosis (stated as 'around a third', approx. 33.3%)"
+        "context": "Chlamydia prediction AUROC reported by Xu et al. (2022) integrated web-based STI/HIV risk tool"
       }
-    },
-    {
-      "id": "r14",
-      "reason": "unmapped_measure",
-      "raw": {
-        "id": "r14",
-        "measure": "ml_vs_regression_sensitivity_improvement",
-        "value": null,
-        "unit": null,
-        "locale": "dot",
-        "source": "paper.txt",
-        "location": "line 19",
-        "context": "Balzer et al. comparison of ML (Super Learner) vs traditional risk factors vs logistic-regression risk score; only directional sensitivity/efficiency improvement reported, no numeric values in this article"
-      }
-    }
-  ],
-  "changes": [],
-  "conflicts": [],
-  "input_count": 14,
-  "uncertainties": [
-    {
-      "id": "u1",
-      "type": "unmapped_measure",
-      "severity": "high",
-      "affected_ids": [
-        "r01",
-        "r02",
-        "r03",
-        "r04",
-        "r05",
-        "r06",
-        "r07",
-        "r08",
-        "r09",
-        "r10",
-        "r11",
-        "r12",
-        "r13",
-        "r14"
-      ],
-      "description": "rules.json 的 aliases/metrics 仅覆盖 sensitivity/recall/precision/f1 四种指标；本论文可量化数据（流行病学计数与比例、UNAIDS 覆盖目标、PrEP/ART 有效性、AUROC、TB 死亡占比）均不在这四类中，故 normalize.py 将全部 14 行归入 issues（unmapped_measure），normalized 为空。"
-    },
-    {
-      "id": "u2",
-      "type": "metric_not_covered_by_rules",
-      "severity": "medium",
-      "affected_ids": [
-        "r09",
-        "r10",
-        "r11",
-        "r12"
-      ],
-      "description": "AUROC（0.72/0.75/0.73/0.67）为无量纲判别指标（0-1），不属于 rules.json 覆盖的四个指标；按 SKILL.md 不擅自外推规则，保留原文值，unit 置 null（源文无单位词），无量纲在 context 注明。"
-    },
-    {
-      "id": "u3",
-      "type": "unit_not_converted",
-      "severity": "medium",
-      "affected_ids": [
-        "r03",
-        "r04",
-        "r05",
-        "r06",
-        "r07",
-        "r08"
-      ],
-      "description": "60%/17%/95%/95%/95%/100% 均为原文百分数；因所属 measure 未映射到 sensitivity/recall/precision/f1，未执行 %→fraction 的 0.01 线性换算，保留原生 '%' 与源数值，避免无依据换算。"
-    },
-    {
-      "id": "u4",
-      "type": "value_not_reported",
-      "severity": "high",
-      "affected_ids": [
-        "r14"
-      ],
-      "description": "Balzer 等人比较研究仅报告 ML 'significantly improved ... sensitivity' 的方向性结论，本文未给出具体 sensitivity/efficiency 数值；value=null，未插补。人工复核位置：paper.txt 第 19 行。"
-    },
-    {
-      "id": "u5",
-      "type": "approximate_value_in_words",
-      "severity": "low",
-      "affected_ids": [
-        "r13"
-      ],
-      "description": "'around a third' 为文字约数，未以精密数字出现在原文；value 置 null，raw_value 保留 'a third'，context 注明约 33.3%，不作小数插补。"
-    },
-    {
-      "id": "u6",
-      "type": "source_scope_limitation",
-      "severity": "high",
-      "affected_ids": [],
-      "description": "本文为 perspectives（观点性）文章；作者自建 ML 模型的队列样本量、特征与性能实测值位于 'a manuscript currently under review'（第 33 行所述），未包含于本文，故无本文自身的 sensitivity/recall/precision/F1 实测表可抽取。"
-    },
-    {
-      "id": "u7",
-      "type": "observational_non_causal",
-      "severity": "low",
-      "affected_ids": [
-        "r09",
-        "r10",
-        "r11",
-        "r12",
-        "r14"
-      ],
-      "description": "AUROC 与 Balzer 敏感性结论来自被引用研究（12, 18），本文为叙述性/观点综述；提取时未将观察性/预测性能表述外推为因果。"
     }
   ]
 }

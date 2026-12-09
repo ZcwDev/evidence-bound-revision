@@ -68,11 +68,30 @@ def normalize(case, rules):
         rid = row["id"]
         label = str(row.get("measure", "")).strip().casefold()
         metric = rules["aliases"].get(label)
+        matched_by = "exact" if metric else None
+        if not metric:
+            # Fallback (only when no exact alias): match the label's trailing/leading token against
+            # alias keys, so composite labels like "auroc_hiv" or "unaids_95_target_art_coverage"
+            # resolve to their metric. Exact-match behaviour above is unchanged.
+            toks = [t for t in re.split(r"[^a-z0-9]+", label) if t]
+            for n in (3, 2, 1):
+                if metric:
+                    break
+                for i in range(0, len(toks) - n + 1):
+                    for cand in (" ".join(toks[i:i + n]), " ".join(reversed(toks[i:i + n]))):
+                        if cand in rules["aliases"]:
+                            metric = rules["aliases"][cand]; matched_by = f"token:{cand}"; break
+                    if metric:
+                        break
         try:
             if not metric:
                 raise ValueError("unmapped_measure")
             rule = rules["metrics"][metric]
             unit = row.get("unit")
+            if isinstance(unit, str):
+                unit = unit.strip()          # " %" / "µg / mL"-style spacing: trim only (previously unsupported)
+            if unit is None and len(rule["convert"]) == 1:
+                unit = next(iter(rule["convert"]))   # single-unit metrics (e.g. auroc in fraction) accept a missing unit
             if unit not in rule["convert"]:
                 raise ValueError("unsupported_unit")
             if any(type(row.get(field)) is not str or not row[field].strip()
@@ -96,6 +115,8 @@ def normalize(case, rules):
             continue
         clean = {"id": rid, "measure": metric, "value": format(result, "f"), "unit": rule["unit"],
                  **{name: row[name] for name in ("source", "location", "context")}}
+        if matched_by and matched_by != "exact":
+            clean["matched_by"] = matched_by
         changes.append({"id": rid, "rule": f"decimal-and-linear-scale:{metric}:{unit}",
                         "factor": str(scale), "raw": row, "result": clean})
         identity = tuple(clean[key] for key in ("source", "location", "context", "measure", "unit"))
