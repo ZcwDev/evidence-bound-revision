@@ -71,3 +71,5 @@ python3 /skills/weekly-skill/scripts/multidb_audit.py verify-result
 
 暂无。
 **真实材料 Agent 实跑（2026-12-09，SciX run `14a0e5cd`，scix/dspro-high）**：输入为12 条真实锂电题录。单库快照如实声明 roster；0 重复，PRISMA 12−0=12；三审计 strict 通过。证据与产物：`actual-use/scix-run-14a0e5cd.json`。
+
+**真实多库 Agent 实跑（2026-12-09，SciX run `9ad8643c`）**：输入为真实多库快照（Europe PMC 10 + Crossref 16 + arXiv 5；OpenAlex 429 / Scopus 403 如实记 null）。31→25：6 对跨库重复按 DOI 精确合并，12 条元数据冲突（期刊缩写 vs 全称、作者缩写 vs 全名）保留在 conflicts，1 对标题相似但 DOI 不同的记录进入仲裁队列未合并；PRISMA 31−6=25 守恒；三审计 strict 通过，我方独立重跑 verify-result 通过。证据：`actual-use/scix-run-9ad8643c.json`。

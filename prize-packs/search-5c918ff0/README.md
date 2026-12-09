@@ -62,3 +62,5 @@ sh demo/run_demo.sh
 **运行记录**：`run-record.json` → `practical_use_demo`（命令、退出码、耗时）；技能文件哈希在升级前后一致（`skill_files_untouched: true`），本次只增加了演示与说明文件。
 **真实科研场景适配（2026-12-09，单调改进）**：文本输入增加编码兜底（UTF-8 优先、失败才试 GB18030/CP1252/Latin-1），中文机构导出的 GB18030 文件不再崩溃或读成乱码；对原本能处理的输入输出逐字节不变，回归：演示退出码与打补丁前一致。
 **真实材料 Agent 实跑（2026-12-09，SciX run `14a0e5cd`，scix/dspro-high）**：输入为12 条真实锂电题录。单库快照如实声明 roster；0 重复，PRISMA 12−0=12；三审计 strict 通过。证据与产物：`actual-use/scix-run-14a0e5cd.json`。
+
+**真实多库 Agent 实跑（2026-12-09，SciX run `9ad8643c`）**：输入为真实多库快照（Europe PMC 10 + Crossref 16 + arXiv 5；OpenAlex 429 / Scopus 403 如实记 null）。31→25：6 对跨库重复按 DOI 精确合并，12 条元数据冲突（期刊缩写 vs 全称、作者缩写 vs 全名）保留在 conflicts，1 对标题相似但 DOI 不同的记录进入仲裁队列未合并；PRISMA 31−6=25 守恒；三审计 strict 通过，我方独立重跑 verify-result 通过。证据：`actual-use/scix-run-9ad8643c.json`。
