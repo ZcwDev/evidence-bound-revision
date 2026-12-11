@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "result_path": "example/minimal/result.json",
+  "corpus_dir": "example/minimal/input",
+  "workorder_path": null,
+  "status": "partial",
+  "errors": [],
+  "warnings": [],
+  "summary": {
+    "expected_documents": 2,
+    "covered_documents": 2,
+    "included_matrix_rows": 2,
+    "secondary_audit_rows": 0,
+    "unreadable_documents": 0,
+    "total_cells": 2,
+    "not_reported_cells": 0,
+    "blocking_mismatched_axes": [],
+    "error_count": 0,
+    "warning_count": 0
+  }
+}

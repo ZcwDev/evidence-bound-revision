@@ -1,0 +1,53 @@
+{
+  "case_id": "synthetic-unit-comparison",
+  "status": "partial",
+  "sources": [
+    {"source_document_id": "study_a", "path": "study_a.md"},
+    {"source_document_id": "study_b", "path": "study_b.md"}
+  ],
+  "comparison_matrix": [
+    {
+      "source_document_id": "study_a",
+      "metric": "dissolved concentration under protocol P",
+      "fields": {
+        "value": {
+          "value": 4,
+          "units": "mg/L",
+          "paragraph_id": "study_a.md#L3",
+          "locator": "study_a.md#L3",
+          "quote": "Measured dissolved concentration under protocol P was 4 mg/L."
+        }
+      }
+    },
+    {
+      "source_document_id": "study_b",
+      "metric": "dissolved concentration under protocol P",
+      "fields": {
+        "value": {
+          "value": 6,
+          "units": "µg/mL",
+          "paragraph_id": "study_b.md#L3",
+          "locator": "study_b.md#L3",
+          "quote": "Measured dissolved concentration under protocol P was 6 µg/mL."
+        }
+      }
+    }
+  ],
+  "evidence_synthesis": {
+    "verdicts": [
+      {
+        "verdict": "conditional_divergence",
+        "source_document_ids": ["study_a", "study_b"],
+        "unit_conversion_formula": "1 mg/L = 1 µg/mL",
+        "converted_values": {"study_a": 4, "study_b": 6},
+        "converted_units": "mg/L",
+        "reported_difference": "Study B reports 2 mg/L more than Study A after unit conversion."
+      }
+    ]
+  },
+  "pooling_decision": {
+    "decision": "not_pooled",
+    "rationale": "The two reports provide no sampling uncertainty or sample size."
+  },
+  "uncertainties": ["The demonstration records concentrations only. Sampling uncertainty and sample sizes are not reported."]
+}
