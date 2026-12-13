@@ -1,0 +1,25 @@
+{
+  "note": "ILLUSTRATIVE EXAMPLE ONLY - NOT A FORMAL BENCHMARK OUTPUT",
+  "case_id": "example-synthetic-001",
+  "status": "partial",
+  "recommendation": "major_revision",
+  "sources": [
+    {
+      "name": "manuscript.txt",
+      "available": true,
+      "status": "verified"
+    },
+    {
+      "name": "Supplementary File S1 (analysis scripts and raw data)",
+      "available": false,
+      "status": "unavailable"
+    }
+  ],
+  "missing_supplements": [
+    "Supplementary File S1 (analysis scripts and raw de-identified data)"
+  ],
+  "uncertainties": [
+    "Supplementary File S1 (analysis scripts and raw data) is unavailable, so exact p-values and secondary model assumptions could not be independently re-executed."
+  ],
+  "summary": "Illustrative audit identified 2 major issues (percentage recalculation discrepancy and mismatched independent t-test without multiplicity adjustment)."
+}

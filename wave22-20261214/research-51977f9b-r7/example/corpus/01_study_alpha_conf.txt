@@ -1,0 +1,5 @@
+[EXAMPLE ONLY - NOT A FORMAL BENCHMARK CASE]
+Title: Conference Abstract of Study Alpha (Synthetic Example)
+Study: Study Alpha (S1)
+Methods: Randomized bench comparison (n=20 samples), preliminary run.
+Results: Mean throughput improved by 12% vs baseline (Section 2, para 1).
