@@ -1,0 +1,82 @@
+{
+  "case_id": "C01",
+  "mode": "audit",
+  "domain": "材料科学",
+  "subfield": "多孔材料的气体吸附与孔结构表征",
+  "scope": [
+    "孔宽分类",
+    "表面积",
+    "孔体积",
+    "气体吸附等温线"
+  ],
+  "target_term_count": 6,
+  "case_input": "input/public-task/cases/C01/input.json",
+  "input_files": [
+    "input/public-task/materials/brief.json",
+    "input/public-task/materials/sources.json",
+    "input/public-task/materials/existing-library.json",
+    "input/public-task/output-requirements.md"
+  ],
+  "configuration": "以 C01 的 audit 参数、范围和输出路径为准。变更请求与重复来源入口均为 null。六项是范围目标。",
+  "input_version": "author-public-task@1.0",
+  "published_input_commit": "497c83f00bad22d98e0f53eab36e1bd62515dd11",
+  "input_library_version": "author-fixture-0.1",
+  "output_library_version": "author-fixture-0.2-c01-audit",
+  "method": {
+    "name": "source-linked-bilingual-terminology",
+    "version": "r2-local",
+    "files_read": [
+      "skill/SKILL.md",
+      "skill/references/output-checks.md"
+    ],
+    "sha256": {
+      "SKILL.md": "78d38dd3b65d56f94ac1a459135c876dc4c3a5ca2a0d0ff8d54800414774cb03",
+      "references/output-checks.md": "8a538b87e508083bfe643d5a729334b824ec4837083333abf4af762445a59a93"
+    }
+  },
+  "model": "gpt-6.2-sol",
+  "requested_reasoning_effort": "xhigh",
+  "model_settings_source": "本臂运行清单，实际生效设置和请求计数由原生记录独立核对",
+  "requested_limits": {
+    "wall_minutes": 20,
+    "agent_steps": 40
+  },
+  "tools": [
+    "Codex 运行摘要",
+    "functions.exec / exec_command",
+    "zsh",
+    "rg",
+    "cat",
+    "date",
+    "python3 3.9.6"
+  ],
+  "network_policy": "offline_materials_only",
+  "external_source_network_used": false,
+  "time": {
+    "started_at": null,
+    "manifest_created_at": "2026-12-02T19:18:34.449536+00:00",
+    "first_observed_at": "2026-12-03T03:19:05+08:00",
+    "deliverables_written_at": "2026-12-03T03:21:06+08:00",
+    "note": "首个本地时钟读数取得时正在读取输入，清单创建时间也不是实际起点。精确起止、耗时及请求数待原生记录核对。"
+  },
+  "current_reading_scope": "双语术语工作使用本案三张来源卡及其引文、定位和转述，实际原件全文未读。",
+  "outputs": "input/run-outputs/C01",
+  "raw_output": "input/run-outputs/C01/raw/output.json",
+  "raw_format": "以文件名为键、每份原始 UTF-8 文本为值的首版原样归档",
+  "human_edits": [],
+  "limitations": [
+    "现有卡片内容不足以确认孔容与中孔的历史中文别名地位。",
+    "实际可读短摘录不足以制定孔宽分类精确端点规则，部分定义依据卡片的有界转述。",
+    "本轮未访问原件，也无人工专家复核。"
+  ],
+  "post_archive_edits": [
+    {
+      "actor": "agent",
+      "files": [
+        "evidence.json",
+        "summary.md"
+      ],
+      "reason": "把等温线与比表面积定义的来源说明收紧到提供的编者转述，避免推断原件的相邻段落或排版。"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "topics": [
+    "孔宽分类的三种尺度",
+    "表面积的质量归一化",
+    "孔体积与孔径区分",
+    "恒温吸附量与平衡气压的关系"
+  ],
+  "target_term_count": 6,
+  "instructions": "从给定有限原文、定位和明确标注的编者笔记整理中英术语；短引文只能复制quote，不能把笔记改标为原文。不得补查网络或假称全文已读。",
+  "configuration_priority": "Shared default for the initial six-concept build; per-case input overrides mode, scope, quantity and output directory."
+}

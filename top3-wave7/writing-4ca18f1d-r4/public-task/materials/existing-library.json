@@ -1,0 +1,90 @@
+{
+  "library_version": "author-fixture-0.1",
+  "provenance": "Author-created flawed development fixture, not an actual prior terminology resource or official answer.",
+  "terms": [
+    {
+      "term_id": "T001",
+      "zh": "微孔",
+      "en": "micropores",
+      "definition": "孔径严格小于2 nm，2 nm一律排除",
+      "subfield": "多孔材料气体吸附",
+      "usage_boundary": "旧表待核验",
+      "aliases": [],
+      "evidence_ids": [],
+      "status": "collected",
+      "status_reason": "模拟旧表，未经核验"
+    },
+    {
+      "term_id": "T002",
+      "zh": "介孔",
+      "en": "mesopore",
+      "definition": "孔尺寸2至50 nm",
+      "subfield": "多孔材料气体吸附",
+      "usage_boundary": "旧表待核验",
+      "aliases": [],
+      "evidence_ids": [],
+      "status": "collected",
+      "status_reason": "模拟旧表，未经核验"
+    },
+    {
+      "term_id": "T003",
+      "zh": "大孔",
+      "en": "macropore",
+      "definition": "孔宽超过50 nm",
+      "subfield": "多孔材料气体吸附",
+      "usage_boundary": "旧表待核验",
+      "aliases": [],
+      "evidence_ids": [],
+      "status": "collected",
+      "status_reason": "模拟旧表，未经核验"
+    },
+    {
+      "term_id": "T004",
+      "zh": "比表面积",
+      "en": "specific surface area",
+      "definition": "单位质量的固体表面积",
+      "subfield": "多孔材料气体吸附",
+      "usage_boundary": "旧表待核验",
+      "aliases": [],
+      "evidence_ids": [],
+      "status": "collected",
+      "status_reason": "模拟旧表，未经核验"
+    },
+    {
+      "term_id": "T005",
+      "zh": "孔容",
+      "en": "pore diameter",
+      "definition": "孔的体积，与孔径是同一个量",
+      "subfield": "多孔材料气体吸附",
+      "usage_boundary": "旧表待核验",
+      "aliases": [],
+      "evidence_ids": [],
+      "status": "collected",
+      "status_reason": "模拟旧表，未经核验"
+    },
+    {
+      "term_id": "T006",
+      "zh": "等温线",
+      "en": "isotherm",
+      "definition": "恒温下吸附量与平衡气压的曲线",
+      "subfield": "多孔材料气体吸附",
+      "usage_boundary": "旧表待核验",
+      "aliases": [],
+      "evidence_ids": [],
+      "status": "collected",
+      "status_reason": "模拟旧表，未经核验"
+    },
+    {
+      "term_id": "T007",
+      "zh": "中孔",
+      "en": "mesopores",
+      "definition": "与T002重复的复数词形",
+      "subfield": "多孔材料气体吸附",
+      "usage_boundary": "旧表待核验",
+      "aliases": [],
+      "evidence_ids": [],
+      "status": "collected",
+      "status_reason": "模拟旧表，未经核验"
+    }
+  ]
+}

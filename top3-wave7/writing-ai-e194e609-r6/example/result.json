@@ -1,0 +1,21 @@
+{
+  "case_id": "EXAMPLE-EN-01",
+  "status": "completed",
+  "result": [
+    {
+      "target_id": "E01",
+      "replacement_text": "Acoustic sensors track alpine permafrost while maintaining stability at 150 mA cm^-2 [1]. Across 48 borehole sites, thaw depth rose by 12.7% (p = 0.042, 95% CI [1.2, 3.4]) above the 3.5 mm baseline (Chen et al., 2022), whereas subsurface moisture changes did not reach significance on dry slopes. Because these observations come from single-aspect basins, they cannot be generalized elsewhere. Every sensor array must be calibrated before the planned multi-site validation begins.",
+      "fidelity_checklist": [
+        "Preserved exact current density (150 mA cm^-2), sample size (48), thaw depth rise (12.7%), p = 0.042, 95% CI [1.2, 3.4], and 3.5 mm baseline.",
+        "Kept citations [1] and (Chen et al., 2022) anchored to their original claims.",
+        "Preserved negation scope (did not reach significance; cannot be generalized), normative modal (must), and planned validation status.",
+        "Removed AI clichés, stacked transitions, nominalizations, and participle tail-clause while increasing sentence-length burstiness."
+      ]
+    }
+  ],
+  "evidence": {
+    "source": "source_passage.txt",
+    "rewrite": "rewritten_passage.txt"
+  },
+  "uncertainties": []
+}
