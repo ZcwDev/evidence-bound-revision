@@ -1,0 +1,72 @@
+{
+  "direction": "TB",
+  "title": "Signal processing",
+  "nodes": [
+    {
+      "id": "A",
+      "label": "Acquire spectra",
+      "layer": 0
+    },
+    {
+      "id": "B",
+      "label": "Calibrate",
+      "layer": 1
+    },
+    {
+      "id": "C",
+      "label": "Estimate noise",
+      "layer": 1
+    },
+    {
+      "id": "D",
+      "label": "Evaluate fit",
+      "layer": 2
+    },
+    {
+      "id": "E",
+      "label": "Archive",
+      "layer": 3,
+      "fill": "#D6EFEB",
+      "stroke": "#00665E"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "A",
+      "target": "B",
+      "relation": "flow"
+    },
+    {
+      "id": "e2",
+      "source": "A",
+      "target": "C",
+      "relation": "flow"
+    },
+    {
+      "id": "e3",
+      "source": "B",
+      "target": "D",
+      "relation": "flow"
+    },
+    {
+      "id": "e4",
+      "source": "C",
+      "target": "D",
+      "relation": "flow"
+    },
+    {
+      "id": "e5",
+      "source": "D",
+      "target": "E",
+      "relation": "flow"
+    },
+    {
+      "id": "e6",
+      "source": "D",
+      "target": "A",
+      "relation": "feedback",
+      "label": "repeat"
+    }
+  ]
+}
