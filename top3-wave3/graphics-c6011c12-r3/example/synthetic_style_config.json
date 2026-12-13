@@ -1,0 +1,101 @@
+{
+  "schema_version": "3.0",
+  "synthetic_example": true,
+  "series_id": "synthetic-g01-demo-r3",
+  "palette_name": "Okabe-Ito (colorblind-safe)",
+  "palette": {
+    "Catalyst_A": "#0072B2",
+    "Catalyst_B": "#D55E00",
+    "accent": "#009E73",
+    "text_primary": "#1A1A1A",
+    "text_secondary": "#4D4D4D",
+    "grid": "#D9D9D9",
+    "missing_marker": "#7F7F7F",
+    "background": "#FFFFFF",
+    "role_input_fill": "#E6F2FA",
+    "role_input_stroke": "#0072B2",
+    "role_process_fill": "#E6F5F0",
+    "role_process_stroke": "#009E73",
+    "role_detector_fill": "#F8ECF3",
+    "role_detector_stroke": "#CC79A7"
+  },
+  "typography": {
+    "font_family": "DejaVu Sans",
+    "allowed_fonts": ["DejaVu Sans", "Arial", "Helvetica"],
+    "min_font_pt": 10.0,
+    "sizes_pt": {
+      "panel_label": 13.0,
+      "title": 12.0,
+      "axis_label": 11.0,
+      "tick_label": 10.0,
+      "legend": 10.0,
+      "annotation": 10.0,
+      "caption": 10.0
+    }
+  },
+  "strokes": {
+    "line_width": 2.0,
+    "axis_linewidth": 1.1,
+    "error_bar_linewidth": 1.4,
+    "error_bar_capsize": 4.0,
+    "marker_size": 6.5
+  },
+  "schematic": {
+    "node_stroke_width": 1.6,
+    "connector_stroke_width": 1.6,
+    "corner_radius": 8.0,
+    "arrow_head_length": 9.0,
+    "arrow_head_width": 6.0,
+    "node_width": 156.0,
+    "node_height": 68.0,
+    "node_spacing_x": 48.0,
+    "node_spacing_y": 42.0,
+    "padding": 40.0,
+    "icon_size": 22.0,
+    "role_styles": {
+      "input": {"fill": "#E6F2FA", "stroke": "#0072B2"},
+      "process": {"fill": "#E6F5F0", "stroke": "#009E73"},
+      "detector": {"fill": "#F8ECF3", "stroke": "#CC79A7"}
+    }
+  },
+  "panel_labels": {
+    "style": "lowercase",
+    "weight": "bold",
+    "alignment": "top_left_axes"
+  },
+  "series_styles": {
+    "Catalyst_A": {
+      "label": "Catalyst A",
+      "color": "#0072B2",
+      "marker": "o",
+      "linestyle": "-",
+      "linewidth": 2.0,
+      "marker_size": 6.5
+    },
+    "Catalyst_B": {
+      "label": "Catalyst B",
+      "color": "#D55E00",
+      "marker": "s",
+      "linestyle": "--",
+      "linewidth": 2.0,
+      "marker_size": 6.5
+    }
+  },
+  "layout": {
+    "figure_size_in": [7.0, 4.6],
+    "dpi": 300,
+    "orientation": "landscape",
+    "despine_top_right": true,
+    "tight_pad_in": 0.15
+  },
+  "asset_mapping": {
+    "stage_reactor": {
+      "asset": "assets/icon_reactor_v1.png",
+      "role": "upstream_vessel"
+    },
+    "stage_detector": {
+      "asset": "assets/icon_detector_v1.png",
+      "role": "optical_readout"
+    }
+  }
+}

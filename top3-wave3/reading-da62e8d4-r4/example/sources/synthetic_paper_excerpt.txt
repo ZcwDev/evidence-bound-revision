@@ -1,0 +1,10 @@
+SYNTHETIC PAPER EXCERPT (ILLUSTRATIVE ONLY — NOT A REAL BENCHMARK CASE)
+Section 3.1 Experimental Setup
+All regression models are trained on the held-out validation split (n = 200) using ridge-regularized gradient descent.
+The paper specifies learning_rate = 0.01, regularization_lambda = 0.05, and fixed random seed = 42.
+Original full benchmark dataset (original_pmlb_full.csv) is referenced in Appendix B but not bundled in this synthetic trial.
+
+Table 1: Reported Validation Metrics (Synthetic Trial)
+Method: Paper-Reference Ridge Solver
+Validation RMSE = 0.2450 (pre-declared tolerance: abs_tol = 0.010, rel_tol = 0.02)
+Validation R2 = 0.912 (pre-declared tolerance: abs_tol = 0.015, rel_tol = 0.02)
