@@ -1,0 +1,9 @@
+Example Synthetic Manuscript: Observational Cohort Study of Biomarker X
+Section 1. Methods
+Total enrollment was 120 adult patients from a single hospital between 2023 and 2024.
+Patients were evaluated at baseline and 12 months using paired serum assays.
+We compared 12 secondary biomarker outcomes using unadjusted independent two-sample t-tests at alpha = 0.05.
+Section 2. Results
+Among all enrolled patients, 60/120 (68%) achieved the primary clinical response.
+Table 1 summarizes baseline characteristics and unadjusted p-values across 12 outcomes.
+Supplementary analysis scripts and raw de-identified data are referenced as Supplementary File S1 (not attached).
