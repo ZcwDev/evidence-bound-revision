@@ -1,0 +1,9 @@
+{
+  "_example_notice": "SYNTHETIC EXAMPLE ONLY - NOT A FORMAL CASE INPUT OR OUTPUT",
+  "case_id": "example-case-001",
+  "required_queries": ["Q1", "Q2", "Q3"],
+  "required_facets": ["topic_core", "evaluation_metric"],
+  "inclusion_criteria": ["peer_reviewed_or_preprint", "window_2020_2025"],
+  "exclusion_criteria": ["retracted", "editorial_only"],
+  "excluded_ids": ["10.1234/example-retracted"]
+}

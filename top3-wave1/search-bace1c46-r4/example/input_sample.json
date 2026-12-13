@@ -1,0 +1,22 @@
+{
+  "is_example": true,
+  "case_id": "example-quality-001",
+  "task": "Illustrative critical appraisal of one RCT full text and one abstract-only observational cohort.",
+  "papers": [
+    {
+      "paper_id": "example-rct-01",
+      "title": "Illustrative Randomized Trial of Intervention A vs Placebo",
+      "study_design": "rct",
+      "full_text_available": true,
+      "industry_funded": true
+    },
+    {
+      "paper_id": "example-cohort-02",
+      "title": "Illustrative Observational Cohort (Abstract Only)",
+      "study_design": "cohort",
+      "abstract_only": true,
+      "full_text_available": false,
+      "is_preprint": true
+    }
+  ]
+}

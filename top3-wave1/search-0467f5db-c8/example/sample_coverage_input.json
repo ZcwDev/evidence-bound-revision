@@ -1,0 +1,44 @@
+{
+  "_example_notice": "SYNTHETIC EXAMPLE ONLY - NOT A FORMAL CASE INPUT OR OUTPUT",
+  "case_id": "example-coverage-001",
+  "reference": [
+    {
+      "id": "REF-1",
+      "doi": "10.1234/example-alpha",
+      "title": "Synthetic Example Study on Retrieval Audits",
+      "author": "Smith",
+      "year": 2023,
+      "source": "example_review_table_1"
+    },
+    {
+      "id": "REF-2",
+      "doi": "10.1234/example-beta",
+      "title": "Synthetic Example Study on Omission Taxonomy",
+      "author": "Chen",
+      "year": 2024,
+      "source": "example_review_table_1"
+    }
+  ],
+  "queries": [
+    {
+      "id": "Q1",
+      "phase": "baseline",
+      "source": "crossref",
+      "query": "retrieval audit",
+      "status": "complete",
+      "records": [
+        {"doi": "https://doi.org/10.1234/example-alpha", "title": "Synthetic Example Study on Retrieval Audits", "author": "Smith", "year": 2023}
+      ]
+    },
+    {
+      "id": "Q2",
+      "phase": "supplement",
+      "source": "europepmc",
+      "query": "omission taxonomy",
+      "status": "complete",
+      "records": [
+        {"doi": "10.1234/example-beta", "title": "Synthetic Example Study on Omission Taxonomy", "author": "Chen", "year": 2024}
+      ]
+    }
+  ]
+}

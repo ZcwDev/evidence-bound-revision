@@ -1,0 +1,48 @@
+{
+  "_example_notice": "SYNTHETIC EXAMPLE ONLY - NOT A FORMAL CASE INPUT OR OUTPUT",
+  "case_id": "example-case-001",
+  "status": "partial",
+  "queries": [
+    {
+      "id": "Q1",
+      "source": "crossref",
+      "facets": ["topic_core"],
+      "status": "complete",
+      "hit_count": 2,
+      "records": [{"id": "ex-1", "doi": "10.1234/example-alpha"}]
+    },
+    {
+      "id": "Q2",
+      "source": "europepmc",
+      "facets": ["evaluation_metric"],
+      "status": "complete",
+      "hit_count": 0,
+      "records": []
+    },
+    {
+      "id": "Q3",
+      "source": "publisher_api",
+      "facets": ["evaluation_metric"],
+      "status": "rate_limited",
+      "http_status": 429,
+      "error": "HTTP 429 Too Many Requests",
+      "records": []
+    }
+  ],
+  "incomplete_queries": ["Q3"],
+  "criteria_checks": {
+    "peer_reviewed_or_preprint": true,
+    "window_2020_2025": true,
+    "retracted": true,
+    "editorial_only": true
+  },
+  "final_synthesis": [
+    {
+      "id": "ex-1",
+      "doi": "10.1234/example-alpha",
+      "verified": true,
+      "excluded": false,
+      "retracted": false
+    }
+  ]
+}

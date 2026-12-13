@@ -1,0 +1,39 @@
+{
+  "_example_notice": "SYNTHETIC EXAMPLE ONLY - NOT A FORMAL CASE INPUT OR OUTPUT",
+  "records": [
+    {
+      "id": "ex-1",
+      "doi": "https://doi.org/10.1234/Example-Alpha",
+      "pmid": "12345678",
+      "title": "Synthetic Example Study on Retrieval Audits",
+      "author": "Alice Smith",
+      "year": 2023,
+      "venue": "Journal of Example Methods",
+      "source": "crossref",
+      "query_id": "Q1",
+      "evidence": "example_crossref.json#/items/0"
+    },
+    {
+      "id": "ex-2",
+      "doi": "doi:10.1234/example-alpha",
+      "title": "Synthetic Example Study on Retrieval Audits",
+      "author": "Smith, A.",
+      "year": 2024,
+      "venue": "Example Methods Letters",
+      "source": "europepmc",
+      "query_id": "Q1",
+      "evidence": "example_epmc.json#/resultList/0"
+    },
+    {
+      "id": "ex-3",
+      "arxiv_id": "arXiv:2401.00001v2",
+      "title": "Synthetic Example Preprint on Coverage Metrics",
+      "author": "Bob Chen",
+      "year": 2024,
+      "venue": "arXiv",
+      "source": "arxiv",
+      "query_id": "Q2",
+      "evidence": "example_arxiv.json#/entries/0"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "is_example": true,
+  "case_id": "example-quality-001",
+  "status": "partial_completed",
+  "sources": [
+    "/input/example-rct-01.pdf",
+    "/input/example-cohort-02-abstract.txt"
+  ],
+  "uncertainties": [
+    "example-cohort-02 is abstract-only and a preprint; full-text RoB domains marked insufficient_information."
+  ],
+  "appraisals": [
+    {
+      "paper_id": "example-rct-01",
+      "study_design": "rct",
+      "framework": "RoB 2",
+      "reporting_checklist": "CONSORT",
+      "overall_risk": "some_concerns",
+      "aggregation_rule": "RoB 2: no high-risk domains and >=1 some_concerns domain -> overall some_concerns.",
+      "domains": [
+        {
+          "domain": "randomization_process",
+          "judgment": "no_indication",
+          "quote": "Participants were allocated 1:1 via central interactive web randomization with concealed block sizes.",
+          "locator": "p. 3, Methods §2.1"
+        },
+        {
+          "domain": "missing_outcome_data",
+          "judgment": "probable",
+          "quote": "Follow-up at 12 months was incomplete for 18% of participants in the control arm vs 9% in intervention.",
+          "locator": "p. 5, Results, Figure 1"
+        },
+        {
+          "domain": "selection_of_reported_result",
+          "judgment": "insufficient_information",
+          "quote": "",
+          "locator": "Protocol supplement unavailable"
+        }
+      ],
+      "statistics": {
+        "sample_size": 240,
+        "p_value": 0.032,
+        "confidence_interval": [1.05, 2.41],
+        "attrition_rate": 13.5
+      },
+      "red_flags": [
+        "industry_funded: Sponsor funded the trial; independent DSMB noted on p. 2."
+      ],
+      "grade": {
+        "starting_level": "High",
+        "downgrades": {
+          "risk_of_bias": 1,
+          "inconsistency": 0,
+          "indirectness": 0,
+          "imprecision": 0,
+          "publication_bias": 0
+        },
+        "upgrades": 0,
+        "final_certainty": "Moderate"
+      },
+      "human_review": {
+        "needs_adjudication": true,
+        "borderline_domains": ["missing_outcome_data"],
+        "adjudication_rule": "Second reviewer verifies sensitivity analysis in supplement before finalizing RoB 2 D3."
+      }
+    },
+    {
+      "paper_id": "example-cohort-02",
+      "study_design": "cohort",
+      "framework": "ROBINS-I",
+      "reporting_checklist": "STROBE",
+      "abstract_only": true,
+      "overall_risk": "insufficient_information",
+      "domains": [
+        {
+          "domain": "confounding",
+          "judgment": "insufficient_information",
+          "locator": "Abstract only — Methods/Tables unavailable"
+        },
+        {
+          "domain": "missing_data",
+          "judgment": "insufficient_information",
+          "locator": "Abstract only — full text missing"
+        }
+      ],
+      "red_flags": [
+        "preprint: Un-peer-reviewed manuscript.",
+        "missing_material: Full text unavailable; only abstract provided."
+      ],
+      "grade": {
+        "starting_level": "Low",
+        "downgrades": 1,
+        "upgrades": 0,
+        "final_certainty": "Very Low"
+      }
+    }
+  ]
+}

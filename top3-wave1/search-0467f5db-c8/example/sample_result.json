@@ -1,0 +1,14 @@
+{
+  "_example_notice": "SYNTHETIC EXAMPLE ONLY - NOT A FORMAL CASE INPUT OR OUTPUT",
+  "case_id": "example-case-001",
+  "status": "partial",
+  "sources": [
+    {"source": "crossref", "status": "complete", "evidence": "example_crossref.json"},
+    {"source": "europepmc", "status": "complete", "evidence": "example_epmc.json"},
+    {"source": "publisher_api", "status": "rate_limited", "http_status": 429, "evidence": "example_pub_429.json"}
+  ],
+  "incomplete_queries": ["Q3"],
+  "uncertainties": [
+    "publisher_api returned HTTP 429 rate limit on Q3; coverage is a lower bound over observed sources only."
+  ]
+}
