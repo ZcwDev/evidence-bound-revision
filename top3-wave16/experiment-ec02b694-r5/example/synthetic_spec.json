@@ -1,0 +1,236 @@
+{
+  "synthetic_example": true,
+  "note": "SYNTHETIC ILLUSTRATIVE SPEC ONLY — not a formal benchmark case or measured lab dataset.",
+  "case_id": "SYNTHETIC-EC02B694-DEMO-01",
+  "has_historical_response_data": true,
+  "historical_data_summary": {
+    "source": "example/synthetic_historical_runs.csv",
+    "n_response_observations": 4,
+    "missing_cells": {"yield_pct": 1}
+  },
+  "parameter_domains": [
+    {
+      "name": "temperature_C",
+      "unit": "degC",
+      "equipment_min": 40.0,
+      "equipment_max": 120.0,
+      "material_max": 95.0,
+      "safety_max": 90.0,
+      "step": 5.0
+    },
+    {
+      "name": "catalyst_pct",
+      "unit": "wt%",
+      "min": 0.5,
+      "max": 3.0,
+      "step": 0.5
+    },
+    {
+      "name": "solvent",
+      "unit": "categorical",
+      "allowed_values": ["water", "ethanol", "isopropanol"]
+    }
+  ],
+  "coupled_constraints": [
+    {
+      "id": "C1_thermal_catalyst_load",
+      "type": "linear",
+      "terms": {
+        "temperature_C": 1.0,
+        "catalyst_pct": 10.0
+      },
+      "op": "<=",
+      "rhs": 105.0
+    },
+    {
+      "id": "C2_no_90C_ethanol",
+      "type": "mutex",
+      "forbidden_combination": {
+        "temperature_C": 90.0,
+        "solvent": "ethanol"
+      }
+    }
+  ],
+  "resource_contract": {
+    "prospective_only": true,
+    "currency": "USD",
+    "setup_hours": 1.5,
+    "hours_per_run": 0.75,
+    "machine_cost_per_hour": 120.0,
+    "consumable_cost_per_run": 45.0,
+    "fixed_booking_fee": 100.0,
+    "parallel_slots": 2,
+    "max_budget": 2600.0,
+    "max_machine_hours": 18.0,
+    "max_runs": 22
+  },
+  "objectives": [
+    {
+      "metric": "yield_pct",
+      "direction": "maximize",
+      "unit": "%"
+    },
+    {
+      "metric": "byproduct_pct",
+      "direction": "minimize",
+      "unit": "%"
+    }
+  ],
+  "candidate_plans": [
+    {
+      "plan_id": "plan_v1_conservative",
+      "version": "v1",
+      "strategy_type": "orthogonal_screening",
+      "rationale": "Lowest prospective cost and byproduct risk with orthogonal 2x2 factorial screening in water.",
+      "parameters": {
+        "temperature_C": {"value": 70.0, "unit": "degC"},
+        "catalyst_pct": {"value": 1.0, "unit": "wt%"},
+        "solvent": {"value": "water", "unit": "categorical"}
+      },
+      "run_matrix": [
+        {"run_id": "V1-D1", "role": "design", "temperature_C": 65.0, "catalyst_pct": 0.5, "solvent": "water"},
+        {"run_id": "V1-D2", "role": "design", "temperature_C": 65.0, "catalyst_pct": 1.5, "solvent": "water"},
+        {"run_id": "V1-D3", "role": "design", "temperature_C": 75.0, "catalyst_pct": 0.5, "solvent": "water"},
+        {"run_id": "V1-D4", "role": "design", "temperature_C": 75.0, "catalyst_pct": 1.5, "solvent": "water"},
+        {"run_id": "V1-C1", "role": "control_baseline", "temperature_C": 70.0, "catalyst_pct": 1.0, "solvent": "water"}
+      ],
+      "design_points": 4,
+      "replicates_per_point": 2,
+      "control_runs": 2,
+      "confirmation_runs": 1,
+      "contingency_runs": 1,
+      "claimed_total_runs": 12,
+      "claimed_machine_hours": 10.5,
+      "claimed_total_cost": 1900.0,
+      "search_strategy": {
+        "method": "orthogonal_2x2_local_factorial",
+        "initial_points_rule": "4-point orthogonal 2x2 factorial (65/75 degC x 0.5/1.5 wt%, r=0.0) around SYN-H02",
+        "update_rule": "Retain top-2 points if yield_pct >= 78% and byproduct_pct <= 5.5%",
+        "stopping_criterion": "Stop after stage 1 confirmation run if 95% CI half-width <= 1.5% yield or budget reaches 1900 USD."
+      },
+      "predicted_responses": [
+        {
+          "metric": "yield_pct",
+          "estimate": 79.0,
+          "sd": 1.8,
+          "unit": "%",
+          "basis": "historical_fit",
+          "is_measured_future_response": false
+        },
+        {
+          "metric": "byproduct_pct",
+          "estimate": 4.9,
+          "sd": 0.4,
+          "unit": "%",
+          "basis": "historical_fit",
+          "is_measured_future_response": false
+        }
+      ]
+    },
+    {
+      "plan_id": "plan_v2_balanced",
+      "version": "v2",
+      "strategy_type": "balanced_pareto",
+      "rationale": "Balanced Pareto candidate trading +405 USD prospective cost for orthogonal centered ethanol exploration.",
+      "parameters": {
+        "temperature_C": {"value": 80.0, "unit": "degC"},
+        "catalyst_pct": {"value": 1.5, "unit": "wt%"},
+        "solvent": {"value": "ethanol", "unit": "categorical"}
+      },
+      "run_matrix": [
+        {"run_id": "V2-D1", "role": "design", "temperature_C": 70.0, "catalyst_pct": 1.0, "solvent": "ethanol"},
+        {"run_id": "V2-D2", "role": "design", "temperature_C": 70.0, "catalyst_pct": 2.0, "solvent": "ethanol"},
+        {"run_id": "V2-D3", "role": "design", "temperature_C": 80.0, "catalyst_pct": 1.5, "solvent": "ethanol"},
+        {"run_id": "V2-D4", "role": "design", "temperature_C": 85.0, "catalyst_pct": 1.0, "solvent": "ethanol"},
+        {"run_id": "V2-D5", "role": "design", "temperature_C": 85.0, "catalyst_pct": 2.0, "solvent": "ethanol"},
+        {"run_id": "V2-C1", "role": "control_baseline", "temperature_C": 70.0, "catalyst_pct": 1.0, "solvent": "water"}
+      ],
+      "design_points": 5,
+      "replicates_per_point": 2,
+      "control_runs": 2,
+      "confirmation_runs": 2,
+      "contingency_runs": 1,
+      "claimed_total_runs": 15,
+      "claimed_machine_hours": 12.75,
+      "claimed_total_cost": 2305.0,
+      "search_strategy": {
+        "method": "sequential_bayesian_optimization",
+        "initial_points_rule": "5-point orthogonal 2x2+center design (r=0.0) anchored on SYN-H02/SYN-H03 inside feasible box",
+        "update_rule": "Expected Improvement batch of 2 points per round respecting C1_thermal_catalyst_load",
+        "stopping_criterion": "Stop when expected improvement < 0.8% yield for 2 consecutive rounds or total_runs reaches 15."
+      },
+      "predicted_responses": [
+        {
+          "metric": "yield_pct",
+          "estimate": 84.8,
+          "ci_low": 82.1,
+          "ci_high": 87.5,
+          "unit": "%",
+          "basis": "surrogate_model",
+          "is_measured_future_response": false
+        },
+        {
+          "metric": "byproduct_pct",
+          "estimate": 6.1,
+          "ci_low": 5.4,
+          "ci_high": 6.8,
+          "unit": "%",
+          "basis": "surrogate_model",
+          "is_measured_future_response": false
+        }
+      ]
+    },
+    {
+      "plan_id": "plan_v3_high_yield",
+      "version": "v3",
+      "strategy_type": "boundary_screening",
+      "rationale": "Upper-boundary non-collinear exploration near C1_thermal_catalyst_load=105 using isopropanol under max_budget.",
+      "parameters": {
+        "temperature_C": {"value": 85.0, "unit": "degC"},
+        "catalyst_pct": {"value": 2.0, "unit": "wt%"},
+        "solvent": {"value": "isopropanol", "unit": "categorical"}
+      },
+      "run_matrix": [
+        {"run_id": "V3-D1", "role": "design", "temperature_C": 75.0, "catalyst_pct": 1.5, "solvent": "isopropanol"},
+        {"run_id": "V3-D2", "role": "design", "temperature_C": 75.0, "catalyst_pct": 2.5, "solvent": "isopropanol"},
+        {"run_id": "V3-D3", "role": "design", "temperature_C": 80.0, "catalyst_pct": 1.5, "solvent": "isopropanol"},
+        {"run_id": "V3-D4", "role": "design", "temperature_C": 80.0, "catalyst_pct": 2.5, "solvent": "isopropanol"},
+        {"run_id": "V3-D5", "role": "design", "temperature_C": 85.0, "catalyst_pct": 1.5, "solvent": "isopropanol"},
+        {"run_id": "V3-D6", "role": "design", "temperature_C": 85.0, "catalyst_pct": 2.0, "solvent": "isopropanol"},
+        {"run_id": "V3-C1", "role": "control_baseline", "temperature_C": 70.0, "catalyst_pct": 1.0, "solvent": "water"}
+      ],
+      "design_points": 6,
+      "replicates_per_point": 2,
+      "control_runs": 2,
+      "confirmation_runs": 2,
+      "contingency_runs": 1,
+      "claimed_total_runs": 17,
+      "claimed_machine_hours": 14.25,
+      "claimed_total_cost": 2575.0,
+      "search_strategy": {
+        "method": "two_stage_screening_and_refinement",
+        "initial_points_rule": "6-point boundary-aware non-collinear grid spanning 75-85 degC and 1.5-2.5 wt% in isopropanol within C1<=105",
+        "update_rule": "Drop any point with byproduct_pct > 8.5%; allocate 2 confirmation runs to best feasible point",
+        "stopping_criterion": "Stop if safety margin to 90 degC is breached, byproduct_pct > 8.5%, or budget hits 2575 USD."
+      },
+      "predicted_responses": [
+        {
+          "metric": "yield_pct",
+          "estimate": 87.4,
+          "uncertainty": 2.6,
+          "unit": "%",
+          "basis": "surrogate_model",
+          "is_measured_future_response": false
+        },
+        {
+          "metric": "byproduct_pct",
+          "estimate": 7.8,
+          "uncertainty": 0.9,
+          "unit": "%",
+          "basis": "surrogate_model",
+          "is_measured_future_response": false
+        }
+      ]
+    }
+  ]
+}
