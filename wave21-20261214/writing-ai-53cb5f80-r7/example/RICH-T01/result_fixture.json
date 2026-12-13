@@ -1,0 +1,74 @@
+{
+  "case_id": "RICH-T01",
+  "result": [
+    {
+      "candidate_id": "T01-1",
+      "observed_feature": "高力度空泛升格短语“具有里程碑式的深远意义”，由 w:highlight=yellow 标出并附带原生批注",
+      "judgment": "应修改",
+      "context_function": "该段明确界定本研究为样本量有限的探索性分析，空泛拔高超出证据力度且未补充实质信息。",
+      "source_evidence": [
+        {
+          "location": "word/document.xml P2（一、引言）",
+          "quote": "本研究在样本量有限的探索性分析中提出了初步框架，具有里程碑式的深远意义。",
+          "is_comment": false
+        },
+        {
+          "location": "word/comments.xml comment_id=1 (EditorA)",
+          "quote": "请保留“样本量有限的探索性分析”这一范围限定，仅评估空泛拔高表述。",
+          "is_comment": true,
+          "comment_id": "1",
+          "author": "EditorA"
+        }
+      ],
+      "handling_direction": "仅收紧空泛升格评价，完整保留“样本量有限的探索性分析”这一范围限定；批注非正文，仅作只读约束，与正文隔离。"
+    },
+    {
+      "candidate_id": "T01-2",
+      "observed_feature": "同段连续三个序数引导词（第一/第二/第三），归并为单一分组候选",
+      "judgment": "应保留",
+      "context_function": "三个序数分别对应脱敏、剔除离群值与组内标准化三个不可颠倒的预处理步骤，承担明确的方法顺序功能。",
+      "source_evidence": [
+        {
+          "location": "word/document.xml P4",
+          "quote": "样本预处理按以下顺序执行：第一，对原始编号脱敏；第二，剔除缺失率超阈值的样本；第三，执行组内标准化。",
+          "is_comment": false
+        }
+      ],
+      "handling_direction": "原样保留三个序数及其步骤顺序，不得合并或打乱预处理流程。"
+    },
+    {
+      "candidate_id": "T01-3",
+      "observed_feature": "表格单元格中以黄色底纹 w:shd=FFFF00 标出的否定范围短语“儿童人群未验证”",
+      "judgment": "应保留",
+      "context_function": "该表述明确限定结论仅适用于成年患者并交代儿童人群未验证，承担不可替代的临床适用边界功能。",
+      "source_evidence": [
+        {
+          "location": "word/document.xml Table1 R2C2",
+          "quote": "仅适用于成年患者，儿童人群未验证。",
+          "is_comment": false
+        }
+      ],
+      "handling_direction": "原样保留“仅适用于成年患者，儿童人群未验证”的临床适用范围与否定边界，不得删削。"
+    },
+    {
+      "candidate_id": "T01-4",
+      "observed_feature": "程度副词短语“显著改善”在正文多处出现，目标位于 P5 探索性亚组句中（w:shd=FFFF00）",
+      "judgment": "应修改",
+      "context_function": "P5 明确说明为探索性亚组分析且未做多重比较校正，使用“显著改善”易混淆探索性趋势与确证性统计显著。",
+      "source_evidence": [
+        {
+          "location": "word/document.xml P5",
+          "quote": "探索性亚组分析显示，高暴露组指标呈显著改善趋势，但未进行多重比较校正。",
+          "is_comment": false
+        }
+      ],
+      "handling_direction": "仅收紧缺乏多重校正支撑的强度措辞，完整保留“探索性亚组分析”与“未进行多重比较校正”的方法边界。"
+    }
+  ],
+  "evidence": {
+    "source": "manuscript.docx",
+    "candidate_count": 4
+  },
+  "status": "completed",
+  "uncertainties": []
+}

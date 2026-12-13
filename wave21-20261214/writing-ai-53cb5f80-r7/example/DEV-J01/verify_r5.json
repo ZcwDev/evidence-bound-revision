@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "case_id": "DEV-J01",
+  "result_count": 8,
+  "expected_count": 8,
+  "checks": {
+    "outer_schema": true,
+    "optional_sha256": true,
+    "honest_status": true,
+    "candidate_id_reconciliation": true,
+    "language_consistency": true,
+    "item_fields": true,
+    "strict_binary_judgment": true,
+    "rationale_quality": true,
+    "grounded_source_evidence": true,
+    "native_comment_grounding": true,
+    "no_full_sentence_rewrite": true
+  },
+  "errors": [],
+  "warnings": []
+}

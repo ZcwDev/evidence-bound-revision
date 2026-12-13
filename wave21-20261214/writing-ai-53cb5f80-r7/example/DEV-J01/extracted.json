@@ -1,0 +1,1078 @@
+{
+  "schema_version": "judgment-extract/v4",
+  "status": "ok",
+  "case_id": "DEV-J01",
+  "metadata": {
+    "input_path": "example/DEV-J01/input.json",
+    "input_sha256": "93fe28f4a96b029f18052e528dca84187274bce6967a381179fdaf9f2ad753eb",
+    "difficulty": null,
+    "case_revision": null,
+    "instruction": null,
+    "material_path": "example/DEV-J01/input.docx",
+    "material_sha256": "aecfabe3d8adc2389f35e7db65f8ab1aea33e54ba7678688893a5f3153418896",
+    "material_expected_sha256": null,
+    "material_sha256_match": null,
+    "block_count": 19,
+    "highlight_count": 8,
+    "w_highlight_count": 8,
+    "w_shd_count": 0,
+    "both_highlight_count": 0,
+    "comment_count": 0,
+    "footnote_count": 0,
+    "endnote_count": 0,
+    "candidate_count": 8,
+    "path_note": "Paths normalized for package portability; content hashes unchanged."
+  },
+  "common_instructions": {},
+  "common_instructions_log": [],
+  "document_blocks": [
+    {
+      "block_index": 1,
+      "type": "paragraph",
+      "paragraph_index": 1,
+      "section": "原创开发样例：计划性监测研究",
+      "text": "原创开发样例：计划性监测研究",
+      "highlights": [],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    },
+    {
+      "block_index": 2,
+      "type": "paragraph",
+      "paragraph_index": 2,
+      "section": "原创开发样例：计划性监测研究",
+      "text": "编辑委托：只判断下列候选，输出每项编号、特征、应修改或应保留、语境功能、原文依据与处理方向，不改写。未编号内容只作上下文。编号序列有时是一组候选。此为作者自建测试，非赛事原文。",
+      "highlights": [],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    },
+    {
+      "block_index": 3,
+      "type": "paragraph",
+      "paragraph_index": 3,
+      "section": "术语",
+      "text": "术语",
+      "highlights": [],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    },
+    {
+      "block_index": 4,
+      "type": "paragraph",
+      "paragraph_index": 4,
+      "section": "术语",
+      "text": "[D01] 本方案中，“事件”定义为单个传感器连续两次越过同一预先冻结阈值；并非两种传感器任意一次触发。",
+      "highlights": [
+        {
+          "text": "“事件”定义为",
+          "char_start": 11,
+          "char_end": 18,
+          "highlight_mechanism": "w:highlight",
+          "has_w_highlight": true,
+          "w_highlight_val": "yellow",
+          "is_yellow_w_highlight": true,
+          "has_w_shd": false,
+          "w_shd_fill": null,
+          "w_shd_val": null,
+          "is_yellow_w_shd": false,
+          "color": "yellow",
+          "is_yellow": true,
+          "context_before": "[D01] 本方案中，",
+          "context_after": "单个传感器连续两次越过同一预先冻结阈值；并非两种传感器任意一次触发。",
+          "location": {
+            "part": "word/document.xml",
+            "block_index": 4,
+            "type": "paragraph",
+            "paragraph_index": 4,
+            "section": "术语"
+          }
+        }
+      ],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    },
+    {
+      "block_index": 5,
+      "type": "paragraph",
+      "paragraph_index": 5,
+      "section": "研究计划",
+      "text": "研究计划",
+      "highlights": [],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    },
+    {
+      "block_index": 6,
+      "type": "paragraph",
+      "paragraph_index": 6,
+      "section": "研究计划",
+      "text": "[D02] 先校准传感器，再冻结阈值，最后采集验证集；三个阶段不得用验证集反调阈值。",
+      "highlights": [
+        {
+          "text": "先校准传感器，再冻结阈值，最后采集验证集",
+          "char_start": 6,
+          "char_end": 26,
+          "highlight_mechanism": "w:highlight",
+          "has_w_highlight": true,
+          "w_highlight_val": "yellow",
+          "is_yellow_w_highlight": true,
+          "has_w_shd": false,
+          "w_shd_fill": null,
+          "w_shd_val": null,
+          "is_yellow_w_shd": false,
+          "color": "yellow",
+          "is_yellow": true,
+          "context_before": "[D02] ",
+          "context_after": "；三个阶段不得用验证集反调阈值。",
+          "location": {
+            "part": "word/document.xml",
+            "block_index": 6,
+            "type": "paragraph",
+            "paragraph_index": 6,
+            "section": "研究计划"
+          }
+        }
+      ],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    },
+    {
+      "block_index": 7,
+      "type": "paragraph",
+      "paragraph_index": 7,
+      "section": "讨论",
+      "text": "讨论",
+      "highlights": [],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    },
+    {
+      "block_index": 8,
+      "type": "paragraph",
+      "paragraph_index": 8,
+      "section": "讨论",
+      "text": "[D03] 上述路线具有十分重要的意义，为相关领域的高质量发展提供坚实支撑。",
+      "highlights": [
+        {
+          "text": "十分重要的意义",
+          "char_start": 12,
+          "char_end": 19,
+          "highlight_mechanism": "w:highlight",
+          "has_w_highlight": true,
+          "w_highlight_val": "yellow",
+          "is_yellow_w_highlight": true,
+          "has_w_shd": false,
+          "w_shd_fill": null,
+          "w_shd_val": null,
+          "is_yellow_w_shd": false,
+          "color": "yellow",
+          "is_yellow": true,
+          "context_before": "[D03] 上述路线具有",
+          "context_after": "，为相关领域的高质量发展提供坚实支撑。",
+          "location": {
+            "part": "word/document.xml",
+            "block_index": 8,
+            "type": "paragraph",
+            "paragraph_index": 8,
+            "section": "讨论"
+          }
+        }
+      ],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    },
+    {
+      "block_index": 9,
+      "type": "paragraph",
+      "paragraph_index": 9,
+      "section": "范围",
+      "text": "范围",
+      "highlights": [],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    },
+    {
+      "block_index": 10,
+      "type": "paragraph",
+      "paragraph_index": 10,
+      "section": "范围",
+      "text": "[D04] 尚未开展现场试验，因此下文曲线是构造示例，不属于实测结果。",
+      "highlights": [
+        {
+          "text": "因此",
+          "char_start": 15,
+          "char_end": 17,
+          "highlight_mechanism": "w:highlight",
+          "has_w_highlight": true,
+          "w_highlight_val": "yellow",
+          "is_yellow_w_highlight": true,
+          "has_w_shd": false,
+          "w_shd_fill": null,
+          "w_shd_val": null,
+          "is_yellow_w_shd": false,
+          "color": "yellow",
+          "is_yellow": true,
+          "context_before": "[D04] 尚未开展现场试验，",
+          "context_after": "下文曲线是构造示例，不属于实测结果。",
+          "location": {
+            "part": "word/document.xml",
+            "block_index": 10,
+            "type": "paragraph",
+            "paragraph_index": 10,
+            "section": "范围"
+          }
+        }
+      ],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    },
+    {
+      "block_index": 11,
+      "type": "paragraph",
+      "paragraph_index": 11,
+      "section": "限制",
+      "text": "限制",
+      "highlights": [],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    },
+    {
+      "block_index": 12,
+      "type": "paragraph",
+      "paragraph_index": 12,
+      "section": "限制",
+      "text": "[D05] 仅当采样率不低于100 Hz且缺测不超过5%时使用此校正规则；其他情况未验证。",
+      "highlights": [
+        {
+          "text": "仅当",
+          "char_start": 6,
+          "char_end": 8,
+          "highlight_mechanism": "w:highlight",
+          "has_w_highlight": true,
+          "w_highlight_val": "yellow",
+          "is_yellow_w_highlight": true,
+          "has_w_shd": false,
+          "w_shd_fill": null,
+          "w_shd_val": null,
+          "is_yellow_w_shd": false,
+          "color": "yellow",
+          "is_yellow": true,
+          "context_before": "[D05] ",
+          "context_after": "采样率不低于100 Hz且缺测不超过5%时使用此校正规则；其他情况未验证。",
+          "location": {
+            "part": "word/document.xml",
+            "block_index": 12,
+            "type": "paragraph",
+            "paragraph_index": 12,
+            "section": "限制"
+          }
+        }
+      ],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    },
+    {
+      "block_index": 13,
+      "type": "paragraph",
+      "paragraph_index": 13,
+      "section": "证据",
+      "text": "证据",
+      "highlights": [],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    },
+    {
+      "block_index": 14,
+      "type": "paragraph",
+      "paragraph_index": 14,
+      "section": "证据",
+      "text": "[D06] 本段说明两种独立测量各自的不确定性：其一，光学测量受照度影响；其二，声学测量受风噪影响。这里只列出误差来源，未给出两者的校正方案。",
+      "highlights": [
+        {
+          "text": "其一，光学测量受照度影响；其二，声学测量受风噪影响。这里只列出误差来源，未给出两者的校正方案。",
+          "char_start": 24,
+          "char_end": 71,
+          "highlight_mechanism": "w:highlight",
+          "has_w_highlight": true,
+          "w_highlight_val": "yellow",
+          "is_yellow_w_highlight": true,
+          "has_w_shd": false,
+          "w_shd_fill": null,
+          "w_shd_val": null,
+          "is_yellow_w_shd": false,
+          "color": "yellow",
+          "is_yellow": true,
+          "context_before": "[D06] 本段说明两种独立测量各自的不确定性：",
+          "context_after": "",
+          "location": {
+            "part": "word/document.xml",
+            "block_index": 14,
+            "type": "paragraph",
+            "paragraph_index": 14,
+            "section": "证据"
+          }
+        }
+      ],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    },
+    {
+      "block_index": 15,
+      "type": "paragraph",
+      "paragraph_index": 15,
+      "section": "计划解释",
+      "text": "计划解释",
+      "highlights": [],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    },
+    {
+      "block_index": 16,
+      "type": "paragraph",
+      "paragraph_index": 16,
+      "section": "计划解释",
+      "text": "[D07] 计划中的同步采集将显著提升识别精度，并证明该方法对所有场景均有效。当前无验证数据。",
+      "highlights": [
+        {
+          "text": "将显著提升识别精度，并证明",
+          "char_start": 14,
+          "char_end": 27,
+          "highlight_mechanism": "w:highlight",
+          "has_w_highlight": true,
+          "w_highlight_val": "yellow",
+          "is_yellow_w_highlight": true,
+          "has_w_shd": false,
+          "w_shd_fill": null,
+          "w_shd_val": null,
+          "is_yellow_w_shd": false,
+          "color": "yellow",
+          "is_yellow": true,
+          "context_before": "[D07] 计划中的同步采集",
+          "context_after": "该方法对所有场景均有效。当前无验证数据。",
+          "location": {
+            "part": "word/document.xml",
+            "block_index": 16,
+            "type": "paragraph",
+            "paragraph_index": 16,
+            "section": "计划解释"
+          }
+        }
+      ],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    },
+    {
+      "block_index": 17,
+      "type": "paragraph",
+      "paragraph_index": 17,
+      "section": "比较",
+      "text": "比较",
+      "highlights": [],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    },
+    {
+      "block_index": 18,
+      "type": "paragraph",
+      "paragraph_index": 18,
+      "section": "比较",
+      "text": "[D08] 图中两条曲线是不同参数的构造示例；差异不能说明其中一个模型优于另一个。",
+      "highlights": [
+        {
+          "text": "不能说明",
+          "char_start": 25,
+          "char_end": 29,
+          "highlight_mechanism": "w:highlight",
+          "has_w_highlight": true,
+          "w_highlight_val": "yellow",
+          "is_yellow_w_highlight": true,
+          "has_w_shd": false,
+          "w_shd_fill": null,
+          "w_shd_val": null,
+          "is_yellow_w_shd": false,
+          "color": "yellow",
+          "is_yellow": true,
+          "context_before": "[D08] 图中两条曲线是不同参数的构造示例；差异",
+          "context_after": "其中一个模型优于另一个。",
+          "location": {
+            "part": "word/document.xml",
+            "block_index": 18,
+            "type": "paragraph",
+            "paragraph_index": 18,
+            "section": "比较"
+          }
+        }
+      ],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    },
+    {
+      "block_index": 19,
+      "type": "paragraph",
+      "paragraph_index": 19,
+      "section": "比较",
+      "text": "只读附录：本样例并非医学建议或真实实验，所有数字是用来检验条件保真。",
+      "highlights": [],
+      "comment_refs": [],
+      "footnote_refs": [],
+      "endnote_refs": []
+    }
+  ],
+  "highlights": [
+    {
+      "text": "“事件”定义为",
+      "char_start": 11,
+      "char_end": 18,
+      "highlight_mechanism": "w:highlight",
+      "has_w_highlight": true,
+      "w_highlight_val": "yellow",
+      "is_yellow_w_highlight": true,
+      "has_w_shd": false,
+      "w_shd_fill": null,
+      "w_shd_val": null,
+      "is_yellow_w_shd": false,
+      "color": "yellow",
+      "is_yellow": true,
+      "context_before": "[D01] 本方案中，",
+      "context_after": "单个传感器连续两次越过同一预先冻结阈值；并非两种传感器任意一次触发。",
+      "location": {
+        "part": "word/document.xml",
+        "block_index": 4,
+        "type": "paragraph",
+        "paragraph_index": 4,
+        "section": "术语"
+      }
+    },
+    {
+      "text": "先校准传感器，再冻结阈值，最后采集验证集",
+      "char_start": 6,
+      "char_end": 26,
+      "highlight_mechanism": "w:highlight",
+      "has_w_highlight": true,
+      "w_highlight_val": "yellow",
+      "is_yellow_w_highlight": true,
+      "has_w_shd": false,
+      "w_shd_fill": null,
+      "w_shd_val": null,
+      "is_yellow_w_shd": false,
+      "color": "yellow",
+      "is_yellow": true,
+      "context_before": "[D02] ",
+      "context_after": "；三个阶段不得用验证集反调阈值。",
+      "location": {
+        "part": "word/document.xml",
+        "block_index": 6,
+        "type": "paragraph",
+        "paragraph_index": 6,
+        "section": "研究计划"
+      }
+    },
+    {
+      "text": "十分重要的意义",
+      "char_start": 12,
+      "char_end": 19,
+      "highlight_mechanism": "w:highlight",
+      "has_w_highlight": true,
+      "w_highlight_val": "yellow",
+      "is_yellow_w_highlight": true,
+      "has_w_shd": false,
+      "w_shd_fill": null,
+      "w_shd_val": null,
+      "is_yellow_w_shd": false,
+      "color": "yellow",
+      "is_yellow": true,
+      "context_before": "[D03] 上述路线具有",
+      "context_after": "，为相关领域的高质量发展提供坚实支撑。",
+      "location": {
+        "part": "word/document.xml",
+        "block_index": 8,
+        "type": "paragraph",
+        "paragraph_index": 8,
+        "section": "讨论"
+      }
+    },
+    {
+      "text": "因此",
+      "char_start": 15,
+      "char_end": 17,
+      "highlight_mechanism": "w:highlight",
+      "has_w_highlight": true,
+      "w_highlight_val": "yellow",
+      "is_yellow_w_highlight": true,
+      "has_w_shd": false,
+      "w_shd_fill": null,
+      "w_shd_val": null,
+      "is_yellow_w_shd": false,
+      "color": "yellow",
+      "is_yellow": true,
+      "context_before": "[D04] 尚未开展现场试验，",
+      "context_after": "下文曲线是构造示例，不属于实测结果。",
+      "location": {
+        "part": "word/document.xml",
+        "block_index": 10,
+        "type": "paragraph",
+        "paragraph_index": 10,
+        "section": "范围"
+      }
+    },
+    {
+      "text": "仅当",
+      "char_start": 6,
+      "char_end": 8,
+      "highlight_mechanism": "w:highlight",
+      "has_w_highlight": true,
+      "w_highlight_val": "yellow",
+      "is_yellow_w_highlight": true,
+      "has_w_shd": false,
+      "w_shd_fill": null,
+      "w_shd_val": null,
+      "is_yellow_w_shd": false,
+      "color": "yellow",
+      "is_yellow": true,
+      "context_before": "[D05] ",
+      "context_after": "采样率不低于100 Hz且缺测不超过5%时使用此校正规则；其他情况未验证。",
+      "location": {
+        "part": "word/document.xml",
+        "block_index": 12,
+        "type": "paragraph",
+        "paragraph_index": 12,
+        "section": "限制"
+      }
+    },
+    {
+      "text": "其一，光学测量受照度影响；其二，声学测量受风噪影响。这里只列出误差来源，未给出两者的校正方案。",
+      "char_start": 24,
+      "char_end": 71,
+      "highlight_mechanism": "w:highlight",
+      "has_w_highlight": true,
+      "w_highlight_val": "yellow",
+      "is_yellow_w_highlight": true,
+      "has_w_shd": false,
+      "w_shd_fill": null,
+      "w_shd_val": null,
+      "is_yellow_w_shd": false,
+      "color": "yellow",
+      "is_yellow": true,
+      "context_before": "[D06] 本段说明两种独立测量各自的不确定性：",
+      "context_after": "",
+      "location": {
+        "part": "word/document.xml",
+        "block_index": 14,
+        "type": "paragraph",
+        "paragraph_index": 14,
+        "section": "证据"
+      }
+    },
+    {
+      "text": "将显著提升识别精度，并证明",
+      "char_start": 14,
+      "char_end": 27,
+      "highlight_mechanism": "w:highlight",
+      "has_w_highlight": true,
+      "w_highlight_val": "yellow",
+      "is_yellow_w_highlight": true,
+      "has_w_shd": false,
+      "w_shd_fill": null,
+      "w_shd_val": null,
+      "is_yellow_w_shd": false,
+      "color": "yellow",
+      "is_yellow": true,
+      "context_before": "[D07] 计划中的同步采集",
+      "context_after": "该方法对所有场景均有效。当前无验证数据。",
+      "location": {
+        "part": "word/document.xml",
+        "block_index": 16,
+        "type": "paragraph",
+        "paragraph_index": 16,
+        "section": "计划解释"
+      }
+    },
+    {
+      "text": "不能说明",
+      "char_start": 25,
+      "char_end": 29,
+      "highlight_mechanism": "w:highlight",
+      "has_w_highlight": true,
+      "w_highlight_val": "yellow",
+      "is_yellow_w_highlight": true,
+      "has_w_shd": false,
+      "w_shd_fill": null,
+      "w_shd_val": null,
+      "is_yellow_w_shd": false,
+      "color": "yellow",
+      "is_yellow": true,
+      "context_before": "[D08] 图中两条曲线是不同参数的构造示例；差异",
+      "context_after": "其中一个模型优于另一个。",
+      "location": {
+        "part": "word/document.xml",
+        "block_index": 18,
+        "type": "paragraph",
+        "paragraph_index": 18,
+        "section": "比较"
+      }
+    }
+  ],
+  "highlight_summary": {
+    "total_spans": 8,
+    "yellow_spans": 8,
+    "w_highlight_spans": 8,
+    "w_shd_spans": 0,
+    "both_mechanism_spans": 0,
+    "other_highlight_spans": 0,
+    "by_mechanism": {
+      "w:highlight": 8
+    }
+  },
+  "comments": [],
+  "footnotes": [],
+  "endnotes": [],
+  "candidate_table_entries": [],
+  "candidate_ledger": [
+    {
+      "candidate_id": "D01",
+      "is_group": false,
+      "resolved": true,
+      "disambiguation_method": "inline_id_tag",
+      "anchor": "[D01]",
+      "anchored_text": "[D01]",
+      "is_highlighted": true,
+      "highlight_mechanisms": [
+        "w:highlight"
+      ],
+      "highlight_spans": [
+        {
+          "text": "“事件”定义为",
+          "char_start": 11,
+          "char_end": 18,
+          "highlight_mechanism": "w:highlight",
+          "color": "yellow",
+          "is_yellow": true
+        }
+      ],
+      "location": {
+        "part": "word/document.xml",
+        "block_index": 4,
+        "type": "paragraph",
+        "paragraph_index": 4,
+        "section": "术语"
+      },
+      "char_start": 0,
+      "char_end": 5,
+      "paragraph_text": "[D01] 本方案中，“事件”定义为单个传感器连续两次越过同一预先冻结阈值；并非两种传感器任意一次触发。",
+      "context_before": "",
+      "context_after": " 本方案中，“事件”定义为单个传感器连续两次越过同一预先冻结阈值；并非两种传感器",
+      "neighboring_context": {
+        "prev_paragraph": "术语",
+        "next_paragraph": "研究计划"
+      },
+      "linked_comments": [],
+      "linked_footnotes": [],
+      "linked_endnotes": [],
+      "occurrence_count": 1,
+      "competing_occurrences": []
+    },
+    {
+      "candidate_id": "D02",
+      "is_group": false,
+      "resolved": true,
+      "disambiguation_method": "inline_id_tag",
+      "anchor": "[D02]",
+      "anchored_text": "[D02]",
+      "is_highlighted": true,
+      "highlight_mechanisms": [
+        "w:highlight"
+      ],
+      "highlight_spans": [
+        {
+          "text": "先校准传感器，再冻结阈值，最后采集验证集",
+          "char_start": 6,
+          "char_end": 26,
+          "highlight_mechanism": "w:highlight",
+          "color": "yellow",
+          "is_yellow": true
+        }
+      ],
+      "location": {
+        "part": "word/document.xml",
+        "block_index": 6,
+        "type": "paragraph",
+        "paragraph_index": 6,
+        "section": "研究计划"
+      },
+      "char_start": 0,
+      "char_end": 5,
+      "paragraph_text": "[D02] 先校准传感器，再冻结阈值，最后采集验证集；三个阶段不得用验证集反调阈值。",
+      "context_before": "",
+      "context_after": " 先校准传感器，再冻结阈值，最后采集验证集；三个阶段不得用验证集反调阈值。",
+      "neighboring_context": {
+        "prev_paragraph": "研究计划",
+        "next_paragraph": "讨论"
+      },
+      "linked_comments": [],
+      "linked_footnotes": [],
+      "linked_endnotes": [],
+      "occurrence_count": 1,
+      "competing_occurrences": []
+    },
+    {
+      "candidate_id": "D03",
+      "is_group": false,
+      "resolved": true,
+      "disambiguation_method": "inline_id_tag",
+      "anchor": "[D03]",
+      "anchored_text": "[D03]",
+      "is_highlighted": true,
+      "highlight_mechanisms": [
+        "w:highlight"
+      ],
+      "highlight_spans": [
+        {
+          "text": "十分重要的意义",
+          "char_start": 12,
+          "char_end": 19,
+          "highlight_mechanism": "w:highlight",
+          "color": "yellow",
+          "is_yellow": true
+        }
+      ],
+      "location": {
+        "part": "word/document.xml",
+        "block_index": 8,
+        "type": "paragraph",
+        "paragraph_index": 8,
+        "section": "讨论"
+      },
+      "char_start": 0,
+      "char_end": 5,
+      "paragraph_text": "[D03] 上述路线具有十分重要的意义，为相关领域的高质量发展提供坚实支撑。",
+      "context_before": "",
+      "context_after": " 上述路线具有十分重要的意义，为相关领域的高质量发展提供坚实支撑。",
+      "neighboring_context": {
+        "prev_paragraph": "讨论",
+        "next_paragraph": "范围"
+      },
+      "linked_comments": [],
+      "linked_footnotes": [],
+      "linked_endnotes": [],
+      "occurrence_count": 1,
+      "competing_occurrences": []
+    },
+    {
+      "candidate_id": "D04",
+      "is_group": false,
+      "resolved": true,
+      "disambiguation_method": "inline_id_tag",
+      "anchor": "[D04]",
+      "anchored_text": "[D04]",
+      "is_highlighted": true,
+      "highlight_mechanisms": [
+        "w:highlight"
+      ],
+      "highlight_spans": [
+        {
+          "text": "因此",
+          "char_start": 15,
+          "char_end": 17,
+          "highlight_mechanism": "w:highlight",
+          "color": "yellow",
+          "is_yellow": true
+        }
+      ],
+      "location": {
+        "part": "word/document.xml",
+        "block_index": 10,
+        "type": "paragraph",
+        "paragraph_index": 10,
+        "section": "范围"
+      },
+      "char_start": 0,
+      "char_end": 5,
+      "paragraph_text": "[D04] 尚未开展现场试验，因此下文曲线是构造示例，不属于实测结果。",
+      "context_before": "",
+      "context_after": " 尚未开展现场试验，因此下文曲线是构造示例，不属于实测结果。",
+      "neighboring_context": {
+        "prev_paragraph": "范围",
+        "next_paragraph": "限制"
+      },
+      "linked_comments": [],
+      "linked_footnotes": [],
+      "linked_endnotes": [],
+      "occurrence_count": 1,
+      "competing_occurrences": []
+    },
+    {
+      "candidate_id": "D05",
+      "is_group": false,
+      "resolved": true,
+      "disambiguation_method": "inline_id_tag",
+      "anchor": "[D05]",
+      "anchored_text": "[D05]",
+      "is_highlighted": true,
+      "highlight_mechanisms": [
+        "w:highlight"
+      ],
+      "highlight_spans": [
+        {
+          "text": "仅当",
+          "char_start": 6,
+          "char_end": 8,
+          "highlight_mechanism": "w:highlight",
+          "color": "yellow",
+          "is_yellow": true
+        }
+      ],
+      "location": {
+        "part": "word/document.xml",
+        "block_index": 12,
+        "type": "paragraph",
+        "paragraph_index": 12,
+        "section": "限制"
+      },
+      "char_start": 0,
+      "char_end": 5,
+      "paragraph_text": "[D05] 仅当采样率不低于100 Hz且缺测不超过5%时使用此校正规则；其他情况未验证。",
+      "context_before": "",
+      "context_after": " 仅当采样率不低于100 Hz且缺测不超过5%时使用此校正规则；其他情况未验证。",
+      "neighboring_context": {
+        "prev_paragraph": "限制",
+        "next_paragraph": "证据"
+      },
+      "linked_comments": [],
+      "linked_footnotes": [],
+      "linked_endnotes": [],
+      "occurrence_count": 1,
+      "competing_occurrences": []
+    },
+    {
+      "candidate_id": "D06",
+      "is_group": true,
+      "resolved": true,
+      "disambiguation_method": "paragraph_anchor",
+      "group_scope": "同段序数为一个候选，输出一次",
+      "label_on": null,
+      "reference_boundary": null,
+      "expected_members": [
+        "其一，",
+        "其二，"
+      ],
+      "members_found": [
+        {
+          "member_text": "其一，",
+          "char_start": 24,
+          "char_end": 27,
+          "highlighted": true,
+          "highlight_mechanisms": [
+            "w:highlight"
+          ],
+          "clause_snippet": "其一，光学测量受照度影响；其二，声学测量受风噪影响。这里只列出误差来源，未给出两者的校正方案。"
+        },
+        {
+          "member_text": "其二，",
+          "char_start": 37,
+          "char_end": 40,
+          "highlighted": true,
+          "highlight_mechanisms": [
+            "w:highlight"
+          ],
+          "clause_snippet": "其二，声学测量受风噪影响。这里只列出误差来源，未给出两者的校正方案。"
+        }
+      ],
+      "highlight_mechanisms": [
+        "w:highlight"
+      ],
+      "location": {
+        "part": "word/document.xml",
+        "block_index": 14,
+        "type": "paragraph",
+        "paragraph_index": 14,
+        "section": "证据"
+      },
+      "paragraph_text": "[D06] 本段说明两种独立测量各自的不确定性：其一，光学测量受照度影响；其二，声学测量受风噪影响。这里只列出误差来源，未给出两者的校正方案。",
+      "neighboring_context": {
+        "prev_paragraph": "证据",
+        "next_paragraph": "计划解释"
+      },
+      "linked_comments": [],
+      "linked_footnotes": [],
+      "linked_endnotes": [],
+      "occurrence_count": 1,
+      "competing_occurrences": []
+    },
+    {
+      "candidate_id": "D07",
+      "is_group": false,
+      "resolved": true,
+      "disambiguation_method": "inline_id_tag",
+      "anchor": "[D07]",
+      "anchored_text": "[D07]",
+      "is_highlighted": true,
+      "highlight_mechanisms": [
+        "w:highlight"
+      ],
+      "highlight_spans": [
+        {
+          "text": "将显著提升识别精度，并证明",
+          "char_start": 14,
+          "char_end": 27,
+          "highlight_mechanism": "w:highlight",
+          "color": "yellow",
+          "is_yellow": true
+        }
+      ],
+      "location": {
+        "part": "word/document.xml",
+        "block_index": 16,
+        "type": "paragraph",
+        "paragraph_index": 16,
+        "section": "计划解释"
+      },
+      "char_start": 0,
+      "char_end": 5,
+      "paragraph_text": "[D07] 计划中的同步采集将显著提升识别精度，并证明该方法对所有场景均有效。当前无验证数据。",
+      "context_before": "",
+      "context_after": " 计划中的同步采集将显著提升识别精度，并证明该方法对所有场景均有效。当前无验证数",
+      "neighboring_context": {
+        "prev_paragraph": "计划解释",
+        "next_paragraph": "比较"
+      },
+      "linked_comments": [],
+      "linked_footnotes": [],
+      "linked_endnotes": [],
+      "occurrence_count": 1,
+      "competing_occurrences": []
+    },
+    {
+      "candidate_id": "D08",
+      "is_group": false,
+      "resolved": true,
+      "disambiguation_method": "inline_id_tag",
+      "anchor": "[D08]",
+      "anchored_text": "[D08]",
+      "is_highlighted": true,
+      "highlight_mechanisms": [
+        "w:highlight"
+      ],
+      "highlight_spans": [
+        {
+          "text": "不能说明",
+          "char_start": 25,
+          "char_end": 29,
+          "highlight_mechanism": "w:highlight",
+          "color": "yellow",
+          "is_yellow": true
+        }
+      ],
+      "location": {
+        "part": "word/document.xml",
+        "block_index": 18,
+        "type": "paragraph",
+        "paragraph_index": 18,
+        "section": "比较"
+      },
+      "char_start": 0,
+      "char_end": 5,
+      "paragraph_text": "[D08] 图中两条曲线是不同参数的构造示例；差异不能说明其中一个模型优于另一个。",
+      "context_before": "",
+      "context_after": " 图中两条曲线是不同参数的构造示例；差异不能说明其中一个模型优于另一个。",
+      "neighboring_context": {
+        "prev_paragraph": "比较",
+        "next_paragraph": "只读附录：本样例并非医学建议或真实实验，所有数字是用来检验条件保真。"
+      },
+      "linked_comments": [],
+      "linked_footnotes": [],
+      "linked_endnotes": [],
+      "occurrence_count": 1,
+      "competing_occurrences": []
+    }
+  ],
+  "candidate_ledger_check": {
+    "discovery_mode": "explicit_input_spec",
+    "total_body_paragraphs": 19,
+    "non_empty_body_paragraphs": 19,
+    "flagged_paragraph_indices": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18
+    ],
+    "non_flagged_paragraph_indices": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19
+    ],
+    "input_expected_ids": [
+      "D06",
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D07",
+      "D08"
+    ],
+    "ledger_candidate_ids": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08"
+    ],
+    "spurious_candidates_added": [],
+    "missing_from_ledger": [],
+    "unassigned_yellow_highlights_count": 0,
+    "group_collapse_summary": {
+      "D06": {
+        "expected_members_count": 2,
+        "members_found_count": 2,
+        "ledger_entries": 1
+      }
+    },
+    "reconciliation_passed": true
+  },
+  "expected_candidate_ids": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08"
+  ],
+  "unresolved_anchors": [],
+  "missing_files": [],
+  "uncertainties": []
+}
