@@ -1,0 +1,16 @@
+{
+  "command": "verify-attribution",
+  "passed": true,
+  "strict": true,
+  "draft": "discussion.md",
+  "draft_sha256": "c5e05a00c9024dd53f43fbeb70133d53cfa0c7be2bf8a55cab0d31031a42177b",
+  "citations_checked": 1,
+  "findings_covered": [],
+  "temporal_bindings_verified": [],
+  "error_count": 0,
+  "warning_count": 0,
+  "errors": [],
+  "warnings": [],
+  "violation_count": 0,
+  "violations": []
+}

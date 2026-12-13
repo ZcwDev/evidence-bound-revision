@@ -1,0 +1,6 @@
+{
+  "require_plain_prose": true,
+  "min_chars": 120,
+  "max_chars": 600,
+  "missing_or_conflicting_inputs": []
+}
