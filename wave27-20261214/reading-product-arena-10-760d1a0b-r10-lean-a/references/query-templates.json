@@ -1,0 +1,29 @@
+{
+  "description": "Reusable query templates for literature knowledge graph verification and exploration.",
+  "templates": [
+    {
+      "id": "q_entity_neighborhood",
+      "purpose": "Inspect all incoming/outgoing evidence-anchored relations for a target entity or alias.",
+      "cli": "python3 /skills/weekly-skill/scripts/kg_audit.py query --graph /app/output/graph.json --entity \"<ENTITY_NAME_OR_ID>\"",
+      "expected_fields": ["status", "matched_nodes", "matched_edges", "supporting_evidence", "conflicts", "uncertainties"]
+    },
+    {
+      "id": "q_cross_paper_alignment_and_conflicts",
+      "purpose": "Retrieve entities aligned across >=2 independent papers plus all flagged conflict edges.",
+      "cli": "python3 /skills/weekly-skill/scripts/kg_audit.py query --graph /app/output/graph.json --cross-paper",
+      "expected_fields": ["status", "matched_nodes", "matched_edges", "supporting_evidence", "conflicts", "uncertainties"]
+    },
+    {
+      "id": "q_direct_empirical_relations",
+      "purpose": "Filter a specific relation type strictly to direct_empirical evidence (excluding cited/hypothesized claims).",
+      "cli": "python3 /skills/weekly-skill/scripts/kg_audit.py query --graph /app/output/graph.json --relation \"<RELATION_TYPE>\" --evidence-strength direct_empirical",
+      "expected_fields": ["status", "matched_nodes", "matched_edges", "supporting_evidence", "conflicts", "uncertainties"]
+    },
+    {
+      "id": "q_directed_path",
+      "purpose": "Find the shortest directed evidence chain between two entities, returning honest no_result when disconnected.",
+      "cli": "python3 /skills/weekly-skill/scripts/kg_audit.py query --graph /app/output/graph.json --path \"<SRC_ENTITY>\" \"<DST_ENTITY>\"",
+      "expected_fields": ["status", "matched_nodes", "matched_edges", "supporting_evidence", "conflicts", "uncertainties"]
+    }
+  ]
+}

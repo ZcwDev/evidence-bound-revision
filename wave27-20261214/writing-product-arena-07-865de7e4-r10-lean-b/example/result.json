@@ -1,0 +1,33 @@
+{
+  "case_id": "example-thermal-calibration-v1",
+  "status": "example_only",
+  "engine": "pdflatex",
+  "pdf_compiled": false,
+  "deliverables": {
+    "tex": "main.tex.txt",
+    "bib": "refs.bib.txt",
+    "compile_log": "compile_log.txt",
+    "bibtex_log": "bibtex_log.txt"
+  },
+  "sources": [
+    {
+      "path": "main.tex.txt",
+      "sha256": "408a178a1814b414a2a587fd813f957e40ead923a50bd5c7a87a1a21db33a614"
+    },
+    {
+      "path": "refs.bib.txt",
+      "sha256": "a7b5816b4d5fb6cc14a33bb7a7f98a8c6dcff6e56b68e39d5838b26bc775bbdf"
+    },
+    {
+      "path": "compile_log.txt",
+      "sha256": "e7b6f3a076b0c5a58a8bb7c22f110a645e260b920c81ab9e501b085168d6af26"
+    },
+    {
+      "path": "bibtex_log.txt",
+      "sha256": "fe46e2812886701e56d906cbd9a667d4d59440dd1acc0706e8cbaa549bcfec6d"
+    }
+  ],
+  "uncertainties": [
+    "Binary PDF artifacts are omitted from the text-only skill package; run pdflatex + bibtex locally to materialize build/main.pdf."
+  ]
+}
