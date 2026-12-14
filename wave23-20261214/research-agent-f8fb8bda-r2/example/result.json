@@ -1,0 +1,37 @@
+{
+  "is_synthetic_example": true,
+  "case_id": "SYNTHETIC-EXAMPLE-001",
+  "status": "partial",
+  "research_output": {
+    "synthesis_summary": "Across 2 unique included studies (3 records), Coating-A shows humidity-dependent performance at 60 C over 200 cycles: -34% impedance growth under <10% RH (STUDY-SYN-01) versus +12% impedance under 65% RH due to moisture-induced delamination (STUDY-SYN-02). 1000-cycle durability cannot be determined from the available sources.",
+    "unique_study_count": 2,
+    "bounded_conclusion_scope": "Conclusions apply only to 200-cycle bench tests at 60 C; no global completeness or 1000-cycle durability claim is made."
+  },
+  "sub_questions": [
+    {"id": "SQ-1", "status": "answered"},
+    {"id": "SQ-2", "status": "answered"},
+    {"id": "SQ-3", "status": "insufficient_evidence"}
+  ],
+  "sources": [
+    {"source_id": "src_01_alpha_trial", "study_id": "STUDY-SYN-01", "status": "included", "readable": true},
+    {"source_id": "src_02_alpha_followup", "study_id": "STUDY-SYN-01", "status": "included", "readable": true},
+    {"source_id": "src_03_beta_cohort", "study_id": "STUDY-SYN-02", "status": "included", "readable": true},
+    {"source_id": "src_04_missing_appendix", "study_id": "STUDY-SYN-03", "status": "unavailable", "readable": false}
+  ],
+  "conflicts": [
+    {
+      "conflict_id": "CONF-1",
+      "supporting_sources": ["src_01_alpha_trial", "src_02_alpha_followup"],
+      "contradicting_sources": ["src_03_beta_cohort"],
+      "divergence_driver": "Humidity regime (<10% RH vs 65% RH) drives opposite impedance outcomes."
+    }
+  ],
+  "uncertainties": [
+    "SQ-3 (1000-cycle durability) has insufficient_evidence: all readable sources stop at 200 cycles.",
+    "Source src_04_missing_appendix is unavailable in the input directory and was blocked from supporting any positive claim."
+  ],
+  "change_records": [
+    "Grouped src_01_alpha_trial and src_02_alpha_followup under STUDY-SYN-01 to avoid double counting.",
+    "Set status to 'partial' due to unavailable source src_04_missing_appendix and unanswered SQ-3."
+  ]
+}

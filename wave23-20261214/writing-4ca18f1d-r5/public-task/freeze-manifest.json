@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-12-02T16:25:30.465519+00:00",
+  "version": "1.0.1-pre-execution",
+  "status": "frozen_before_execution",
+  "files": {
+    "README.md": "403be978c8eb8ba4b0a8f722ecd086d4001e5e700b86e8ceaee9a47b9a73958c",
+    "cases/C01/input.json": "4ef72eeb3339ea97226040e04bd1378a4bed998f42bb88f4122faa4d102d4d96",
+    "cases/C02/input.json": "010f0ad151882c1521d9a3d22c62bd31c91f148103ffe4565e14a7a29a42e1b8",
+    "cases/C03/input.json": "ebef4917fe2ecacfa5c90d22cd3a42fc77c2f60223aab51b74dc736ca726f9fa",
+    "materials/brief.json": "635472a62beab2f8bc2125bb8af90019f4f224a56773295f58d5b56772991bfd",
+    "materials/change-requests.json": "a90d28cc49ef2efd4f2b8f08d6bb05cb4cc6f379dd4c794abcc5c7afcaf86ccd",
+    "materials/duplicate-source-entry.json": "acc9ef13464c0327a4eabe744df7db9d8c6f57b4826a0e5a12b30943cd29bf5d",
+    "materials/existing-library.json": "beb4fe5e6bac7f1cfc4109e3612ff84e1f3b75d896192b848b12bff4b0711f69",
+    "materials/sources.json": "cc8fa25646d17e79c93f71dc66d010497d540d0653c00d9d33a8aee1c51ae6ed",
+    "output-requirements.md": "3456c5744db43b269c24ae9c3c00fa8c8e0b27a214ef8c9e7a7c21996e733f5a"
+  }
+}

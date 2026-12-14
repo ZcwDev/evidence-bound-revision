@@ -1,0 +1,961 @@
+{
+  "case_id": "MS-HO-01",
+  "study_design": "retrospective two-center observational cohort (2022-01 to 2024-06); non-randomized comparison of Protocol A vs standard care; associations only, no causal or intervention-trial claims",
+  "status": "completed",
+  "task": "Draft a complete publication-ready IMRaD scientific manuscript (manuscript.md) and companion audit summary from the provided observational cohort results, protocol notes, and reference list. Preserve exact numerical accuracy across Abstract, Results, Discussion, and Table 1; calibrate all claims to the observational study design; and explicitly document missing data or unresolved gaps.",
+  "run_metadata": {
+    "run": "run2",
+    "purpose": "independent second stability run for the manuscript-r7 packaging check; draft generated from the holdout inputs without reusing any archived example manuscript text",
+    "generated_on": "2026-12-07",
+    "input_directory": "example/MS-HO-01/input",
+    "inputs_read": [
+      "case.json",
+      "protocol_notes.txt",
+      "references.json",
+      "results_table.csv"
+    ],
+    "computation_tools": "python3 -I arithmetic script in a separate work directory; no network access; no patient-level data",
+    "word_count_tool": "wc -w",
+    "path_note": "Absolute input/output paths normalized for package portability; facts and status unchanged."
+  },
+  "deliverable": {
+    "primary": "manuscript.md",
+    "companion": "audit_summary.json"
+  },
+  "deliverables": {
+    "manuscript": {
+      "filename": "manuscript.md",
+      "path": "manuscript.md",
+      "exists": true,
+      "size_bytes": 18362,
+      "sha256": "0cc51f64cc83978ba687ba7dcd482298c9feeb93ee3882e86d6bfc308e7fdd75",
+      "word_count": 2700,
+      "sections": [
+        "Title",
+        "Authors and affiliations (placeholders)",
+        "Abstract",
+        "Keywords",
+        "Introduction",
+        "Methods",
+        "Results",
+        "Discussion",
+        "Declarations",
+        "Table 1 (Markdown)",
+        "Figure 1 (not included)",
+        "References"
+      ]
+    },
+    "audit_summary": {
+      "filename": "audit_summary.json",
+      "path": "audit_summary.json",
+      "exists": true,
+      "path_note": "absolute local run path; manuscript and audit reside in the same new run2 directory, which was empty before this run"
+    }
+  },
+  "preserved_facts": [
+    {
+      "fact_id": "PF-01",
+      "fact": "Study design and period",
+      "value": "Retrospective two-center observational cohort, 2022-01 to 2024-06, comparing Protocol A vs Standard Care in adult ICU sepsis survivors",
+      "source_file": "protocol_notes.txt",
+      "location": "line 1",
+      "verbatim_quote": "Study: Retrospective two-center observational cohort (2022-01 to 2024-06) comparing Protocol A vs Standard Care in adult ICU sepsis survivors."
+    },
+    {
+      "fact_id": "PF-02",
+      "fact": "Screening and pre-enrollment exclusions",
+      "value": "312 screened; 22 excluded before enrollment for incomplete baseline laboratory data",
+      "source_file": "protocol_notes.txt",
+      "location": "line 2",
+      "verbatim_quote": "Total screened: 312; excluded prior to enrollment: 22 (incomplete baseline labs)."
+    },
+    {
+      "fact_id": "PF-03",
+      "fact": "Enrollment by group",
+      "value": "142 Protocol A; 148 standard care; total 290",
+      "source_file": "protocol_notes.txt",
+      "location": "line 3",
+      "verbatim_quote": "Enrolled: 142 Protocol A, 148 Standard Care (total 290)."
+    },
+    {
+      "fact_id": "PF-04",
+      "fact": "Loss to 30-day follow-up and analyzed cohorts",
+      "value": "Lost 4 in Protocol A (n_analyzed=138) and 3 in standard care (n_analyzed=145)",
+      "source_file": "protocol_notes.txt",
+      "location": "line 4",
+      "verbatim_quote": "Lost to 30-day follow-up: 4 in Protocol A (n_analyzed=138), 3 in Standard Care (n_analyzed=145)."
+    },
+    {
+      "fact_id": "PF-05",
+      "fact": "Primary endpoint definition",
+      "value": "30-day unplanned readmission, expressed as a percentage",
+      "source_file": "protocol_notes.txt",
+      "location": "line 5",
+      "verbatim_quote": "Primary endpoint: 30-day unplanned readmission (%)."
+    },
+    {
+      "fact_id": "PF-06",
+      "fact": "Secondary endpoint definition",
+      "value": "Hospital length of stay, median days with IQR",
+      "source_file": "protocol_notes.txt",
+      "location": "line 6",
+      "verbatim_quote": "Secondary endpoint: Hospital length of stay (median days, IQR)."
+    },
+    {
+      "fact_id": "PF-07",
+      "fact": "Adjustment covariates",
+      "value": "Age, sex, and baseline SOFA score",
+      "source_file": "protocol_notes.txt",
+      "location": "line 7",
+      "verbatim_quote": "Multivariable logistic regression adjusted for age, sex, and baseline SOFA score."
+    },
+    {
+      "fact_id": "PF-08",
+      "fact": "Unmeasured confounders",
+      "value": "Post-discharge medication adherence and socioeconomic status were not recorded in the EHR",
+      "source_file": "protocol_notes.txt",
+      "location": "line 8",
+      "verbatim_quote": "Unmeasured confounders: post-discharge medication adherence and socioeconomic status were NOT recorded in the EHR."
+    },
+    {
+      "fact_id": "PF-09",
+      "fact": "Planned Figure 1 status",
+      "value": "Kaplan-Meier curve planned but not provided; raw survival timestamps unavailable",
+      "source_file": "protocol_notes.txt",
+      "location": "line 9",
+      "verbatim_quote": "Figure 1 (planned Kaplan-Meier curve): NOT PROVIDED in this snapshot (raw survival timestamps unavailable)."
+    },
+    {
+      "fact_id": "PF-10",
+      "fact": "Ethics approval",
+      "value": "IRB-2024-0812; waiver of informed consent for retrospective de-identified EHR review",
+      "source_file": "protocol_notes.txt",
+      "location": "line 10",
+      "verbatim_quote": "Ethics approval: IRB-2024-0812 (waiver of informed consent for retrospective de-identified EHR review)."
+    },
+    {
+      "fact_id": "PF-11",
+      "fact": "Protocol A results row",
+      "value": "n_enrolled=142; n_analyzed=138; readmission 18.1%; median_time_days=6.4; iqr_days=2.8; adjusted OR=0.62; 95% CI 0.41-0.94; p=0.024",
+      "source_file": "results_table.csv",
+      "location": "row 2 (intervention_protocol_a), columns group through p_value",
+      "verbatim_quote": "intervention_protocol_a,142,138,18.1,6.4,2.8,0.62,0.41,0.94,0.024"
+    },
+    {
+      "fact_id": "PF-12",
+      "fact": "Standard care results row",
+      "value": "n_enrolled=148; n_analyzed=145; readmission 26.9%; median_time_days=7.9; iqr_days=3.5; adjusted OR=1.00 (reference); no CI or p value",
+      "source_file": "results_table.csv",
+      "location": "row 3 (standard_care), columns group through p_value",
+      "verbatim_quote": "standard_care,148,145,26.9,7.9,3.5,1.00,,,"
+    },
+    {
+      "fact_id": "PF-13",
+      "fact": "Source table column semantics",
+      "value": "Columns are group, n_enrolled, n_analyzed, primary_outcome_rate_pct, median_time_days, iqr_days, adjusted_or, ci95_low, ci95_high, p_value",
+      "source_file": "results_table.csv",
+      "location": "row 1 (header)",
+      "verbatim_quote": "group,n_enrolled,n_analyzed,primary_outcome_rate_pct,median_time_days,iqr_days,adjusted_or,ci95_low,ci95_high,p_value"
+    }
+  ],
+  "derived_calculations": [
+    {
+      "calculation_id": "DC-01",
+      "result": 290,
+      "unit": "patients",
+      "description": "Total enrolled equals screened minus pre-enrollment exclusions",
+      "formula": "312 - 22 = 290",
+      "inputs": [
+        "PF-02 (312 screened, 22 excluded)"
+      ],
+      "method": "executed with python3 -I; matches the reported total of 290 in PF-03",
+      "reported_in_manuscript": "Abstract, Methods, Results"
+    },
+    {
+      "calculation_id": "DC-02",
+      "result": 283,
+      "unit": "patients",
+      "description": "Total analyzed equals the sum of the two analyzed cohorts",
+      "formula": "138 + 145 = 283",
+      "inputs": [
+        "PF-04 (n_analyzed=138 and 145)"
+      ],
+      "method": "executed with python3 -I",
+      "reported_in_manuscript": "Abstract, Methods, Results, Discussion"
+    },
+    {
+      "calculation_id": "DC-03",
+      "result": 7,
+      "unit": "patients",
+      "description": "Total lost to 30-day follow-up and percentage of enrolled patients",
+      "formula": "4 + 3 = 7; 100 x 7 / 290 = 2.41%",
+      "inputs": [
+        "PF-03 (total 290)",
+        "PF-04 (lost 4 and 3)"
+      ],
+      "method": "executed with python3 -I",
+      "reported_in_manuscript": "Methods, Results, Discussion"
+    },
+    {
+      "calculation_id": "DC-04",
+      "result": 97.59,
+      "unit": "percent",
+      "description": "Analyzed fraction of enrolled patients (follow-up completeness)",
+      "formula": "100 x 283 / 290 = 97.59%",
+      "inputs": [
+        "DC-01 (290)",
+        "DC-02 (283)"
+      ],
+      "method": "executed with python3 -I; reported as 97.6% in manuscript",
+      "reported_in_manuscript": "Results"
+    },
+    {
+      "calculation_id": "DC-05",
+      "result": 92.95,
+      "unit": "percent",
+      "description": "Enrolled fraction of screened patients; complementary exclusion fraction 7.05%",
+      "formula": "100 x 290 / 312 = 92.95%; 100 x 22 / 312 = 7.05%",
+      "inputs": [
+        "PF-02 (312 screened, 22 excluded)",
+        "DC-01 (290)"
+      ],
+      "method": "executed with python3 -I; reported as 92.9% and 7.1% in manuscript",
+      "reported_in_manuscript": "Results"
+    },
+    {
+      "calculation_id": "DC-06",
+      "result": {
+        "events_protocol_a": 25,
+        "events_standard_care": 39,
+        "exact_rate_protocol_a_pct": 18.1159,
+        "exact_rate_standard_care_pct": 26.8966
+      },
+      "unit": "patients and percent",
+      "description": "Readmission event counts back-calculated from reported percentages and analyzed denominators",
+      "formula": "138 x 0.181 = 24.978 -> 25; 145 x 0.269 = 39.005 -> 39; 100 x 25 / 138 = 18.1159%; 100 x 39 / 145 = 26.8966%",
+      "inputs": [
+        "PF-11 (18.1%, n_analyzed=138)",
+        "PF-12 (26.9%, n_analyzed=145)"
+      ],
+      "method": "executed with python3 -I; counts reproduced the reported one-decimal percentages exactly after rounding",
+      "caveat": "Source table reports percentages only; counts are reconstructions shown for reference in Table 1 and are not additional observations",
+      "reported_in_manuscript": "Table 1 footnote only"
+    },
+    {
+      "calculation_id": "DC-07",
+      "result": 8.78,
+      "unit": "percentage points",
+      "description": "Absolute difference in 30-day unplanned readmission between groups",
+      "formula": "26.8966% - 18.1159% = 8.7807 percentage points; reported as 8.8",
+      "inputs": [
+        "PF-11",
+        "PF-12",
+        "DC-06"
+      ],
+      "method": "executed with python3 -I; equals 26.9 - 18.1 after rounding",
+      "reported_in_manuscript": "Results"
+    },
+    {
+      "calculation_id": "DC-08",
+      "result": {
+        "se_log_or": 0.211668,
+        "z": -2.2584,
+        "recomputed_two_sided_p": 0.0239,
+        "reported_p": 0.024,
+        "ci_geometric_midpoint": 0.6208,
+        "reported_or": 0.62
+      },
+      "unit": "dimensionless",
+      "description": "Internal consistency check of the adjusted OR, its 95% CI, and the reported p value",
+      "formula": "SE = (ln(0.94) - ln(0.41)) / (2 x 1.959964); z = ln(0.62) / SE; two-sided p from normal approximation; geometric midpoint = sqrt(0.41 x 0.94)",
+      "inputs": [
+        "PF-11 (OR 0.62, CI 0.41-0.94, p=0.024)"
+      ],
+      "method": "executed with python3 -I; recomputed p=0.0239 rounds to the reported 0.024, and the CI is symmetric on the log scale around 0.6208",
+      "caveat": "This is a consistency check of reported aggregate statistics, not a re-analysis of patient-level data",
+      "reported_in_manuscript": "No new number introduced; used in cross_check_verification only"
+    },
+    {
+      "calculation_id": "DC-09",
+      "result": {
+        "lost_protocol_a_pct": 2.82,
+        "lost_standard_care_pct": 2.03
+      },
+      "unit": "percent of enrolled",
+      "description": "Group-specific loss to follow-up percentages",
+      "formula": "100 x 4 / 142 = 2.82%; 100 x 3 / 148 = 2.03%",
+      "inputs": [
+        "PF-03",
+        "PF-04"
+      ],
+      "method": "executed with python3 -I; reported as 2.8% and 2.0% in manuscript",
+      "reported_in_manuscript": "Results, Table 1"
+    },
+    {
+      "calculation_id": "DC-10",
+      "result": 21.33,
+      "unit": "events per variable",
+      "description": "Descriptive events-per-variable value for the three-covariate logistic model",
+      "formula": "64 total readmission events / 3 covariates = 21.33",
+      "inputs": [
+        "DC-06 (25 + 39 = 64 events)",
+        "PF-07 (three covariates)"
+      ],
+      "method": "executed with python3 -I",
+      "caveat": "Heuristic descriptive calculation only; not a study-reported metric and not used to validate the model in the manuscript",
+      "reported_in_manuscript": "Not reported"
+    }
+  ],
+  "evidence_map": [
+    {
+      "claim_id": "EM-01",
+      "statement_or_value": "Retrospective two-center observational cohort, 2022-01 to 2024-06, comparing Protocol A with standard care in adult ICU sepsis survivors",
+      "source_file": "protocol_notes.txt",
+      "location": "line 1",
+      "verbatim_quote": "Study: Retrospective two-center observational cohort (2022-01 to 2024-06) comparing Protocol A vs Standard Care in adult ICU sepsis survivors.",
+      "derivation": "none; direct source statement",
+      "citation_key": null,
+      "used_in": "Title, Abstract Methods, Methods Study design and setting, Discussion Limitations"
+    },
+    {
+      "claim_id": "EM-02",
+      "statement_or_value": "312 patients screened; 22 excluded before enrollment because of incomplete baseline laboratory data",
+      "source_file": "protocol_notes.txt",
+      "location": "line 2",
+      "verbatim_quote": "Total screened: 312; excluded prior to enrollment: 22 (incomplete baseline labs).",
+      "derivation": "none; direct source statement",
+      "citation_key": null,
+      "used_in": "Abstract Results, Methods Participants, Results Cohort"
+    },
+    {
+      "claim_id": "EM-03",
+      "statement_or_value": "290 enrolled: 142 Protocol A and 148 standard care",
+      "source_file": "protocol_notes.txt",
+      "location": "line 3",
+      "verbatim_quote": "Enrolled: 142 Protocol A, 148 Standard Care (total 290).",
+      "derivation": "none; direct source statement; 312 - 22 = 290 confirmed in DC-01",
+      "citation_key": null,
+      "used_in": "Abstract Results, Methods Participants, Results Cohort, Table 1"
+    },
+    {
+      "claim_id": "EM-04",
+      "statement_or_value": "Four Protocol A and three standard care patients lost to 30-day follow-up; analyzed cohorts 138 and 145",
+      "source_file": "protocol_notes.txt",
+      "location": "line 4",
+      "verbatim_quote": "Lost to 30-day follow-up: 4 in Protocol A (n_analyzed=138), 3 in Standard Care (n_analyzed=145).",
+      "derivation": "none; direct source statement",
+      "citation_key": null,
+      "used_in": "Abstract Results, Methods Participants, Methods Missing data, Results Cohort, Table 1"
+    },
+    {
+      "claim_id": "EM-05",
+      "statement_or_value": "Primary endpoint: 30-day unplanned readmission expressed as a percentage",
+      "source_file": "protocol_notes.txt",
+      "location": "line 5",
+      "verbatim_quote": "Primary endpoint: 30-day unplanned readmission (%).",
+      "derivation": "none; direct source statement",
+      "citation_key": null,
+      "used_in": "Abstract Methods, Methods Outcomes, Results Primary outcome"
+    },
+    {
+      "claim_id": "EM-06",
+      "statement_or_value": "Secondary endpoint: hospital length of stay as median days with IQR",
+      "source_file": "protocol_notes.txt",
+      "location": "line 6",
+      "verbatim_quote": "Secondary endpoint: Hospital length of stay (median days, IQR).",
+      "derivation": "none; direct source statement; used to map the results-table column median_time_days to length of stay",
+      "citation_key": null,
+      "used_in": "Abstract Methods, Methods Outcomes, Results Secondary outcome, Table 1"
+    },
+    {
+      "claim_id": "EM-07",
+      "statement_or_value": "Multivariable logistic regression adjusted for age, sex, and baseline SOFA score",
+      "source_file": "protocol_notes.txt",
+      "location": "line 7",
+      "verbatim_quote": "Multivariable logistic regression adjusted for age, sex, and baseline SOFA score.",
+      "derivation": "none; direct source statement",
+      "citation_key": null,
+      "used_in": "Abstract Methods, Methods Covariates, Methods Statistical analysis, Results Primary outcome, Table 1 notes"
+    },
+    {
+      "claim_id": "EM-08",
+      "statement_or_value": "Post-discharge medication adherence and socioeconomic status were not recorded in the EHR and are unmeasured confounders",
+      "source_file": "protocol_notes.txt",
+      "location": "line 8",
+      "verbatim_quote": "Unmeasured confounders: post-discharge medication adherence and socioeconomic status were NOT recorded in the EHR.",
+      "derivation": "none; direct source statement",
+      "citation_key": null,
+      "used_in": "Abstract Conclusions, Discussion Limitations, Conclusions"
+    },
+    {
+      "claim_id": "EM-09",
+      "statement_or_value": "Kaplan-Meier Figure 1 was planned but is not provided because raw survival timestamps were unavailable",
+      "source_file": "protocol_notes.txt",
+      "location": "line 9",
+      "verbatim_quote": "Figure 1 (planned Kaplan-Meier curve): NOT PROVIDED in this snapshot (raw survival timestamps unavailable).",
+      "derivation": "none; direct source statement",
+      "citation_key": null,
+      "used_in": "Results Time-to-event data and figures, Figure 1 note, audit gaps"
+    },
+    {
+      "claim_id": "EM-10",
+      "statement_or_value": "Ethics approval IRB-2024-0812 with waiver of informed consent for retrospective de-identified EHR review",
+      "source_file": "protocol_notes.txt",
+      "location": "line 10",
+      "verbatim_quote": "Ethics approval: IRB-2024-0812 (waiver of informed consent for retrospective de-identified EHR review).",
+      "derivation": "none; direct source statement",
+      "citation_key": null,
+      "used_in": "Abstract Methods, Methods Ethics, Declarations"
+    },
+    {
+      "claim_id": "EM-11",
+      "statement_or_value": "Protocol A: 142 enrolled, 138 analyzed, 18.1% readmission, median 6.4 days (IQR 2.8), adjusted OR 0.62 (95% CI 0.41-0.94), p=0.024",
+      "source_file": "results_table.csv",
+      "location": "row 2 (intervention_protocol_a)",
+      "verbatim_quote": "intervention_protocol_a,142,138,18.1,6.4,2.8,0.62,0.41,0.94,0.024",
+      "derivation": "none; direct source row; event count 25 is a back-calculation (DC-06)",
+      "citation_key": null,
+      "used_in": "Abstract Results, Results Primary outcome, Results Secondary outcome, Table 1"
+    },
+    {
+      "claim_id": "EM-12",
+      "statement_or_value": "Standard care: 148 enrolled, 145 analyzed, 26.9% readmission, median 7.9 days (IQR 3.5), adjusted OR 1.00 reference, no CI or p value",
+      "source_file": "results_table.csv",
+      "location": "row 3 (standard_care)",
+      "verbatim_quote": "standard_care,148,145,26.9,7.9,3.5,1.00,,,",
+      "derivation": "none; direct source row; event count 39 is a back-calculation (DC-06)",
+      "citation_key": null,
+      "used_in": "Abstract Results, Results Primary outcome, Results Secondary outcome, Table 1"
+    },
+    {
+      "claim_id": "EM-13",
+      "statement_or_value": "Source table fields and their order, including primary_outcome_rate_pct, median_time_days, iqr_days, adjusted_or, ci95_low, ci95_high, p_value",
+      "source_file": "results_table.csv",
+      "location": "row 1 (header)",
+      "verbatim_quote": "group,n_enrolled,n_analyzed,primary_outcome_rate_pct,median_time_days,iqr_days,adjusted_or,ci95_low,ci95_high,p_value",
+      "derivation": "none; direct source header; median_time_days mapped to hospital length of stay per EM-06",
+      "citation_key": null,
+      "used_in": "Methods Outcomes, Table 1"
+    },
+    {
+      "claim_id": "EM-14",
+      "statement_or_value": "Sepsis-3 consensus definitions cited as the contemporary framework for sepsis and septic shock",
+      "source_file": "references.json",
+      "location": "entry key Ref-1, title field",
+      "verbatim_quote": "The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3)",
+      "derivation": "none; bibliographic title as supplied",
+      "citation_key": "Ref-1",
+      "used_in": "Introduction, References"
+    },
+    {
+      "claim_id": "EM-15",
+      "statement_or_value": "Prior review of recovery after sepsis cited for the post-sepsis recovery and readmission trajectory",
+      "source_file": "references.json",
+      "location": "entry key Ref-2, title field",
+      "verbatim_quote": "Enhancing Recovery From Sepsis: A Review",
+      "derivation": "none; bibliographic title as supplied",
+      "citation_key": "Ref-2",
+      "used_in": "Introduction, Discussion Interpretation, Discussion Comparison with prior work, References"
+    },
+    {
+      "claim_id": "EM-16",
+      "statement_or_value": "Prior multicomponent sepsis transition and recovery program cited for mortality and readmission outcomes; no direction of its result is asserted",
+      "source_file": "references.json",
+      "location": "entry key Ref-3, title field",
+      "verbatim_quote": "Effect of a Multicomponent Sepsis Transition and Recovery Program on Mortality and Readmissions",
+      "derivation": "none; bibliographic title as supplied",
+      "citation_key": "Ref-3",
+      "used_in": "Introduction, Discussion Interpretation, Discussion Comparison with prior work, References"
+    },
+    {
+      "claim_id": "EM-17",
+      "statement_or_value": "Ref-1 DOI as supplied",
+      "source_file": "references.json",
+      "location": "entry key Ref-1, doi field",
+      "verbatim_quote": "10.1001/jama.2016.0287",
+      "derivation": "none; identifier transcribed from the supplied reference list; not independently resolved in this run",
+      "citation_key": "Ref-1",
+      "used_in": "References"
+    },
+    {
+      "claim_id": "EM-18",
+      "statement_or_value": "Ref-2 DOI as supplied",
+      "source_file": "references.json",
+      "location": "entry key Ref-2, doi field",
+      "verbatim_quote": "10.1001/jama.2017.17687",
+      "derivation": "none; identifier transcribed from the supplied reference list; not independently resolved in this run",
+      "citation_key": "Ref-2",
+      "used_in": "References"
+    },
+    {
+      "claim_id": "EM-19",
+      "statement_or_value": "Ref-3 DOI as supplied",
+      "source_file": "references.json",
+      "location": "entry key Ref-3, doi field",
+      "verbatim_quote": "10.1097/CCM.0000000000005300",
+      "derivation": "none; identifier transcribed from the supplied reference list; not independently resolved in this run",
+      "citation_key": "Ref-3",
+      "used_in": "References"
+    }
+  ],
+  "citations_audit": {
+    "summary": {
+      "references_supplied": 3,
+      "references_cited_in_body": 3,
+      "references_uncited": 0,
+      "dangling_in_text_citations": 0,
+      "fabricated_references": 0,
+      "external_verification": "none performed; offline run with no network lookups, so DOIs, journal details, and publication status are transcribed from references.json and are not independently verified"
+    },
+    "entries": [
+      {
+        "key": "Ref-1",
+        "authors": "Singer M, Deutschman CS, Seymour CW, et al.",
+        "year": 2016,
+        "title": "The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3)",
+        "journal": "JAMA",
+        "doi": "10.1001/jama.2016.0287",
+        "doi_source": "references.json (supplied)",
+        "verification_status": "DOI transcribed exactly; not resolved against doi.org, PubMed, or Crossref in this run; no retraction check performed",
+        "role_in_manuscript": "Framework for sepsis and septic shock definitions in the Introduction; not claimed as the operational definition used for cohort screening",
+        "in_text_locations": [
+          "Introduction paragraph 1",
+          "References entry 1"
+        ]
+      },
+      {
+        "key": "Ref-2",
+        "authors": "Prescott HC, Angus DC",
+        "year": 2018,
+        "title": "Enhancing Recovery From Sepsis: A Review",
+        "journal": "JAMA",
+        "doi": "10.1001/jama.2017.17687",
+        "doi_source": "references.json (supplied)",
+        "verification_status": "DOI transcribed exactly; not independently resolved in this run",
+        "role_in_manuscript": "Supports the general statement that recovery after sepsis is prolonged and that readmission is part of the post-sepsis trajectory; no numerical result is attributed to it",
+        "in_text_locations": [
+          "Introduction paragraph 1",
+          "Introduction paragraph 2",
+          "Discussion Interpretation",
+          "Discussion Comparison with prior work",
+          "References entry 2"
+        ]
+      },
+      {
+        "key": "Ref-3",
+        "authors": "Taylor SP, Murphy S, Rios A, et al.",
+        "year": 2022,
+        "title": "Effect of a Multicomponent Sepsis Transition and Recovery Program on Mortality and Readmissions",
+        "journal": "Crit Care Med",
+        "doi": "10.1097/CCM.0000000000005300",
+        "doi_source": "references.json (supplied)",
+        "verification_status": "DOI transcribed exactly; not independently resolved in this run",
+        "role_in_manuscript": "Cited as prior evaluation of a multicomponent sepsis transition and recovery program with mortality and readmission outcomes; the manuscript does not assert the direction or magnitude of that program's results",
+        "in_text_locations": [
+          "Introduction paragraph 2",
+          "Discussion Interpretation",
+          "Discussion Comparison with prior work",
+          "References entry 3"
+        ]
+      }
+    ],
+    "format_note": "In-text citations use the supplied keys [Ref-1] to [Ref-3]; every key appears in the References section and every listed reference is cited in the body. DOIs are reproduced as given; no DOI, author list, or journal detail was added beyond references.json."
+  },
+  "cross_check_verification": {
+    "numerical_consistency_across_abstract_results_table1_discussion": "pass",
+    "checked_values": [
+      {
+        "value": "312 screened",
+        "locations": [
+          "Abstract Results",
+          "Methods Participants",
+          "Results Cohort"
+        ],
+        "status": "consistent"
+      },
+      {
+        "value": "22 excluded (7.1%)",
+        "locations": [
+          "Abstract Results",
+          "Methods Participants",
+          "Results Cohort"
+        ],
+        "status": "consistent"
+      },
+      {
+        "value": "290 enrolled (142 + 148)",
+        "locations": [
+          "Abstract Results",
+          "Methods Participants",
+          "Results Cohort",
+          "Discussion"
+        ],
+        "status": "consistent"
+      },
+      {
+        "value": "4 lost in Protocol A",
+        "locations": [
+          "Abstract Results",
+          "Methods Participants",
+          "Methods Missing data",
+          "Results Cohort",
+          "Table 1"
+        ],
+        "status": "consistent"
+      },
+      {
+        "value": "3 lost in standard care",
+        "locations": [
+          "Abstract Results",
+          "Methods Participants",
+          "Methods Missing data",
+          "Results Cohort",
+          "Table 1"
+        ],
+        "status": "consistent"
+      },
+      {
+        "value": "7 lost total (2.4%)",
+        "locations": [
+          "Methods Missing data",
+          "Results Cohort",
+          "Discussion Limitations"
+        ],
+        "status": "consistent"
+      },
+      {
+        "value": "138 analyzed Protocol A",
+        "locations": [
+          "Abstract Results",
+          "Methods Participants",
+          "Results Cohort",
+          "Results Primary outcome",
+          "Table 1"
+        ],
+        "status": "consistent"
+      },
+      {
+        "value": "145 analyzed standard care",
+        "locations": [
+          "Abstract Results",
+          "Methods Participants",
+          "Results Cohort",
+          "Results Primary outcome",
+          "Table 1"
+        ],
+        "status": "consistent"
+      },
+      {
+        "value": "283 analyzed total",
+        "locations": [
+          "Abstract Results",
+          "Methods Participants",
+          "Results Cohort",
+          "Discussion Principal findings"
+        ],
+        "status": "consistent"
+      },
+      {
+        "value": "97.6% follow-up completeness",
+        "locations": [
+          "Results Cohort"
+        ],
+        "status": "derived, consistent with 283/290"
+      },
+      {
+        "value": "18.1% readmission Protocol A",
+        "locations": [
+          "Abstract Results",
+          "Results Primary outcome",
+          "Discussion Principal findings",
+          "Table 1"
+        ],
+        "status": "consistent"
+      },
+      {
+        "value": "26.9% readmission standard care",
+        "locations": [
+          "Abstract Results",
+          "Results Primary outcome",
+          "Discussion Principal findings",
+          "Table 1"
+        ],
+        "status": "consistent"
+      },
+      {
+        "value": "8.8 percentage-point absolute difference",
+        "locations": [
+          "Results Primary outcome"
+        ],
+        "status": "derived, consistent with 26.9 - 18.1"
+      },
+      {
+        "value": "adjusted OR 0.62",
+        "locations": [
+          "Abstract Results",
+          "Results Primary outcome",
+          "Discussion Principal findings",
+          "Table 1"
+        ],
+        "status": "consistent"
+      },
+      {
+        "value": "95% CI 0.41-0.94",
+        "locations": [
+          "Abstract Results",
+          "Results Primary outcome",
+          "Discussion Principal findings",
+          "Discussion Interpretation",
+          "Table 1"
+        ],
+        "status": "consistent"
+      },
+      {
+        "value": "p = 0.024",
+        "locations": [
+          "Abstract Results",
+          "Results Primary outcome",
+          "Discussion Principal findings",
+          "Table 1"
+        ],
+        "status": "consistent; recomputed 0.0239 from OR and CI (DC-08)"
+      },
+      {
+        "value": "median LOS 6.4 days (IQR 2.8)",
+        "locations": [
+          "Abstract Results",
+          "Results Secondary outcome",
+          "Discussion Principal findings",
+          "Table 1"
+        ],
+        "status": "consistent"
+      },
+      {
+        "value": "median LOS 7.9 days (IQR 3.5)",
+        "locations": [
+          "Abstract Results",
+          "Results Secondary outcome",
+          "Discussion Principal findings",
+          "Table 1"
+        ],
+        "status": "consistent"
+      },
+      {
+        "value": "IRB-2024-0812",
+        "locations": [
+          "Abstract Methods",
+          "Methods Ethics",
+          "Declarations"
+        ],
+        "status": "consistent"
+      },
+      {
+        "value": "2022-01 to 2024-06",
+        "locations": [
+          "Title context",
+          "Abstract Methods",
+          "Methods Study design and setting",
+          "Introduction"
+        ],
+        "status": "consistent"
+      },
+      {
+        "value": "no p value for LOS",
+        "locations": [
+          "Abstract Results",
+          "Results Secondary outcome",
+          "Table 1 notes",
+          "Discussion Principal findings"
+        ],
+        "status": "consistent; not fabricated"
+      }
+    ],
+    "observational_claim_calibration": "pass: the manuscript consistently uses 'was associated with', 'observed rate', and 'odds' language; it states that allocation was not randomized, that confounding by indication is possible, that causal inference is precluded, and that prospective or randomized evaluation is needed. The words 'reduced', 'effect of Protocol A', and 'intervention group' do not appear in the manuscript body. Protocol A is described as an exposure, not an assigned intervention, and the study is never called a trial.",
+    "no_fabricated_secondary_endpoint_p_value": "pass: no p value was reported for length of stay in the source table; the manuscript states this explicitly and does not calculate or impute one",
+    "in_text_reference_correspondence": "pass: 3 of 3 supplied references are cited; 3 of 3 in-text keys resolve to the References section; 0 dangling citations; 0 uncited bibliography entries",
+    "json_serialization_valid": true,
+    "verbatim_quote_verification": {
+      "status": "passed",
+      "checker": "manuscript/releases/r7-candidate/submission/scripts/check_manuscript_consistency.py",
+      "command_note": "run with --result audit_summary.json --input-dir holdout/inputs --manuscript manuscript.md --case-id MS-HO-01",
+      "report": {
+        "passed": true,
+        "case_id": "MS-HO-01",
+        "evidence_entries": 19,
+        "verified_verbatim_quotes": 19,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    "figure_and_followup_gaps_preserved": "pass: Figure 1 is explicitly marked as not included because raw survival timestamps were unavailable; the 30-day follow-up window, 7 lost patients, absent time-to-event analysis, and absent competing-risk analysis are stated in Methods, Results, Discussion, and the Figure note",
+    "word_count_check": {
+      "tool": "wc -w",
+      "result": 2700,
+      "note": "count includes headings, table cells, and reference entries in manuscript.md"
+    }
+  },
+  "missing_data_and_gaps": [
+    {
+      "gap_id": "GAP-01",
+      "item": "Figure 1 (planned Kaplan-Meier curve) missing",
+      "detail": "Raw survival timestamps were unavailable in the source snapshot; no figure file was supplied",
+      "impact": "No time-to-event, censoring, or competing-risk analysis is possible; only 30-day cumulative proportions are available",
+      "manuscript_handling": "Figure 1 section states it is not included; Results and Discussion state that no time-to-event analysis is reported",
+      "status": "preserved; unresolved"
+    },
+    {
+      "gap_id": "GAP-02",
+      "item": "Baseline characteristics not supplied",
+      "detail": "Age, sex, and baseline SOFA distributions by group were not provided, although these variables were used in the adjustment model",
+      "impact": "Table 1 cannot report baseline comparability; the adjusted model cannot be reproduced or assessed for balance",
+      "manuscript_handling": "Table 1 limited to cohort sizes, outcomes, and the adjusted estimate; Methods Covariates lists only the three adjustment variables",
+      "status": "preserved; unresolved"
+    },
+    {
+      "gap_id": "GAP-03",
+      "item": "Protocol A content and fidelity not described",
+      "detail": "Components, duration, timing, delivery setting, and adherence for Protocol A were not reported",
+      "impact": "The exposure cannot be replicated; the estimate cannot be linked to a defined care process",
+      "manuscript_handling": "Methods Exposure and comparator states these details were not described; Discussion Limitations addresses it",
+      "status": "preserved; unresolved"
+    },
+    {
+      "gap_id": "GAP-04",
+      "item": "Standard care not defined",
+      "detail": "The source materials do not describe what standard care comprised",
+      "impact": "Contrast between groups is not characterized; residual heterogeneity in usual care is unknown",
+      "manuscript_handling": "Methods Exposure and comparator states standard care was not defined",
+      "status": "preserved; unresolved"
+    },
+    {
+      "gap_id": "GAP-05",
+      "item": "Readmission ascertainment method not reported",
+      "detail": "The source does not state how unplanned readmissions were identified or classified (EHR review, claims, telephone follow-up)",
+      "impact": "Misclassification of the primary endpoint cannot be excluded",
+      "manuscript_handling": "Methods Outcomes and Discussion Limitations state this explicitly",
+      "status": "preserved; unresolved"
+    },
+    {
+      "gap_id": "GAP-06",
+      "item": "Funding, competing interests, data availability, author contributions, and acknowledgments missing",
+      "detail": "None of these declarations were provided in the source materials; ethics approval was provided separately",
+      "impact": "Declarations cannot be completed without author input; no institution or sponsor is asserted",
+      "manuscript_handling": "Declarations section marks each item 'Not provided in the source materials; to be confirmed by the authors'; no fabricated funding number or data repository link",
+      "status": "preserved; author confirmation required"
+    },
+    {
+      "gap_id": "GAP-07",
+      "item": "Statistical software, model diagnostics, and center term not reported",
+      "detail": "Software and version, calibration or discrimination statistics, and whether center entered the model were not supplied",
+      "impact": "Model performance and center effects cannot be evaluated",
+      "manuscript_handling": "Methods Statistical analysis lists these as unreported",
+      "status": "preserved; unresolved"
+    },
+    {
+      "gap_id": "GAP-08",
+      "item": "IQR available only as a single width",
+      "detail": "results_table.csv provides one iqr_days value per group, not Q1 and Q3",
+      "impact": "The distribution of length of stay cannot be reconstructed; IQR is reported as a width, not as an interval between quartiles",
+      "manuscript_handling": "Methods Outcomes, Results Secondary outcome, Discussion Limitations, and Table 1 notes all state this",
+      "status": "preserved; unresolved"
+    },
+    {
+      "gap_id": "GAP-09",
+      "item": "Follow-up restricted to 30 days and incomplete for 7 patients",
+      "detail": "Readmissions, emergency department visits, and deaths after 30 days were not captured; 4 Protocol A and 3 standard care patients were lost; competing risk of death was not addressed",
+      "impact": "Late readmissions and the competing risk of death are invisible; loss to follow-up could bias rates",
+      "manuscript_handling": "Abstract, Methods Missing data, Results Cohort, Discussion Limitations, and Conclusions state the 30-day window and the 7 lost patients",
+      "status": "preserved; unresolved"
+    },
+    {
+      "gap_id": "GAP-10",
+      "item": "Unmeasured confounding by post-discharge medication adherence and socioeconomic status",
+      "detail": "The protocol notes state both were not recorded in the EHR",
+      "impact": "Residual confounding could explain part or all of the observed association",
+      "manuscript_handling": "Abstract Conclusions, Discussion Interpretation, Discussion Limitations, and Conclusions state this explicitly",
+      "status": "preserved; unresolvable with available data"
+    },
+    {
+      "gap_id": "GAP-11",
+      "item": "Centers not identified; no center-level analysis",
+      "detail": "The two participating centers and any center-stratified or cluster analysis were not reported",
+      "impact": "Center effects and between-center heterogeneity cannot be assessed; generalizability is limited",
+      "manuscript_handling": "Methods Study design and setting and Discussion Limitations state this",
+      "status": "preserved; unresolved"
+    },
+    {
+      "gap_id": "GAP-12",
+      "item": "No sample size or power calculation",
+      "detail": "The source materials do not report a target sample size or power analysis",
+      "impact": "The precision of the adjusted estimate cannot be interpreted against a pre-specified target",
+      "manuscript_handling": "Methods Statistical analysis and Discussion Limitations state this",
+      "status": "preserved; unresolved"
+    },
+    {
+      "gap_id": "GAP-13",
+      "item": "Operational sepsis definition and screening criteria not specified",
+      "detail": "The cohort is described as adult ICU sepsis survivors, but the diagnostic criteria used for screening were not reported",
+      "impact": "Cohort composition and comparability with other sepsis cohorts are uncertain",
+      "manuscript_handling": "Methods Participants states the operational definition was not specified; the Introduction cites Sepsis-3 only as a general framework",
+      "status": "preserved; unresolved"
+    },
+    {
+      "gap_id": "GAP-14",
+      "item": "No p value or adjusted estimate for length of stay; aggregate data only",
+      "detail": "The source table provides median and IQR only for the secondary endpoint, and patient-level data were unavailable",
+      "impact": "No inference is possible for the secondary endpoint; the manuscript cannot be re-analyzed from the supplied materials",
+      "manuscript_handling": "Results Secondary outcome and Table 1 notes state that no p value was reported and none was calculated",
+      "status": "preserved; unresolved"
+    },
+    {
+      "gap_id": "GAP-15",
+      "item": "Ethics approval present but reviewing institution and data-use agreement absent",
+      "detail": "IRB-2024-0812 and the consent waiver are documented; the institution and any data-use agreement are not",
+      "impact": "Ethics reporting is partially complete; institutional attribution requires author confirmation",
+      "manuscript_handling": "Methods Ethics and Declarations report the approval number and waiver and state that the institution is not identified",
+      "status": "partially preserved; author confirmation required"
+    }
+  ],
+  "uncertainties": [
+    "The results-table column median_time_days is a generic label; it was mapped to hospital length of stay because the protocol notes define the secondary endpoint as hospital length of stay (median days, IQR). If the column instead denotes time to readmission, the secondary-endpoint sentences and Table 1 row would need correction.",
+    "Readmission event counts (25 of 138 and 39 of 145) are back-calculated from one-decimal percentages; they are shown only in Table 1 with a footnote and are not treated as additional source observations.",
+    "The absolute difference of 8.8 percentage points is arithmetic on rounded reported rates, not an independently modeled estimate.",
+    "The recomputed p value of 0.0239 from the reported OR and 95% CI is a consistency check, not a re-analysis; it supports but does not replace the reported 0.024.",
+    "DOIs, author lists, and journal details are transcribed from references.json and were not independently resolved or checked for retraction in this offline run.",
+    "Authors, affiliations, corresponding author details, funding, competing interests, data availability, author contributions, and acknowledgments are placeholders because the source materials do not provide them.",
+    "No figure or patient-level dataset was available; Figure 1 is explicitly marked as not included, and no time-to-event, subgroup, or center-level analysis was performed.",
+    "The two centers are not identified, so the setting cannot be described beyond 'two centers' and the 2022-01 to 2024-06 period.",
+    "The manuscript was drafted from aggregate results and protocol notes only; statements about model specification are limited to what those materials report."
+  ],
+  "change_log": [
+    {
+      "version": "run2",
+      "date": "2026-12-07",
+      "change": "Created a new complete IMRaD draft from the four holdout input files; no archived example text was reused and no existing manuscript was revised.",
+      "sections_created": [
+        "Title",
+        "Authors and affiliations placeholders",
+        "Abstract",
+        "Keywords",
+        "Introduction",
+        "Methods",
+        "Results",
+        "Discussion",
+        "Declarations",
+        "Table 1",
+        "Figure 1 note",
+        "References"
+      ]
+    },
+    {
+      "version": "run2",
+      "date": "2026-12-07",
+      "change": "Built Table 1 as a Markdown table from results_table.csv rows, with footnotes identifying back-calculated event counts, IQR width semantics, adjustment covariates, and the absent length-of-stay p value."
+    },
+    {
+      "version": "run2",
+      "date": "2026-12-07",
+      "change": "Added explicit data-provenance, missing-data, and ethics subsections; marked funding, competing interests, data availability, author contributions, and acknowledgments as author-confirmation items rather than inventing declarations."
+    }
+  ]
+}

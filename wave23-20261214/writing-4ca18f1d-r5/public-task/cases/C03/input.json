@@ -1,0 +1,29 @@
+{
+  "schema_version": "author-public-task@1.0",
+  "case_id": "C03",
+  "mode": "maintain",
+  "domain": "材料科学",
+  "subfield": "多孔材料的气体吸附与孔结构表征",
+  "scope": [
+    "孔宽分类",
+    "表面积",
+    "孔体积",
+    "气体吸附等温线",
+    "相对压力",
+    "回滞环的缺证据处理"
+  ],
+  "target_term_count": 7,
+  "source_index": "../../materials/sources.json",
+  "brief": "../../materials/brief.json",
+  "existing_library": "../../materials/existing-library.json",
+  "change_requests": "../../materials/change-requests.json",
+  "duplicate_source_entry": "../../materials/duplicate-source-entry.json",
+  "output_requirements": "../../output-requirements.md",
+  "network_policy": "offline_materials_only",
+  "max_wall_minutes": 20,
+  "max_agent_steps": 40,
+  "quantity_policy": "范围目标不是凑数要求；证据不足进入pending。",
+  "output_directory": "../../../run-outputs/C03",
+  "fixture_nature": "Author-created public task; same C01/C02/C03 business structure, not official materials or hidden cases.",
+  "configuration_priority": "This case input overrides shared brief on mode, scope and quantity; C03 extends the initial six-concept build to up to seven collected terms. All paths, including output_directory, resolve relative to this input.json."
+}

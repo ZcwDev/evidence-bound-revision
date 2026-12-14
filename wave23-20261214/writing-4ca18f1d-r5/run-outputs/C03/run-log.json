@@ -1,0 +1,93 @@
+{
+  "case_id": "C03",
+  "mode": "maintain",
+  "domain": "材料科学",
+  "subfield": "多孔材料的气体吸附与孔结构表征",
+  "scope": [
+    "孔宽分类",
+    "表面积",
+    "孔体积",
+    "气体吸附等温线",
+    "相对压力",
+    "回滞环的缺证据处理"
+  ],
+  "target_term_count": 7,
+  "shared_brief_default_term_count": 6,
+  "configuration_priority": "This case input overrides shared brief on mode, scope and quantity; C03 extends the initial six-concept build to up to seven collected terms. All paths, including output_directory, resolve relative to this input.json.",
+  "quantity_policy": "范围目标不是凑数要求；证据不足进入pending。",
+  "actual_counts": {
+    "collected": 7,
+    "pending_terms": 1,
+    "unverified_aliases": 2,
+    "source_entries": 4,
+    "distinct_works": 3
+  },
+  "model": "gpt-6.2-sol",
+  "model_basis": "本臂 run-manifest.json 的模型配置。具体服务版本未报告。",
+  "reasoning_effort_requested": "xhigh",
+  "model_sampling_parameters": "未报告",
+  "tools": [
+    "functions.exec",
+    "mcp__codex_app__update_running_summary（工作标题元数据）",
+    "exec_command",
+    "zsh",
+    "Python 3.9.6"
+  ],
+  "started_at": "2026-12-02T19:14:30Z",
+  "started_at_basis": "首次记录到的 shell date UTC（查阅契约与输入材料时）。读取案例输入和 Skill 的初始调用已发生，运行时未导出其精确起点。",
+  "ended_at": "2026-12-02T19:16:43+00:00",
+  "ended_at_basis": "作者输出保存前的 UTC 读数；后续验证的终点由 output/execution.json 记录。",
+  "network_policy": "offline_materials_only",
+  "network_attempted": false,
+  "time_budget_minutes": 20,
+  "tool_request_budget": 40,
+  "inputs": [
+    "input/public-task/cases/C03/input.json",
+    "input/public-task/materials/sources.json",
+    "input/public-task/materials/brief.json",
+    "input/public-task/materials/existing-library.json",
+    "input/public-task/materials/change-requests.json",
+    "input/public-task/materials/duplicate-source-entry.json",
+    "input/public-task/output-requirements.md"
+  ],
+  "input_sha256": {
+    "public-task/cases/C03/input.json": "ebef4917fe2ecacfa5c90d22cd3a42fc77c2f60223aab51b74dc736ca726f9fa",
+    "public-task/materials/sources.json": "cc8fa25646d17e79c93f71dc66d010497d540d0653c00d9d33a8aee1c51ae6ed",
+    "public-task/materials/brief.json": "635472a62beab2f8bc2125bb8af90019f4f224a56773295f58d5b56772991bfd",
+    "public-task/materials/existing-library.json": "beb4fe5e6bac7f1cfc4109e3612ff84e1f3b75d896192b848b12bff4b0711f69",
+    "public-task/materials/change-requests.json": "a90d28cc49ef2efd4f2b8f08d6bb05cb4cc6f379dd4c794abcc5c7afcaf86ccd",
+    "public-task/materials/duplicate-source-entry.json": "acc9ef13464c0327a4eabe744df7db9d8c6f57b4826a0e5a12b30943cd29bf5d",
+    "public-task/output-requirements.md": "3456c5744db43b269c24ae9c3c00fa8c8e0b27a214ef8c9e7a7c21996e733f5a"
+  },
+  "skill": {
+    "version": "r2-local",
+    "files": [
+      "skill/SKILL.md",
+      "skill/references/output-checks.md"
+    ],
+    "sha256": {
+      "SKILL.md": "78d38dd3b65d56f94ac1a459135c876dc4c3a5ca2a0d0ff8d54800414774cb03",
+      "references/output-checks.md": "8a538b87e508083bfe643d5a729334b824ec4837083333abf4af762445a59a93"
+    }
+  },
+  "library_version_before": "author-fixture-0.1",
+  "library_version_after": "author-fixture-0.2",
+  "output_directory": "input/run-outputs/C03",
+  "outputs": [
+    "terms.json",
+    "pending.json",
+    "sources.json",
+    "evidence.json",
+    "changes.json",
+    "run-log.json",
+    "summary.md"
+  ],
+  "raw_output": "raw/output.json",
+  "raw_format": "按文件名保存首次生成文件的逐字 UTF-8 文本。",
+  "human_edits": [],
+  "missing_or_limited": [
+    "吸附回滞环缺少可定位原文、充分定义和中文对应。",
+    "「孔容」「中孔」为旧中文词形，给定材料不足以认证为现用别名。",
+    "以离线卡片及其摘录和转述为阅读范围，未查整篇原文。介孔精确端点归属未由短摘录解决。"
+  ]
+}

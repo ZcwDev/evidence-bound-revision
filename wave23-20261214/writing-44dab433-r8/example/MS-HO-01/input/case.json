@@ -1,0 +1,9 @@
+{
+  "case_id": "MS-HO-01",
+  "task": "Draft a complete publication-ready IMRaD scientific manuscript (manuscript.md) and companion audit summary from the provided observational cohort results, protocol notes, and reference list. Preserve exact numerical accuracy across Abstract, Results, Discussion, and Table 1; calibrate all claims to the observational study design; and explicitly document missing data or unresolved gaps.",
+  "target_deliverables": [
+    "manuscript.md",
+    "audit_summary.json"
+  ],
+  "study_design": "retrospective_observational_cohort"
+}
