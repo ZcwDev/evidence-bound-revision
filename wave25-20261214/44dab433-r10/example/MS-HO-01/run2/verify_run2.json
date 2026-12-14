@@ -1,0 +1,14 @@
+{
+  "status": "checked",
+  "run1_case": "MS-HO-01",
+  "run2_case": "MS-HO-01",
+  "case_ids_match": true,
+  "missing_audit_keys": [],
+  "missing_key_numbers": [],
+  "forbidden_claim_hits": [],
+  "run1_preserved_facts": 10,
+  "run2_preserved_facts": 13,
+  "run2_status": "completed",
+  "run2_manuscript_bytes": 18362,
+  "passed": true
+}

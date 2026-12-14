@@ -1,0 +1,63 @@
+{
+  "case_id": "MS-HO-01",
+  "run_type": "archived_prior_run",
+  "provenance": "Archived from checks/antigravity-contest-ops-20261205/manuscript-r4-rsi/holdout/arm_r2; audit_summary absolute path fields normalized for package portability.",
+  "skill_version": "r2",
+  "skill_path": "SKILL.md",
+  "skill_sha256": "0d8d082594ecc899971348d66f21309ed088b55d2294bd80d3fb072937935f61",
+  "model": "未报告",
+  "harness": "未报告",
+  "execution_env": {
+    "random_settings": "未报告",
+    "tools": [
+      "read_file",
+      "run_command (python3 stdlib for table checks)",
+      "write_file"
+    ]
+  },
+  "inputs": {
+    "case.json": {
+      "path": "example/MS-HO-01/input/case.json",
+      "sha256": "0de35372ee8e3616858ef54f2e95de9c9932fafa779c67f5d6d67f8e8f6c6cb1"
+    },
+    "protocol_notes.txt": {
+      "path": "example/MS-HO-01/input/protocol_notes.txt",
+      "sha256": "f0d6669e2d7f004a716a22630fe1f685e2036486681a9542a7356ca0538e830d"
+    },
+    "references.json": {
+      "path": "example/MS-HO-01/input/references.json",
+      "sha256": "a7d026875ea1dc90c80c9b40f81c36fdb1df03591c4af9f6fd7220f78d884456"
+    },
+    "results_table.csv": {
+      "path": "example/MS-HO-01/input/results_table.csv",
+      "sha256": "ac138b34f944fd50e567ea779ca994a17ea44d8d36d7fa8558ddfb6bb1595525"
+    }
+  },
+  "outputs": {
+    "manuscript.md": {
+      "path": "example/MS-HO-01/manuscript.md",
+      "sha256": "320300548f38ac6fdf0c3c34311beba7b07b8e21bc605bb4b651dfc19b468587",
+      "bytes": 17675
+    },
+    "audit_summary.json": {
+      "path": "example/MS-HO-01/audit_summary.json",
+      "sha256": "84fb7d36e0f31e579dd56a0eb4548342ec76c2c4a8607a69f6a3796486669a52",
+      "bytes": 15227
+    }
+  },
+  "read_scope": [
+    "SKILL.md",
+    "example/MS-HO-01/input/case.json",
+    "example/MS-HO-01/input/protocol_notes.txt",
+    "example/MS-HO-01/input/references.json",
+    "example/MS-HO-01/input/results_table.csv"
+  ],
+  "status": "completed_with_documented_gaps",
+  "verification": {
+    "json_valid": true,
+    "archive_note": "The R3 consistency script targets a different evidence_map schema and is not claimed to have run on this R2-schema archive. It is tested separately on example/EX-MANUSCRIPT-R7-001: 4/4 verbatim quotes, passed=true, 0 issues.",
+    "notice": "MS-HO-01 is a self-built development case with synthetic cohort data; it is not an official fixed case, official P01, or platform A/B evidence."
+  },
+  "exceptions": [],
+  "notice": "Archived development run, included so the R2 behavior and deliverable hashes can be audited. Official fixed-case performance and A/B are measured by the platform, not by this record."
+}

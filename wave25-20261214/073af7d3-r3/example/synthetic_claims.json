@@ -1,0 +1,65 @@
+{
+  "note": "SYNTHETIC EXAMPLE ONLY - NOT A FORMAL EVALUATION OUTPUT",
+  "claims": [
+    {
+      "claim_id": "SYN-CLM-01",
+      "claim_type": "temporal_trend",
+      "statement": "Among the 7 included synthetic records (6 dated), observed annual output is 2 in 2021, 2 in 2023, and 2 in 2024 (YoY delta 0 from 2023 to 2024), with small-N caveats (n < 5) and an unobserved gap in 2022.",
+      "evidence": [
+        {
+          "record_id": "SYN-05",
+          "excerpt": "Programmatic ID and count verification catches fabricated references before release."
+        },
+        {
+          "record_id": "SYN-06",
+          "excerpt": "Earlier 'attribution checking' studies were renamed 'citation verification' without methodological change."
+        }
+      ],
+      "metrics": {
+        "total_included_records": 7,
+        "year": 2024,
+        "year_count": 2,
+        "year_share": 0.333333,
+        "yoy_delta": 0,
+        "yoy_growth_rate": 0.0
+      }
+    },
+    {
+      "claim_id": "SYN-CLM-02",
+      "claim_type": "topic_evolution",
+      "statement": "Within this bounded synthetic corpus, citation_verification accounts for 4 of 7 included records (57.14%), appearing in 2023 (1) and 2024 (2) plus 1 undated note; SYN-06 flags terminology drift from 'attribution checking'.",
+      "evidence": [
+        {
+          "record_id": "SYN-04",
+          "excerpt": "Preprint evaluation shows 18% of generated citations misattribute numerical claims."
+        },
+        {
+          "record_id": "SYN-06",
+          "excerpt": "Earlier 'attribution checking' studies were renamed 'citation verification' without methodological change."
+        }
+      ],
+      "metrics": {
+        "cluster": "citation_verification",
+        "cluster_count": 4,
+        "cluster_share": 0.571429,
+        "year": 2024,
+        "cluster_year_count": 2
+      }
+    },
+    {
+      "claim_id": "SYN-CLM-03",
+      "claim_type": "research_gap",
+      "statement": "Within the screened scope, SYN-07 explicitly reports a lack of longitudinal non-English citation verification benchmarks, while SYN-03 notes persistent multi-column PDF alignment brittleness.",
+      "evidence": [
+        {
+          "record_id": "SYN-07",
+          "excerpt": "Longitudinal benchmarks remain unavailable for non-English corpora."
+        },
+        {
+          "record_id": "SYN-03",
+          "excerpt": "Paragraph-level span alignment remains brittle on multi-column PDFs."
+        }
+      ]
+    }
+  ]
+}
