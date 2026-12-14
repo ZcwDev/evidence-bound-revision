@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0.0",
+  "handoff_id": "demo-dual-screening-001",
+  "workflow": "dual_screening",
+  "revision": 2,
+  "owner": "researcher_a",
+  "contributors": [
+    "researcher_a",
+    "researcher_b"
+  ],
+  "evidence_level": "synthetic_demo",
+  "merged_at": "2026-12-14T02:29:02+00:00",
+  "item_count": 3,
+  "items": [
+    {
+      "id": "P001",
+      "title": "Urban green space visitation during COVID-19 lockdowns",
+      "abstract": "Longitudinal survey of 1200 residents measuring park visitation frequency before and during lockdowns.",
+      "reviews": [
+        {
+          "reviewer": "researcher_a",
+          "decision": "include",
+          "rationale": "Direct urban green space visitation data during lockdown.",
+          "annotations": [],
+          "needs_discussion": false
+        },
+        {
+          "reviewer": "researcher_b",
+          "decision": "include",
+          "rationale": "Matches population, exposure, and outcome criteria.",
+          "annotations": [],
+          "needs_discussion": false
+        }
+      ],
+      "review_status": "unanimous",
+      "final_decision": "include"
+    },
+    {
+      "id": "P002",
+      "title": "Indoor houseplant care and remote worker stress",
+      "abstract": "Cross-sectional questionnaire on indoor potted plants without outdoor urban green space measurements.",
+      "reviews": [
+        {
+          "reviewer": "researcher_a",
+          "decision": "exclude",
+          "rationale": "Indoor plants only; outside outdoor green space scope.",
+          "annotations": [],
+          "needs_discussion": false
+        },
+        {
+          "reviewer": "researcher_b",
+          "decision": "exclude",
+          "rationale": "Not an outdoor urban green space study.",
+          "annotations": [],
+          "needs_discussion": false
+        }
+      ],
+      "review_status": "unanimous",
+      "final_decision": "exclude"
+    },
+    {
+      "id": "P003",
+      "title": "Mobility traces in peri-urban forest parks in 2020",
+      "abstract": "Mobile GPS mobility dataset analyzing peri-urban forest park visits during pandemic restrictions.",
+      "reviews": [
+        {
+          "reviewer": "researcher_a",
+          "decision": "include",
+          "rationale": "Peri-urban forest parks are accessible urban green space.",
+          "annotations": [],
+          "needs_discussion": false
+        },
+        {
+          "reviewer": "researcher_b",
+          "decision": "exclude",
+          "rationale": "Unclear whether peri-urban forest counts as urban park.",
+          "annotations": [],
+          "needs_discussion": false
+        }
+      ],
+      "review_status": "conflict"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "P003",
+      "title": "Mobility traces in peri-urban forest parks in 2020",
+      "abstract": "Mobile GPS mobility dataset analyzing peri-urban forest park visits during pandemic restrictions.",
+      "raw_image": null,
+      "crop_box": null,
+      "reviews": [
+        {
+          "reviewer": "researcher_a",
+          "decision": "include",
+          "rationale": "Peri-urban forest parks are accessible urban green space.",
+          "annotations": [],
+          "needs_discussion": false
+        },
+        {
+          "reviewer": "researcher_b",
+          "decision": "exclude",
+          "rationale": "Unclear whether peri-urban forest counts as urban park.",
+          "annotations": [],
+          "needs_discussion": false
+        }
+      ],
+      "resolution_status": "unresolved"
+    }
+  ],
+  "unmatched_review_items": [],
+  "duplicate_review_entries": [],
+  "metrics": {
+    "total_items": 3,
+    "reviewed_by_multiple": 3,
+    "unanimous_count": 2,
+    "conflict_count": 1,
+    "single_review_count": 0,
+    "pending_count": 0,
+    "agreement_rate": 0.6667,
+    "cohens_kappa": 0.4
+  },
+  "conservation": {
+    "input_item_count": 3,
+    "output_item_count": 3,
+    "preserved": true,
+    "missing_ids": []
+  },
+  "revision_history": [
+    {
+      "revision": 1,
+      "action": "init-handoff",
+      "actor": "researcher_a",
+      "timestamp": "2026-12-14T02:29:02+00:00",
+      "item_count": 3
+    },
+    {
+      "revision": 2,
+      "action": "merge-reviews",
+      "actors": [
+        "researcher_a",
+        "researcher_b"
+      ],
+      "timestamp": "2026-12-14T02:29:02+00:00",
+      "item_count": 3,
+      "conflict_count": 1
+    }
+  ],
+  "sources": [
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r2-candidate/submission/example/demo_output/items.json",
+      "sha256": "6794201509932c366015ea6eac145b9fb75f57dd451c819bd1da94d08c4a5a77",
+      "role": "handoff_input_items"
+    },
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r2-candidate/submission/example/demo_output/handoff.json",
+      "sha256": "6ac7d86df73299ede41eb2f8f5d7d2e3dd0ab1161d964aba58b93a47f42771c5",
+      "role": "handoff_packet"
+    },
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r2-candidate/submission/example/demo_output/review_a.json",
+      "sha256": "747bfc200b176c8a35a12e976e99be6e6e570bb0887bb1b375a04c333d8e5e3e",
+      "role": "review:researcher_a"
+    },
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r2-candidate/submission/example/demo_output/review_b.json",
+      "sha256": "81db3ddee6de1f39a207ceb3ac9848551c3dd805228de7a07657b13b0ec61c40",
+      "role": "review:researcher_b"
+    }
+  ],
+  "uncertainties": [
+    {
+      "type": "synthetic_demo_only",
+      "description": "Handoff packet is marked synthetic_demo and must not be counted as real collaborator usage."
+    }
+  ]
+}

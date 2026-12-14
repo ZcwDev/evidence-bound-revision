@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "status": "partial",
+  "evidence_level": "synthetic_demo",
+  "claimed_real_collaborator": false,
+  "rubric_assessment": {
+    "real_usage_and_benefit": 0,
+    "note": "Synthetic demo only; real collaborator usage requires non-synthetic collaborator artifacts."
+  },
+  "summary": {
+    "handoff_id": "demo-dual-screening-001",
+    "revision": 3,
+    "item_count": 3,
+    "initial_conflicts": 1,
+    "resolved_conflicts": 1,
+    "unresolved_conflicts": 0,
+    "agreement_rate": 0.6667,
+    "cohens_kappa": 0.4,
+    "sync_status": "blocked_missing_credential"
+  },
+  "sources": [
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r2-candidate/submission/example/demo_output/handoff.json",
+      "sha256": "6ac7d86df73299ede41eb2f8f5d7d2e3dd0ab1161d964aba58b93a47f42771c5"
+    },
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r2-candidate/submission/example/demo_output/merged.json",
+      "sha256": "78c63da528b8cf3ccd52430084291039c65c15c63caabcbecf816df435aa9643"
+    },
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r2-candidate/submission/example/demo_output/adjudicated.json",
+      "sha256": "263eb80ceb12c8c901abfac1c028b101b3bbda3003e3591dffebf08c4e558d25"
+    },
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r2-candidate/submission/example/demo_output/sync_plan.json",
+      "sha256": "599573dada7fb588797c083d22ca1809f931274e072fb722919ee517ee286c6f"
+    }
+  ],
+  "uncertainties": [
+    {
+      "type": "synthetic_demo_only",
+      "description": "End-to-end demo uses synthetic screening records; replace with real collaborator reviews before final submission."
+    }
+  ]
+}

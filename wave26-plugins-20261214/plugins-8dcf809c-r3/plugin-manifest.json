@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0.0",
+  "plugin_id": "dsh-research-group-collab",
+  "name": "Research-Group Collaboration Plugin",
+  "version": "1.0.0",
+  "dsh_protocol": "deepseek-harness-plugin-v1",
+  "description": "Offline-testable DeepSeek Harness (DSH) plugin for multi-member research-group collaboration: dual-reviewer screening adjudication, figure-to-raw-data provenance review, protocol/experiment handoff, and honest offline sync-plan degradation.",
+  "collaboration_mode": "file_handoff_with_optional_service_sync",
+  "supported_workflows": [
+    "dual_screening",
+    "figure_provenance_review",
+    "protocol_data_handoff",
+    "experiment_log_handoff",
+    "action_milestone_tracking",
+    "manuscript_code_review"
+  ],
+  "auth_boundary": {
+    "offline_core": true,
+    "hardcoded_secrets_allowed": false,
+    "fallback_mode": "offline_file_handoff",
+    "optional_external_targets": {
+      "feishu": {
+        "env_vars": ["FEISHU_WEBHOOK_URL", "FEISHU_APP_TOKEN"],
+        "degraded_status": "offline_file_handoff"
+      },
+      "slack": {
+        "env_vars": ["SLACK_BOT_TOKEN", "SLACK_CHANNEL_ID"],
+        "degraded_status": "offline_file_handoff"
+      },
+      "github": {
+        "env_vars": ["GITHUB_TOKEN", "GITHUB_REPOSITORY"],
+        "degraded_status": "offline_file_handoff"
+      },
+      "notion": {
+        "env_vars": ["NOTION_API_KEY", "NOTION_DATABASE_ID"],
+        "degraded_status": "offline_file_handoff"
+      },
+      "shared_nas": {
+        "env_vars": ["LAB_SHARED_DIR"],
+        "degraded_status": "offline_file_handoff"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "init-handoff",
+      "entrypoint": "/skills/weekly-skill/scripts/collab_plugin.py",
+      "subcommand": "init-handoff",
+      "description": "Initialize a versioned research handoff packet with contributor attribution and optional artifact SHA-256 digests.",
+      "input_schema": {
+        "type": "object",
+        "required": ["workflow", "owner", "items"],
+        "properties": {
+          "workflow": {"type": "string"},
+          "owner": {"type": "string"},
+          "items": {"type": "string", "description": "Path to JSON list or object containing items[]"},
+          "evidence_level": {"type": "string", "enum": ["real_collaborator", "synthetic_demo", "unverified"]},
+          "output": {"type": "string"}
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": ["schema_version", "handoff_id", "workflow", "revision", "owner", "evidence_level", "items", "item_count"]
+      }
+    },
+    {
+      "name": "merge-reviews",
+      "entrypoint": "/skills/weekly-skill/scripts/collab_plugin.py",
+      "subcommand": "merge-reviews",
+      "description": "Deterministically merge two or more independent collaborator review/annotation files with 100% item conservation and disagreement extraction.",
+      "input_schema": {
+        "type": "object",
+        "required": ["handoff", "reviews"],
+        "properties": {
+          "handoff": {"type": "string"},
+          "reviews": {"type": "array", "items": {"type": "string"}},
+          "output": {"type": "string"}
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": ["schema_version", "handoff_id", "workflow", "revision", "contributors", "items", "conflicts", "metrics", "conservation"]
+      }
+    },
+    {
+      "name": "adjudicate",
+      "entrypoint": "/skills/weekly-skill/scripts/collab_plugin.py",
+      "subcommand": "adjudicate",
+      "description": "Apply consensus decisions or review resolutions to conflicts, increment revision, and preserve full audit trail.",
+      "input_schema": {
+        "type": "object",
+        "required": ["merged", "decisions"],
+        "properties": {
+          "merged": {"type": "string"},
+          "decisions": {"type": "string"},
+          "output": {"type": "string"}
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": ["schema_version", "handoff_id", "revision", "items", "resolved_conflicts", "unresolved_conflicts", "conservation"]
+      }
+    },
+    {
+      "name": "sync-plan",
+      "entrypoint": "/skills/weekly-skill/scripts/collab_plugin.py",
+      "subcommand": "sync-plan",
+      "description": "Generate an external collaboration sync plan with honest auth-boundary degradation when offline or credentials are missing.",
+      "input_schema": {
+        "type": "object",
+        "required": ["artifact", "target"],
+        "properties": {
+          "artifact": {"type": "string"},
+          "target": {"type": "string", "enum": ["feishu", "slack", "github", "notion", "shared_nas"]},
+          "output": {"type": "string"}
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": ["target", "status", "credential_present", "synced", "fallback_mode", "required_env_vars", "uncertainties"]
+      }
+    },
+    {
+      "name": "audit-plugin",
+      "entrypoint": "/skills/weekly-skill/scripts/collab_audit.py",
+      "subcommand": "audit-plugin",
+      "description": "Audit plugin package hygiene, manifest contracts, secret hygiene, fabricated sync claims, and collaboration honesty.",
+      "input_schema": {
+        "type": "object",
+        "required": ["root"],
+        "properties": {
+          "root": {"type": "string"},
+          "manifest": {"type": "string"},
+          "output": {"type": "string"},
+          "strict": {"type": "boolean"}
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": ["ok", "status", "errors", "warnings", "summary"]
+      }
+    }
+  ]
+}

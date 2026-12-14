@@ -1,0 +1,20 @@
+{
+  "reviewer": "researcher_a",
+  "decisions": [
+    {
+      "id": "P001",
+      "decision": "include",
+      "rationale": "Direct urban green space visitation data during lockdown."
+    },
+    {
+      "id": "P002",
+      "decision": "exclude",
+      "rationale": "Indoor plants only; outside outdoor green space scope."
+    },
+    {
+      "id": "P003",
+      "decision": "include",
+      "rationale": "Peri-urban forest parks are accessible urban green space."
+    }
+  ]
+}

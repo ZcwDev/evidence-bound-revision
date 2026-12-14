@@ -1,0 +1,99 @@
+{
+  "source": "raw-quadrature.csv",
+  "source_sha256": "221cd65ea1d9ee5e7b333bfe324f38a28b6f7c9b9bfbe63a294c373c0f2e3433",
+  "pass": true,
+  "results": [
+    {
+      "id": "exp-8",
+      "locator": {
+        "cohort": "exp",
+        "id": "perturbation",
+        "parameter": "1.1",
+        "actual_intervals": "8"
+      },
+      "source_unit": "%",
+      "candidate_lines": [
+        9
+      ],
+      "record_end_line": 9,
+      "status": "pass",
+      "original_values": {
+        "observed_integral": "1.8205346285940271",
+        "exact_integral": "1.8219691126785758"
+      },
+      "actual": "0.07873262365242772947676345213920490385014",
+      "expected": "0.07873",
+      "delta": "0.00000262365242772947676345213920490385014",
+      "tolerance": "0.000005"
+    },
+    {
+      "id": "exp-128",
+      "locator": {
+        "cohort": "exp",
+        "id": "paired-replay",
+        "parameter": "1.1",
+        "actual_intervals": "128"
+      },
+      "source_unit": "%",
+      "candidate_lines": [
+        10
+      ],
+      "record_end_line": 10,
+      "status": "pass",
+      "original_values": {
+        "observed_integral": "1.821963506147108",
+        "exact_integral": "1.8219691126785758"
+      },
+      "actual": "0.0003077182499300184856147757581244687138857",
+      "expected": "0.0003077",
+      "delta": "1.82499300184856147757581244687138857E-8",
+      "tolerance": "5E-8"
+    },
+    {
+      "id": "cos-8",
+      "locator": {
+        "cohort": "cos",
+        "id": "perturbation",
+        "parameter": "1.1",
+        "actual_intervals": "8"
+      },
+      "source_unit": "%",
+      "candidate_lines": [
+        19
+      ],
+      "record_end_line": 19,
+      "status": "pass",
+      "original_values": {
+        "observed_integral": "0.8108270957028679",
+        "exact_integral": "0.8101885091467594"
+      },
+      "actual": "0.07881950297974726895860489013180575915474",
+      "expected": "0.07882",
+      "delta": "-4.9702025273104139510986819424084526E-7",
+      "tolerance": "0.000005"
+    },
+    {
+      "id": "cos-128",
+      "locator": {
+        "cohort": "cos",
+        "id": "paired-replay",
+        "parameter": "1.1",
+        "actual_intervals": "128"
+      },
+      "source_unit": "%",
+      "candidate_lines": [
+        20
+      ],
+      "record_end_line": 20,
+      "status": "pass",
+      "original_values": {
+        "observed_integral": "0.8101910022554013",
+        "exact_integral": "0.8101885091467594"
+      },
+      "actual": "0.0003077195755992131205563726922162741726987",
+      "expected": "0.0003077",
+      "delta": "1.95755992131205563726922162741726987E-8",
+      "tolerance": "5E-8"
+    }
+  ]
+}

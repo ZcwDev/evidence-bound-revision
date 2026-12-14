@@ -1,0 +1,20 @@
+{
+  "reviewer": "figure_author_chen",
+  "decisions": [
+    {
+      "item_id": "FIG-2A",
+      "decision": "approve",
+      "rationale": "Scale bar 50 um verified against objective metadata (0.325 um/px)."
+    },
+    {
+      "item_id": "FIG-2B",
+      "decision": "approve",
+      "rationale": "Linear LUT matched to Fig 2A."
+    },
+    {
+      "item_id": "FIG-2C",
+      "decision": "approve",
+      "rationale": "Matches summary CSV mean +/- SD."
+    }
+  ]
+}

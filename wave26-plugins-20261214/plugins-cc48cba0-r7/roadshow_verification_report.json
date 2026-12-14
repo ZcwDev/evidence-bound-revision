@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "cases": [
+    {
+      "case": "synthetic_example",
+      "rc": 0,
+      "report_exists": true
+    },
+    {
+      "case": "actual_quadrature",
+      "rc": 1,
+      "report_exists": true
+    },
+    {
+      "case": "actual_benchmark",
+      "rc": 2,
+      "report_exists": false
+    }
+  ]
+}

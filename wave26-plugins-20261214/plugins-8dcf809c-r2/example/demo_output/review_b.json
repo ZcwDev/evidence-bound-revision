@@ -1,0 +1,20 @@
+{
+  "reviewer": "researcher_b",
+  "decisions": [
+    {
+      "id": "P001",
+      "decision": "include",
+      "rationale": "Matches population, exposure, and outcome criteria."
+    },
+    {
+      "id": "P002",
+      "decision": "exclude",
+      "rationale": "Not an outdoor urban green space study."
+    },
+    {
+      "id": "P003",
+      "decision": "exclude",
+      "rationale": "Unclear whether peri-urban forest counts as urban park."
+    }
+  ]
+}

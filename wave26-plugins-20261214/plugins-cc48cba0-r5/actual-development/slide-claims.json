@@ -1,0 +1,6 @@
+[
+ {"id":"exp-8","where":{"cohort":"exp","id":"perturbation","parameter":"1.1","actual_intervals":"8"},"observed":"observed_integral","reference":"exact_integral","unit":"%","expected":"0.07873","tolerance":"0.000005"},
+ {"id":"exp-128","where":{"cohort":"exp","id":"paired-replay","parameter":"1.1","actual_intervals":"128"},"observed":"observed_integral","reference":"exact_integral","unit":"%","expected":"0.0003077","tolerance":"0.00000005"},
+ {"id":"cos-8","where":{"cohort":"cos","id":"perturbation","parameter":"1.1","actual_intervals":"8"},"observed":"observed_integral","reference":"exact_integral","unit":"%","expected":"0.07882","tolerance":"0.000005"},
+ {"id":"cos-128","where":{"cohort":"cos","id":"paired-replay","parameter":"1.1","actual_intervals":"128"},"observed":"observed_integral","reference":"exact_integral","unit":"%","expected":"0.0003077","tolerance":"0.00000005"}
+]

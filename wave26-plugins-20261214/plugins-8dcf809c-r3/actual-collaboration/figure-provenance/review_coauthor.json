@@ -1,0 +1,20 @@
+{
+  "reviewer": "coauthor_wang",
+  "decisions": [
+    {
+      "item_id": "FIG-2A",
+      "decision": "approve",
+      "rationale": "Crop box matches raw slide04."
+    },
+    {
+      "item_id": "FIG-2B",
+      "decision": "revise",
+      "rationale": "Crop box clips top-right cell boundary; shift y=[110:610] to preserve intact ROI."
+    },
+    {
+      "item_id": "FIG-2C",
+      "decision": "approve",
+      "rationale": "Verified n=6 and p=0.0042 against CSV."
+    }
+  ]
+}

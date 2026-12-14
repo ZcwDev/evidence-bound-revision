@@ -1,0 +1,22 @@
+{
+  "command": "audit-plugin",
+  "ok": false,
+  "status": "fail",
+  "strict": false,
+  "errors": [
+    {
+      "code": "forbidden_filename",
+      "message": "Forbidden file present in submission: GITHUB_URL.txt",
+      "location": "GITHUB_URL.txt"
+    }
+  ],
+  "warnings": [],
+  "summary": {
+    "root": "tracks/plugins/challenge-8dcf809c/releases/r2-candidate/submission",
+    "files_scanned": 26,
+    "manifest_ok": true,
+    "sha256_verified": 24,
+    "error_count": 1,
+    "warning_count": 0
+  }
+}

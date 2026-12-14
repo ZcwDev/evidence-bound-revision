@@ -1,0 +1,37 @@
+{
+  "key_column": "track_id",
+  "claims": [
+    {
+      "id": "C1",
+      "key": "writing-4ca18f1d",
+      "column": "upgraded_score",
+      "claimed": 93.0,
+      "tolerance": 0.01,
+      "note": "Exact match to leaderboard"
+    },
+    {
+      "id": "C2",
+      "key": "writing-b54a152b",
+      "column": "delta",
+      "claimed": 8.67,
+      "tolerance": 0.01,
+      "note": "Exact match"
+    },
+    {
+      "id": "C3",
+      "key": "graphics-1233bebf",
+      "column": "upgraded_score",
+      "claimed": 94.0,
+      "tolerance": 0.01,
+      "note": "Stale draft figure (94 vs 98) caught by plugin"
+    },
+    {
+      "id": "C4",
+      "key": "experiment-ec02b694",
+      "column": "rank",
+      "claimed": 4,
+      "tolerance": 0.0,
+      "note": "Exact match"
+    }
+  ]
+}

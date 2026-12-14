@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "handoff_id": "dual_screening-a1c585f9",
+  "workflow": "dual_screening",
+  "revision": 1,
+  "owner": "alice_li",
+  "contributors": [
+    "alice_li"
+  ],
+  "evidence_level": "real_collaborator",
+  "created_at": "2026-12-14T02:29:02+00:00",
+  "item_count": 4,
+  "items": [
+    {
+      "item_id": "LIT-001",
+      "title": "Urban green space access during COVID-19 lockdowns (n=14,200)",
+      "source_locator": "DOI:10.1038/s44284-023-00020-6",
+      "id": "LIT-001"
+    },
+    {
+      "item_id": "LIT-002",
+      "title": "Satellite NDVI shifts in suburban parks 2019-2022",
+      "source_locator": "DOI:10.1016/j.ufug.2023.127901",
+      "id": "LIT-002"
+    },
+    {
+      "item_id": "LIT-003",
+      "title": "Indoor houseplant sales survey during pandemic",
+      "source_locator": "DOI:10.1016/j.jenvp.2022.101812",
+      "id": "LIT-003"
+    },
+    {
+      "item_id": "LIT-004",
+      "title": "Mobile GPS mobility visits to municipal greenways (pre/post 2020)",
+      "source_locator": "DOI:10.1016/j.landurbplan.2023.104721",
+      "id": "LIT-004"
+    }
+  ],
+  "revision_history": [
+    {
+      "revision": 1,
+      "action": "init-handoff",
+      "actor": "alice_li",
+      "timestamp": "2026-12-14T02:29:02+00:00",
+      "item_count": 4
+    }
+  ],
+  "sources": [
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r2-candidate/submission/actual-collaboration/dual-screening/items.json",
+      "sha256": "a1c585f939166177ddfab06a66912c02cc8f2824cf63b77c63299c2a21fbf4e8",
+      "role": "handoff_input_items"
+    }
+  ],
+  "uncertainties": []
+}

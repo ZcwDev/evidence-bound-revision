@@ -1,0 +1,25 @@
+{
+  "reviewer": "alice_li",
+  "decisions": [
+    {
+      "item_id": "LIT-001",
+      "decision": "include",
+      "rationale": "Direct empirical measure of urban green space use during lockdown."
+    },
+    {
+      "item_id": "LIT-002",
+      "decision": "include",
+      "rationale": "Proxy greenery exposure over 2019-2022."
+    },
+    {
+      "item_id": "LIT-003",
+      "decision": "exclude",
+      "rationale": "Indoor plants, out of scope for public green space."
+    },
+    {
+      "item_id": "LIT-004",
+      "decision": "include",
+      "rationale": "Direct GPS mobility visitation to public greenways."
+    }
+  ]
+}

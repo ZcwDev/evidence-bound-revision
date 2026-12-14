@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "item_id": "FIG-2A",
+      "title": "Control DAPI/GFP composite crop [x=120:620, y=80:580]",
+      "source_locator": "raw_microscopy/slide04_ctrl_16bit.tif"
+    },
+    {
+      "item_id": "FIG-2B",
+      "title": "Treated 24h crop [x=310:810, y=140:640]",
+      "source_locator": "raw_microscopy/slide09_treat24h_16bit.tif"
+    },
+    {
+      "item_id": "FIG-2C",
+      "title": "Quantified fluorescence intensity bar plot (n=6 fields/group)",
+      "source_locator": "analysis/fig2c_intensity_summary.csv"
+    }
+  ]
+}

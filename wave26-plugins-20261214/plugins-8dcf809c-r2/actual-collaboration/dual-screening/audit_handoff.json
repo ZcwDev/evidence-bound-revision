@@ -1,0 +1,17 @@
+{
+  "command": "audit-handoff",
+  "ok": true,
+  "status": "pass",
+  "strict": false,
+  "errors": [],
+  "warnings": [],
+  "summary": {
+    "artifact": "tracks/plugins/challenge-8dcf809c/releases/r2-candidate/submission/actual-collaboration/dual-screening/adjudicated_v2.json",
+    "item_count": 4,
+    "input_ids_checked": 0,
+    "revision": 3,
+    "sha256_verified": 5,
+    "error_count": 0,
+    "warning_count": 0
+  }
+}

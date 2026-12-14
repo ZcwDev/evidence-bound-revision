@@ -1,0 +1,1 @@
+{"modelInvoked":false,"skill":"csv-claim-check","provider":"filesystem","source":"project-dsh","runs":[{"input":"source.csv","report":"dsh-example.json","status":0,"error":""},{"input":"raw-quadrature.csv","report":"dsh-research.json","status":0,"error":""}]}

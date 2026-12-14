@@ -1,0 +1,57 @@
+{
+  "manifest_version": "1.0",
+  "synthetic_example": true,
+  "skill_md_path": "SKILL.md",
+  "readme_path": "README.md",
+  "tool_runs": [
+    {
+      "id": "synthetic-check-claims-run",
+      "tool": "check_claims",
+      "status": "executed",
+      "command": "python3 scripts/check_claims.py example/synthetic_source.csv example/synthetic_claims.json example/synthetic_claim_report.json",
+      "exit_code": 0,
+      "model_invoked": false,
+      "credential_status": "not_required",
+      "input_paths": [
+        "example/synthetic_source.csv",
+        "example/synthetic_claims.json"
+      ],
+      "output_path": "example/synthetic_claim_report.json",
+      "output_sha256": "4c28eafbf0a2d0052331eef3f818df58053d9216884de49f3dfdc2a8dfc1d011"
+    },
+    {
+      "id": "dsh-headless-model-probe",
+      "tool": "dsh_headless",
+      "status": "blocked_missing_credential",
+      "command": "dsh --profile headless /dsh-research-plugin-workbench",
+      "exit_code": null,
+      "model_invoked": false,
+      "credential_status": "missing_credential",
+      "input_paths": [
+        "example/synthetic_source.csv",
+        "example/synthetic_claims.json"
+      ],
+      "output_path": null,
+      "output_sha256": null,
+      "note": "Offline verification environment has no model API credentials; no model output was fabricated."
+    }
+  ],
+  "usage_evidence": {
+    "level": "demo_only",
+    "sample_artifacts": [
+      {
+        "path": "example/synthetic_source.csv",
+        "sha256": "22d0de592fc1cb9b631110e08ee5a64e3bd74e5c0c438b3e1c25f77028d5665a"
+      },
+      {
+        "path": "example/synthetic_claims.json",
+        "sha256": "54f6fd1eb650d46fedcbe70d2ef4c25261127b4713bbc5c0d1ff0d1298b3b849"
+      },
+      {
+        "path": "example/synthetic_claim_report.json",
+        "sha256": "4c28eafbf0a2d0052331eef3f818df58053d9216884de49f3dfdc2a8dfc1d011"
+      }
+    ],
+    "real_usage_artifacts": []
+  }
+}

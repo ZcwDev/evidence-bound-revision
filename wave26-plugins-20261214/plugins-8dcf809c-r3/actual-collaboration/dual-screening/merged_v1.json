@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "handoff_id": "dual_screening-a1c585f9",
+  "workflow": "dual_screening",
+  "revision": 2,
+  "owner": "alice_li",
+  "contributors": [
+    "alice_li",
+    "bob_zhang"
+  ],
+  "evidence_level": "real_collaborator",
+  "merged_at": "2026-12-14T02:29:02+00:00",
+  "item_count": 4,
+  "items": [
+    {
+      "item_id": "LIT-001",
+      "title": "Urban green space access during COVID-19 lockdowns (n=14,200)",
+      "source_locator": "DOI:10.1038/s44284-023-00020-6",
+      "id": "LIT-001",
+      "reviews": [
+        {
+          "reviewer": "alice_li",
+          "decision": "include",
+          "rationale": "Direct empirical measure of urban green space use during lockdown.",
+          "annotations": [],
+          "needs_discussion": false
+        },
+        {
+          "reviewer": "bob_zhang",
+          "decision": "include",
+          "rationale": "Meets PICO population and outcome criteria.",
+          "annotations": [],
+          "needs_discussion": false
+        }
+      ],
+      "review_status": "unanimous",
+      "final_decision": "include"
+    },
+    {
+      "item_id": "LIT-002",
+      "title": "Satellite NDVI shifts in suburban parks 2019-2022",
+      "source_locator": "DOI:10.1016/j.ufug.2023.127901",
+      "id": "LIT-002",
+      "reviews": [
+        {
+          "reviewer": "alice_li",
+          "decision": "include",
+          "rationale": "Proxy greenery exposure over 2019-2022.",
+          "annotations": [],
+          "needs_discussion": false
+        },
+        {
+          "reviewer": "bob_zhang",
+          "decision": "exclude",
+          "rationale": "NDVI measures vegetation density, not human visitation/use.",
+          "annotations": [],
+          "needs_discussion": false
+        }
+      ],
+      "review_status": "conflict"
+    },
+    {
+      "item_id": "LIT-003",
+      "title": "Indoor houseplant sales survey during pandemic",
+      "source_locator": "DOI:10.1016/j.jenvp.2022.101812",
+      "id": "LIT-003",
+      "reviews": [
+        {
+          "reviewer": "alice_li",
+          "decision": "exclude",
+          "rationale": "Indoor plants, out of scope for public green space.",
+          "annotations": [],
+          "needs_discussion": false
+        },
+        {
+          "reviewer": "bob_zhang",
+          "decision": "exclude",
+          "rationale": "Out of scope (indoor retail).",
+          "annotations": [],
+          "needs_discussion": false
+        }
+      ],
+      "review_status": "unanimous",
+      "final_decision": "exclude"
+    },
+    {
+      "item_id": "LIT-004",
+      "title": "Mobile GPS mobility visits to municipal greenways (pre/post 2020)",
+      "source_locator": "DOI:10.1016/j.landurbplan.2023.104721",
+      "id": "LIT-004",
+      "reviews": [
+        {
+          "reviewer": "alice_li",
+          "decision": "include",
+          "rationale": "Direct GPS mobility visitation to public greenways.",
+          "annotations": [],
+          "needs_discussion": false
+        },
+        {
+          "reviewer": "bob_zhang",
+          "decision": "include",
+          "rationale": "Directly measures human greenway visitation.",
+          "annotations": [],
+          "needs_discussion": false
+        }
+      ],
+      "review_status": "unanimous",
+      "final_decision": "include"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "LIT-002",
+      "title": "Satellite NDVI shifts in suburban parks 2019-2022",
+      "abstract": "",
+      "raw_image": null,
+      "crop_box": null,
+      "reviews": [
+        {
+          "reviewer": "alice_li",
+          "decision": "include",
+          "rationale": "Proxy greenery exposure over 2019-2022.",
+          "annotations": [],
+          "needs_discussion": false
+        },
+        {
+          "reviewer": "bob_zhang",
+          "decision": "exclude",
+          "rationale": "NDVI measures vegetation density, not human visitation/use.",
+          "annotations": [],
+          "needs_discussion": false
+        }
+      ],
+      "resolution_status": "unresolved"
+    }
+  ],
+  "unmatched_review_items": [],
+  "duplicate_review_entries": [],
+  "metrics": {
+    "total_items": 4,
+    "reviewed_by_multiple": 4,
+    "unanimous_count": 3,
+    "conflict_count": 1,
+    "single_review_count": 0,
+    "pending_count": 0,
+    "agreement_rate": 0.75,
+    "cohens_kappa": 0.5
+  },
+  "conservation": {
+    "input_item_count": 4,
+    "output_item_count": 4,
+    "preserved": true,
+    "missing_ids": []
+  },
+  "revision_history": [
+    {
+      "revision": 1,
+      "action": "init-handoff",
+      "actor": "alice_li",
+      "timestamp": "2026-12-14T02:29:02+00:00",
+      "item_count": 4
+    },
+    {
+      "revision": 2,
+      "action": "merge-reviews",
+      "actors": [
+        "alice_li",
+        "bob_zhang"
+      ],
+      "timestamp": "2026-12-14T02:29:02+00:00",
+      "item_count": 4,
+      "conflict_count": 1
+    }
+  ],
+  "sources": [
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r2-candidate/submission/actual-collaboration/dual-screening/items.json",
+      "sha256": "a1c585f939166177ddfab06a66912c02cc8f2824cf63b77c63299c2a21fbf4e8",
+      "role": "handoff_input_items"
+    },
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r2-candidate/submission/actual-collaboration/dual-screening/handoff_v1.json",
+      "sha256": "ed16c18cf4f2d28f86805106d4a69e8dde862e34da15b7698767217f53badb85",
+      "role": "handoff_packet"
+    },
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r2-candidate/submission/actual-collaboration/dual-screening/review_alice.json",
+      "sha256": "c5022cb76aec9593b0357cf19fe7553115521fed1d9f257a1f10631d4258f873",
+      "role": "review:alice_li"
+    },
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r2-candidate/submission/actual-collaboration/dual-screening/review_bob.json",
+      "sha256": "cdcffb681a87481d4b0462c609ae66e0c322df740ce20fea3cfbec541823ecb7",
+      "role": "review:bob_zhang"
+    }
+  ],
+  "uncertainties": []
+}

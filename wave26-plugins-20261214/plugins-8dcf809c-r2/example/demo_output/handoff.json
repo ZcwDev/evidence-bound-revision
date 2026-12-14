@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "handoff_id": "demo-dual-screening-001",
+  "workflow": "dual_screening",
+  "revision": 1,
+  "owner": "researcher_a",
+  "contributors": [
+    "researcher_a"
+  ],
+  "evidence_level": "synthetic_demo",
+  "created_at": "2026-12-14T02:29:02+00:00",
+  "item_count": 3,
+  "items": [
+    {
+      "id": "P001",
+      "title": "Urban green space visitation during COVID-19 lockdowns",
+      "abstract": "Longitudinal survey of 1200 residents measuring park visitation frequency before and during lockdowns."
+    },
+    {
+      "id": "P002",
+      "title": "Indoor houseplant care and remote worker stress",
+      "abstract": "Cross-sectional questionnaire on indoor potted plants without outdoor urban green space measurements."
+    },
+    {
+      "id": "P003",
+      "title": "Mobility traces in peri-urban forest parks in 2020",
+      "abstract": "Mobile GPS mobility dataset analyzing peri-urban forest park visits during pandemic restrictions."
+    }
+  ],
+  "revision_history": [
+    {
+      "revision": 1,
+      "action": "init-handoff",
+      "actor": "researcher_a",
+      "timestamp": "2026-12-14T02:29:02+00:00",
+      "item_count": 3
+    }
+  ],
+  "sources": [
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r2-candidate/submission/example/demo_output/items.json",
+      "sha256": "6794201509932c366015ea6eac145b9fb75f57dd451c819bd1da94d08c4a5a77",
+      "role": "handoff_input_items"
+    }
+  ],
+  "uncertainties": [
+    {
+      "type": "synthetic_demo_only",
+      "description": "Handoff packet is marked synthetic_demo and must not be counted as real collaborator usage."
+    }
+  ]
+}

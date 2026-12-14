@@ -1,0 +1,159 @@
+{
+  "source": "raw-quadrature.csv",
+  "source_sha256": "221cd65ea1d9ee5e7b333bfe324f38a28b6f7c9b9bfbe63a294c373c0f2e3433",
+  "pass": false,
+  "results": [
+    {
+      "id": "exp-8",
+      "locator": {
+        "cohort": "exp",
+        "id": "perturbation",
+        "parameter": "1.1",
+        "actual_intervals": "8"
+      },
+      "source_unit": null,
+      "declared_unit": "%",
+      "unit_status": "unverified",
+      "candidate_lines": [
+        9
+      ],
+      "record_end_line": 9,
+      "unit_column": null,
+      "operand_unit_status": "unverified",
+      "operands": {
+        "observed": {
+          "column": "observed_integral",
+          "original_value": "1.8205346285940271",
+          "unit_column": null,
+          "original_unit": null
+        },
+        "reference": {
+          "column": "exact_integral",
+          "original_value": "1.8219691126785758",
+          "unit_column": null,
+          "original_unit": null
+        }
+      },
+      "original_values": {
+        "observed_integral": "1.8205346285940271",
+        "exact_integral": "1.8219691126785758"
+      },
+      "status": "invalid_claim_or_value",
+      "error": "Relative error requires source units for both operands"
+    },
+    {
+      "id": "exp-128",
+      "locator": {
+        "cohort": "exp",
+        "id": "paired-replay",
+        "parameter": "1.1",
+        "actual_intervals": "128"
+      },
+      "source_unit": null,
+      "declared_unit": "%",
+      "unit_status": "unverified",
+      "candidate_lines": [
+        10
+      ],
+      "record_end_line": 10,
+      "unit_column": null,
+      "operand_unit_status": "unverified",
+      "operands": {
+        "observed": {
+          "column": "observed_integral",
+          "original_value": "1.821963506147108",
+          "unit_column": null,
+          "original_unit": null
+        },
+        "reference": {
+          "column": "exact_integral",
+          "original_value": "1.8219691126785758",
+          "unit_column": null,
+          "original_unit": null
+        }
+      },
+      "original_values": {
+        "observed_integral": "1.821963506147108",
+        "exact_integral": "1.8219691126785758"
+      },
+      "status": "invalid_claim_or_value",
+      "error": "Relative error requires source units for both operands"
+    },
+    {
+      "id": "cos-8",
+      "locator": {
+        "cohort": "cos",
+        "id": "perturbation",
+        "parameter": "1.1",
+        "actual_intervals": "8"
+      },
+      "source_unit": null,
+      "declared_unit": "%",
+      "unit_status": "unverified",
+      "candidate_lines": [
+        19
+      ],
+      "record_end_line": 19,
+      "unit_column": null,
+      "operand_unit_status": "unverified",
+      "operands": {
+        "observed": {
+          "column": "observed_integral",
+          "original_value": "0.8108270957028679",
+          "unit_column": null,
+          "original_unit": null
+        },
+        "reference": {
+          "column": "exact_integral",
+          "original_value": "0.8101885091467594",
+          "unit_column": null,
+          "original_unit": null
+        }
+      },
+      "original_values": {
+        "observed_integral": "0.8108270957028679",
+        "exact_integral": "0.8101885091467594"
+      },
+      "status": "invalid_claim_or_value",
+      "error": "Relative error requires source units for both operands"
+    },
+    {
+      "id": "cos-128",
+      "locator": {
+        "cohort": "cos",
+        "id": "paired-replay",
+        "parameter": "1.1",
+        "actual_intervals": "128"
+      },
+      "source_unit": null,
+      "declared_unit": "%",
+      "unit_status": "unverified",
+      "candidate_lines": [
+        20
+      ],
+      "record_end_line": 20,
+      "unit_column": null,
+      "operand_unit_status": "unverified",
+      "operands": {
+        "observed": {
+          "column": "observed_integral",
+          "original_value": "0.8101910022554013",
+          "unit_column": null,
+          "original_unit": null
+        },
+        "reference": {
+          "column": "exact_integral",
+          "original_value": "0.8101885091467594",
+          "unit_column": null,
+          "original_unit": null
+        }
+      },
+      "original_values": {
+        "observed_integral": "0.8101910022554013",
+        "exact_integral": "0.8101885091467594"
+      },
+      "status": "invalid_claim_or_value",
+      "error": "Relative error requires source units for both operands"
+    }
+  ]
+}

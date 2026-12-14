@@ -1,0 +1,17 @@
+[
+  {
+    "id": "P001",
+    "title": "Urban green space visitation during COVID-19 lockdowns",
+    "abstract": "Longitudinal survey of 1200 residents measuring park visitation frequency before and during lockdowns."
+  },
+  {
+    "id": "P002",
+    "title": "Indoor houseplant care and remote worker stress",
+    "abstract": "Cross-sectional questionnaire on indoor potted plants without outdoor urban green space measurements."
+  },
+  {
+    "id": "P003",
+    "title": "Mobility traces in peri-urban forest parks in 2020",
+    "abstract": "Mobile GPS mobility dataset analyzing peri-urban forest park visits during pandemic restrictions."
+  }
+]

@@ -1,0 +1,4 @@
+series,run_id,reading,unit,observed_v,observed_unit,reference_v,reference_unit
+synthetic-cal-a,r1,250.0,kPa,1005.0,mV,1.000,V
+synthetic-cal-a,r2,0.500,V,500.0,mV,0.500,V
+synthetic-cal-b,r1,120.0,kPa,990.0,mV,1.000,V

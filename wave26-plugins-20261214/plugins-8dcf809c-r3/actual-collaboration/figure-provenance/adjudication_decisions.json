@@ -1,0 +1,10 @@
+{
+  "adjudicator": "consensus_chen_wang",
+  "decisions": [
+    {
+      "item_id": "FIG-2B",
+      "final_decision": "revised_approved",
+      "rationale": "Re-cropped Fig 2B to y=[110:610] from slide09_treat24h_16bit.tif with identical linear LUT; both coauthors signed off."
+    }
+  ]
+}

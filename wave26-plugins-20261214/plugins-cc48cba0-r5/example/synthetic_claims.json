@@ -1,0 +1,44 @@
+[
+  {
+    "id": "synthetic-direct-voltage",
+    "where": {
+      "series": "synthetic-cal-a",
+      "run_id": "r2",
+      "unit": "V"
+    },
+    "column": "reading",
+    "unit": "V",
+    "expected": "0.500",
+    "tolerance": "0.0005"
+  },
+  {
+    "id": "synthetic-converted-pressure",
+    "where": {
+      "series": "synthetic-cal-a",
+      "run_id": "r1",
+      "unit": "kPa"
+    },
+    "column": "reading",
+    "convert_from": "kPa",
+    "unit": "MPa",
+    "expected": "0.250",
+    "tolerance": "0.0005"
+  },
+  {
+    "id": "synthetic-mixed-unit-pct-error",
+    "where": {
+      "series": "synthetic-cal-a",
+      "run_id": "r1"
+    },
+    "observed": "observed_v",
+    "reference": "reference_v",
+    "operand_unit_columns": {
+      "observed": "observed_unit",
+      "reference": "reference_unit"
+    },
+    "common_unit": "V",
+    "unit": "%",
+    "expected": "0.50",
+    "tolerance": "0.01"
+  }
+]

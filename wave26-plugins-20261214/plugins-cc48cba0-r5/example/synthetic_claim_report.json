@@ -1,0 +1,104 @@
+{
+  "source": "synthetic_source.csv",
+  "source_sha256": "22d0de592fc1cb9b631110e08ee5a64e3bd74e5c0c438b3e1c25f77028d5665a",
+  "pass": true,
+  "results": [
+    {
+      "id": "synthetic-direct-voltage",
+      "locator": {
+        "series": "synthetic-cal-a",
+        "run_id": "r2",
+        "unit": "V"
+      },
+      "source_unit": "V",
+      "declared_unit": "V",
+      "unit_status": "verified",
+      "candidate_lines": [
+        3
+      ],
+      "record_end_line": 3,
+      "unit_column": "unit",
+      "original_values": {
+        "reading": "0.500"
+      },
+      "status": "pass",
+      "actual": "0.500",
+      "expected": "0.500",
+      "delta": "0.000",
+      "tolerance": "0.0005"
+    },
+    {
+      "id": "synthetic-converted-pressure",
+      "locator": {
+        "series": "synthetic-cal-a",
+        "run_id": "r1",
+        "unit": "kPa"
+      },
+      "source_unit": "kPa",
+      "declared_unit": "MPa",
+      "unit_status": "converted",
+      "candidate_lines": [
+        2
+      ],
+      "record_end_line": 2,
+      "unit_column": "unit",
+      "original_values": {
+        "reading": "250.0"
+      },
+      "conversion_factor": "0.001",
+      "status": "pass",
+      "actual": "0.2500",
+      "expected": "0.250",
+      "delta": "0.0000",
+      "tolerance": "0.0005"
+    },
+    {
+      "id": "synthetic-mixed-unit-pct-error",
+      "locator": {
+        "series": "synthetic-cal-a",
+        "run_id": "r1"
+      },
+      "source_unit": "kPa",
+      "declared_unit": "%",
+      "unit_status": "derived_percent",
+      "candidate_lines": [
+        2
+      ],
+      "record_end_line": 2,
+      "unit_column": "unit",
+      "operand_unit_status": "verified_common_unit",
+      "operands": {
+        "observed": {
+          "column": "observed_v",
+          "original_value": "1005.0",
+          "unit_column": "observed_unit",
+          "original_unit": "mV",
+          "normalized_value": "1.0050",
+          "normalized_unit": "V",
+          "factor": "0.001",
+          "conversion_basis": "built_in_linear_unit_scale"
+        },
+        "reference": {
+          "column": "reference_v",
+          "original_value": "1.000",
+          "unit_column": "reference_unit",
+          "original_unit": "V",
+          "normalized_value": "1.000",
+          "normalized_unit": "V",
+          "factor": "1",
+          "conversion_basis": "source_unit_equality"
+        }
+      },
+      "original_values": {
+        "observed_v": "1005.0",
+        "reference_v": "1.000"
+      },
+      "common_unit": "V",
+      "status": "pass",
+      "actual": "0.5",
+      "expected": "0.50",
+      "delta": "0.00",
+      "tolerance": "0.01"
+    }
+  ]
+}

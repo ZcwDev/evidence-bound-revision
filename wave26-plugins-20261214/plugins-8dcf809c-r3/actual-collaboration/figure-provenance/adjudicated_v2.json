@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0.0",
+  "handoff_id": "figure_provenance_review-23bcffc3",
+  "workflow": "figure_provenance_review",
+  "revision": 3,
+  "owner": "figure_author_chen",
+  "contributors": [
+    "figure_author_chen",
+    "coauthor_wang",
+    "consensus_chen_wang"
+  ],
+  "evidence_level": "real_collaborator",
+  "adjudicated_at": "2026-12-14T02:29:02+00:00",
+  "item_count": 3,
+  "items": [
+    {
+      "item_id": "FIG-2A",
+      "title": "Control DAPI/GFP composite crop [x=120:620, y=80:580]",
+      "source_locator": "raw_microscopy/slide04_ctrl_16bit.tif",
+      "id": "FIG-2A",
+      "reviews": [
+        {
+          "reviewer": "figure_author_chen",
+          "decision": "approve",
+          "rationale": "Scale bar 50 um verified against objective metadata (0.325 um/px).",
+          "annotations": [],
+          "needs_discussion": false
+        },
+        {
+          "reviewer": "coauthor_wang",
+          "decision": "approve",
+          "rationale": "Crop box matches raw slide04.",
+          "annotations": [],
+          "needs_discussion": false
+        }
+      ],
+      "review_status": "unanimous",
+      "final_decision": "approve"
+    },
+    {
+      "item_id": "FIG-2B",
+      "title": "Treated 24h crop [x=310:810, y=140:640]",
+      "source_locator": "raw_microscopy/slide09_treat24h_16bit.tif",
+      "id": "FIG-2B",
+      "reviews": [
+        {
+          "reviewer": "figure_author_chen",
+          "decision": "approve",
+          "rationale": "Linear LUT matched to Fig 2A.",
+          "annotations": [],
+          "needs_discussion": false
+        },
+        {
+          "reviewer": "coauthor_wang",
+          "decision": "revise",
+          "rationale": "Crop box clips top-right cell boundary; shift y=[110:610] to preserve intact ROI.",
+          "annotations": [],
+          "needs_discussion": false
+        }
+      ],
+      "review_status": "resolved",
+      "final_decision": "revised_approved",
+      "resolution_rationale": "Re-cropped Fig 2B to y=[110:610] from slide09_treat24h_16bit.tif with identical linear LUT; both coauthors signed off.",
+      "adjudicated_by": "consensus_chen_wang"
+    },
+    {
+      "item_id": "FIG-2C",
+      "title": "Quantified fluorescence intensity bar plot (n=6 fields/group)",
+      "source_locator": "analysis/fig2c_intensity_summary.csv",
+      "id": "FIG-2C",
+      "reviews": [
+        {
+          "reviewer": "figure_author_chen",
+          "decision": "approve",
+          "rationale": "Matches summary CSV mean +/- SD.",
+          "annotations": [],
+          "needs_discussion": false
+        },
+        {
+          "reviewer": "coauthor_wang",
+          "decision": "approve",
+          "rationale": "Verified n=6 and p=0.0042 against CSV.",
+          "annotations": [],
+          "needs_discussion": false
+        }
+      ],
+      "review_status": "unanimous",
+      "final_decision": "approve"
+    }
+  ],
+  "resolved_conflicts": [
+    {
+      "id": "FIG-2B",
+      "final_decision": "revised_approved",
+      "resolution_rationale": "Re-cropped Fig 2B to y=[110:610] from slide09_treat24h_16bit.tif with identical linear LUT; both coauthors signed off.",
+      "adjudicated_by": "consensus_chen_wang"
+    }
+  ],
+  "unresolved_conflicts": [],
+  "conservation": {
+    "input_item_count": 3,
+    "output_item_count": 3,
+    "preserved": true,
+    "missing_ids": []
+  },
+  "revision_history": [
+    {
+      "revision": 1,
+      "action": "init-handoff",
+      "actor": "figure_author_chen",
+      "timestamp": "2026-12-14T02:29:02+00:00",
+      "item_count": 3
+    },
+    {
+      "revision": 2,
+      "action": "merge-reviews",
+      "actors": [
+        "figure_author_chen",
+        "coauthor_wang"
+      ],
+      "timestamp": "2026-12-14T02:29:02+00:00",
+      "item_count": 3,
+      "conflict_count": 1
+    },
+    {
+      "revision": 3,
+      "action": "adjudicate",
+      "actor": "consensus_chen_wang",
+      "timestamp": "2026-12-14T02:29:02+00:00",
+      "resolved_count": 1,
+      "unresolved_count": 0
+    }
+  ],
+  "sources": [
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r3-candidate/submission/actual-collaboration/figure-provenance/items.json",
+      "sha256": "23bcffc3b8e31ebba1d83d1887406afc1de283d5370bc3469daa26b81f0f240f",
+      "role": "handoff_input_items"
+    },
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r3-candidate/submission/actual-collaboration/figure-provenance/handoff_v1.json",
+      "sha256": "82c0b0dada3ee4512f5760a6e1c630f65404f1ec621fe510abbbe5d8cf62dd14",
+      "role": "handoff_packet"
+    },
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r3-candidate/submission/actual-collaboration/figure-provenance/review_author.json",
+      "sha256": "a663ea98abffb4de204e4bbf91a7aaf989352ebde2c1e335c9c5f630b7fad16a",
+      "role": "review:figure_author_chen"
+    },
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r3-candidate/submission/actual-collaboration/figure-provenance/review_coauthor.json",
+      "sha256": "875f353859c8ec41f6eadb41c38e19dbcd27d49aad5f2ec0fd8066774c571848",
+      "role": "review:coauthor_wang"
+    },
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r3-candidate/submission/actual-collaboration/figure-provenance/adjudication_decisions.json",
+      "sha256": "13168e66536457e1ec22ee339f3a4a7c7e92758da74ec2a200f0224b9775b284",
+      "role": "adjudication_decisions"
+    }
+  ],
+  "uncertainties": []
+}

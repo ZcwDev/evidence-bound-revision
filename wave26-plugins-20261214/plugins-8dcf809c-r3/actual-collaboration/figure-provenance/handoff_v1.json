@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "handoff_id": "figure_provenance_review-23bcffc3",
+  "workflow": "figure_provenance_review",
+  "revision": 1,
+  "owner": "figure_author_chen",
+  "contributors": [
+    "figure_author_chen"
+  ],
+  "evidence_level": "real_collaborator",
+  "created_at": "2026-12-14T02:29:02+00:00",
+  "item_count": 3,
+  "items": [
+    {
+      "item_id": "FIG-2A",
+      "title": "Control DAPI/GFP composite crop [x=120:620, y=80:580]",
+      "source_locator": "raw_microscopy/slide04_ctrl_16bit.tif",
+      "id": "FIG-2A"
+    },
+    {
+      "item_id": "FIG-2B",
+      "title": "Treated 24h crop [x=310:810, y=140:640]",
+      "source_locator": "raw_microscopy/slide09_treat24h_16bit.tif",
+      "id": "FIG-2B"
+    },
+    {
+      "item_id": "FIG-2C",
+      "title": "Quantified fluorescence intensity bar plot (n=6 fields/group)",
+      "source_locator": "analysis/fig2c_intensity_summary.csv",
+      "id": "FIG-2C"
+    }
+  ],
+  "revision_history": [
+    {
+      "revision": 1,
+      "action": "init-handoff",
+      "actor": "figure_author_chen",
+      "timestamp": "2026-12-14T02:29:02+00:00",
+      "item_count": 3
+    }
+  ],
+  "sources": [
+    {
+      "path": "tracks/plugins/challenge-8dcf809c/releases/r3-candidate/submission/actual-collaboration/figure-provenance/items.json",
+      "sha256": "23bcffc3b8e31ebba1d83d1887406afc1de283d5370bc3469daa26b81f0f240f",
+      "role": "handoff_input_items"
+    }
+  ],
+  "uncertainties": []
+}

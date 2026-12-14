@@ -1,0 +1,10 @@
+{
+  "adjudicator": "consensus_alice_bob",
+  "decisions": [
+    {
+      "item_id": "LIT-002",
+      "final_decision": "exclude",
+      "rationale": "Consensus after full-abstract check: satellite NDVI lacks human visitation outcome required by protocol section 2.1."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "target": "feishu",
+  "artifact_path": "tracks/plugins/challenge-8dcf809c/releases/r2-candidate/submission/example/demo_output/adjudicated.json",
+  "artifact_sha256": "263eb80ceb12c8c901abfac1c028b101b3bbda3003e3591dffebf08c4e558d25",
+  "status": "blocked_missing_credential",
+  "offline": true,
+  "credential_present": false,
+  "synced": false,
+  "fallback_mode": "offline_file_handoff",
+  "required_env_vars": {
+    "FEISHU_WEBHOOK_URL": false,
+    "FEISHU_APP_TOKEN": false
+  },
+  "recommended_handoff_action": "Share adjudicated.json and its SHA-256 digest via lab file handoff until feishu sync is executed in an authenticated DSH runtime.",
+  "uncertainties": [
+    {
+      "type": "missing_external_credential",
+      "description": "Missing environment variable(s) for feishu: FEISHU_WEBHOOK_URL, FEISHU_APP_TOKEN. Degraded to offline_file_handoff."
+    }
+  ]
+}

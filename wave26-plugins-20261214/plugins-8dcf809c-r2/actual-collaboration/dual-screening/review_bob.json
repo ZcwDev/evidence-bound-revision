@@ -1,0 +1,25 @@
+{
+  "reviewer": "bob_zhang",
+  "decisions": [
+    {
+      "item_id": "LIT-001",
+      "decision": "include",
+      "rationale": "Meets PICO population and outcome criteria."
+    },
+    {
+      "item_id": "LIT-002",
+      "decision": "exclude",
+      "rationale": "NDVI measures vegetation density, not human visitation/use."
+    },
+    {
+      "item_id": "LIT-003",
+      "decision": "exclude",
+      "rationale": "Out of scope (indoor retail)."
+    },
+    {
+      "item_id": "LIT-004",
+      "decision": "include",
+      "rationale": "Directly measures human greenway visitation."
+    }
+  ]
+}

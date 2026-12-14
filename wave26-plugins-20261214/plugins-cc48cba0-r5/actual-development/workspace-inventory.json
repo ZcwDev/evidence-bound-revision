@@ -1,0 +1,128 @@
+{
+  "command": "inventory",
+  "file_count": 16,
+  "structure": {
+    "has_skill_md": true,
+    "skill_files": [
+      "SKILL.md"
+    ],
+    "has_readme_md": true,
+    "readme_files": [
+      "README.md"
+    ],
+    "has_scripts": true,
+    "script_files": [
+      "scripts/check_claims.py",
+      "scripts/plugin_audit.py"
+    ],
+    "has_examples": true,
+    "example_count": 5
+  },
+  "files": [
+    {
+      "path": "GITHUB_URL.txt",
+      "bytes": 117,
+      "extension": ".txt",
+      "sha256": "f67c7d9c4d6e4f8715322dcbd05b3daabffa9ce21ffc0369e162bbba21e6ebdd"
+    },
+    {
+      "path": "README.md",
+      "bytes": 17377,
+      "extension": ".md",
+      "sha256": "ea6f23576f3c9b5d536afe32723ff3a7c05f5d83a3923a6c489d5b1bb1bf3be7"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 4860,
+      "extension": ".md",
+      "sha256": "50289b98ad693e9f74b64547949aefe36bbe95eee2d5949228c1574e237768e4"
+    },
+    {
+      "path": "actual-development/claim-report-verified.json",
+      "bytes": 4410,
+      "extension": ".json",
+      "sha256": "ec56373c54fb3fd940d46b7d090f460d17ebd190204674e23f6770c8252dd34c"
+    },
+    {
+      "path": "actual-development/claim-report.json",
+      "bytes": 2641,
+      "extension": ".json",
+      "sha256": "9ff582262984d8a8d3d43c7d47b41defde4b75ba0e292f5090b2a7d429f035b6"
+    },
+    {
+      "path": "actual-development/dsh-probe.json",
+      "bytes": 260,
+      "extension": ".json",
+      "sha256": "6acb696f9fe3bc7c7c81f78dc2e4ca45ac60cbe1081f7e36abefca6ac9732466"
+    },
+    {
+      "path": "actual-development/raw-quadrature.csv",
+      "bytes": 1181,
+      "extension": ".csv",
+      "sha256": "221cd65ea1d9ee5e7b333bfe324f38a28b6f7c9b9bfbe63a294c373c0f2e3433"
+    },
+    {
+      "path": "actual-development/slide-claims.json",
+      "bytes": 893,
+      "extension": ".json",
+      "sha256": "2f5a46bc986cda59bde0472a56dc19ec2ee1c19fd1b717b3510e9259f0ec4eae"
+    },
+    {
+      "path": "example/synthetic_claim_report.json",
+      "bytes": 2644,
+      "extension": ".json",
+      "sha256": "4c28eafbf0a2d0052331eef3f818df58053d9216884de49f3dfdc2a8dfc1d011"
+    },
+    {
+      "path": "example/synthetic_claims.json",
+      "bytes": 902,
+      "extension": ".json",
+      "sha256": "54f6fd1eb650d46fedcbe70d2ef4c25261127b4713bbc5c0d1ff0d1298b3b849"
+    },
+    {
+      "path": "example/synthetic_plugin_manifest.json",
+      "bytes": 1920,
+      "extension": ".json",
+      "sha256": "fcf3fafb7630a275f40ddceebcdd182a6c8784224b8683ad160cac0e22e4ea6d"
+    },
+    {
+      "path": "example/synthetic_result.json",
+      "bytes": 3771,
+      "extension": ".json",
+      "sha256": "487c60cc3ed3b6a43cd83f88bfd3a6fec3dbdf111df426d9531c6582307978c6"
+    },
+    {
+      "path": "example/synthetic_source.csv",
+      "bytes": 216,
+      "extension": ".csv",
+      "sha256": "22d0de592fc1cb9b631110e08ee5a64e3bd74e5c0c438b3e1c25f77028d5665a"
+    },
+    {
+      "path": "references/scorecard.md",
+      "bytes": 5405,
+      "extension": ".md",
+      "sha256": "1c722566ebc71ede5d3337b99287572f87071279a9fa77c1470f9f7ae7e3261c"
+    },
+    {
+      "path": "scripts/check_claims.py",
+      "bytes": 9630,
+      "extension": ".py",
+      "sha256": "8fc5e0f891e844b089707ff61edbc1cf7371e17332f9948d849931ae73f29dd6"
+    },
+    {
+      "path": "scripts/plugin_audit.py",
+      "bytes": 31893,
+      "extension": ".py",
+      "sha256": "315d750e05cbb7381acbba186b779f993924e57c51f81dbfc1a7b1d3c34f375b"
+    }
+  ],
+  "symlinks": [],
+  "disallowed_files": [],
+  "unreadable_files": [],
+  "empty_files": [],
+  "missing_artifacts": [],
+  "hygiene_flags": [
+    "forbidden_github_url_file"
+  ],
+  "pass": false
+}

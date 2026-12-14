@@ -1,0 +1,11 @@
+{
+  "adjudicator": "researcher_a+researcher_b",
+  "resolutions": [
+    {
+      "id": "P003",
+      "final_decision": "include",
+      "rationale": "Protocol Section 2.1 includes peri-urban public parks within metropolitan transit bounds.",
+      "action_owner": "researcher_b"
+    }
+  ]
+}
