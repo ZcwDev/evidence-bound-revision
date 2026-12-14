@@ -1,0 +1,9 @@
+{
+  "case_id": "EXAMPLE-001",
+  "output_contract": {
+    "updated_doi": "被更新条目的 DOI",
+    "tags_added": "新增标签列表",
+    "status": "运行状态"
+  },
+  "material_note": "示例契约，不是正式案例。正式案例的 case.json 由平台提供。"
+}
