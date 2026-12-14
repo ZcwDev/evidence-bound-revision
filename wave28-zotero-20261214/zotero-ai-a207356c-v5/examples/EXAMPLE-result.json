@@ -1,0 +1,25 @@
+{
+  "case_id": "EXAMPLE-001",
+  "updated_doi": "10.1063/5.0084567",
+  "tags_added": ["review"],
+  "status": "ok",
+  "sources": [
+    {
+      "field": "DOI",
+      "value": "10.1063/5.0084567",
+      "source": "/input/metadata/q2.ris",
+      "item_key": "DEMO0003"
+    }
+  ],
+  "change_records": [
+    {
+      "op": "update",
+      "target": "DEMO0003",
+      "before": {"DOI": null},
+      "after": {"DOI": "10.1063/5.0084567"},
+      "snapshot": "/app/work/snapshots/zotero.sqlite.20260101T000000"
+    }
+  ],
+  "uncertainty": [],
+  "limits": "示例输出，仅说明字段形状；不是正式案例结果。"
+}
